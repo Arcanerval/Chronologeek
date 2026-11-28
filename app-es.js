@@ -5489,6 +5489,78 @@ function cgBillet(){
   else pose();
 })();
 
+/* ═══ CE QU'ENTEND UN LECTEUR D'ÉCRAN ═══════════════════════════════════
+   Posé le 28 novembre 2026, audit d'accessibilité demandé par Niko. Une copie
+   pour les seize timelines, sans toucher aux gabarits des pages.
+
+   - **Le bouton d'une carte se nomme par son seul titre** (`aria-labelledby`
+     sur le h3). Sans ça, il était annoncé « Épisode I… FILM Épisode I… 2 h 16 » :
+     le titre deux fois, l'`alt` de la vignette puis le h3. L'`alt` reste — il
+     sert Google Images —, il ne compte simplement plus dans le nom.
+   - **Le reste se lit en description** (`aria-describedby`) : le niveau, que
+     seule l'icône disait (son `title` n'est pas lu), les pastilles (type,
+     flashback), la date et la durée.
+   - **Une station du plan se nomme « titre, N arrêts »** : le décompte est un
+     `<small>` collé au titre, et l'annonce donnait « …RÉPUBLIQUE5 arrêts ».
+     Son focus n'était qu'un agrandissement : il prend le contour doré du site.
+   - Les cartes sont redessinées à chaque changement de parcours ou de ligne :
+     un `MutationObserver` sur `#timeline` repasse derrière.
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var tl = document.getElementById('timeline');
+  if (!tl) return;
+  var st = document.createElement('style');
+  st.textContent = '.lm-st:focus-visible{outline:3px solid var(--hot,#f0c97c)!important;outline-offset:3px}' +
+    '.cg-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;' +
+    'clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}';
+  document.head.appendChild(st);
+  var n = 0;
+  function txt(el){ return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function cartes(){
+    [].forEach.call(tl.querySelectorAll('.bu-head:not([aria-labelledby])'), function(b){
+      var h = b.querySelector('.bu-title');
+      if (!h) return;
+      var bu = b.closest('[data-id]'), cle = (bu ? bu.getAttribute('data-id') : '') + '-' + (++n);
+      if (!h.id) h.id = 'cg-t-' + cle;
+      b.setAttribute('aria-labelledby', h.id);
+      var bits = [];
+      var lv = b.querySelector('.lv[title]');
+      if (lv) bits.push(lv.getAttribute('title'));
+      [].forEach.call(b.querySelectorAll('.bu-tags .b'), function(x){ if (txt(x)) bits.push(txt(x)); });
+      var d = bu && bu.querySelector('.bu-time .d');
+      if (txt(d)) bits.push(txt(d));
+      var m = b.querySelector('.bu-meta');
+      if (txt(m)) bits.push(txt(m));
+      if (!bits.length) return;
+      var s = document.createElement('span');
+      s.className = 'cg-sr';
+      s.id = 'cg-d-' + cle;
+      s.textContent = bits.join(' · ');
+      b.appendChild(s);
+      b.setAttribute('aria-describedby', s.id);
+    });
+  }
+  function plan(){
+    [].forEach.call(document.querySelectorAll('.lm-st:not([aria-label])'), function(a){
+      var lb = a.querySelector('.lm-lb');
+      if (!lb) return;
+      var t = [].filter.call(lb.childNodes, function(x){ return x.nodeType === 3; })
+        .map(function(x){ return x.textContent; }).join('').trim() || a.getAttribute('title') || '';
+      var s = txt(lb.querySelector('small'));
+      if (t) a.setAttribute('aria-label', s ? t + ', ' + s : t);
+    });
+  }
+  var prevu = false;
+  function passe(){ prevu = false; cartes(); plan(); }
+  function plus(){ if (!prevu) { prevu = true; requestAnimationFrame(passe); } }
+  new MutationObserver(plus).observe(tl, { childList: true, subtree: true });
+  var carte = document.querySelector('.ln-map');
+  if (carte) new MutationObserver(plus).observe(carte, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passe);
+  else passe();
+})();
+
 /* ═══ INTÉGRER LA LIGNE AILLEURS ═══════════════════════════════════════
    Posé le 28 novembre 2026, demandé par Niko. Le bouton « Intégrer », à
    côté de « Affiche » et « Imprimer » dans le panneau de la barre du bas des

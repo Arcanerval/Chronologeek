@@ -2273,6 +2273,17 @@ relues hors navigateur, CWV mesurés au navigateur : CLS 0 à 0,014, LCP local 0
 - **`BingSiteAuth.xml` à la racine** est la vérification Bing Webmaster Tools de Niko :
   ne pas le supprimer, sans quoi Bing perd la propriété.
 
+**La Search Console du 28 novembre 2026** (export trois mois de Niko, non versionné) :
+les fiches d'œuvres font 64 555 impressions pour 218 clics (0,3 %) à la 7e place, et les
+requêtes anglaises sont « when does X take place » (7 966 impressions, 13 clics). Le titre
+anglais d'une fiche devient **« When does X take place in Marvel? »** (h1 compris, `tag` et
+`fin`), et la description y répond d'entrée : « X takes place in 2026, after …, before … .
+Spoiler-free Marvel timeline: stop 110 of 124. » — la date n'y entre que si elle porte un
+chiffre et n'est pas une durée (Zelda). Quatre titres de timeline anglais prennent
+« Timeline », le mot tapé : The Walking Dead, Avatar, DCAMU, DCAU. Les fiches françaises
+gardent « Où placer » : aucune requête « quand se passe » ; leurs impressions viennent de
+requêtes de navigation (« korra livre 3 »).
+
 Ce qui a été relu et **tient déjà**, à ne pas refaire : un h1 par page, canonique = URL
 partout, `hreflang` réciproques et `x-default` sur toutes les pages publiques, aucune
 description en double, toutes les `og:image` présentes sur le disque, 63 liens vers les
@@ -3877,6 +3888,29 @@ n'entrent pas. TV Time a fermé : pas d'import pour lui.
   *Ascendance* d'AC, fiches de film rangées en `tv`) : ils restent hors de l'import.
 - Le chemin du menu Trakt (« Settings → Data → Export ») est écrit d'après l'API, **pas
   vérifié sur un compte** : à corriger dans `T.tk.aide` (et ES/PT) s'il diffère.
+
+### Ce qu'entend un lecteur d'écran, posé le 28 novembre 2026
+
+Audit d'accessibilité demandé par Niko, sur la page Star Wars puis vérifié en ordre de
+sortie. Ce qui tenait déjà : aucun élément interactif sans nom, aucune image sans `alt`,
+lien d'évitement, repères `header`/`nav`/`main`/`footer`, un h1, cases annoncées
+« Marquer « … » comme vu » (`role="checkbox"`), contour doré `:focus-visible` global,
+`aria-expanded` et `aria-pressed` posés, `prefers-reduced-motion` respecté. Les
+contrastes relevés sous 4,5 sont des pastilles sur encre d'ère, à la marge.
+
+Corrigé dans `e-app.js` (bloc « CE QU'ENTEND UN LECTEUR D'ÉCRAN », un
+`MutationObserver` sur `#timeline` repasse à chaque redessin) :
+- **le bouton d'une carte se nomme par son h3** (`aria-labelledby`) : il était annoncé
+  titre, type, titre, durée — l'`alt` de la vignette puis le h3. Le niveau, que seule
+  l'icône disait, passe en description (`aria-describedby`, span `.cg-sr`) avec les
+  pastilles, la date et la durée ;
+- **une station du plan se nomme « titre, N arrêts »** (le `<small>` collait au titre),
+  et son focus prend le contour doré au lieu du seul agrandissement.
+
+**Reste, et c'est un chantier de gabarit** : le h3 d'une œuvre est *dans* le bouton
+`.bu-head`. Un lecteur d'écran aplatit le contenu d'un bouton, donc les 63 titres ne sont
+pas navigables comme titres (touche H). La forme juste est `<h3><button>…</button></h3>`,
+à poser dans `row()` des seize sources, avec une passe CSS : à décider avec Niko.
 
 ### Intégrer une ligne ailleurs, posé le 28 novembre 2026
 

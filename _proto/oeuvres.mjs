@@ -63,9 +63,14 @@ const T = {
     niveaux:{must:'Essential',important:'Important',imp:'Important',bonus:'Optional'},
     mem:'Memories', compte:n=>`${n} work${n>1?'s':''}`, heures:h=>`about ${h} h`, fil:'Breadcrumb',
     guide:'Based on the guide’s levels.',
-    tag:'Where does', fin:(u,c)=>c?`fit in ${u}?`:'fit?',
-    q:(t,u,c)=>c?`Where does ${t} fit in ${u}?`:`Where does ${t} fit?`,
-    d:(t,u,pos,av,ap,date)=>`${t} on the ${u} line: ${pos}${av?`, after ${av}`:''}${ap?`, before ${ap}`:''}.${date?` Date: ${date}.`:''} Spoiler-free chronological order.`,
+    tag:'When does', fin:(u,c)=>c?`take place in ${u}?`:'take place?',
+    // « when does X take place » est la requête que la Search Console relève
+    // (7 966 impressions sur trois mois, 28 novembre 2026) : le titre la reprend
+    // et la description y répond d'entrée.
+    q:(t,u,c)=>c?`When does ${t} take place in ${u}?`:`When does ${t} take place?`,
+    d:(t,u,pos,av,ap,date)=>{
+      const ou=[date&&/\d/.test(date)&&!/^[+-]|^during/i.test(date)?`in ${date}`:'',av?`after ${av}`:'',ap?`before ${ap}`:''].filter(Boolean).join(', ');
+      return `${ou?`${t} takes place ${ou}.`:`${t}.`} Spoiler-free ${u} timeline: ${pos}.`.replace(/([?!.…])\.(?= |$)/g, '$1'); },
     pos1:'first stop', posN:'last stop', posK:(n,N)=>`stop ${n} of ${N}`, posB:n=>`${n} places`, menu:['Open menu','Close menu'], bref:'At a glance', filtrer:'Filter the line', infos:'More info' },
   // Espagnol neutre, tutoiement ; posé le 14 novembre 2026.
   es: { base:'/es/obras', accueil:'Inicio', sur:'En la línea', premier:'Salida de la línea', dernier:'Terminal de la línea',
