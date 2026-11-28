@@ -3912,6 +3912,32 @@ Corrigé dans `e-app.js` (bloc « CE QU'ENTEND UN LECTEUR D'ÉCRAN », un
 pas navigables comme titres (touche H). La forme juste est `<h3><button>…</button></h3>`,
 à poser dans `row()` des seize sources, avec une passe CSS : à décider avec Niko.
 
+### « Que regarder avant… », une page par grosse sortie, posée le 28 novembre 2026
+
+Demandé par Niko pour *Avengers: Doomsday*, « et on fera ça pour chaque grosse sortie ».
+`_proto/avant.mjs` écrit, à la publication, `/what-to-watch-before-avengers-doomsday`,
+`/fr/que-regarder-avant-avengers-doomsday`, `/es/que-ver-antes-de-avengers-doomsday` et
+`/pt/o-que-assistir-antes-de-vingadores-doomsday`, à l'habillage des fiches (textes des
+quatre langues dans le fichier, hors chaînes de traduction), plus un bandeau statique sur
+les quatre accueils, avant `<section class="lines" id="uni">`, qui s'efface seul `apres`
+jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publier.mjs`).
+
+- **Une sortie de plus = une entrée dans `SORTIES`** : dates par langue (TMDB
+  `release_dates`, type 3 : FR, Brésil et Amérique latine le 16/12, US et Espagne le 18),
+  URL, titre local (PT : *Vingadores*), liste officielle par identifiants.
+- **Quatre parcours, l'officiel en tête** (choix de Niko) : la liste de Marvel (15 titres,
+  publiée en août 2026) **remise dans l'ordre du guide**, c'est l'angle que Marvel n'a pas ;
+  puis les films, la saga (essentiels depuis la Phase IV) et tous les essentiels, calculés
+  depuis les données. La voie X-Men (segment Fox, hors `bonus`) s'ajoute en option. Le
+  rythme (1 à 5 h par jour) dit si l'on finit à temps.
+- **Le parcours officiel est rendu dans le HTML**, avec un `ItemList` : les autres sont
+  dans le JSON `AV` de la page.
+- Ce module ne connaît que Marvel (`DONNEES`, `saga`, `voie.special`) : un autre univers
+  demandera de généraliser ces trois points.
+- **La vidéo** : `node _proto/video.mjs mcu --total 60 --ids <ids> --sel "THE 15 TO WATCH
+  BEFORE DOOMSDAY" --nom doomsday`. `--ids` garde ces entrées et les renumérote, et la case
+  du milieu de l'accroche dit alors les heures de visionnage, pas le total de la page.
+
 ### Intégrer une ligne ailleurs, posé le 28 novembre 2026
 
 Demandé par Niko. Bouton « Intégrer » dans le panneau de la barre du bas des seize

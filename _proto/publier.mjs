@@ -41,6 +41,7 @@ import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './regla
 import { flux } from './flux.mjs';
 import { oeuvres, habillage } from './oeuvres.mjs';
 import { confidentialite } from './confidentialite.mjs';
+import { avant, banniere, BANNIERE_CSS, SORTIES } from './avant.mjs';
 import { decomptes, appliquer } from './decomptes.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -1398,6 +1399,7 @@ try {
 
 /* Les pages d'œuvres : le dossier est vidé d'abord, sans quoi une œuvre renommée
    laisserait son ancienne page en ligne, sans lien et toujours indexable. */
+const AVANT_PLAN = [];
 {
   // Le menu, le pied et le CSS sont ceux de la page Star Wars tout juste écrite.
   const ch = {};
@@ -1454,12 +1456,36 @@ try {
     if (!CHECK) writeFileSync(join(RACINE, r.sortie), r.html);
     autres.push({ dest: r.url, octets: r.html.length, note: 'confidentialité' });
   }
+
+  /* « Que regarder avant… » (`avant.mjs`), une page par grosse sortie et par langue, et
+     son bandeau sur les quatre accueils, posé dans le HTML pour ne rien décaler. */
+  for (const s of SORTIES) {
+    const plan = { cle: s.univers };
+    for (const langue of LANGUES) {
+      const r = avant({ racine: RACINE, langue, ch: ch[langue], site: SITE, fiches: OEUVRES.tables[s.route] || {}, s });
+      r.html = r.html.replace(/<\/head>/i, () => SELECTEUR_CSS + '\n</head>');
+      if (/undefined|NaN/.test(r.html)) problemes.push(`${r.url} : valeur vide dans la page`);
+      if (!CHECK) writeFileSync(join(RACINE, r.sortie), r.html);
+      autres.push({ dest: r.url, octets: r.html.length, note: `avant ${s.cle}` });
+      plan[langue] = r.url;
+      const acc = ROUTES.find(x => x.cle === 'accueil')[langue];
+      const fa = join(RACINE, acc.sortie);
+      let h = readFileSync(fa, 'utf8');
+      const ancre = '<section class="lines" id="uni">';
+      if (!h.includes(ancre)) { problemes.push(`${acc.url} : ancre du bandeau « ${s.cle} » introuvable`); continue; }
+      if (h.includes(`id="av-ban-${s.cle}"`)) continue;
+      h = h.replace(ancre, () => banniere(s, langue, r.chiffres) + '\n' + ancre);
+      if (!h.includes('.av-ban{')) h = h.replace(/<\/head>/i, () => BANNIERE_CSS + '\n</head>');
+      if (!CHECK) writeFileSync(fa, h);
+    }
+    AVANT_PLAN.push(plan);
+  }
 }
 
-const plan = sitemap({ racine: RACINE, site: SITE, routes: [...ROUTES, ...ROUTES_LIGNES], sources: sourcesDe, oeuvres: OEUVRES.plan });
+const plan = sitemap({ racine: RACINE, site: SITE, routes: [...ROUTES, ...ROUTES_LIGNES], sources: sourcesDe, oeuvres: [...OEUVRES.plan, ...AVANT_PLAN] });
 if (!CHECK) writeFileSync(join(RACINE, 'sitemap.xml'), plan);
 const urls = (plan.match(/<loc>/g) || []).length;
-const pagesAttendues = [...ROUTES, ...ROUTES_LIGNES].reduce((n, r) => n + LANGUES.filter(l => r[l]).length, 0) + OEUVRES.plan.length * LANGUES.length;
+const pagesAttendues = [...ROUTES, ...ROUTES_LIGNES].reduce((n, r) => n + LANGUES.filter(l => r[l]).length, 0) + (OEUVRES.plan.length + AVANT_PLAN.length) * LANGUES.length;
 if (urls !== pagesAttendues) {
   problemes.push(`sitemap.xml : ${urls} URL pour ${pagesAttendues} pages attendues`);
 }

@@ -135,7 +135,7 @@ function charge(fichier) {
   if (!D) throw new Error(`aucun objet avec "eras" dans ${fichier}.js`);
   /* CG porte les libelles de type de la page (badgeLabels) : la video les
      reprend plutot que de tenir les siens */
-  return { D, CG: ctx.window.CG || ctx.CG || null };
+  return { D, CG: ctx.window.CG || ctx.CG || null, RT: ctx.window.RT || {} };
 }
 
 function couverture(cle) {
@@ -167,6 +167,7 @@ function suite(D, opts) {
       if (opts.ere != null && i !== opts.ere) continue;
       if (opts.sans && opts.sans.has(i)) continue;
       if (opts.types && !opts.types.has(e.type)) continue;
+      if (opts.ids && !opts.ids.has(e.id)) continue;
       const niveau = e.level || e.imp || '';
       const force = opts.plus && opts.plus.has(e.id);
       if (!force && opts.only === 'must' && niveau !== 'must') continue;
@@ -261,7 +262,7 @@ function ouverture(D, cartes, lang, total, sel) {
   };
   return {
     ord: sel.nom,
-    st: [[cartes.length, sel.unite], [total, t.total], ['0', t.spoil]],
+    st: sel.st || [[cartes.length, sel.unite], [total, t.total], ['0', t.spoil]],
   };
 }
 
@@ -735,6 +736,11 @@ async function main() {
   const titre = val('--titre', null);
   const cadre = val('--cadre', null);
   const couv = val('--couv', null);
+  /* --ids ne garde que ces entrees, renumerotees : une liste venue d'ailleurs (la liste
+     officielle de Marvel avant Doomsday, 28/11/2026) n'est pas une selection par niveau.
+     --sel nomme cette liste a l'accroche et dans la voix, --nom le fichier. */
+  const ids = a.includes('--ids') ? new Set(String(val('--ids')).split(',').map(x => x.trim()).filter(Boolean)) : null;
+  const nomSel = val('--sel', null);
 
   if (!cle) {
     console.error('usage : node _proto/video.mjs <' + Object.keys(UNIVERS).join('|') +
@@ -743,8 +749,8 @@ async function main() {
   }
   if (audio && !fs.existsSync(audio)) throw new Error(`--audio : fichier introuvable "${audio}"`);
 
-  const { D, CG } = charge(UNIVERS[cle].data + (lang === 'en' ? '-en' : ''));
-  const cartes = suite(D, { only, ere, plus, sans, types });
+  const { D, CG, RT } = charge(UNIVERS[cle].data + (lang === 'en' ? '-en' : ''));
+  const cartes = suite(D, { only, ere, plus, sans, types, ids });
   for (const id of plus) {
     if (!cartes.some(c => c.id === id)) throw new Error(`--plus : aucune entree "${id}"`);
   }
@@ -753,7 +759,8 @@ async function main() {
      les numeros doivent suivre. Garder ceux de la page faisait partir la video DC
      a 12, les onze origines retirees laissant leur trou. --only, lui, garde le rang
      de la page : c'est une selection dans la timeline, pas une autre histoire. */
-  if (sans.size && !only) cartes.forEach((c, i) => { c.rang = i + 1; });
+  if (ids) { for (const id of ids) if (!cartes.some(c => c.id === id)) throw new Error(`--ids : aucune entree "${id}"`); }
+  if ((sans.size && !only) || ids) cartes.forEach((c, i) => { c.rang = i + 1; });
   if (!cartes.length) throw new Error('la selection ne retient aucune entree');
   /* --total fixe la duree de la video et en deduit celle d'une carte : une minute
      est le format que Niko vise, et le nombre de cartes change d'un univers et
@@ -765,7 +772,7 @@ async function main() {
   };
   if (cible) parCarte();
 
-  const suffixe = [types ? [...types].join('-') : null, only, ere != null ? 'ere' + ere : null, sans.size ? 'sans' + [...sans].join('') : null, plus.size ? 'plus' : null]
+  const suffixe = [types ? [...types].join('-') : null, only, ere != null ? 'ere' + ere : null, sans.size ? 'sans' + [...sans].join('') : null, ids ? val('--nom', 'liste') : null, plus.size ? 'plus' : null]
     .filter(Boolean).join('-');
   const nomFichier = `${cle}-${lang}${suffixe ? '-' + suffixe : ''}`;
   const dossier = path.join(RACINE, 'promo', 'video-' + nomFichier);
@@ -775,7 +782,12 @@ async function main() {
      sans lui, `--types film` faisait dire « Star Trek: film. » */
   const NOM_TYPE = { en: { jeu: 'GAMES', dlc: 'DLC', film: 'MOVIES', serie: 'SERIES', anime: 'ANIMATED SERIES', short: 'SHORTS' },
                      fr: { jeu: 'JEUX', dlc: 'DLC', film: 'FILMS', serie: 'SÉRIES', anime: 'SÉRIES ANIMÉES', short: 'COURTS MÉTRAGES' } };
-  const sel = types ? { nom: [...types].map(t => NOM_TYPE[lang][t] || t).join(lang === 'en' ? ' & ' : ' ET '),
+  /* une liste choisie ailleurs n'a pas de rapport avec le total de la page : la case du
+     milieu dit le temps de visionnage, la seule chose que la liste officielle ne dit pas. */
+  const heures = Math.round(cartes.reduce((m, c) => m + (c.rt || RT[c.id] || 0), 0) / 60);
+  const sel = ids ? { nom: nomSel || T[lang].entries.toUpperCase(), unite: T[lang].stops,
+                      st: [[cartes.length, T[lang].stops], [heures + (lang === 'en' ? ' H' : ' H'), lang === 'en' ? 'of watching' : 'de visionnage'], ['0', T[lang].spoil]] }
+    : types ? { nom: [...types].map(t => NOM_TYPE[lang][t] || t).join(lang === 'en' ? ' & ' : ' ET '),
                         unite: T[lang].stops }
     : only === 'must' ? { nom: T[lang].essentiels, unite: T[lang].essentielsN }
     : ere != null ? { nom: decode(D.eras[ere].title || ''), unite: T[lang].entries }
