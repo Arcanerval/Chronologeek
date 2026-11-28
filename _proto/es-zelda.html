@@ -85,7 +85,7 @@
   /* badges de type, charte du site */
   --t-film:#64b5f6; --t-filmanim:#90caf9; --t-serie:#81c784;
   --t-dlc:#ffcc80; --t-roman:#a99cf9; --t-comic:#4dd0e1;
-  --t-anime:#ce93d8; --t-jeu:#ffb74d; --t-special:#ffa726; --t-video:#f472b6;
+  --t-anime:#ce93d8; --t-jeu:#ffb74d; --t-dlc:#ffcc80; --t-special:#ffa726; --t-video:#f472b6;
   --era:var(--era1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -2183,10 +2183,12 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-map dc-net" id="ln-map" aria-label="Plano de la red The Legend of Zelda"></div>
 
     <div class="ln-board stats">
-      <div class="s"><b>22</b><span>Juegos</span></div>
+      <div class="s"><b id="s-jeu">22</b><span>Juegos</span></div>
+      <div class="s"><b id="s-dlc">2</b><span>DLC</span></div>
       <div class="s"><b>3</b><span>Cronologías</span></div>
       <div class="s"><b>10</b><span>Eras</span></div>
-      <div class="s"><b id="s-tot">22</b><span>Paradas</span></div>
+      <div class="s"><b id="s-tot">24</b><span>Paradas</span></div>
+      <div class="s"><b id="s-h">473 h</b><span>Trayecto restante</span></div>
     </div>
 
     <div class="ln-go">
@@ -2299,7 +2301,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <b><em id="k-on">0</em> / <span id="k-tot">54</span></b>
     <span class="lbl">terminadas</span>
     <span class="bar"><i id="k-fill"></i></span>
-    <span class="lbl">Restante <b style="font-size:14px" id="k-left">54</b></span>
+    <span class="lbl">Restante <b style="font-size:14px" id="k-time">473 h</b></span>
     <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
   </button>
   <div class="hud-panel" id="hud-panel" hidden>
@@ -2798,7 +2800,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
         '<div class="stn-txt">'+
           '<span class="stn-k"><span class="ln-code" style="--k:'+k+'">'+cd+'</span>Era '+sb.k+' / '+sb.t+'</span>'+
           '<h3 class="stn-nm disp">'+esc(e.title)+'</h3>'+
-          '<p class="stn-meta"><span><b data-sdone="'+e.id+'">0</b> / '+sb.ids.length+' terminadas</span></p>'+
+          '<p class="stn-meta"><span><b data-sdone="'+e.id+'">0</b> / '+sb.ids.length+' terminadas</span>'+
+            '<span>'+hm(sb.ids.reduce(function(s,i){return s+(BYID[i]?rt(BYID[i]):0);},0))+' de trayecto</span></p>'+
         '</div>'+
       '</div>'+
     '</div>';
@@ -2915,7 +2918,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
           (desc?'<p class="stn-hint">'+esc(desc)+'</p>':'')+
           (all.length
             ? '<p class="stn-meta"><span><b data-zdone="'+zi+'">0</b> / '+all.length+' terminadas</span>'+
-              '</p>'+
+              '<span>'+hm(all.reduce(function(s,x){return s+rt(x);},0))+' de trayecto</span></p>'+
               lignes+
               '<p class="stn-cx"><span class="lab">Correspondencias</span>'+cx+'</p>'
             : '')+
@@ -3368,9 +3371,13 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     ALL.forEach(function(e){ if(prog[e.id]) n++; else left+=rt(e); });
     var h=Math.round(left/60);
     $('#k-on').textContent=n; $('#k-tot').textContent=ALL.length;
-    $('#k-left').textContent=ALL.length-n;
+    $('#k-time').textContent=h+' h';
     $('#k-fill').style.transform='scaleX('+(n/ALL.length)+')';
-    $('#s-tot').textContent=ALL.length;
+    $('#s-tot').textContent=ALL.length; $('#s-h').textContent=h+' h';
+    ['jeu','dlc'].forEach(function(t){
+      var b=$('#s-'+t);
+      if(b) b.textContent=ALL.filter(function(e){return e.type===t;}).length;
+    });
     ERAS.forEach(function(era,i){
       /* `querySelectorAll` et non `querySelector` : le décompte d'une
          branche est écrit à deux endroits depuis que les onglets le

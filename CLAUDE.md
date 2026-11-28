@@ -697,7 +697,16 @@ Publié le 24 novembre 2026, bâti sur la page The Witcher (réseau) : une ligne
 commune qui **se sépare en trois puis se rejoint**. Code **ZL**, cinq stations :
 Sky Era, Force Era, Era of the Hero of Time (une colonne chacune), « Three
 Timelines » (trois colonnes FH / CT / AT : Fallen Hero, Child, Adult), Era of the
-Wilds. Deux parcours (chronologique et sortie), pas de table `RT` : 22 jeux.
+Wilds. Deux parcours (chronologique et sortie) : 22 jeux et, depuis le 28 novembre
+2026, les deux DLC de *Breath of the Wild* juste après lui (*The Champions’ Ballad*,
+puis *The Master Trials*, l'ordre de Niko ; FR *La Ballade des Prodiges* et *Les
+Épreuves légendaires*, `Z_TITRES`), 24 entrées. **La seule timeline de jeux à porter
+un temps** : table `RT` dans `HEURES` de `construire-zelda.mjs`, le temps « Main Story »
+de HowLongToBeat relevé par Niko (HLTB refuse les scripts et les robots d'Anthropic ;
+RAWG est faux), 473 h. « Trajet restant » dans la bande, « de trajet » sur les plaques
+et sous-stations, temps restant dans la barre du bas (`k-time`). **Règle de Niko : une
+timeline qui mêle romans ou comics n'a pas de temps, une timeline faite uniquement de
+jeux en a un.** Les DLC n'ont pas de fiche RAWG : ils pointent sur celle du jeu.
 
 - **Les données sortent d'un script** : `node _proto/construire-zelda.mjs` écrit
   `data-zelda-en.js` et `sorties/zelda.json` depuis le document de Niko, puis

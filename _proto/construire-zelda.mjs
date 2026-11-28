@@ -37,7 +37,12 @@
    suivre les plus recentes.
 
    Les vignettes : celles de Niko quand elles sont deposees dans `images/`,
-   sinon le visuel RAWG en attendant. Pas de table RT : des jeux. */
+   sinon le visuel RAWG en attendant.
+
+   La table RT, posee le 28 novembre 2026 a la demande de Niko : le temps
+   « histoire principale » de HowLongToBeat, releve par Niko (HLTB refuse les
+   scripts), en heures. Une timeline faite uniquement de jeux peut afficher
+   un temps ; une timeline qui mele romans et comics ne le peut pas. */
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -130,7 +135,10 @@ const RAWG = {
   'zl-la': 292842, 'zl-oos': 27255, 'zl-ooa': 27256, 'zl-albw': 27977, 'zl-tfh': 27991,
   'zl-eow': 983717, 'zl-loz': 24072, 'zl-aol': 53205, 'zl-mm': 23768, 'zl-tp': 24182,
   'zl-fsa': 56093, 'zl-ww': 27975, 'zl-ph': 27023, 'zl-st': 23850, 'zl-botw': 22511,
-  'zl-totk': 327239, 'zl-aoi': 1010400
+  'zl-totk': 327239, 'zl-aoi': 1010400,
+  /* les deux DLC de Breath of the Wild ne sont pas au catalogue RAWG :
+     l'identifiant est celui du jeu (pour « Ou jouer »), le synopsis est le leur */
+  'zl-championsballad': 22511, 'zl-mastertrials': 22511
 };
 /* le visuel RAWG, reduit a 640 px, tant que Niko n'a pas depose le sien */
 const ATTENTE = {
@@ -155,7 +163,9 @@ const ATTENTE = {
   'zl-st': 'games/4a1/4a1ed758c53873d6442562f0c772b640.jpeg',
   'zl-botw': 'games/cc1/cc196a5ad763955d6532cdba236f730c.jpg',
   'zl-totk': 'games/556/55684bfd048706f4266d331d70050b37.jpg',
-  'zl-aoi': 'games/480/4801940e86df11f8aa92b3c988fe92fc.jpg'
+  'zl-aoi': 'games/480/4801940e86df11f8aa92b3c988fe92fc.jpg',
+  'zl-championsballad': 'games/cc1/cc196a5ad763955d6532cdba236f730c.jpg',
+  'zl-mastertrials': 'games/cc1/cc196a5ad763955d6532cdba236f730c.jpg'
 };
 const rawgImg = (id, w) => 'https://media.rawg.io/media/resize/' + (w || 640) + '/-/' + ATTENTE[id];
 const ATTENDUES = [];
@@ -196,6 +206,9 @@ const E = [
   { ere: 5, sous: 'Era of Hyrule’s Rebirth', id: 'zl-st', level: 'important', title: 'Spirit Tracks', date: '+ 100 years', img: 'spirittracks.webp' },
 
   { ere: 6, id: 'zl-botw', level: 'must', title: 'Breath of the Wild', date: '+ ~XXXXX years', img: 'breathofthewild.webp' },
+  /* les deux DLC, ajoutes le 28 novembre 2026, demande par Niko : apres le jeu, dans son ordre */
+  { ere: 6, id: 'zl-championsballad', type: 'dlc', level: 'bonus', title: 'Breath of the Wild - The Champions’ Ballad', date: '+ ~XXXXX years', img: 'championsballad.webp' },
+  { ere: 6, id: 'zl-mastertrials', type: 'dlc', level: 'bonus', title: 'Breath of the Wild - The Master Trials', date: '+ ~XXXXX years', img: 'mastertrials.webp' },
   { ere: 6, id: 'zl-totk', level: 'must', title: 'Tears of the Kingdom', date: '+ 6-7 years', img: 'tearsofthekingdom.webp' },
   { ere: 6, id: 'zl-aoi', level: 'bonus', title: 'Hyrule Warriors: Age of Imprisonment', date: '- ~XXXXX years', tags: ['flashback'], img: 'hyrulewarriors.webp' }
 ];
@@ -204,6 +217,8 @@ const E = [
    textes de wiki). Cinq jeux n'y ont pas de texte officiel : leur synopsis
    est ecrit ici, court et sans divulgacher, rien n'en est recopie. */
 const DESC = {
+  'zl-championsballad': 'The second expansion pack. A new set of trials sends Link across Hyrule in the footsteps of the four Champions, with new memories of their lives a hundred years earlier and a new Divine Beast to reach.',
+  'zl-mastertrials': 'The first expansion pack. The Trial of the Sword strips Link of his gear and sends him through rooms of enemies one after the other, and new items and a map of the paths he has walked are hidden across Hyrule.',
   'zl-foursw': 'The wind sorcerer Vaati breaks free and kidnaps Princess Zelda. Drawing the Four Sword splits Link into four, and the four of them have to work together to seal him away again.',
   'zl-eow': 'Rifts are swallowing Hyrule and its people, Link among them. This time Princess Zelda sets out herself, with a staff that lets her create echoes of the things around her.',
   'zl-aol': 'A mark appears on Link’s hand and leads him to a princess under an ancient sleeping spell. To wake her, he has to find a hidden Triforce, while Ganon’s followers hunt him down.',
@@ -213,7 +228,7 @@ const DESC = {
 for (const e of E) {
   e.date = e.date.toUpperCase();
   if (DESC[e.id]) e.desc = DESC[e.id];
-  e.type = 'jeu';
+  e.type = e.type || 'jeu';
   e.media = 'game';
   e.tmdb = String(RAWG[e.id]);
   e.img = vignette(e.img, e.id);
@@ -254,7 +269,7 @@ const SORTIE = [
   { title: '3DS & Wii U Era · 2013-2016', ids: [
     ['zl-ww', '2013'], ['zl-albw', '2013'], ['zl-mm', '2015'], ['zl-tfh', '2015'], ['zl-tp', '2016']] },
   { title: 'Switch Era · 2017-2026', ids: [
-    ['zl-botw', '2017'], ['zl-la', '2019'], ['zl-ss', '2021'], ['zl-totk', '2023'], ['zl-eow', '2024'],
+    ['zl-botw', '2017'], ['zl-mastertrials', '2017'], ['zl-championsballad', '2017'], ['zl-la', '2019'], ['zl-ss', '2021'], ['zl-totk', '2023'], ['zl-eow', '2024'],
     ['zl-aoi', '2025'], ['zl-oot', '2026']] }
 ];
 const ARTS_SORTIE = ['zl-alttp', 'zl-ph', 'zl-ww', 'zl-botw'].map(i => rawgImg(i, 1920));
@@ -280,7 +295,7 @@ const BADGES = [
 const CG = {
   t: T,
   universe: 'zl',
-  badgeLabels: { jeu: ['bj', 'VIDEO GAME'] },
+  badgeLabels: { jeu: ['bj', 'VIDEO GAME'], dlc: ['bd', 'DLC'] },
   markLabels: { flashback: 'FLASHBACK' },
   badges: BADGES,
   resetMsg: 'Reset your The Legend of Zelda progress?',
@@ -344,13 +359,24 @@ for (const e of E) {
   vus.add(e.id);
 }
 
+/* Le temps « Main Story » de HowLongToBeat, en heures, releve par Niko le
+   28 novembre 2026. */
+const HEURES = {
+  'zl-ss': 31, 'zl-minish': 15, 'zl-foursw': 2, 'zl-oot': 20, 'zl-alttp': 15, 'zl-la': 14,
+  'zl-oos': 15, 'zl-ooa': 16, 'zl-albw': 16, 'zl-tfh': 14, 'zl-eow': 21, 'zl-loz': 8, 'zl-aol': 10,
+  'zl-mm': 25, 'zl-tp': 30, 'zl-fsa': 15, 'zl-ww': 25, 'zl-ph': 17, 'zl-st': 20, 'zl-botw': 50,
+  'zl-championsballad': 4, 'zl-mastertrials': 10, 'zl-totk': 59, 'zl-aoi': 21
+};
+for (const e of E) if (!HEURES[e.id]) throw new Error('Temps de jeu absent : ' + e.id);
+const RT = Object.fromEntries(E.map(e => [e.id, HEURES[e.id] * 60]));
+
 const ENTETE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8')
   .split('*/')[0].replace(/^\/\* Construit `data-zelda-en\.js`, les/, '/* Donnees de la');
 
 const sortie = ENTETE + '*/\n' +
   'window.CG=' + JSON.stringify(CG) + ';\n' +
   'window.ZELDA=' + JSON.stringify(DATA) + ';\n' +
-  'window.RT={};\n';
+  'window.RT=' + JSON.stringify(RT) + ';\n';
 
 fs.writeFileSync(path.join(ICI, 'data-zelda-en.js'), sortie, 'utf8');
 fs.writeFileSync(path.join(ICI, 'sorties', 'zelda.json'), JSON.stringify(DATA.erasRelease, null, 1) + '\n');

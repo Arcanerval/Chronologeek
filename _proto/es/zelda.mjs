@@ -94,6 +94,10 @@ export default {
     "Una marca aparece en la mano de Link y lo lleva hasta una princesa sumida en un antiguo hechizo de sueño. Para despertarla, debe encontrar una Trifuerza oculta mientras los seguidores de Ganon le dan caza.",
   "Dark copies of Link are roaming Hyrule, and the maidens who guard Vaati’s seal have been kidnapped. Link draws the Four Sword once more and splits into four to set things right.":
     "Copias oscuras de Link recorren Hyrule, y las doncellas que guardan el sello de Vaati han sido secuestradas. Link vuelve a desenvainar la Espada de Cuatro y se divide en cuatro para arreglarlo.",
+  "The second expansion pack. A new set of trials sends Link across Hyrule in the footsteps of the four Champions, with new memories of their lives a hundred years earlier and a new Divine Beast to reach.":
+    "El segundo pack de expansión. Nuevas pruebas llevan a Link por todo Hyrule tras los pasos de los cuatro Elegidos, con nuevos recuerdos de su vida cien años antes y una nueva Bestia Divina a la que llegar.",
+  "The first expansion pack. The Trial of the Sword strips Link of his gear and sends him through rooms of enemies one after the other, and new items and a map of the paths he has walked are hidden across Hyrule.":
+    "El primer pack de expansión. La Prueba de la Espada deja a Link sin su equipo y lo hace pasar de sala en sala frente a enemigos, y por todo Hyrule se esconden nuevos objetos y un mapa de los caminos que ha recorrido.",
   "An action game set in the far past of Hyrule, in the war its founders fought against the Demon King — the story told in Tears of the Kingdom, seen from the battlefield.":
     "Un juego de acción ambientado en el pasado remoto de Hyrule, durante la guerra que sus fundadores libraron contra el Rey Demonio: la historia contada en Tears of the Kingdom, vista desde el campo de batalla.",
 

@@ -13,6 +13,7 @@ export const Z_IDENTIQUES = [
   'Tri Force Heroes', 'Echoes of Wisdom', 'Zelda II: The Adventure of Link', 'Majora’s Mask 3D',
   'Twilight Princess HD', 'Four Swords Adventures', 'The Wind Waker HD', 'Phantom Hourglass',
   'Spirit Tracks', 'Breath of the Wild', 'Tears of the Kingdom', 'Cadence of Hyrule',
+  '473 h', 'DLC',
   'Link&#x27;s Crossbow Training', 'Hyrule Warriors 1 &amp; 2',
   'Chronologeek — The Legend of Zelda (proto E)',
   'fallen', 'child', 'adult', '/images/threetimelineszelda.webp',
@@ -121,6 +122,10 @@ export const Z_TRADUCTIONS = [
     'Une marque apparaît sur la main de Link et le mène à une princesse plongée dans un sommeil ancien. Pour la réveiller, il doit trouver une Triforce cachée, tandis que les fidèles de Ganon le traquent.'],
   ['Dark copies of Link are roaming Hyrule, and the maidens who guard Vaati’s seal have been kidnapped. Link draws the Four Sword once more and splits into four to set things right.',
     'Des copies maléfiques de Link parcourent Hyrule, et les prêtresses qui gardent le sceau de Vaati ont été enlevées. Link tire de nouveau l’Épée de Quatre et se divise en quatre pour remettre de l’ordre.'],
+  ['The second expansion pack. A new set of trials sends Link across Hyrule in the footsteps of the four Champions, with new memories of their lives a hundred years earlier and a new Divine Beast to reach.',
+    'Le second pack d’extension. De nouvelles épreuves envoient Link à travers Hyrule sur les traces des quatre Prodiges, avec de nouveaux souvenirs de leur vie cent ans plus tôt et une nouvelle Créature divine à atteindre.'],
+  ['The first expansion pack. The Trial of the Sword strips Link of his gear and sends him through rooms of enemies one after the other, and new items and a map of the paths he has walked are hidden across Hyrule.',
+    'Le premier pack d’extension. L’Épreuve de l’épée prive Link de son équipement et l’envoie de salle en salle face à des ennemis, et de nouveaux objets ainsi qu’une carte des chemins qu’il a parcourus sont cachés à travers Hyrule.'],
   ['An action game set in the far past of Hyrule, in the war its founders fought against the Demon King — the story told in Tears of the Kingdom, seen from the battlefield.',
     'Un jeu d’action dans le passé lointain d’Hyrule, pendant la guerre que ses fondateurs ont menée contre le Roi Démon — l’histoire racontée dans Tears of the Kingdom, vue du champ de bataille.'],
 
@@ -146,5 +151,8 @@ export const Z_GABARITS = [
 /* Titre par identifiant. Les jeux gardent en France leur titre anglais, a une
    exception pres : Age of Imprisonment y sort sous un sous-titre francais. */
 export const Z_TITRES = {
-  'zl-aoi': 'Hyrule Warriors : Les Chroniques du Sceau'
+  'zl-aoi': 'Hyrule Warriors : Les Chroniques du Sceau',
+  /* les deux DLC de Breath of the Wild, sous leur nom francais */
+  'zl-championsballad': 'Breath of the Wild - La Ballade des Prodiges',
+  'zl-mastertrials': 'Breath of the Wild - Les Épreuves légendaires'
 };
