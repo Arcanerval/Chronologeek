@@ -28,7 +28,7 @@ const TEXTE = {
       ['Ce qui reste sur votre appareil', [
         'Le site enregistre dans le stockage local de votre navigateur (<code>localStorage</code>) : les œuvres cochées et le jour où vous les avez cochées, les œuvres que vous avez ajoutées vous-même (image comprise), vos réglages, le parcours choisi sur chaque page, vos votes pour la prochaine ligne, et quelques préférences d’affichage. Un cache hors ligne (service worker) garde aussi une copie des pages.',
         'Rien de cela ne quitte votre appareil, sauf si vous le faites vous-même : un fichier d’export, un lien de transfert (votre progression voyage dans le lien, sans passer par un serveur), ou la synchro Google Drive décrite plus bas.',
-        'Pour tout effacer : supprimez les données du site dans les réglages de votre navigateur. Les fichiers que vous importez (export Chronologeek, export Letterboxd) sont lus dans votre navigateur et ne sont envoyés nulle part.'
+        'Pour tout effacer : supprimez les données du site dans les réglages de votre navigateur. Les fichiers que vous importez (export Chronologeek, export Letterboxd ou Trakt) sont lus dans votre navigateur et ne sont envoyés nulle part.'
       ]],
       ['Mesure d’audience', [
         'Nous comptons les visites avec <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, un outil libre qui <b>ne pose aucun cookie et ne conserve pas votre adresse IP</b>. Il relève la page vue, le site d’où vous venez, la taille de l’écran, le navigateur et le pays approximatif, sans pouvoir vous identifier ni vous suivre d’un site à l’autre.',
@@ -66,7 +66,7 @@ const TEXTE = {
       ['What stays on your device', [
         'The site stores in your browser’s local storage (<code>localStorage</code>): the works you checked and the day you checked them, the works you added yourself (images included), your settings, the path chosen on each page, your votes for the next line, and a few display preferences. An offline cache (service worker) also keeps a copy of the pages.',
         'None of this leaves your device unless you do it yourself: an export file, a transfer link (your progress travels inside the link, with no server in between), or the Google Drive sync described below.',
-        'To erase everything, clear the site’s data in your browser settings. Files you import (Chronologeek exports, Letterboxd exports) are read in your browser and sent nowhere.'
+        'To erase everything, clear the site’s data in your browser settings. Files you import (Chronologeek exports, Letterboxd or Trakt exports) are read in your browser and sent nowhere.'
       ]],
       ['Audience measurement', [
         'We count visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, an open-source tool that <b>sets no cookies and does not keep your IP address</b>. It records the page viewed, the referring site, screen size, browser and approximate country, without being able to identify you or follow you from site to site.',
@@ -104,7 +104,7 @@ const TEXTE = {
       ['Lo que se queda en tu dispositivo', [
         'El sitio guarda en el almacenamiento local de tu navegador (<code>localStorage</code>): las obras que marcaste y el día en que las marcaste, las obras que añadiste tú (imágenes incluidas), tus ajustes, el recorrido elegido en cada página, tus votos para la próxima línea y algunas preferencias de visualización. Una caché sin conexión (service worker) guarda además una copia de las páginas.',
         'Nada de esto sale de tu dispositivo salvo que lo hagas tú: un archivo exportado, un enlace de transferencia (tu progreso viaja dentro del enlace, sin servidor de por medio) o la sincronización con Google Drive descrita más abajo.',
-        'Para borrarlo todo, elimina los datos del sitio en los ajustes de tu navegador. Los archivos que importas (exportaciones de Chronologeek o de Letterboxd) se leen en tu navegador y no se envían a ninguna parte.'
+        'Para borrarlo todo, elimina los datos del sitio en los ajustes de tu navegador. Los archivos que importas (exportaciones de Chronologeek, Letterboxd o Trakt) se leen en tu navegador y no se envían a ninguna parte.'
       ]],
       ['Medición de audiencia', [
         'Contamos las visitas con <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, una herramienta de código abierto que <b>no pone cookies ni guarda tu dirección IP</b>. Registra la página vista, el sitio de procedencia, el tamaño de pantalla, el navegador y el país aproximado, sin poder identificarte ni seguirte de un sitio a otro.',
@@ -142,7 +142,7 @@ const TEXTE = {
       ['O que fica no seu dispositivo', [
         'O site guarda no armazenamento local do seu navegador (<code>localStorage</code>): as obras que você marcou e o dia em que marcou, as obras que você adicionou (imagens incluídas), suas configurações, o percurso escolhido em cada página, seus votos para a próxima linha e algumas preferências de exibição. Um cache offline (service worker) também guarda uma cópia das páginas.',
         'Nada disso sai do seu dispositivo, a não ser que você mesmo faça isso: um arquivo exportado, um link de transferência (seu progresso viaja dentro do link, sem servidor no meio) ou a sincronização com o Google Drive descrita abaixo.',
-        'Para apagar tudo, exclua os dados do site nas configurações do seu navegador. Os arquivos que você importa (exportações do Chronologeek ou do Letterboxd) são lidos no seu navegador e não são enviados para lugar nenhum.'
+        'Para apagar tudo, exclua os dados do site nas configurações do seu navegador. Os arquivos que você importa (exportações do Chronologeek, do Letterboxd ou do Trakt) são lidos no seu navegador e não são enviados para lugar nenhum.'
       ]],
       ['Medição de audiência', [
         'Contamos as visitas com o <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, uma ferramenta de código aberto que <b>não usa cookies nem guarda seu endereço IP</b>. Ele registra a página vista, o site de origem, o tamanho da tela, o navegador e o país aproximado, sem conseguir identificar você nem segui-lo de um site para outro.',

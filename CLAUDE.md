@@ -3851,6 +3851,33 @@ près. Les réponses TMDB sont gardées dans **`_proto/films-cache.json`**
 publique des données, et reste hors de l'import si TMDB ne répond pas — le bilan
 le dit. `node _proto/films.mjs` remplit le cache seul.
 
+### L'import Trakt, posé le 28 novembre 2026
+
+Demandé par Niko : Letterboxd ne connaît que les films, le gros du site est fait de
+séries. Bouton « Importer Trakt » à côté de Letterboxd, **dans la même fenêtre**
+(`e-app.js`, même bloc, `SRC` vaut `lb` ou `tk`). On dépose l'export Trakt (.zip ou
+ses .json, plusieurs à la fois) ; les fichiers sont **reconnus à leur forme, pas à leur
+nom** — `watched-shows` (série + saisons), historique (`episode` + `watched_at`),
+`watched-movies` ; notes, watchlist et collection n'ont pas de date de visionnage et
+n'entrent pas. TV Time a fermé : pas d'import pour lui.
+
+- **Les films** s'apparient par identifiant TMDB dans `/films.json`, date du premier
+  visionnage.
+- **Les séries** passent par **`/series.json`** (`_proto/series.mjs`, à la publication) :
+  pour chaque bloc de découverte `media:"tv"`, les épisodes TMDB qu'il tient, en
+  plages `[saison, de, à]`. Les plages sont celles de `detailler-sortie.mjs` (sous-items,
+  `season`, `plages` et `saisons` d'`UNIVERS`, épisodes doubles par `doubles`) ; un bloc
+  qui ne nomme rien tient toute la série, ou le dernier épisode quand ses frères nomment
+  leurs saisons (l'épilogue de Rebels). **Seuls les épisodes déjà sortis comptent.**
+  Cache versionné `_proto/series-cache.json` ; une saison sortie il y a moins de soixante
+  jours ou sans date est redemandée. `node _proto/series.mjs` le remplit seul.
+- **Un bloc entièrement vu est coché d'office** (date = dernier épisode vu), **un bloc
+  entamé est proposé décoché** avec « en cours · 5 / 10 épisodes ».
+- Cinq blocs n'ont pas d'épisodes chez TMDB (trois webséries TWD, *Lineage* et
+  *Ascendance* d'AC, fiches de film rangées en `tv`) : ils restent hors de l'import.
+- Le chemin du menu Trakt (« Settings → Data → Export ») est écrit d'après l'API, **pas
+  vérifié sur un compte** : à corriger dans `T.tk.aide` (et ES/PT) s'il diffère.
+
 ### Le récap de l'année, posé le 13 novembre 2026
 
 Une bande « Votre année 2026 » sous le duo Dossiers / « Toutes vos timelines » de

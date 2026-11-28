@@ -148,6 +148,24 @@ export default {
   'Import from Letterboxd': 'Importar desde Letterboxd',
   'Import Letterboxd': 'Importar Letterboxd',
 
+  /* ── Trakt ─────────────────────────────────────────────────────────── */
+  'Import Trakt': 'Importar Trakt',
+  'Import from Trakt': 'Importar desde Trakt',
+  'On Trakt: Settings → Data → Export. Drop the .zip you receive here, or the .json files inside it (watched-shows, watched-movies, history). It is read in your browser: nothing is sent anywhere. A season is checked once every episode released so far is watched.':
+    'En Trakt: Settings → Data → Export. Suelta aquí el .zip que recibas, o los archivos .json que contiene (watched-shows, watched-movies, history). Se lee en tu navegador: no se envía nada a ninguna parte. Una temporada se marca cuando has visto todos los episodios ya estrenados.',
+  'Choose the files': 'Elegir los archivos',
+  'This is not a Trakt export: use the .zip, or its .json files.': 'Esto no es una exportación de Trakt: usa el .zip o sus archivos .json.',
+  'Your browser can’t open this .zip: unzip it and drop its .json files.': 'Tu navegador no puede abrir este .zip: descomprímelo y suelta sus archivos .json.',
+  'The site’s list of works could not be loaded. Try again in a moment.': 'No se ha podido cargar la lista de obras del sitio. Vuelve a intentarlo en un momento.',
+  'shows': 'series',
+  'show': 'serie',
+  'and': 'y',
+  'films read': 'películas leídas',
+  'film read': 'película leída',
+  ', none of them is in the timelines.': '; ninguna está en las cronologías.',
+  'in progress ·': 'en curso ·',
+  'episodes': 'episodios',
+
   /* ── le vote ───────────────────────────────────────────────────────── */
   'Dungeons & Dragons': 'Dungeons & Dragons',
   'Avatar (James Cameron’s films)': 'Avatar (las películas de James Cameron)',
@@ -327,6 +345,8 @@ const PNAV = "(function(m){ m = (/^es-(\\w+)$/i.exec(navigator.language || '') |
 export const RETOUCHES = [
   /* les bascules « impures », décidées */
   ["titre: FR ? x.f[4] : x.f[5]", "titre: FR ? x.f[5] : x.f[5]"],                       // titre original
+  ["titre: FR ? f[4] : f[5]", "titre: FR ? f[5] : f[5]"],                           // Trakt : titre original
+  ["titre: FR ? x[1] : x[2], sous: FR ? b[3] : b[4]", "titre: FR ? x[2] : x[2], sous: FR ? b[4] : b[4]"],
   ["nom: FR ? u[1] : u[2]", "nom: FR ? u[2] : u[2]"],
   ["return FR ? (j === 1 ? '1er' : j) + ' ' + m : m + ' ' + j;", "return FR ? j + ' de ' + m : m + ' ' + j;"],
   ["(EN ? AFFIL.en : AFFIL.fr)", "(EN ? AFFIL.en : AFFIL.en)"],
@@ -376,5 +396,6 @@ export const RETOUCHES = [
 /* Branches anglaises « impures » dont la française peut rester. */
 export const IMPURES_OK = new Set([
   'x.f[5]', 'u[2]', "m + ' ' + j", 'AFFIL.en',              // tranchées dans RETOUCHES
+  'f[5]', 'x[2]', 'b[4]',                                   // Trakt, tranchées dans RETOUCHES
   "String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',')",     // l'espace des milliers vaut aussi en espagnol (RAE)
 ]);

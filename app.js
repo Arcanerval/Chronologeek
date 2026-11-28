@@ -2896,6 +2896,15 @@ function cgBillet(){
      `DecompressionStream('deflate-raw')`. Un navigateur qui ne l'a pas
      demande le `watched.csv` décompressé, et le dit.
    Seul l'accueil le porte (`#sync`, le bloc « Toutes vos timelines »).
+
+   **Trakt, posé le 28 novembre 2026** (demandé par Niko), dans la même
+   fenêtre : Letterboxd ne connaît que les films, et le gros du site est fait
+   de séries. On dépose l'export Trakt (.zip ou ses .json) ; ses fichiers sont
+   reconnus à leur forme, pas à leur nom. Les films s'apparient par
+   identifiant TMDB dans `/films.json`, les séries par `/series.json`
+   (`_proto/series.mjs`), qui dit quels épisodes TMDB tient chaque bloc. Un
+   bloc entièrement vu est coché d'office, un bloc entamé est proposé
+   décoché, avec son décompte (« en cours · 5 / 10 épisodes »).
    ══════════════════════════════════════════════════════════════════ */
 (function(){
   'use strict';
@@ -2921,7 +2930,20 @@ function cgBillet(){
     valider: function(k){ return 'Cocher ' + k + (k > 1 ? ' œuvres' : ' œuvre'); },
     fait: function(k){ return k + (k > 1 ? ' œuvres cochées.' : ' œuvre cochée.') + ' La page se recharge.'; },
     plein: 'Le navigateur a refusé d’enregistrer : mémoire pleine, ou navigation privée.',
-    fermer: 'Fermer'
+    fermer: 'Fermer',
+    tk: {
+      bouton: 'Importer Trakt',
+      titre: 'Importer depuis Trakt',
+      aide: 'Sur Trakt : Settings → Data → Export. Déposez ici le .zip reçu, ou les fichiers .json qu’il contient (watched-shows, watched-movies, history). Il est lu dans votre navigateur : rien n’est envoyé. Une saison se coche quand tous ses épisodes déjà sortis sont vus.',
+      choisir: 'Choisir les fichiers',
+      pasCsv: 'Ce fichier n’est pas un export Trakt : il faut le .zip, ou ses fichiers .json.',
+      pasZip: 'Votre navigateur ne sait pas ouvrir ce .zip : décompressez-le et déposez ses fichiers .json.',
+      pasIndex: 'La liste des œuvres du site n’a pas pu être chargée. Réessayez dans un instant.',
+      lus: function(s, f){ return s + (s > 1 ? ' séries' : ' série') + ' et ' + f + (f > 1 ? ' films lus' : ' film lu'); },
+      rien: function(l){ return l + ', aucun n’est dans les timelines.'; },
+      bilan: function(l, k){ return l + ' · ' + k + (k > 1 ? ' sont dans les timelines' : ' est dans les timelines'); },
+      encours: function(v, n){ return 'en cours · ' + v + ' / ' + n + ' épisodes'; }
+    }
   } : {
     bouton: 'Import Letterboxd',
     titre: 'Import from Letterboxd',
@@ -2937,8 +2959,24 @@ function cgBillet(){
     valider: function(k){ return 'Check ' + k + (k > 1 ? ' works' : ' work'); },
     fait: function(k){ return k + (k > 1 ? ' works checked.' : ' work checked.') + ' The page is reloading.'; },
     plein: 'The browser refused to save: storage full, or private browsing.',
-    fermer: 'Close'
+    fermer: 'Close',
+    tk: {
+      bouton: 'Import Trakt',
+      titre: 'Import from Trakt',
+      aide: 'On Trakt: Settings → Data → Export. Drop the .zip you receive here, or the .json files inside it (watched-shows, watched-movies, history). It is read in your browser: nothing is sent anywhere. A season is checked once every episode released so far is watched.',
+      choisir: 'Choose the files',
+      pasCsv: 'This is not a Trakt export: use the .zip, or its .json files.',
+      pasZip: 'Your browser can’t open this .zip: unzip it and drop its .json files.',
+      pasIndex: 'The site’s list of works could not be loaded. Try again in a moment.',
+      lus: function(s, f){ return s + (s > 1 ? ' shows' : ' show') + ' and ' + f + (f > 1 ? ' films read' : ' film read'); },
+      rien: function(l){ return l + ', none of them is in the timelines.'; },
+      bilan: function(l, k){ return l + ' · ' + k + (k > 1 ? ' are in the timelines' : ' is in the timelines'); },
+      encours: function(v, n){ return 'in progress · ' + v + ' / ' + n + ' episodes'; }
+    }
   };
+  // la source ouverte : 'lb' (Letterboxd) ou 'tk' (Trakt)
+  var SRC = 'lb';
+  function t(k){ return SRC === 'tk' && T.tk[k] ? T.tk[k] : T[k]; }
 
   var CSS = [
     'dialog.lb{margin:auto;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;',
@@ -2958,6 +2996,7 @@ function cgBillet(){
     'border-left:4px solid var(--c,#f0c97c);padding-left:8px;margin-bottom:6px}',
     '.lb-g label{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:14px;cursor:pointer}',
     '.lb-g label small{opacity:.55;font-size:12px}',
+    '.lb-g label em{font-style:normal;color:var(--hot,#f0c97c);font-size:12px}',
     '.lb-g input{accent-color:var(--hot,#f0c97c)}',
     '.lb-g label.d{opacity:.5;cursor:default}'
   ].join('');
@@ -2998,49 +3037,61 @@ function cgBillet(){
     return lignes;
   }
 
-  /* ── le zip : le répertoire central, puis l'entrée cherchée ────────── */
-  function dezip(buf){
+  /* ── le zip : le répertoire central, puis les entrées cherchées ────── */
+  function dezip(buf, test){
     var v = new DataView(buf), u8 = new Uint8Array(buf), fin = -1;
     for (var i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) {
       if (v.getUint32(i, true) === 0x06054b50) { fin = i; break; }
     }
     if (fin < 0) return Promise.reject(new Error('zip'));
-    var n = v.getUint16(fin + 10, true), p = v.getUint32(fin + 16, true), trouve = null, repli = null;
+    var n = v.getUint16(fin + 10, true), p = v.getUint32(fin + 16, true), pris = [];
     for (var k = 0; k < n; k++) {
       if (v.getUint32(p, true) !== 0x02014b50) break;
       var meth = v.getUint16(p + 10, true), taille = v.getUint32(p + 20, true);
       var ln = v.getUint16(p + 28, true), le = v.getUint16(p + 30, true), lc = v.getUint16(p + 32, true);
       var loc = v.getUint32(p + 42, true);
       var nom = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + ln));
-      var e = { meth: meth, taille: taille, loc: loc };
-      if (/(^|\/)watched\.csv$/i.test(nom)) trouve = e;
-      else if (/(^|\/)diary\.csv$/i.test(nom)) repli = e;
+      if (test(nom)) pris.push({ nom: nom, meth: meth, taille: taille, loc: loc });
       p += 46 + ln + le + lc;
     }
-    var e2 = trouve || repli;
-    if (!e2) return Promise.reject(new Error('csv'));
-    var deb = e2.loc + 30 + v.getUint16(e2.loc + 26, true) + v.getUint16(e2.loc + 28, true);
-    var brut = u8.subarray(deb, deb + e2.taille);
-    if (e2.meth === 0) return Promise.resolve(new TextDecoder().decode(brut));
-    if (e2.meth !== 8 || typeof DecompressionStream === 'undefined') return Promise.reject(new Error('zip'));
-    var flux = new Blob([brut]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-    return new Response(flux).text();
+    if (!pris.length) return Promise.reject(new Error('csv'));
+    return Promise.all(pris.map(function(e){
+      var deb = e.loc + 30 + v.getUint16(e.loc + 26, true) + v.getUint16(e.loc + 28, true);
+      var brut = u8.subarray(deb, deb + e.taille);
+      if (e.meth === 0) return { nom: e.nom, texte: new TextDecoder().decode(brut) };
+      if (e.meth !== 8 || typeof DecompressionStream === 'undefined') throw new Error('zip');
+      var flux = new Blob([brut]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Response(flux).text().then(function(x){ return { nom: e.nom, texte: x }; });
+    }));
   }
 
-  function lireFichier(f){
-    return f.arrayBuffer().then(function(buf){
-      var u8 = new Uint8Array(buf);
-      if (u8[0] === 0x50 && u8[1] === 0x4b) return dezip(buf);
-      return new TextDecoder().decode(u8);
-    });
+  // Letterboxd : watched.csv, diary.csv à défaut ; Trakt : tous les .json
+  var CHERCHE = {
+    lb: function(nom){ return /(^|\/)(watched|diary)\.csv$/i.test(nom); },
+    tk: function(nom){ return /\.json$/i.test(nom) && !/(^|\/)__MACOSX\//.test(nom); }
+  };
+  function lireFichiers(fs){
+    return Promise.all([].map.call(fs, function(f){
+      return f.arrayBuffer().then(function(buf){
+        var u8 = new Uint8Array(buf);
+        if (u8[0] === 0x50 && u8[1] === 0x4b) return dezip(buf, CHERCHE[SRC]);
+        return [{ nom: f.name, texte: new TextDecoder().decode(u8) }];
+      });
+    })).then(function(l){ return [].concat.apply([], l); });
   }
 
-  /* ── Name + Year → œuvres du site ─────────────────────────────────── */
-  var INDEX = null;
+  /* ── les index du site ─────────────────────────────────────────────── */
+  var INDEX = null, SERIES = null;
   function index(){
     INDEX = INDEX || fetch('/films.json').then(function(r){ if (!r.ok) throw 0; return r.json(); });
     return INDEX;
   }
+  function series(){
+    SERIES = SERIES || fetch('/series.json').then(function(r){ if (!r.ok) throw 0; return r.json(); });
+    return SERIES;
+  }
+
+  /* ── Letterboxd : Name + Year → œuvres du site ─────────────────────── */
   function apparie(rows, idx){
     var tete = rows[0].map(function(x){ return x.trim().toLowerCase(); });
     var iN = tete.indexOf('name'), iY = tete.indexOf('year');
@@ -3062,7 +3113,88 @@ function cgBillet(){
       var deja = vus[f[0]];
       if (!deja || (d && (!deja.d || d < deja.d))) vus[f[0]] = { f: f, d: d };
     });
-    return { lus: lus, films: Object.keys(vus).map(function(k){ return vus[k]; }) };
+    var items = [];
+    Object.keys(vus).forEach(function(k){
+      var x = vus[k];
+      x.f[3].forEach(function(p){
+        items.push({ u: p[0], id: p[1], titre: FR ? x.f[4] : x.f[5], an: x.f[1], d: x.d });
+      });
+    });
+    return { items: items, rien: T.rien(lus), bilan: function(k){ return T.bilan(lus, k); } };
+  }
+
+  /* ── Trakt : les épisodes et les films vus, par identifiant TMDB ──────
+     L'export est un lot de fichiers JSON, ceux de l'API Trakt : on ne se
+     fie pas à leur nom, on reconnaît leur forme. `watched-shows` (une série,
+     ses saisons, ses épisodes), l'historique (une ligne par visionnage) et
+     `watched-movies`. Les notes, la watchlist et la collection portent aussi
+     des films, sans date de visionnage : elles n'entrent pas. */
+  function trakt(fichiers){
+    var eps = {}, films = {}, ok = false;
+    function jour(x){ return /^\d{4}-\d{2}-\d{2}/.test(x || '') ? x.slice(0, 10) : ''; }
+    function ep(t, s, e, d){
+      if (!+t || s == null || e == null) return;
+      var k = (+t) + '|' + s + '|' + e;
+      if (!(k in eps) || (d && d > eps[k])) eps[k] = d;     // le dernier visionnage
+    }
+    function film(t, d){
+      if (!+t) return;
+      t = +t;
+      if (!(t in films) || (d && (!films[t] || d < films[t]))) films[t] = d;   // le premier
+    }
+    fichiers.forEach(function(f){
+      var j;
+      try { j = JSON.parse(f.texte.replace(/^﻿/, '')); } catch (_) { return; }
+      if (!Array.isArray(j)) return;
+      j.forEach(function(x){
+        if (!x || typeof x !== 'object') return;
+        var sid = x.show && x.show.ids && x.show.ids.tmdb;
+        if (x.show && Array.isArray(x.seasons)) {
+          ok = true;
+          x.seasons.forEach(function(s){
+            (s.episodes || []).forEach(function(e){
+              if (e.plays === 0) return;
+              ep(sid, s.number, e.number, jour(e.last_watched_at || x.last_watched_at));
+            });
+          });
+        } else if (x.episode && x.show && x.watched_at) {
+          ok = true;
+          ep(sid, x.episode.season, x.episode.number, jour(x.watched_at));
+        } else if (x.movie && (x.last_watched_at || x.watched_at)) {
+          ok = true;
+          film(x.movie.ids && x.movie.ids.tmdb, jour(x.watched_at || x.last_watched_at));
+        }
+      });
+    });
+    return ok ? { eps: eps, films: films } : null;
+  }
+  function apparieTrakt(r, idx, se){
+    var items = [], nS = {}, k;
+    for (k in r.eps) nS[k.split('|')[0]] = 1;
+    var lus = T.tk.lus(Object.keys(nS).length, Object.keys(r.films).length);
+    idx.f.forEach(function(f){
+      if (!(f[0] in r.films)) return;
+      f[3].forEach(function(p){
+        items.push({ u: p[0], id: p[1], titre: FR ? f[4] : f[5], an: f[1], d: r.films[f[0]] });
+      });
+    });
+    // un bloc est vu quand tous ses épisodes sortis le sont
+    se.s.forEach(function(x){
+      x[3].forEach(function(b){
+        var tot = 0, vus = 0, d = '';
+        b[2].forEach(function(p){
+          for (var e = p[1]; e <= p[2]; e++) {
+            tot++;
+            var c = x[0] + '|' + p[0] + '|' + e;
+            if (c in r.eps) { vus++; if (r.eps[c] > d) d = r.eps[c]; }
+          }
+        });
+        if (!vus) return;
+        items.push({ u: b[0], id: b[1], titre: FR ? x[1] : x[2], sous: FR ? b[3] : b[4],
+          d: vus === tot ? d : '', part: vus < tot ? T.tk.encours(vus, tot) : '' });
+      });
+    });
+    return { items: items, rien: T.tk.rien(lus), bilan: function(n){ return T.tk.bilan(lus, n); } };
   }
 
   /* ── la fenêtre ────────────────────────────────────────────────────── */
@@ -3075,32 +3207,37 @@ function cgBillet(){
     dlg.className = 'lb';
     dlg.setAttribute('aria-labelledby', 'lb-t');
     dlg.innerHTML = '<div class="lb-h"><h2 id="lb-t"></h2><button type="button" class="lb-x" aria-label="">✕</button></div>' +
-      '<p class="lb-a"></p><input type="file" accept=".zip,.csv,application/zip,text/csv" hidden>' +
+      '<p class="lb-a"></p><input type="file" hidden>' +
       '<button type="button" class="lb-b lb-f"></button>' +
       '<div class="lb-s" hidden></div><div class="lb-e" hidden></div><div class="lb-l"></div>' +
       '<button type="button" class="lb-b lb-v" hidden></button>';
-    dlg.querySelector('h2').textContent = T.titre;
     dlg.querySelector('.lb-x').setAttribute('aria-label', T.fermer);
-    dlg.querySelector('.lb-a').textContent = T.aide;
-    dlg.querySelector('.lb-f').textContent = T.choisir;
     document.body.appendChild(dlg);
     var champ = dlg.querySelector('input'), err = dlg.querySelector('.lb-e'), s = dlg.querySelector('.lb-s');
     var liste = dlg.querySelector('.lb-l'), v = dlg.querySelector('.lb-v');
     dlg.querySelector('.lb-x').addEventListener('click', function(){ dlg.close(); });
     dlg.querySelector('.lb-f').addEventListener('click', function(){ champ.click(); });
-    function erreur(t){ err.textContent = t; err.hidden = false; s.hidden = true; }
+    function erreur(m){ err.textContent = m; err.hidden = false; s.hidden = true; }
     champ.addEventListener('change', function(){
-      var f = champ.files && champ.files[0];
+      var fs = champ.files && [].slice.call(champ.files);
       champ.value = '';
-      if (!f) return;
+      if (!fs || !fs.length) return;
       err.hidden = true; liste.innerHTML = ''; v.hidden = true;
       s.textContent = T.lecture; s.hidden = false;
-      Promise.all([lireFichier(f), index()]).then(function(r){
-        var res = apparie(csv(r[0]), r[1]);
-        if (!res) return erreur(T.pasCsv);
+      var src = SRC;
+      Promise.all([lireFichiers(fs), index(), src === 'tk' ? series() : null]).then(function(r){
+        var res;
+        if (src === 'tk') {
+          var tk = trakt(r[0]);
+          res = tk && apparieTrakt(tk, r[1], r[2]);
+        } else {
+          var f = r[0].filter(function(x){ return /watched\.csv$/i.test(x.nom); })[0] || r[0][0];
+          res = apparie(csv(f.texte), r[1]);
+        }
+        if (!res) return erreur(t('pasCsv'));
         montre(res, r[1]);
       }).catch(function(e){
-        erreur(e && e.message === 'zip' ? T.pasZip : e && e.message === 'csv' ? T.pasCsv : T.pasIndex);
+        erreur(e && e.message === 'zip' ? t('pasZip') : e && e.message === 'csv' ? t('pasCsv') : t('pasIndex'));
       });
     });
     v.addEventListener('click', function(){ ecris(); });
@@ -3117,19 +3254,20 @@ function cgBillet(){
 
   function montre(res, idx){
     var s = dlg.querySelector('.lb-s'), liste = dlg.querySelector('.lb-l');
-    if (!res.films.length) { s.textContent = T.rien(res.lus); return; }
-    s.textContent = T.bilan(res.lus, res.films.length);
     // une ligne par œuvre du site, rangée par univers
-    var parU = {}, ordre = Object.keys(CLES), progs = {};
+    var parU = {}, ordre = Object.keys(CLES), progs = {}, vu = {}, n = 0;
     choix = [];
-    res.films.forEach(function(x){
-      x.f[3].forEach(function(p){
-        var u = p[0];
-        if (!CLES[u]) return;
-        progs[u] = progs[u] || lis(CLES[u]);
-        (parU[u] = parU[u] || []).push({ id: p[1], titre: FR ? x.f[4] : x.f[5], an: x.f[1], d: x.d, fait: !!progs[u][p[1]] });
-      });
+    res.items.forEach(function(o){
+      var u = o.u;
+      if (!CLES[u] || vu[u + '|' + o.id]) return;
+      vu[u + '|' + o.id] = 1;
+      progs[u] = progs[u] || lis(CLES[u]);
+      o.fait = !!progs[u][o.id];
+      (parU[u] = parU[u] || []).push(o);
+      n++;
     });
+    if (!n) { s.textContent = res.rien; return; }
+    s.textContent = res.bilan(n);
     var h = '';
     ordre.forEach(function(u){
       if (!parU[u]) return;
@@ -3138,9 +3276,11 @@ function cgBillet(){
         esc((idx.u[u] || {})[FR ? 'fr' : 'en'] || u) + '</h3>';
       parU[u].forEach(function(o){
         var i = choix.push({ u: u, id: o.id, d: o.d }) - 1;
-        h += '<label' + (o.fait ? ' class="d"' : '') + '><input type="checkbox" data-i="' + i + '" checked' +
-          (o.fait ? ' disabled' : '') + '> <span>' + esc(o.titre) + ' <small>' + esc(o.an || '') +
-          (o.fait ? ' · ' + T.deja : '') + '</small></span></label>';
+        var bas = [o.sous, o.an, o.fait ? T.deja : ''].filter(Boolean).join(' · ');
+        h += '<label' + (o.fait ? ' class="d"' : '') + '><input type="checkbox" data-i="' + i + '"' +
+          (o.fait || !o.part ? ' checked' : '') + (o.fait ? ' disabled' : '') + '> <span>' + esc(o.titre) +
+          (bas ? ' <small>' + esc(bas) + '</small>' : '') +
+          (o.part && !o.fait ? ' <em>' + esc(o.part) + '</em>' : '') + '</span></label>';
       });
       h += '</div>';
     });
@@ -3173,25 +3313,42 @@ function cgBillet(){
     setTimeout(function(){ location.reload(); }, 1200);
   }
 
-  function ouvre(){
+  function ouvre(src){
+    SRC = src;
     if (!dlg) bati();
+    dlg.querySelector('h2').textContent = t('titre');
+    dlg.querySelector('.lb-a').textContent = t('aide');
+    dlg.querySelector('.lb-f').textContent = t('choisir');
+    var champ = dlg.querySelector('input');
+    champ.accept = src === 'tk' ? '.zip,.json,application/zip,application/json' : '.zip,.csv,application/zip,text/csv';
+    champ.multiple = src === 'tk';
+    dlg.querySelector('.lb-s').hidden = true;
+    dlg.querySelector('.lb-e').hidden = true;
+    dlg.querySelector('.lb-l').innerHTML = '';
+    dlg.querySelector('.lb-v').hidden = true;
     index().catch(function(){ INDEX = null; });
+    if (src === 'tk') series().catch(function(){ SERIES = null; });
     dlg.showModal();
   }
 
-  function pose(){
-    var act = document.querySelector('#sync .sy-act');
-    if (!act || act.querySelector('#sy-lb')) return;
+  function bouton(id, src, svg){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'sy-b alt';
-    b.id = 'sy-lb';
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="12" cy="12" r="3"/>' +
-      '<circle cx="19" cy="12" r="3"/></svg><span></span>';
-    b.querySelector('span').textContent = T.bouton;
-    b.addEventListener('click', ouvre);
+    b.id = id;
+    b.innerHTML = svg + '<span></span>';
+    b.querySelector('span').textContent = src === 'tk' ? T.tk.bouton : T.bouton;
+    b.addEventListener('click', function(){ ouvre(src); });
+    return b;
+  }
+  function pose(){
+    var act = document.querySelector('#sync .sy-act');
+    if (!act || act.querySelector('#sy-lb')) return;
     var f = act.querySelector('input[type=file]');
-    act.insertBefore(b, f || null);
+    act.insertBefore(bouton('sy-lb', 'lb', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/>' +
+      '<circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></svg>'), f || null);
+    act.insertBefore(bouton('sy-tk', 'tk', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z' +
+      'M9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l5 2.5-5 2.5z"/></svg>'), f || null);
   }
 
   if (document.readyState === 'loading')

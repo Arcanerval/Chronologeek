@@ -34,6 +34,7 @@ import { sitemap } from './sitemap.mjs';
 import { erreur404 } from './erreur404.mjs';
 import { recherche } from './recherche.mjs';
 import { films } from './films.mjs';
+import { series } from './series.mjs';
 import { recap } from './recap.mjs';
 import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './reglages.mjs';
 import { flux } from './flux.mjs';
@@ -1363,6 +1364,16 @@ try {
     note: `${r.n} films` + (r.nouveaux ? `, ${r.nouveaux} demandés à TMDB` : '') +
           (r.echecs ? `, ${r.echecs} sans réponse — hors de l'import` : '') });
 } catch (e) { problemes.push(`films.json : ${e.message}`); }
+
+// L'index des séries de l'import Trakt (`series.mjs`) : les épisodes TMDB de
+// chaque bloc de série, gardés en cache dans `_proto/series-cache.json`.
+try {
+  const r = await series({ racine: RACINE });
+  if (!CHECK) writeFileSync(join(RACINE, 'series.json'), r.json);
+  autres.push({ dest: '/series.json', octets: r.json.length,
+    note: `${r.n} séries, ${r.blocs} blocs` + (r.nouveaux ? `, ${r.nouveaux} saisons demandées à TMDB` : '') +
+          (r.echecs ? `, ${r.echecs} sans réponse` : '') });
+} catch (e) { problemes.push(`series.json : ${e.message}`); }
 
 // Le récap de l'année (`recap.mjs`) : univers, nature et durée de chaque
 // identifiant, seconds parcours compris.
