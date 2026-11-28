@@ -6489,18 +6489,56 @@ function cgBillet(){
     return q;
   }
 
+  /* Les boutiques suivent le pays des réglages (« Mon pays », le même que
+     « Où regarder »), plus la langue de la page : demandé par Niko le
+     28 novembre 2026. Avant, l'espagnol et le portugais menaient tous à
+     amazon.com et Bookshop.org. Les liens ont été essayés un par un : ceux qui
+     répondaient 404 (Gandhi, Kennys) sont écartés. Pas de ternaire sur la
+     langue ici : `moteur-langue.mjs` remplace la branche française de chaque
+     `EN ? … : …`, et c'est ce qui menait les pages espagnoles aux États-Unis. */
+  var PAYS_L = (window.CG_WT && CG_WT.pays) || (window.CG_OPT && CG_OPT.o && CG_OPT.o.pays) || (EN ? 'US' : 'FR');
+  function amazon(dom, e){
+    var tag = dom === 'fr' ? AFFIL.fr : dom === 'com' ? AFFIL.en : '';
+    return ['Amazon', 'https://www.amazon.' + dom + '/s?k=' + e + '&i=stripbooks' + (tag ? '&tag=' + tag : '')];
+  }
+  function buscalibre(dom, e){ return ['Buscalibre', 'https://www.buscalibre.' + dom + '/libros/search?q=' + e]; }
+  var LIBRAIRIES = {
+    FR: function(e){ return [['Librairies indépendantes', 'https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=' + e],
+      ['Fnac', 'https://www.fnac.com/SearchResult/ResultList.aspx?Search=' + e], amazon('fr', e)]; },
+    BE: function(e){ return [['Fnac', 'https://www.fr.fnac.be/SearchResult/ResultList.aspx?Search=' + e], amazon('com.be', e)]; },
+    CH: function(e){ return [['Fnac', 'https://www.fnac.ch/SearchResult/ResultList.aspx?Search=' + e], amazon('de', e)]; },
+    CA: function(e){ return [['Les libraires', 'https://www.leslibraires.ca/catalogue?s=' + e], amazon('ca', e)]; },
+    US: function(e){ return [['Bookshop.org', 'https://bookshop.org/search?keywords=' + e], amazon('com', e),
+      ['WorldCat', 'https://search.worldcat.org/search?q=' + e]]; },
+    GB: function(e){ return [['Bookshop.org', 'https://uk.bookshop.org/search?keywords=' + e],
+      ['Waterstones', 'https://www.waterstones.com/books/search/term/' + e], amazon('co.uk', e)]; },
+    IE: function(e){ return [['Waterstones', 'https://www.waterstones.com/books/search/term/' + e], amazon('co.uk', e)]; },
+    DE: function(e){ return [['Thalia', 'https://www.thalia.de/suche?sq=' + e], amazon('de', e)]; },
+    ES: function(e){ return [['Casa del Libro', 'https://www.casadellibro.com/?query=' + e], amazon('es', e)]; },
+    IT: function(e){ return [['IBS', 'https://www.ibs.it/search/?ts=as&query=' + e],
+      ['laFeltrinelli', 'https://www.lafeltrinelli.it/search/?ts=as&query=' + e], amazon('it', e)]; },
+    NL: function(e){ return [['bol', 'https://www.bol.com/nl/nl/s/?searchtext=' + e], amazon('nl', e)]; },
+    AU: function(e){ return [['Booktopia', 'https://www.booktopia.com.au/search.ep?keywords=' + e], amazon('com.au', e)]; },
+    MX: function(e){ return [buscalibre('com.mx', e), amazon('com.mx', e)]; },
+    AR: function(e){ return [buscalibre('com.ar', e)]; },
+    CO: function(e){ return [buscalibre('com.co', e)]; },
+    CL: function(e){ return [buscalibre('cl', e)]; },
+    PE: function(e){ return [buscalibre('pe', e)]; },
+    EC: function(e){ return [buscalibre('ec', e)]; },
+    UY: function(e){ return [buscalibre('com.uy', e)]; },
+    BR: function(e){ return [amazon('com.br', e), ['Estante Virtual', 'https://www.estantevirtual.com.br/busca?q=' + e]]; },
+    PT: function(e){ return [['Wook', 'https://www.wook.pt/pesquisa?keyword=' + e],
+      ['Bertrand', 'https://www.bertrand.pt/pesquisa/' + e], amazon('es', e)]; }
+  };
+  LIBRAIRIES.LU = LIBRAIRIES.FR;
+  /* Audible n'a de boutique que dans ces pays ; ailleurs, le site américain,
+     qui vend à l'international. */
+  var AUDIBLE = { US: 'com', GB: 'co.uk', IE: 'co.uk', FR: 'fr', BE: 'fr', LU: 'fr', CH: 'fr', DE: 'de',
+    ES: 'es', IT: 'it', CA: 'ca', AU: 'com.au', BR: 'com.br' };
   function boutiques(q, audio){
     var e = encodeURIComponent(q);
-    if (audio) return [['Audible', (EN ? 'https://www.audible.com' : 'https://www.audible.fr') + '/search?keywords=' + e]];
-    return EN ? [
-      ['Bookshop.org', 'https://bookshop.org/search?keywords=' + e],
-      ['Amazon', 'https://www.amazon.com/s?k=' + e + '&i=stripbooks' + (AFFIL.en ? '&tag=' + AFFIL.en : '')],
-      ['Library', 'https://search.worldcat.org/search?q=' + e]
-    ] : [
-      ['Librairies indépendantes', 'https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=' + e],
-      ['Fnac', 'https://www.fnac.com/SearchResult/ResultList.aspx?Search=' + e],
-      ['Amazon', 'https://www.amazon.fr/s?k=' + e + '&i=stripbooks' + (AFFIL.fr ? '&tag=' + AFFIL.fr : '')]
-    ];
+    if (audio) return [['Audible', 'https://www.audible.' + (AUDIBLE[PAYS_L] || 'com') + '/search?keywords=' + e]];
+    return (LIBRAIRIES[PAYS_L] || function(e){ return [amazon('com', e), ['WorldCat', 'https://search.worldcat.org/search?q=' + e]]; })(e);
   }
 
   function ligne(q, audio, tag){
