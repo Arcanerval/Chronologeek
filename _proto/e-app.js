@@ -6827,6 +6827,13 @@ function cgBillet(){
   var tl = document.getElementById('timeline');
   if (tl && !/^e(n)?-/.test(ROUTE)) new MutationObserver(function(muts){
     muts.forEach(function(m){
+      /* une œuvre sans fiche TMDB ni RAWG (roman, comic, vidéo, podcast) n'a
+         pas d'`.expand-info` : son panneau est rempli d'un coup, sans
+         chargement, et le lien se pose au bout de `.en-rich` (relevé par Niko
+         le 28 novembre 2026 sur DeadECHOs) */
+      var r = m.target;
+      if (r.nodeType === 1 && r.classList && r.classList.contains('en-rich') && !r.hasAttribute('data-fi') &&
+          r.firstChild && !r.querySelector('.expand-info, .expand-loading')) poseFiche(r);
       [].forEach.call(m.addedNodes, function(n){
         if (n.nodeType !== 1) return;
         if (n.matches && n.matches('.expand-info:not([data-fi])')) poseFiche(n);
