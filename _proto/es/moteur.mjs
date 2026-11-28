@@ -148,6 +148,27 @@ export default {
   'Import from Letterboxd': 'Importar desde Letterboxd',
   'Import Letterboxd': 'Importar Letterboxd',
 
+  /* ── Intégrer ────────────────────────────────────────────────────────── */
+  'Embed': 'Insertar',
+  'Embed this line': 'Insertar esta línea',
+  'Paste this code on your blog, wiki or forum. The line stays up to date: every work added to the guide shows up on its own.':
+    'Pega este código en tu blog, tu wiki o tu foro. La línea se mantiene al día: cada obra que se añade a la guía aparece sola.',
+  'Route': 'Recorrido',
+  'Chronological': 'Cronológico',
+  'Release': 'Estreno',
+  'Level': 'Nivel',
+  'All': 'Todo',
+  'No bonus': 'Sin extras',
+  'Essentials': 'Esenciales',
+  'Theme': 'Tema',
+  'Dark': 'Oscuro',
+  'Light': 'Claro',
+  'Language': 'Idioma',
+  'Code': 'Código',
+  'Copy the code': 'Copiar el código',
+  'Copied': 'Copiado',
+  'Preview': 'Vista previa',
+
   /* ── Trakt ─────────────────────────────────────────────────────────── */
   'Import Trakt': 'Importar Trakt',
   'Import from Trakt': 'Importar desde Trakt',

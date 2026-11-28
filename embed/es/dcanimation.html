@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://chronologeek.app/es/dcanimation">
+<title>DC Animation — Chronologeek</title>
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:100 900;font-display:swap;src:url(/fonts/bigshoulders-latin.woff2) format('woff2')}
+@font-face{font-family:'Chivo';font-weight:100 900;font-display:swap;src:url(/fonts/chivo-latin.woff2) format('woff2')}
+:root{--ink:#131215;--plaque:#1c1b20;--paper:#fffdf7;--mute:rgba(255,253,247,.62);--line:rgba(255,253,247,.14);--hot:#f0c97c;--uni:#2dd4bf}
+html.clair{--ink:#fffdf7;--plaque:#f3efe4;--paper:#131215;--mute:rgba(19,18,21,.62);--line:rgba(19,18,21,.14);--hot:#8a6a12}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font:14px/1.4 'Chivo',sans-serif;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit}
+.hd{flex:none;border-bottom:3px solid var(--uni);padding:12px 14px 10px;display:flex;align-items:center;gap:10px}
+.code{font:900 15px/1 'Big Shoulders Display',sans-serif;letter-spacing:.04em;background:var(--uni);color:#131215;padding:5px 7px;border-radius:3px}
+.hd h1{font:900 20px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;min-width:0}
+.hd h1 a{text-decoration:none}
+.hd h1 small{display:block;font:600 11px/1.3 'Chivo',sans-serif;text-transform:none;color:var(--mute);margin-top:3px}
+.nb{margin-left:auto;text-align:right;font:800 12px/1.2 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.nb b{display:block;font-size:22px;color:var(--hot);letter-spacing:0}
+.ln{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 0 14px}
+.st{margin:10px 12px 4px;background:var(--era);color:#fffdf7;padding:7px 10px;border-radius:3px;display:flex;align-items:baseline;gap:8px}
+.st b{font:900 15px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.st span{margin-left:auto;font:800 11px/1 'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.ar{display:grid;grid-template-columns:64px 26px minmax(0,1fr);align-items:center;min-height:34px;padding-right:12px;text-decoration:none}
+.ar:hover{background:var(--plaque)}
+.ar .d{text-align:right;font:800 12.5px/1 'Big Shoulders Display',sans-serif;letter-spacing:.03em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .v{position:relative;align-self:stretch}
+.ar .v::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--uni)}
+.ar .v i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:3px solid var(--uni)}
+.ar.must .v i{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--hot);border-color:var(--hot)}
+.ar.bonus .v i{width:8px;height:8px;margin:-4px 0 0 -4px;border-width:2px}
+.ar .t{display:flex;align-items:baseline;gap:7px;min-width:0;padding:6px 0}
+.ar .t em{font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .t em small{font-weight:400;color:var(--mute);font-size:12px}
+.ar.bonus .t em{font-weight:400;color:var(--mute)}
+.ar .t s{text-decoration:none;flex:none;font:800 9.5px/1 'Big Shoulders Display',sans-serif;letter-spacing:.08em;padding:3px 4px 2px;border-radius:2px;color:#131215;background:var(--k)}
+.pd{flex:none;border-top:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.pd a{margin-left:auto;font:800 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--hot);color:#131215;padding:7px 10px;border-radius:3px;white-space:nowrap}
+.pd a:hover{background:var(--paper);color:var(--ink)}
+.pd .lg{font:900 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.05em;color:var(--paper);text-decoration:none}
+@media(max-width:420px){.ar{grid-template-columns:50px 22px minmax(0,1fr)}.pd .x{display:none}.nb{display:none}}
+</style>
+</head>
+<body>
+<header class="hd"><span class="code">DCA</span><h1><a href="https://chronologeek.app/es/dcanimation" target="_blank" rel="noopener">DC Animation</a><small id="sous"></small></h1><div class="nb" id="nb"></div></header>
+<div class="ln" id="ln"></div>
+<footer class="pd"><a class="lg" href="https://chronologeek.app/es/dcanimation" target="_blank" rel="noopener" style="background:none;padding:0;margin:0;color:var(--paper)">CHRONOLOGEEK</a><span class="x">Sin spoilers, al día con cada estreno.</span><a id="lien" href="https://chronologeek.app/es/dcanimation" target="_blank" rel="noopener">Marcar mi progreso →</a></footer>
+<script>
+var D={"f":[["DCAU","#5aa9f8",[["dca-btas-1","Batman: The Animated Series","Temporada 1 Episodio 7 (P.O.V.)","1992–1993","anime","must"],["dca-phantasm","Batman: Mask of the Phantasm","","1993","filmanim","must"],["dca-btas-2","Batman: The Animated Series","Temporada 1 Episodio 26 (Appointment in Crime Alley)","1993–1996","anime","must"],["dca-subzero","Batman & Mr. Freeze: SubZero","","1996","filmanim","must"],["dca-stas-1","Superman: The Animated Series","Temporada 1 Episodio 1 (The Last Son of Krypton: Part 1)","1996–1998","anime","must"],["dca-tnba-1","The New Batman Adventures","Temporada 1 Episodio 2 (Sins of the Father)","1998–1999","anime","must"],["dca-static-1","Static Shock","Temporada 1","1999–2000","anime","important"],["dca-stas-2","Superman: The Animated Series","Temporada 2 Episodio 20 (The Hand of Fate)","1999–2000","anime","must"],["dca-tnba-2","The New Batman Adventures","Temporada 1 Episodio 20 (Girls Night Out)","2000","anime","must"],["dca-stas-3","Superman: The Animated Series","Temporada 3 Episodio 10 (Unity)","2000","anime","must"],["dca-static-2","Static Shock","Temporada 2","2000–2001","anime","important"],["dca-jl-1","Justice League","Temporada 1","2000–2001","anime","must"],["dca-static-3","Static Shock","Temporada 3","2001–2002","anime","important"],["dca-jl-2","Justice League","Temporada 2","2001–2002","anime","must"],["dca-jlu-1","Justice League Unlimited","Temporada 1","2002","anime","must"],["dca-jlu-2","Justice League Unlimited","Temporada 2 Episodios 1-3 (The Doomsday Sanction)","2002","anime","must"],["dca-batwoman","Batman: Mystery of the Batwoman","","2002","filmanim","important"],["dca-jlu-3","Justice League Unlimited","Temporada 2 Episodios 4-12 (Divided We Fall)","2002–2003","anime","must"],["dca-bhq","Batman and Harley Quinn","","2003","filmanim","important"],["dca-jlu-4","Justice League Unlimited","Temporada 3","2004","anime","must"],["dca-fatalfive","Justice League vs. the Fatal Five","","2004–2005","filmanim","important"],["dca-beyond-1","Batman Beyond","Temporada 1","2039–2042","anime","must"],["dca-rotj","Batman Beyond: Return of the Joker","","2042","filmanim","must"],["dca-beyond-2","Batman Beyond","Temporada 3 Episodios 4-13 (Countdown)","2042–2043","anime","must"],["dca-zeta","The Zeta Project","","~2043–20XX","anime","bonus"],["dca-epilogue","Justice League Unlimited","Temporada 2 Episodio 13 (Epilogue)","2054","anime","must"]]],["DCAMU","#c084fc",[["dcam-flashpoint","Justice League: The Flashpoint Paradox","","2013","filmanim","must"],["dcam-sonofbatman","Son of Batman","","2013","filmanim","must"],["dcam-jlwar","Justice League: War","","2013","filmanim","must"],["dcam-throne","Justice League: Throne of Atlantis","","2013","filmanim","must"],["dcam-nightwingrobin","Nightwing and Robin","","2013","short","bonus"],["dcam-batmanvsrobin","Batman vs. Robin","","2014","filmanim","must"],["dcam-badblood","Batman: Bad Blood","","2015","filmanim","must"],["dcam-jlvstt","Justice League vs. Teen Titans","","2015","filmanim","must"],["dcam-helltopay","Suicide Squad: Hell to Pay","","2015","filmanim","must"],["dcam-jld","Justice League Dark","","2015–2016","filmanim","must"],["dcam-judas","Teen Titans: The Judas Contract","","2016","filmanim","must"],["dcam-deathofsuperman","The Death of Superman","","2018","filmanim","must"],["dcam-reign","Reign of the Supermen","","2018","filmanim","must"],["dcam-constantine","Constantine: City of Demons","","2018","filmanim","important"],["dcam-hush","Batman: Hush","","2018","filmanim","must"],["dcam-bloodlines","Wonder Woman: Bloodlines","","2018","filmanim","must"],["dcam-apokolipswar","Justice League Dark: Apokolips War","","2020","filmanim","must"],["dcam-houseofmystery","DC Showcase: Constantine: House of Mystery","","???","short","must"],["dcam-manoftomorrow","Superman: Man of Tomorrow","","2021","filmanim","must"],["dcam-kamandi","Kamandi: The Last Boy on Earth!","","???","short","important"],["dcam-jsww2","Justice Society: World War II","","2021","filmanim","must"],["dcam-longhalloween1","Batman: The Long Halloween Part 1","","2021","filmanim","must"],["dcam-longhalloween2","Batman: The Long Halloween Part 2","","2022","filmanim","must"],["dcam-adamstrange","DC Showcase: Adam Strange","","2022","short","important"],["dcam-bewaremypower","Green Lantern: Beware My Power","","2022","filmanim","must"],["dcam-legion","Legion of Super-Heroes","","2023","filmanim","must"],["dcam-warworld","Justice League: Warworld","","2023","filmanim","must"],["dcam-losers","DC Showcase: The Losers","","???","short","bonus"],["dcam-bluebeetle","DC Showcase: Blue Beetle","","???","short","bonus"],["dcam-coie1","Justice League: Crisis on Infinite Earths 1","","2023","filmanim","must"],["dcam-coie2","Justice League: Crisis on Infinite Earths 2","","2023","filmanim","must"],["dcam-coie3","Justice League: Crisis on Infinite Earths 3","","2023","filmanim","must"]]],["Arkhamverse","#4ade80",[["ark-initiation","Batman: Arkham Origins - Initiation","","YEAR 0","dlc","must"],["ark-origins","Batman: Arkham Origins","","YEAR 2","jeu","must"],["ark-coldcoldheart","Batman: Arkham Origins - Cold, Cold Heart","","YEAR 2","dlc","must"],["ark-blackgate","Batman: Arkham Origins Blackgate","","YEAR 3","jeu","must"],["ark-shadow","Batman: Arkham Shadow","","YEAR 3","jeu","bonus"],["ark-matteroffamily","Batman: Arkham Knight - Batgirl: A Matter of Family","","YEAR 9","dlc","must"],["ark-asylum","Batman: Arkham Asylum","","YEAR 10","jeu","must"],["ark-city","Batman: Arkham City","","YEAR 11","jeu","must"],["ark-hqrevenge","Batman: Arkham City - Harley Quinn's Revenge","","YEAR 12","dlc","must"],["ark-hqstory","Batman: Arkham Knight - Harley Quinn Story Pack","","YEAR 12","dlc","must"],["ark-vr","Batman: Arkham VR","","YEAR 12","jeu","bonus"],["ark-knight","Batman: Arkham Knight","","YEAR 12","jeu","must"],["ark-infamy","Batman: Arkham Knight – The Season of Infamy","","YEAR 12","dlc","must"],["ark-catwoman","Batman: Arkham Knight – Catwoman's Revenge","","YEAR 12","dlc","must"],["ark-redhood","Batman: Arkham Knight – Red Hood Story Pack","","YEAR 12","dlc","must"],["ark-gcpd","Batman: Arkham Knight – GCPD Lockdown","","YEAR 12","dlc","must"],["ark-flipofacoin","Batman: Arkham Knight – A Flip of a Coin","","YEAR 12","dlc","must"],["ark-sskjl","Suicide Squad: Kill the Justice League","","YEAR 17","jeu","must"],["ark-joker","Suicide Squad: Kill the Justice League - Season of the Joker","","YEAR 17","dlc","bonus"],["ark-freeze","Suicide Squad: Kill the Justice League - Season of Freeze","","YEAR 17","dlc","bonus"],["ark-lawless","Suicide Squad: Kill the Justice League - Season of Lawless","","YEAR 17","dlc","bonus"],["ark-deathstroke","Suicide Squad: Kill the Justice League - Season of Deathstroke","","YEAR 17","dlc","bonus"]]]],"r":null,"k":{"anime":"SERIE ANIMADA","filmanim":"PELÍCULA ANIMADA","jeu":"VIDEOJUEGO","dlc":"DLC","short":"CORTO"}},T={"chrono":"Orden cronológico","sortie":"Orden de estreno","must":"solo lo esencial","imp":"sin el contenido extra","arrets":"paradas","arret":"parada","st":"estaciones","pied":"Sin spoilers, al día con cada estreno.","lien":"Marcar mi progreso →"},SITE="https://chronologeek.app/es/dcanimation";
+(function(){
+  var Q=new URLSearchParams(location.search),R=Q.get('o')==='release'&&D.r,N=Q.get('n')||'';
+  if(Q.get('theme')==='clair')document.documentElement.classList.add('clair');
+  function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var h='',n=0,st=0,KC={"film":"#64b5f6","filmanim":"#90caf9","serie":"#81c784","anime":"#ce93d8","jeu":"#ffb74d","dlc":"#ffb74d","special":"#ffa726","short":"#ffa726","video":"#f472b6","web":"#f472b6","comic":"#4dd0e1","roman":"#bcaaa4","livre":"#bcaaa4","audio":"#b0bec5"};
+  (R?D.r:D.f).forEach(function(era){
+    var rows='',k=0;
+    era[2].forEach(function(a){
+      if(N==='must'&&a[5]!=='must')return;
+      if(N==='important'&&a[5]==='bonus')return;
+      k++;
+      rows+='<a class="ar '+a[5]+'" href="'+SITE+'#'+e(a[0])+'" target="_blank" rel="noopener"><span class="d">'+e(a[3])+
+        '</span><span class="v"><i></i></span><span class="t"><em>'+e(a[1])+(a[2]?' <small>'+e(a[2])+'</small>':'')+'</em>'+
+        (D.k[a[4]]?'<s style="--k:'+(KC[a[4]]||'#bbb')+'">'+e(D.k[a[4]])+'</s>':'')+'</span></a>';
+    });
+    if(!k)return;
+    n+=k;st++;
+    h+='<div class="st" style="--era:'+era[1]+'"><b>'+e(era[0])+'</b><span>'+k+' '+(k>1?T.arrets:T.arret)+'</span></div>'+rows;
+  });
+  document.getElementById('ln').innerHTML=h;
+  document.getElementById('nb').innerHTML='<b>'+n+'</b>'+(n>1?T.arrets:T.arret)+' · '+st+' '+T.st;
+  document.getElementById('sous').textContent=(R?T.sortie:T.chrono)+(N==='must'?' · '+T.must:N==='important'?' · '+T.imp:'');
+  if(R)document.getElementById('lien').href=SITE+'#release';
+})();
+</script>
+</body>
+</html>

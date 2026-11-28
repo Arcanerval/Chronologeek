@@ -35,6 +35,7 @@ import { erreur404 } from './erreur404.mjs';
 import { recherche } from './recherche.mjs';
 import { films } from './films.mjs';
 import { series } from './series.mjs';
+import { embed } from './embed.mjs';
 import { recap } from './recap.mjs';
 import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './reglages.mjs';
 import { flux } from './flux.mjs';
@@ -1374,6 +1375,18 @@ try {
     note: `${r.n} séries, ${r.blocs} blocs` + (r.nouveaux ? `, ${r.nouveaux} saisons demandées à TMDB` : '') +
           (r.echecs ? `, ${r.echecs} sans réponse` : '') });
 } catch (e) { problemes.push(`series.json : ${e.message}`); }
+
+// Les timelines à intégrer (`embed.mjs`) : une page autonome par univers et
+// par langue, relue chaque fois, pour que les widgets déjà collés suivent.
+try {
+  const pe = embed({ racine: RACINE, routes: ROUTES, langues: LANGUES });
+  if (!CHECK) {
+    rmSync(join(RACINE, 'embed'), { recursive: true, force: true });
+    for (const p of pe) { mkdirSync(dirname(join(RACINE, p.chemin)), { recursive: true }); writeFileSync(join(RACINE, p.chemin), p.html); }
+  }
+  if (pe.length < 16 * 4) problemes.push(`embed : ${pe.length} pages seulement`);
+  autres.push({ dest: '/embed/', octets: pe.reduce((a, p) => a + p.html.length, 0), note: `${pe.length} widgets` });
+} catch (e) { problemes.push(`embed : ${e.message}`); }
 
 // Le récap de l'année (`recap.mjs`) : univers, nature et durée de chaque
 // identifiant, seconds parcours compris.

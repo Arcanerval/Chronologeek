@@ -5491,6 +5491,161 @@ function cgBillet(){
   else pose();
 })();
 
+/* ═══ INTÉGRER LA LIGNE AILLEURS ═══════════════════════════════════════
+   Posé le 28 novembre 2026, demandé par Niko. Le bouton « Intégrer », à
+   côté de « Affiche » et « Imprimer » dans le panneau de la barre du bas des
+   seize timelines, donne le code qui colle la ligne dans un blog, un wiki ou
+   un forum : l'iframe d'une page `/embed/<langue>/<route>` (`embed.mjs`), et
+   **en dessous un lien en clair vers la timeline** — c'est lui qui compte
+   pour le référencement, et le code le porte toujours.
+
+   - Le parcours (si la page a l'ordre de sortie), le niveau, le thème et la
+     langue se règlent dans la fenêtre, l'aperçu suit. Par défaut : le
+     parcours affiché, la langue de la page.
+   - Le Dossier n'en a pas : il n'a pas de niveaux (`.lv`), c'est le repère.
+   - Le lien sous l'iframe parle la langue du widget, pas celle de la page
+     (`CREDIT`, quatre langues écrites ici, hors des bascules `FR ?`).
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var FR = document.documentElement.lang !== 'en';
+  var LANG = ['fr', 'en', 'es', 'pt'].indexOf(document.documentElement.lang) >= 0 ? document.documentElement.lang : 'en';
+  var SITE = 'https://chronologeek.app';
+  var T = FR ? {
+    btn: 'Intégrer', titre: 'Intégrer cette ligne',
+    aide: 'Collez ce code sur votre blog, votre wiki ou votre forum. La ligne reste à jour : chaque œuvre ajoutée au guide y paraît toute seule.',
+    parcours: 'Parcours', chrono: 'Chronologique', sortie: 'Sortie',
+    niveau: 'Niveau', tout: 'Tout', sansBonus: 'Sans bonus', essentiels: 'Essentiels',
+    theme: 'Thème', sombre: 'Sombre', clair: 'Clair', langue: 'Langue', code: 'Code',
+    copier: 'Copier le code', copie: 'Copié', fermer: 'Fermer', apercu: 'Aperçu'
+  } : {
+    btn: 'Embed', titre: 'Embed this line',
+    aide: 'Paste this code on your blog, wiki or forum. The line stays up to date: every work added to the guide shows up on its own.',
+    parcours: 'Route', chrono: 'Chronological', sortie: 'Release',
+    niveau: 'Level', tout: 'All', sansBonus: 'No bonus', essentiels: 'Essentials',
+    theme: 'Theme', sombre: 'Dark', clair: 'Light', langue: 'Language', code: 'Code',
+    copier: 'Copy the code', copie: 'Copied', fermer: 'Close', apercu: 'Preview'
+  };
+  // le lien sous l'iframe, dans la langue du widget
+  var CREDIT = {
+    fr: ['Timeline : ', ' dans l’ordre chronologique', ' dans l’ordre de sortie', ' par Chronologeek'],
+    en: ['Timeline: ', ' in chronological order', ' in release order', ' by Chronologeek'],
+    es: ['Cronología: ', ' en orden cronológico', ' en orden de estreno', ' por Chronologeek'],
+    pt: ['Linha do tempo: ', ' em ordem cronológica', ' em ordem de lançamento', ' por Chronologeek']
+  };
+  var CSS = [
+    'dialog.ig{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;',
+    'background:#131215;color:#fffdf7;border:2px solid var(--hot,#f0c97c);border-radius:3px;padding:20px;font:14px/1.45 \'Chivo\',sans-serif}',
+    'dialog.ig::backdrop{background:rgba(4,4,10,.78)}',
+    '.ig-h{display:flex;justify-content:space-between;align-items:center;gap:12px}',
+    '.ig-h h2{font-family:\'Big Shoulders Display\',sans-serif;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase}',
+    '.ig-x{background:none;border:0;color:inherit;font-size:22px;line-height:1;cursor:pointer;width:32px;height:32px}',
+    '.ig p{font-size:13px;color:rgba(255,253,247,.68);margin:6px 0 12px}',
+    '.ig-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}',
+    '.ig-o [hidden]{display:none}',
+    '.ig-l{font-family:\'Big Shoulders Display\',sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;',
+    'text-transform:uppercase;color:rgba(255,253,247,.6);margin-bottom:5px;display:block}',
+    '.ig-s{display:flex;border:2px solid var(--hot,#f0c97c);border-radius:3px;overflow:hidden}',
+    '.ig-s button{flex:1;background:none;border:0;color:var(--hot,#f0c97c);font-family:\'Big Shoulders Display\',sans-serif;',
+    'font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:8px 4px;cursor:pointer}',
+    '.ig-s button+button{border-left:2px solid var(--hot,#f0c97c)}',
+    '.ig-s button[aria-pressed=true]{background:var(--hot,#f0c97c);color:#131215}',
+    '.ig iframe{display:block;width:100%;height:340px;border:0;border-radius:3px;margin-top:4px;background:#1c1b20}',
+    '.ig-z{margin-top:14px}',
+    '.ig textarea{display:block;width:100%;height:110px;resize:vertical;background:#1c1b20;color:#fffdf7;',
+    'border:1px solid rgba(255,253,247,.2);border-radius:3px;padding:8px;font:11.5px/1.45 Consolas,monospace;margin-top:4px}',
+    '.ig-c{margin-top:10px;font-family:\'Big Shoulders Display\',sans-serif;font-weight:800;font-size:15px;letter-spacing:.07em;',
+    'text-transform:uppercase;background:var(--hot,#f0c97c);color:#131215;border:0;border-radius:3px;padding:10px 20px;cursor:pointer}',
+    '.ig-c:hover{background:#fffdf7}'
+  ].join('');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function slug(){ return (window.CG_CHEMIN || location.pathname).split('/').filter(Boolean).pop() || ''; }
+  function nom(){
+    var n = document.querySelector('h1 .nm') || document.querySelector('h1');
+    return n ? n.textContent.trim() : '';
+  }
+  var R = { o: '', n: '', theme: '', l: LANG }, dlg = null;
+
+  function seg(k, opts){
+    return '<div><span class="ig-l">' + esc(opts.t) + '</span><div class="ig-s" data-k="' + k + '">' +
+      opts.v.map(function(v){ return '<button type="button" data-v="' + v[0] + '" aria-pressed="' + (R[k] === v[0]) + '">' + esc(v[1]) + '</button>'; }).join('') +
+      '</div></div>';
+  }
+  function maj(){
+    var q = [];
+    if (R.o) q.push('o=' + R.o);
+    if (R.n) q.push('n=' + R.n);
+    if (R.theme) q.push('theme=' + R.theme);
+    var src = SITE + '/embed/' + R.l + '/' + slug() + (q.length ? '?' + q.join('&') : '');
+    var page = SITE + (R.l === 'en' ? '' : '/' + R.l) + '/' + slug() + (R.o === 'release' ? '#release' : '');
+    var c = CREDIT[R.l], n = nom();
+    dlg.querySelector('iframe').src = '/embed/' + R.l + '/' + slug() + (q.length ? '?' + q.join('&') : '');
+    dlg.querySelector('textarea').value =
+      '<iframe src="' + src + '" title="' + esc(n) + ' — Chronologeek" width="100%" height="560" ' +
+      'style="border:0;border-radius:3px;max-width:760px" loading="lazy"></iframe>\n' +
+      '<p style="font-size:13px">' + c[0] + '<a href="' + page + '">' + esc(n) + (R.o === 'release' ? c[2] : c[1]) + '</a>' + c[3] + '</p>';
+  }
+  function ouvre(){
+    if (!dlg) {
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var p = document.querySelector('[data-parcours="release"][aria-pressed="true"]');
+      R.o = p ? 'release' : '';
+      dlg = document.createElement('dialog');
+      dlg.className = 'ig';
+      dlg.setAttribute('aria-labelledby', 'ig-t');
+      var sortie = !!document.querySelector('[data-parcours="release"]');
+      dlg.innerHTML = '<div class="ig-h"><h2 id="ig-t"></h2><button type="button" class="ig-x">✕</button></div><p></p>' +
+        '<div class="ig-o">' +
+        (sortie ? seg('o', { t: T.parcours, v: [['', T.chrono], ['release', T.sortie]] }) : '') +
+        seg('n', { t: T.niveau, v: [['', T.tout], ['important', T.sansBonus], ['must', T.essentiels]] }) +
+        seg('theme', { t: T.theme, v: [['', T.sombre], ['clair', T.clair]] }) +
+        seg('l', { t: T.langue, v: [['fr', 'FR'], ['en', 'EN'], ['es', 'ES'], ['pt', 'PT']] }) +
+        '</div><div class="ig-z"><span class="ig-l">' + esc(T.apercu) + '</span><iframe title=""></iframe></div>' +
+        '<div class="ig-z"><span class="ig-l">' + esc(T.code) + '</span><textarea readonly></textarea></div>' +
+        '<button type="button" class="ig-c"></button>';
+      dlg.querySelector('h2').textContent = T.titre;
+      dlg.querySelector('p').textContent = T.aide;
+      dlg.querySelector('.ig-x').setAttribute('aria-label', T.fermer);
+      dlg.querySelector('iframe').title = T.apercu;
+      dlg.querySelector('.ig-c').textContent = T.copier;
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function(ev){
+        if (ev.target === dlg || (ev.target.closest && ev.target.closest('.ig-x'))) return dlg.close();
+        var b = ev.target.closest && ev.target.closest('.ig-s button');
+        if (b) {
+          var s = b.parentNode;
+          [].forEach.call(s.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+          R[s.dataset.k] = b.dataset.v;
+          return maj();
+        }
+        if (ev.target.closest && ev.target.closest('.ig-c')) {
+          var t = dlg.querySelector('textarea'), c = dlg.querySelector('.ig-c');
+          t.select();
+          var fait = function(){ c.textContent = T.copie + ' ✓'; setTimeout(function(){ c.textContent = T.copier; }, 1500); };
+          if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(fait, function(){ document.execCommand('copy'); fait(); });
+          else { document.execCommand('copy'); fait(); }
+        }
+      });
+      maj();
+    }
+    dlg.showModal();
+  }
+  function pose(){
+    var avant = document.getElementById('imprime') || document.getElementById('affiche') || document.getElementById('share-prog');
+    if (!avant || !document.querySelector('#timeline .lv') || document.getElementById('integrer')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = avant.className; b.id = 'integrer';
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg> ';
+    b.appendChild(document.createTextNode(T.btn));
+    b.addEventListener('click', ouvre);
+    avant.parentNode.insertBefore(b, avant.nextSibling);
+  }
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', pose);
+  else pose();
+})();
+
 /* ═══ LA RECHERCHE, DEPUIS L'ACCUEIL ═══════════════════════════════════
    Chaque page cherchait dans la sienne, et rien ne cherchait dans les
    autres. Qui arrive en se demandant où se place *Andor*, *Le Cycle de

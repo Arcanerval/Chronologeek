@@ -3878,6 +3878,28 @@ n'entrent pas. TV Time a fermé : pas d'import pour lui.
 - Le chemin du menu Trakt (« Settings → Data → Export ») est écrit d'après l'API, **pas
   vérifié sur un compte** : à corriger dans `T.tk.aide` (et ES/PT) s'il diffère.
 
+### Intégrer une ligne ailleurs, posé le 28 novembre 2026
+
+Demandé par Niko. Bouton « Intégrer » dans le panneau de la barre du bas des seize
+timelines (après « Imprimer », bloc « INTÉGRER LA LIGNE AILLEURS » de `e-app.js`) : il
+donne le code à coller sur un blog, un wiki ou un forum, **une iframe et, en dessous,
+un lien en clair vers la timeline** — c'est ce lien qui sert le référencement, une
+iframe seule ne vaut presque rien. Parcours (si la page a `[data-parcours="release"]`),
+niveau, thème et langue se règlent dans la fenêtre, avec un aperçu ; par défaut, le
+parcours affiché et la langue de la page. Le lien sous l'iframe parle la langue du
+widget (`CREDIT`, quatre langues écrites hors des bascules `FR ?`). Le Dossier n'en a
+pas (pas de `.lv`).
+
+- **Les widgets sont `/embed/<langue>/<route>`**, 64 pages écrites par
+  `_proto/embed.mjs` à la publication (dossier vidé puis réécrit) : autonomes, sans
+  `app.js` ni service worker ni GoatCounter, les arrêts en JSON dans la page, dessinés
+  selon `?o=release`, `?n=must|important`, `?theme=clair`. `noindex`, canonique sur la
+  timeline. Une œuvre ajoutée paraît dans tous les widgets déjà collés.
+- Encres des stations relues dans la page publiée (`--eraN`), branches des réseaux à
+  l'encre de leur groupe (`CG.groups`), code de ligne `CODES` de `reglages.mjs`
+  (exporté pour l'occasion). Un univers neuf y entre seul s'il est dans `SOURCES` et
+  `CODES` ; la publication signale moins de 64 widgets.
+
 ### Le récap de l'année, posé le 13 novembre 2026
 
 Une bande « Votre année 2026 » sous le duo Dossiers / « Toutes vos timelines » de

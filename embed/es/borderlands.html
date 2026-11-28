@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://chronologeek.app/es/borderlands">
+<title>Borderlands — Chronologeek</title>
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:100 900;font-display:swap;src:url(/fonts/bigshoulders-latin.woff2) format('woff2')}
+@font-face{font-family:'Chivo';font-weight:100 900;font-display:swap;src:url(/fonts/chivo-latin.woff2) format('woff2')}
+:root{--ink:#131215;--plaque:#1c1b20;--paper:#fffdf7;--mute:rgba(255,253,247,.62);--line:rgba(255,253,247,.14);--hot:#f0c97c;--uni:#ffe600}
+html.clair{--ink:#fffdf7;--plaque:#f3efe4;--paper:#131215;--mute:rgba(19,18,21,.62);--line:rgba(19,18,21,.14);--hot:#8a6a12}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font:14px/1.4 'Chivo',sans-serif;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit}
+.hd{flex:none;border-bottom:3px solid var(--uni);padding:12px 14px 10px;display:flex;align-items:center;gap:10px}
+.code{font:900 15px/1 'Big Shoulders Display',sans-serif;letter-spacing:.04em;background:var(--uni);color:#131215;padding:5px 7px;border-radius:3px}
+.hd h1{font:900 20px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;min-width:0}
+.hd h1 a{text-decoration:none}
+.hd h1 small{display:block;font:600 11px/1.3 'Chivo',sans-serif;text-transform:none;color:var(--mute);margin-top:3px}
+.nb{margin-left:auto;text-align:right;font:800 12px/1.2 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.nb b{display:block;font-size:22px;color:var(--hot);letter-spacing:0}
+.ln{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 0 14px}
+.st{margin:10px 12px 4px;background:var(--era);color:#fffdf7;padding:7px 10px;border-radius:3px;display:flex;align-items:baseline;gap:8px}
+.st b{font:900 15px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.st span{margin-left:auto;font:800 11px/1 'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.ar{display:grid;grid-template-columns:64px 26px minmax(0,1fr);align-items:center;min-height:34px;padding-right:12px;text-decoration:none}
+.ar:hover{background:var(--plaque)}
+.ar .d{text-align:right;font:800 12.5px/1 'Big Shoulders Display',sans-serif;letter-spacing:.03em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .v{position:relative;align-self:stretch}
+.ar .v::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--uni)}
+.ar .v i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:3px solid var(--uni)}
+.ar.must .v i{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--hot);border-color:var(--hot)}
+.ar.bonus .v i{width:8px;height:8px;margin:-4px 0 0 -4px;border-width:2px}
+.ar .t{display:flex;align-items:baseline;gap:7px;min-width:0;padding:6px 0}
+.ar .t em{font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .t em small{font-weight:400;color:var(--mute);font-size:12px}
+.ar.bonus .t em{font-weight:400;color:var(--mute)}
+.ar .t s{text-decoration:none;flex:none;font:800 9.5px/1 'Big Shoulders Display',sans-serif;letter-spacing:.08em;padding:3px 4px 2px;border-radius:2px;color:#131215;background:var(--k)}
+.pd{flex:none;border-top:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+.pd a{margin-left:auto;font:800 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--hot);color:#131215;padding:7px 10px;border-radius:3px;white-space:nowrap}
+.pd a:hover{background:var(--paper);color:var(--ink)}
+.pd .lg{font:900 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.05em;color:var(--paper);text-decoration:none}
+@media(max-width:420px){.ar{grid-template-columns:50px 22px minmax(0,1fr)}.pd .x{display:none}.nb{display:none}}
+</style>
+</head>
+<body>
+<header class="hd"><span class="code">BL</span><h1><a href="https://chronologeek.app/es/borderlands" target="_blank" rel="noopener">Borderlands</a><small id="sous"></small></h1><div class="nb" id="nb"></div></header>
+<div class="ln" id="ln"></div>
+<footer class="pd"><a class="lg" href="https://chronologeek.app/es/borderlands" target="_blank" rel="noopener" style="background:none;padding:0;margin:0;color:var(--paper)">CHRONOLOGEEK</a><span class="x">Sin spoilers, al día con cada estreno.</span><a id="lien" href="https://chronologeek.app/es/borderlands" target="_blank" rel="noopener">Marcar mi progreso →</a></footer>
+<script>
+var D={"f":[["Bienvenido a Pandora","#6b4a1a",[["bl-bl1","Borderlands","","Año 0","jeu","must"],["bl-zombieisland","Borderlands: The Zombie Island of Dr. Ned","","Año 0","dlc","bonus"],["bl-underdome","Borderlands: Mad Moxxi's Underdome Riot","","Año 0","dlc","bonus"],["bl-knoxx","Borderlands: The Secret Armory of General Knoxx","","Año 0","dlc","important"],["bl-claptraprevolution","Borderlands: Claptrap's New Robot Revolution","","Año 0","dlc","important"]]],["Jack el Guapo","#1d4a6a",[["bl-bl2","Borderlands 2","","Año 5","jeu","must"],["bl-scarlett","Borderlands 2: Captain Scarlett and Her Pirate's Booty","","Año 5","dlc","bonus"],["bl-torgue","Borderlands 2: Mr. Torgue's Campaign of Carnage","","Año 5","dlc","bonus"],["bl-hammerlock","Borderlands 2: Sir Hammerlock's Big Game Hunt","","Año 5","dlc","important"],["bl-punching","+5 to Punching: A Bunkers & Badasses Prologue","","Año 6","video","bonus"],["bl-dragonkeep","Borderlands 2: Tiny Tina's Assault on Dragon Keep","","Año 6","dlc","bonus"],["bl-tales-1","Tales from the Borderlands","Episodios 1-3","Año 6","jeu","important"],["bl-presequel","Borderlands: The Pre-Sequel","","Año 2 y 6","jeu","must"],["bl-claptastic","Borderlands: The Pre-Sequel - Claptastic Voyage","","Año 2 y 6","dlc","important"],["bl-holodome","Borderlands: The Pre-Sequel - The Holodome Onslaught","","Año 2 y 6","dlc","bonus"],["bl-tales-2","Tales from the Borderlands","Episodios 4-5","Año 6","jeu","important"],["bl-debtoralive","Borderlands: Debt or Alive","","Año 6","roman","bonus"],["bl-commanderlilith","Borderlands 2: Commander Lilith & the Fight for Sanctuary","","Año 6","dlc","must"]]],["Hijos de la Cámara","#5a1c3a",[["bl-bl3","Borderlands 3","","Año 12","jeu","must"],["bl-heist","Borderlands 3: Moxxi's Heist of the Handsome Jackpot","","Año 12","dlc","important"],["bl-tentacles","Borderlands 3: Guns, Love, and Tentacles","","Año 12","dlc","important"],["bl-bountyofblood","Borderlands 3: Bounty of Blood","","Año 12","dlc","bonus"],["bl-psychokrieg","Borderlands 3: Psycho Krieg and the Fantastic Fustercluck","","Año 12","dlc","important"],["bl-directorscut","Borderlands 3: Director's Cut - Mysteriouslier","","Año 12","dlc","important"],["bl-newtales","New Tales from the Borderlands","","Año 13","jeu","bonus"],["bl-memento","Borderlands: Moxxi's Mysterious Memento","","~Año 14-16","comic","bonus"]]],["Kairos","#1d5048",[["bl-vex","Vex: Purple Friday","","Año 18","video","bonus"],["bl-rafa","Rafa: YOLT","","Año 18","video","bonus"],["bl-amon","Amon: Demons","","Año 18","video","bonus"],["bl-harlowe","Harlowe: Family Reunion","","Año 18","video","bonus"],["bl-c4sh","C4SH: High Roller","","Año 18","video","bonus"],["bl-loveless","Loveless: Uncontainable","","Año 18","video","bonus"],["bl-bl4","Borderlands 4","","Año 18","jeu","must"],["bl-madellie","Borderlands 4: Mad Ellie and the Vault of the Damned","","Año 18","dlc","bonus"],["bl-fl4k","Borderlands 4: FL4K and the Last Resort","","Año 18","dlc","bonus"],["bl-deadechos","Borderlands: DeadECHOs","","~Año 17-18","audio","bonus"]]]],"r":[["Borderlands","#6b4a1a",[["bl-bl1","Borderlands","","2009","jeu","must"],["bl-zombieisland","Borderlands: The Zombie Island of Dr. Ned","","2009","dlc","bonus"],["bl-underdome","Borderlands: Mad Moxxi's Underdome Riot","","2009","dlc","bonus"],["bl-knoxx","Borderlands: The Secret Armory of General Knoxx","","2010","dlc","important"],["bl-claptraprevolution","Borderlands: Claptrap's New Robot Revolution","","2010","dlc","important"]]],["Borderlands 2","#1d4a6a",[["bl-bl2","Borderlands 2","","2012","jeu","must"],["bl-scarlett","Borderlands 2: Captain Scarlett and Her Pirate's Booty","","2012","dlc","bonus"],["bl-torgue","Borderlands 2: Mr. Torgue's Campaign of Carnage","","2012","dlc","bonus"],["bl-hammerlock","Borderlands 2: Sir Hammerlock's Big Game Hunt","","2013","dlc","important"],["bl-dragonkeep","Borderlands 2: Tiny Tina's Assault on Dragon Keep","","2013","dlc","bonus"],["bl-punching","+5 to Punching: A Bunkers & Badasses Prologue","","2014","video","bonus"],["bl-presequel","Borderlands: The Pre-Sequel","","2014","jeu","must"],["bl-tales-1","Tales from the Borderlands","Episodio 1","2014","jeu","important"],["bl-holodome","Borderlands: The Pre-Sequel - The Holodome Onslaught","","2014","dlc","bonus"],["bl-tales-1","Tales from the Borderlands","Episodio 2","2015","jeu","important"],["bl-claptastic","Borderlands: The Pre-Sequel - Claptastic Voyage","","2015","dlc","important"],["bl-tales-1","Tales from the Borderlands","Episodio 3","2015","jeu","important"],["bl-tales-2","Tales from the Borderlands","Episodios 4-5","2015","jeu","important"]]],["Borderlands 3","#5a1c3a",[["bl-commanderlilith","Borderlands 2: Commander Lilith & the Fight for Sanctuary","","2019","dlc","must"],["bl-bl3","Borderlands 3","","2019","jeu","must"],["bl-heist","Borderlands 3: Moxxi's Heist of the Handsome Jackpot","","2019","dlc","important"],["bl-tentacles","Borderlands 3: Guns, Love, and Tentacles","","2020","dlc","important"],["bl-bountyofblood","Borderlands 3: Bounty of Blood","","2020","dlc","bonus"],["bl-psychokrieg","Borderlands 3: Psycho Krieg and the Fantastic Fustercluck","","2020","dlc","important"],["bl-directorscut","Borderlands 3: Director's Cut - Mysteriouslier","","2021","dlc","important"],["bl-newtales","New Tales from the Borderlands","","2022","jeu","bonus"]]],["Borderlands 4","#1d5048",[["bl-debtoralive","Borderlands: Debt or Alive","","2024","roman","bonus"],["bl-memento","Borderlands: Moxxi's Mysterious Memento","","2024","comic","bonus"],["bl-vex","Vex: Purple Friday","","2025","video","bonus"],["bl-rafa","Rafa: YOLT","","2025","video","bonus"],["bl-amon","Amon: Demons","","2025","video","bonus"],["bl-harlowe","Harlowe: Family Reunion","","2025","video","bonus"],["bl-bl4","Borderlands 4","","2025","jeu","must"],["bl-c4sh","C4SH: High Roller","","2026","video","bonus"],["bl-madellie","Borderlands 4: Mad Ellie and the Vault of the Damned","","2026","dlc","bonus"],["bl-deadechos","Borderlands: DeadECHOs","","2026","audio","bonus"],["bl-loveless","Loveless: Uncontainable","","2026","video","bonus"],["bl-fl4k","Borderlands 4: FL4K and the Last Resort","","2026","dlc","bonus"]]]],"k":{"jeu":"VIDEOJUEGO","dlc":"DLC","video":"VIDEO","roman":"LIBRO","comic":"CÓMIC","audio":"AUDIO"}},T={"chrono":"Orden cronológico","sortie":"Orden de estreno","must":"solo lo esencial","imp":"sin el contenido extra","arrets":"paradas","arret":"parada","st":"estaciones","pied":"Sin spoilers, al día con cada estreno.","lien":"Marcar mi progreso →"},SITE="https://chronologeek.app/es/borderlands";
+(function(){
+  var Q=new URLSearchParams(location.search),R=Q.get('o')==='release'&&D.r,N=Q.get('n')||'';
+  if(Q.get('theme')==='clair')document.documentElement.classList.add('clair');
+  function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var h='',n=0,st=0,KC={"film":"#64b5f6","filmanim":"#90caf9","serie":"#81c784","anime":"#ce93d8","jeu":"#ffb74d","dlc":"#ffb74d","special":"#ffa726","short":"#ffa726","video":"#f472b6","web":"#f472b6","comic":"#4dd0e1","roman":"#bcaaa4","livre":"#bcaaa4","audio":"#b0bec5"};
+  (R?D.r:D.f).forEach(function(era){
+    var rows='',k=0;
+    era[2].forEach(function(a){
+      if(N==='must'&&a[5]!=='must')return;
+      if(N==='important'&&a[5]==='bonus')return;
+      k++;
+      rows+='<a class="ar '+a[5]+'" href="'+SITE+'#'+e(a[0])+'" target="_blank" rel="noopener"><span class="d">'+e(a[3])+
+        '</span><span class="v"><i></i></span><span class="t"><em>'+e(a[1])+(a[2]?' <small>'+e(a[2])+'</small>':'')+'</em>'+
+        (D.k[a[4]]?'<s style="--k:'+(KC[a[4]]||'#bbb')+'">'+e(D.k[a[4]])+'</s>':'')+'</span></a>';
+    });
+    if(!k)return;
+    n+=k;st++;
+    h+='<div class="st" style="--era:'+era[1]+'"><b>'+e(era[0])+'</b><span>'+k+' '+(k>1?T.arrets:T.arret)+'</span></div>'+rows;
+  });
+  document.getElementById('ln').innerHTML=h;
+  document.getElementById('nb').innerHTML='<b>'+n+'</b>'+(n>1?T.arrets:T.arret)+' · '+st+' '+T.st;
+  document.getElementById('sous').textContent=(R?T.sortie:T.chrono)+(N==='must'?' · '+T.must:N==='important'?' · '+T.imp:'');
+  if(R)document.getElementById('lien').href=SITE+'#release';
+})();
+</script>
+</body>
+</html>
