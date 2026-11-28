@@ -207,8 +207,8 @@ const E = [
 
   { ere: 6, id: 'zl-botw', level: 'must', title: 'Breath of the Wild', date: '+ ~XXXXX years', img: 'breathofthewild.webp' },
   /* les deux DLC, ajoutes le 28 novembre 2026, demande par Niko : apres le jeu, dans son ordre */
-  { ere: 6, id: 'zl-championsballad', type: 'dlc', level: 'bonus', title: 'Breath of the Wild - The Champions’ Ballad', date: '+ ~XXXXX years', img: 'zeldadlc2.webp' },
-  { ere: 6, id: 'zl-mastertrials', type: 'dlc', level: 'bonus', title: 'Breath of the Wild - The Master Trials', date: '+ ~XXXXX years', img: 'zeldadlc1.webp' },
+  { ere: 6, id: 'zl-championsballad', type: 'dlc', level: 'bonus', title: 'Breath of the Wild - The Champions’ Ballad', date: 'During BotW', img: 'zeldadlc2.webp' },
+  { ere: 6, id: 'zl-mastertrials', type: 'dlc', level: 'bonus', title: 'Breath of the Wild - The Master Trials', date: 'During BotW', img: 'zeldadlc1.webp' },
   { ere: 6, id: 'zl-totk', level: 'must', title: 'Tears of the Kingdom', date: '+ 6-7 years', img: 'tearsofthekingdom.webp' },
   { ere: 6, id: 'zl-aoi', level: 'bonus', title: 'Hyrule Warriors: Age of Imprisonment', date: '- ~XXXXX years', tags: ['flashback'], img: 'hyrulewarriors.webp' }
 ];

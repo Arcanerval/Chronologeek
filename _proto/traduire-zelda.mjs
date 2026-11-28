@@ -327,7 +327,7 @@ function traduitObjet(o, chemin = '', cle = '') {
   /* Les dates de Zelda sont des durées écrites en toutes lettres (« + ~200-500
      YEARS ») : leur unité se traduit, comme le « An 6 » de Borderlands. Le
      reste de la date (chiffres, tildes, X) ne bouge pas. */
-  if (cle === 'date') return o.replace(/\bYEARS\b/g, 'ANS').replace(/\bYEAR\b/g, 'AN')
+  if (cle === 'date') return o.replace(/^DURING /, 'PENDANT ').replace(/\bYEARS\b/g, 'ANS').replace(/\bYEAR\b/g, 'AN')
     .replace(/\bMONTHS\b/g, 'MOIS').replace(/\bDAYS\b/g, 'JOURS');
   if (IDENTIQUES_PAR_CHAMP.has(cle)) return o;
   /* L'accroche de la page est un bloc de HTML : l'intro, les trois

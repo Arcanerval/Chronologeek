@@ -253,6 +253,8 @@ export async function traduireLangue(L, argv = process.argv.slice(2)) {
     /* Le « + » ou le « - » de tête est ce qui les distingue : l'Arkhamverse
        écrit « YEAR 0 », une date du monde, qui ne se traduit pas. */
     if (cle === 'date' && /^[+-] ~?[\dX].*\b(YEARS?|MONTHS|DAYS)\b/.test(o)) return traduit('date:' + o, `${chemin}`);
+    /* « DURING BOTW », les DLC de Breath of the Wild (28 novembre 2026) */
+    if (cle === 'date' && /^DURING /.test(o)) return traduit('date:' + o, `${chemin}`);
     if (TECHNIQUES.has(cle) || IDENTIQUES_PAR_CHAMP.has(cle)) return o;
     /* Un champ qui porte du HTML (les accroches) se traduit nœud par nœud. */
     if (/<[a-z][^>]*>/i.test(o)) {

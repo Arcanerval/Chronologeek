@@ -700,7 +700,8 @@ Timelines » (trois colonnes FH / CT / AT : Fallen Hero, Child, Adult), Era of t
 Wilds. Deux parcours (chronologique et sortie) : 22 jeux et, depuis le 28 novembre
 2026, les deux DLC de *Breath of the Wild* juste après lui (*The Champions’ Ballad*,
 puis *The Master Trials*, l'ordre de Niko ; FR *La Ballade des Prodiges* et *Les
-Épreuves légendaires*, `Z_TITRES`), 24 entrées. **La seule timeline de jeux à porter
+Épreuves légendaires*, `Z_TITRES`), 24 entrées, datés « During BotW » (Niko ; PENDANT,
+DURANTE par `date:DURING BOTW` des tables ES/PT, lu par `traduire-langue.mjs`). **La seule timeline de jeux à porter
 un temps** : table `RT` dans `HEURES` de `construire-zelda.mjs`, le temps « Main Story »
 de HowLongToBeat relevé par Niko (HLTB refuse les scripts et les robots d'Anthropic ;
 RAWG est faux), 473 h. « Trajet restant » dans la bande, « de trajet » sur les plaques

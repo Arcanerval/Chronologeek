@@ -115,4 +115,5 @@ export default {
   "The Legend of Zelda 100% completed": "The Legend of Zelda completado al 100 %",
 
   ...Object.fromEntries(DATES.map(d => ['date:' + d, unites(d, 'AÑO', 'AÑOS', 'MESES', 'DÍAS')])),
+  'date:DURING BOTW': 'DURANTE BOTW',
 };
