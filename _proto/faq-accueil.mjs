@@ -1,0 +1,164 @@
+// faq-accueil.mjs — les questions fréquentes, en bas des quatre accueils.
+//
+// Posée le 29 novembre 2026, demandée par Niko, qui en a donné les trois premières
+// questions (premier visionnage / revisionnage, « canon », les médias qui manquent).
+// Les réponses et les autres questions sont un premier jet, à valider à l'écran.
+// Elle est écrite dans le HTML par `publier.mjs`, juste avant `<section class="duo">`
+// (Dossiers et « Toutes vos timelines ») : texte servi tel quel, donc lisible par les
+// moteurs, et un `FAQPage` qui le décrit. Les quatre langues sont dans ce fichier, hors
+// chaînes de traduction, comme `avant.mjs` et `confidentialite.mjs`. Des `<details>`
+// natifs : rien à ouvrir en JS.
+
+const TEXTE = {
+  fr: {
+    titre: 'Questions fréquentes',
+    sub: 'Ce qu’on nous demande le plus souvent.',
+    qr: [
+      ['Quelle est la différence entre la timeline de premier visionnage et celle de revisionnage ?',
+       'Le premier visionnage suit l’ordre qui sert le mieux la découverte : une œuvre qui raconte le passé mais gâcherait une surprise vue trop tôt est placée plus tard, en flashback, là où elle s’apprécie sans rien dévoiler. Le revisionnage remet tout à sa place dans l’histoire, dans l’ordre strict des événements, pour qui connaît déjà la saga. Vous choisissez votre parcours en arrivant sur une timeline et pouvez en changer à tout moment sous le plan de la ligne : votre progression suit.'],
+      ['Que signifie exactement « canon » ?',
+       'Une œuvre canon fait officiellement partie de l’histoire, telle que la reconnaissent ceux qui détiennent la franchise : ce qui s’y passe compte pour la suite. Le reste (versions alternatives, parodies, histoires d’avant un redémarrage) peut être excellent, mais ne compte pas. Chez Star Wars, par exemple, c’est le canon fixé par Lucasfilm depuis 2014, sans les anciennes histoires « Legends ». Quand la canonicité d’une œuvre n’est pas confirmée, comme pour Les Agents du S.H.I.E.L.D. chez Marvel, sa carte le signale.'],
+      ['Il manque certains médias, pourquoi ?',
+       'Chaque timeline suit un périmètre choisi, expliqué dans l’encadré « Ce qui est écarté » de sa page : œuvres hors canon, adaptations d’une œuvre déjà au guide (novélisations, mangas), LEGO, courts sans histoire. Chez Star Wars, les romans et comics ont leur propre page, le Dossier. Si une œuvre manque vraiment, le bouton « Suggérer une œuvre », au bas de cet encadré, nous l’envoie.'],
+      ['À quoi sert l’ordre de sortie ?',
+       'À voir les œuvres dans l’ordre où le public les a découvertes, avec ce qu’il savait à chaque sortie. Toutes les timelines le proposent, sauf DC et DC Animation, qui permettent à la place de ne suivre qu’une de leurs lignes.'],
+      ['Que veulent dire « essentiel », « important » et « optionnel » ?',
+       'Le niveau dit ce que le guide juge indispensable pour suivre la saga. Essentiel : le cœur de l’histoire. Important : ce qui l’enrichit vraiment. Optionnel : pour qui veut tout voir. Les filtres de chaque page, et les réglages (la roue dentée en haut), permettent de n’afficher que les essentiels.'],
+      ['Les timelines contiennent-elles des spoilers ?',
+       'Non : résumés et notes sont faits pour être lus avant de voir l’œuvre, et les rares passages qui en disent plus sont repliés derrière un bandeau qu’il faut ouvrir soi-même. L’option anti-spoil des réglages cache même le résumé tant que l’œuvre n’est pas cochée.'],
+      ['Où est gardée ma progression ? Puis-je la perdre ?',
+       'Dans votre navigateur, sur votre appareil : pas de compte, rien n’est envoyé chez nous. Le revers, c’est qu’un navigateur peut l’effacer ; Safari le fait après sept jours sans visite. Pour ne rien perdre, installez le site comme une application (sur iPhone, c’est ce qui la protège) ou exportez régulièrement votre progression depuis le bloc juste en dessous.'],
+      ['Comment retrouver ma progression sur un autre appareil ?',
+       'Depuis le bloc « Toutes vos timelines, en un fichier », juste en dessous : un fichier à exporter puis importer, un lien (ou son QR code) qui transporte votre progression sans passer par un serveur, ou la synchro avec votre propre Google Drive.'],
+      ['Puis-je importer ce que j’ai déjà vu ?',
+       'Oui, depuis Letterboxd pour les films et depuis Trakt pour les films et les séries, épisode par épisode. Déposez votre export dans le bloc en dessous, vérifiez la liste reconnue et validez : rien n’est coché sans votre accord.'],
+      ['Comment proposer une nouvelle timeline ?',
+       'Votez pour la prochaine ligne parmi les candidates, ou suggérez-en une autre, depuis la case des lignes en chantier, à la fin de la liste plus haut.'],
+      ['Peut-on utiliser Chronologeek hors ligne ?',
+       'Oui. Installez-le depuis votre navigateur (« Ajouter à l’écran d’accueil » sur téléphone) : les timelines restent consultables sans connexion.'],
+      ['Qui fait Chronologeek ?',
+       'Un fan, seul, sans publicité ni revente de données. Le site est gratuit ; pour le soutenir, un bouton Ko-fi vous attend en bas de chaque page.'],
+    ],
+  },
+  en: {
+    titre: 'Frequently asked questions',
+    sub: 'What people ask us most often.',
+    qr: [
+      ['What’s the difference between the first-watch and rewatch timelines?',
+       'First watch follows the order that serves discovery best: a work set in the past that would spoil a surprise if seen too early is placed later, as a flashback, where it can be enjoyed without giving anything away. Rewatch puts everything back in its place in the story, in strict order of events, for those who already know the saga. You pick your route when you open a timeline and can switch at any time under the line map: your progress follows.'],
+      ['What exactly does “canon” mean?',
+       'A canon work is officially part of the story, as recognized by those who own the franchise: what happens in it counts for what comes next. The rest (alternate versions, parodies, stories from before a reboot) can be excellent, but doesn’t count. For Star Wars, for example, it’s the canon set by Lucasfilm since 2014, without the old “Legends” stories. When a work’s canonicity isn’t confirmed, as with Agents of S.H.I.E.L.D. in Marvel, its card says so.'],
+      ['Some media are missing. Why?',
+       'Each timeline follows a chosen scope, explained in the “What’s left out” box on its page: non-canon works, adaptations of a work already in the guide (novelizations, manga), LEGO, shorts with no story. For Star Wars, novels and comics have their own page, the Deep Dive. If something is truly missing, the “Suggest a work” button at the bottom of that box sends it to us.'],
+      ['What is release order for?',
+       'To watch the works in the order audiences discovered them, knowing only what they knew at each release. Every timeline offers it except DC and DC Animation, which let you follow a single one of their lines instead.'],
+      ['What do “essential”, “important” and “optional” mean?',
+       'The level says what the guide considers necessary to follow the saga. Essential: the heart of the story. Important: what truly enriches it. Optional: for those who want to see everything. Each page’s filters, and the settings (the gear at the top), let you show only the essentials.'],
+      ['Do the timelines contain spoilers?',
+       'No: summaries and notes are written to be read before watching, and the rare passages that reveal more are folded behind a banner you have to open yourself. The anti-spoiler option in the settings even hides the summary until the work is checked.'],
+      ['Where is my progress stored? Can I lose it?',
+       'In your browser, on your device: no account, nothing is sent to us. The downside is that a browser can erase it; Safari does after seven days without a visit. To keep it safe, install the site as an app (on iPhone, that’s what protects it) or export your progress regularly from the block just below.'],
+      ['How do I get my progress on another device?',
+       'From the “All your timelines, in one file” block just below: a file to export then import, a link (or its QR code) that carries your progress without going through a server, or syncing with your own Google Drive.'],
+      ['Can I import what I’ve already watched?',
+       'Yes, from Letterboxd for films and from Trakt for films and series, episode by episode. Drop your export in the block below, check the recognized list and confirm: nothing is checked without your approval.'],
+      ['How can I suggest a new timeline?',
+       'Vote for the next line among the candidates, or suggest another one, from the lines-under-construction card at the end of the list above.'],
+      ['Can I use Chronologeek offline?',
+       'Yes. Install it from your browser (“Add to Home Screen” on a phone): the timelines stay available without a connection.'],
+      ['Who makes Chronologeek?',
+       'One fan, with no ads and no data resale. The site is free; if you’d like to support it, there’s a Ko-fi button at the bottom of every page.'],
+    ],
+  },
+  es: {
+    titre: 'Preguntas frecuentes',
+    sub: 'Lo que más nos preguntan.',
+    qr: [
+      ['¿Cuál es la diferencia entre la línea de primer visionado y la de revisionado?',
+       'El primer visionado sigue el orden que mejor sirve al descubrimiento: una obra que cuenta el pasado pero arruinaría una sorpresa si se ve demasiado pronto se coloca más tarde, como flashback, donde se disfruta sin revelar nada. El revisionado devuelve todo a su lugar en la historia, en el orden estricto de los hechos, para quien ya conoce la saga. Eliges tu ruta al abrir una línea y puedes cambiarla cuando quieras bajo el plano de la línea: tu progreso te sigue.'],
+      ['¿Qué significa exactamente «canon»?',
+       'Una obra canon forma parte oficialmente de la historia, tal como la reconocen quienes tienen la franquicia: lo que pasa en ella cuenta para lo que viene después. El resto (versiones alternativas, parodias, historias de antes de un reinicio) puede ser excelente, pero no cuenta. En Star Wars, por ejemplo, es el canon fijado por Lucasfilm desde 2014, sin las antiguas historias «Legends». Cuando la canonicidad de una obra no está confirmada, como Agents of S.H.I.E.L.D. en Marvel, su tarjeta lo indica.'],
+      ['Faltan algunos medios, ¿por qué?',
+       'Cada línea sigue un alcance elegido, explicado en el recuadro «Lo que queda fuera» de su página: obras fuera del canon, adaptaciones de una obra que ya está en la guía (novelizaciones, mangas), LEGO, cortos sin historia. En Star Wars, las novelas y los cómics tienen su propia página, el Expediente. Si de verdad falta algo, el botón «Sugerir una obra», al final de ese recuadro, nos lo envía.'],
+      ['¿Para qué sirve el orden de estreno?',
+       'Para ver las obras en el orden en que el público las descubrió, sabiendo solo lo que sabía en cada estreno. Todas las líneas lo ofrecen salvo DC y DC Animation, que en su lugar te dejan seguir una sola de sus líneas.'],
+      ['¿Qué quieren decir «esencial», «importante» y «opcional»?',
+       'El nivel dice lo que la guía considera imprescindible para seguir la saga. Esencial: el corazón de la historia. Importante: lo que de verdad la enriquece. Opcional: para quien quiere verlo todo. Los filtros de cada página, y los ajustes (la rueda dentada de arriba), te permiten mostrar solo lo esencial.'],
+      ['¿Las líneas tienen spoilers?',
+       'No: los resúmenes y las notas están pensados para leerse antes de ver la obra, y los pocos pasajes que cuentan más están plegados tras un aviso que tienes que abrir tú. La opción antispoilers de los ajustes incluso oculta el resumen hasta que marcas la obra.'],
+      ['¿Dónde se guarda mi progreso? ¿Puedo perderlo?',
+       'En tu navegador, en tu dispositivo: sin cuenta, no se nos envía nada. La contrapartida es que un navegador puede borrarlo; Safari lo hace tras siete días sin visitas. Para no perder nada, instala el sitio como una app (en iPhone es lo que lo protege) o exporta tu progreso con regularidad desde el bloque de abajo.'],
+      ['¿Cómo recupero mi progreso en otro dispositivo?',
+       'Desde el bloque «Todas tus cronologías, en un archivo», justo debajo: un archivo para exportar e importar, un enlace (o su código QR) que lleva tu progreso sin pasar por un servidor, o la sincronización con tu propio Google Drive.'],
+      ['¿Puedo importar lo que ya he visto?',
+       'Sí, desde Letterboxd para las películas y desde Trakt para películas y series, episodio a episodio. Suelta tu exportación en el bloque de abajo, revisa la lista reconocida y confirma: no se marca nada sin tu permiso.'],
+      ['¿Cómo propongo una nueva línea?',
+       'Vota por la próxima línea entre las candidatas, o sugiere otra, desde la tarjeta de líneas en obras, al final de la lista de arriba.'],
+      ['¿Puedo usar Chronologeek sin conexión?',
+       'Sí. Instálalo desde tu navegador («Añadir a pantalla de inicio» en el móvil): las líneas se pueden consultar sin conexión.'],
+      ['¿Quién hace Chronologeek?',
+       'Un fan, solo, sin publicidad ni venta de datos. El sitio es gratuito; si quieres apoyarlo, tienes un botón de Ko-fi al pie de cada página.'],
+    ],
+  },
+  pt: {
+    titre: 'Perguntas frequentes',
+    sub: 'O que mais nos perguntam.',
+    qr: [
+      ['Qual é a diferença entre a linha de primeira vez e a de revisão?',
+       'A primeira vez segue a ordem que melhor serve à descoberta: uma obra que conta o passado mas estragaria uma surpresa se vista cedo demais é colocada mais tarde, como flashback, onde pode ser aproveitada sem revelar nada. A revisão coloca tudo de volta no seu lugar na história, na ordem estrita dos acontecimentos, para quem já conhece a saga. Você escolhe sua rota ao abrir uma linha e pode trocar quando quiser, sob o mapa da linha: seu progresso acompanha.'],
+      ['O que significa exatamente “cânone”?',
+       'Uma obra canônica faz parte oficialmente da história, como reconhecem os donos da franquia: o que acontece nela conta para o que vem depois. O resto (versões alternativas, paródias, histórias de antes de um reboot) pode ser excelente, mas não conta. Em Star Wars, por exemplo, é o cânone definido pela Lucasfilm desde 2014, sem as antigas histórias “Legends”. Quando a canonicidade de uma obra não é confirmada, como Agents of S.H.I.E.L.D. na Marvel, o card dela avisa.'],
+      ['Faltam algumas mídias. Por quê?',
+       'Cada linha segue um escopo escolhido, explicado no quadro “O que ficou de fora” da sua página: obras fora do cânone, adaptações de uma obra que já está no guia (novelizações, mangás), LEGO, curtas sem história. Em Star Wars, os livros e quadrinhos têm sua própria página, o Dossiê. Se algo realmente faltar, o botão “Sugerir uma obra”, no fim desse quadro, envia para nós.'],
+      ['Para que serve a ordem de lançamento?',
+       'Para ver as obras na ordem em que o público as descobriu, sabendo só o que ele sabia a cada lançamento. Todas as linhas oferecem essa ordem, exceto DC e DC Animation, que em vez disso deixam você seguir só uma das suas linhas.'],
+      ['O que querem dizer “essencial”, “importante” e “opcional”?',
+       'O nível diz o que o guia considera indispensável para acompanhar a saga. Essencial: o coração da história. Importante: o que realmente a enriquece. Opcional: para quem quer ver tudo. Os filtros de cada página, e as configurações (a engrenagem no topo), permitem mostrar só o essencial.'],
+      ['As linhas têm spoilers?',
+       'Não: resumos e notas são feitos para serem lidos antes de ver a obra, e as raras passagens que contam mais ficam recolhidas atrás de um aviso que você mesmo precisa abrir. A opção antispoiler das configurações esconde até o resumo enquanto a obra não for marcada.'],
+      ['Onde meu progresso fica salvo? Posso perdê-lo?',
+       'No seu navegador, no seu aparelho: sem conta, nada é enviado para nós. O outro lado é que um navegador pode apagá-lo; o Safari faz isso após sete dias sem visita. Para não perder nada, instale o site como um app (no iPhone, é o que o protege) ou exporte seu progresso regularmente pelo bloco logo abaixo.'],
+      ['Como recupero meu progresso em outro aparelho?',
+       'Pelo bloco “Todas as suas cronologias, em um arquivo”, logo abaixo: um arquivo para exportar e importar, um link (ou o QR code dele) que leva seu progresso sem passar por um servidor, ou a sincronização com o seu próprio Google Drive.'],
+      ['Posso importar o que já assisti?',
+       'Sim, do Letterboxd para os filmes e do Trakt para filmes e séries, episódio por episódio. Solte sua exportação no bloco abaixo, confira a lista reconhecida e confirme: nada é marcado sem a sua aprovação.'],
+      ['Como sugiro uma nova linha?',
+       'Vote na próxima linha entre as candidatas, ou sugira outra, pelo card das linhas em obras, no fim da lista acima.'],
+      ['Posso usar o Chronologeek offline?',
+       'Sim. Instale pelo navegador (“Adicionar à tela inicial” no celular): as linhas continuam disponíveis sem conexão.'],
+      ['Quem faz o Chronologeek?',
+       'Um fã, sozinho, sem anúncios e sem venda de dados. O site é gratuito; se quiser apoiar, há um botão do Ko-fi no rodapé de cada página.'],
+    ],
+  },
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const FAQ_ANCRE = '<section class="duo">';
+
+export const FAQ_CSS = `<style>
+.cg-faq .faq-l{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.cg-faq details{background:var(--plaque,#1c1b20);border-radius:3px;border-left:4px solid transparent}
+.cg-faq details[open]{border-left-color:var(--hot,#f0c97c)}
+.cg-faq summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,21px);line-height:1.2;text-transform:uppercase;letter-spacing:.02em;color:var(--paper,#fffdf7)}
+.cg-faq summary::-webkit-details-marker{display:none}
+.cg-faq summary::after{content:"+";flex:none;font-size:26px;line-height:1;color:var(--hot,#f0c97c)}
+.cg-faq details[open] summary::after{content:"\\2212"}
+.cg-faq summary:hover{color:var(--hot,#f0c97c)}
+.cg-faq details p{margin:0;padding:0 18px 18px;font-size:15.5px;line-height:1.65;color:rgba(255,253,247,.86);max-width:760px}
+</style>`;
+
+export function faqAccueil(langue) {
+  const t = TEXTE[langue];
+  const html = `<section class="lines cg-faq" id="faq"><div class="wrap">
+  <h2>${esc(t.titre)}</h2>
+  <p class="sub">${esc(t.sub)}</p>
+  <div class="faq-l">
+${t.qr.map(([q, r]) => `    <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+  </div>
+</div></section>
+`;
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: t.qr.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
+  return { html, ld: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` };
+}

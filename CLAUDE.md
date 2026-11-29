@@ -3938,6 +3938,17 @@ jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publ
   BEFORE DOOMSDAY" --nom doomsday`. `--ids` garde ces entrées et les renumérote, et la case
   du milieu de l'accroche dit alors les heures de visionnage, pas le total de la page.
 
+### La FAQ de l'accueil, posée le 29 novembre 2026
+
+Demandée par Niko, qui a donné les trois premières questions (premier visionnage /
+revisionnage, « canon », les médias qui manquent) ; les neuf autres et toutes les
+réponses sont de moi, validées par Niko à l'écran. `_proto/faq-accueil.mjs` porte les
+quatre langues (hors chaînes de traduction), et `publier.mjs` l'écrit dans le HTML des
+quatre accueils, juste avant `<section class="duo">` (Dossiers et « Toutes vos
+timelines »), avec un `FAQPage`. Des `<details>` natifs, pas de JS. **Une réponse
+décrit le site** (import, synchro, réglages, ordre de sortie) : à relire quand l'une de
+ces fonctions change.
+
 ### Intégrer une ligne ailleurs, posé le 28 novembre 2026
 
 Demandé par Niko. Bouton « Intégrer » dans le panneau de la barre du bas des seize

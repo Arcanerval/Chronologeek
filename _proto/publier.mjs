@@ -42,6 +42,7 @@ import { flux } from './flux.mjs';
 import { oeuvres, habillage } from './oeuvres.mjs';
 import { confidentialite } from './confidentialite.mjs';
 import { avant, banniere, BANNIERE_CSS, SORTIES } from './avant.mjs';
+import { faqAccueil, FAQ_CSS, FAQ_ANCRE } from './faq-accueil.mjs';
 import { decomptes, appliquer } from './decomptes.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -1479,6 +1480,20 @@ const AVANT_PLAN = [];
       if (!CHECK) writeFileSync(fa, h);
     }
     AVANT_PLAN.push(plan);
+  }
+
+  /* Les questions fréquentes (`faq-accueil.mjs`), en bas des quatre accueils, avant le
+     bloc Dossiers / « Toutes vos timelines » : du HTML servi tel quel et son `FAQPage`. */
+  for (const langue of LANGUES) {
+    const acc = ROUTES.find(x => x.cle === 'accueil')[langue];
+    const fa = join(RACINE, acc.sortie);
+    let h = readFileSync(fa, 'utf8');
+    if (h.includes('id="faq"')) continue;
+    if (!h.includes(FAQ_ANCRE)) { problemes.push(`${acc.url} : ancre de la FAQ introuvable`); continue; }
+    const f = faqAccueil(langue);
+    h = h.replace(FAQ_ANCRE, () => f.html + FAQ_ANCRE);
+    h = h.replace(/<\/head>/i, () => FAQ_CSS + '\n' + f.ld + '\n</head>');
+    if (!CHECK) writeFileSync(fa, h);
   }
 }
 
