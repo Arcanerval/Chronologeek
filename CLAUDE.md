@@ -4808,6 +4808,12 @@ Relevés par un audit complet du site (36 pages × 5 largeurs, de 320 à
   `intro`, et le Dossier a été corrigé dans sa source. Une chaîne inversée
   qui recopierait un deux-points collé l'importe : la brancher là.
 
+**Le site parle à la première personne**, tranché par Niko le 29 novembre 2026 :
+« je » quand c'est l'auteur ou le site qui parle (FAQ, confidentialité, page
+Doomsday ; *I*, *yo*, *eu* dans les autres langues), jamais « nous ». Le « nous »
+qui inclut le lecteur reste — « le one shot nous apprend », les « we will come
+back to it » des guides de Niko. Un texte neuf écrit pour le site part au « je ».
+
 Et le témoin de fraîcheur de `traduire.mjs` compare désormais **sans la
 graphie** — espace du deux-points, apostrophe, casse : corriger
 « Vader'S Castle » ne doit pas faire jeter l'anglais juste.
