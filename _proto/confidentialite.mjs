@@ -13,7 +13,7 @@
 
 import { TETE_REGLAGES } from './reglages.mjs';
 
-const MAJ = { fr: '14 novembre 2026', en: 'November 14, 2026', es: '14 de noviembre de 2026', pt: '15 de novembro de 2026' };
+const MAJ = { fr: '29 novembre 2026', en: 'November 29, 2026', es: '29 de noviembre de 2026', pt: '29 de novembro de 2026' };
 
 const TEXTE = {
   fr: {
@@ -22,7 +22,7 @@ const TEXTE = {
     maj: 'Mise à jour le ' + MAJ.fr,
     sections: [
       ['En bref', [
-        'Chronologeek n’a <b>ni compte, ni serveur de données, ni cookie publicitaire</b>. Votre progression, vos ajouts et vos réglages restent dans votre navigateur, sur votre appareil. Nous ne les voyons pas et ne pouvons pas les voir.',
+        'Chronologeek n’a <b>ni compte, ni serveur de données, ni cookie publicitaire</b>. Votre progression, vos ajouts et vos réglages restent dans votre navigateur, sur votre appareil. Je ne les vois pas et ne peux pas les voir.',
         'Le site est un projet de fan indépendant, édité par une seule personne, sans publicité ni revente de données.'
       ]],
       ['Ce qui reste sur votre appareil', [
@@ -31,7 +31,7 @@ const TEXTE = {
         'Pour tout effacer : supprimez les données du site dans les réglages de votre navigateur. Les fichiers que vous importez (export Chronologeek, export Letterboxd ou Trakt) sont lus dans votre navigateur et ne sont envoyés nulle part.'
       ]],
       ['Mesure d’audience', [
-        'Nous comptons les visites avec <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, un outil libre qui <b>ne pose aucun cookie et ne conserve pas votre adresse IP</b>. Il relève la page vue, le site d’où vous venez, la taille de l’écran, le navigateur et le pays approximatif, sans pouvoir vous identifier ni vous suivre d’un site à l’autre.',
+        'Je compte les visites avec <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, un outil libre qui <b>ne pose aucun cookie et ne conserve pas votre adresse IP</b>. Il relève la page vue, le site d’où vous venez, la taille de l’écran, le navigateur et le pays approximatif, sans pouvoir vous identifier ni vous suivre d’un site à l’autre.',
         'Un vote pour la prochaine ligne est compté de la même façon, comme un événement anonyme. Les totaux des votes sont publics.',
         'Un bloqueur de publicité qui coupe GoatCounter ne gêne rien sur le site, sauf le vote.'
       ]],
@@ -39,7 +39,7 @@ const TEXTE = {
         'Le site est hébergé par <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a>. Comme tout hébergeur, GitHub reçoit votre adresse IP pour vous servir les pages et protéger son service ; voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>. Les polices du site sont servies par le site lui-même.'
       ]],
       ['Les services que votre navigateur appelle', [
-        'Pour afficher les fiches, votre navigateur interroge directement des services publics, qui reçoivent donc votre adresse IP et votre type de navigateur, comme pour n’importe quelle image chargée sur le web. Aucune donnée vous concernant ne leur est transmise par nous.',
+        'Pour afficher les fiches, votre navigateur interroge directement des services publics, qui reçoivent donc votre adresse IP et votre type de navigateur, comme pour n’importe quelle image chargée sur le web. Aucune donnée vous concernant ne leur est transmise par moi.',
         '<b>TMDB</b> (The Movie Database) : affiches, résumés, bandes-annonces et plateformes de streaming — ces dernières viennent de JustWatch, par TMDB. <b>RAWG</b> : fiches et plateformes des jeux vidéo. <b>Open Library</b> : fiches des livres. Les bandes-annonces sont des liens vers YouTube : rien n’est chargé chez YouTube tant que vous ne cliquez pas.',
         'Les liens « Où lire », « Où regarder », Ko-fi, l’abonnement à l’agenda et les sources citées mènent vers d’autres sites, qui ont leurs propres règles. Aucun lien affilié n’est utilisé pour l’instant ; s’il y en a un jour, la ligne concernée le dira.'
       ]],
@@ -49,7 +49,7 @@ const TEXTE = {
         'L’utilisation des informations reçues des API Google respecte les <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">règles relatives aux données utilisateur des services d’API Google</a>, y compris les exigences d’utilisation limitée.'
       ]],
       ['Vos droits et le contact', [
-        'Comme nous ne conservons aucune donnée vous concernant, il n’y a rien à consulter, rectifier ou supprimer chez nous : tout est sur votre appareil ou dans votre Drive, sous votre contrôle. Pour toute question, écrivez-nous par le lien <a href="#contact" data-contact>Contact</a> en bas de page. Vous pouvez aussi vous adresser à la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.',
+        'Comme je ne conserve aucune donnée vous concernant, il n’y a rien à consulter, rectifier ou supprimer de mon côté : tout est sur votre appareil ou dans votre Drive, sous votre contrôle. Pour toute question, écrivez-moi par le lien <a href="#contact" data-contact>Contact</a> en bas de page. Vous pouvez aussi vous adresser à la <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.',
         'Cette page change quand le site change. La date de mise à jour est en haut.'
       ]]
     ]
@@ -60,7 +60,7 @@ const TEXTE = {
     maj: 'Updated ' + MAJ.en,
     sections: [
       ['In short', [
-        'Chronologeek has <b>no accounts, no data server and no advertising cookies</b>. Your progress, your own additions and your settings stay in your browser, on your device. We don’t see them and cannot see them.',
+        'Chronologeek has <b>no accounts, no data server and no advertising cookies</b>. Your progress, your own additions and your settings stay in your browser, on your device. I don’t see them and cannot see them.',
         'The site is an independent fan project, run by one person, with no ads and no data resale.'
       ]],
       ['What stays on your device', [
@@ -69,7 +69,7 @@ const TEXTE = {
         'To erase everything, clear the site’s data in your browser settings. Files you import (Chronologeek exports, Letterboxd or Trakt exports) are read in your browser and sent nowhere.'
       ]],
       ['Audience measurement', [
-        'We count visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, an open-source tool that <b>sets no cookies and does not keep your IP address</b>. It records the page viewed, the referring site, screen size, browser and approximate country, without being able to identify you or follow you from site to site.',
+        'I count visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, an open-source tool that <b>sets no cookies and does not keep your IP address</b>. It records the page viewed, the referring site, screen size, browser and approximate country, without being able to identify you or follow you from site to site.',
         'A vote for the next line is counted the same way, as an anonymous event. Vote totals are public.',
         'An ad blocker that blocks GoatCounter breaks nothing on the site, except voting.'
       ]],
@@ -77,7 +77,7 @@ const TEXTE = {
         'The site is hosted by <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a>. Like any host, GitHub receives your IP address to serve the pages and protect its service; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub’s privacy statement</a>. The site’s fonts are served by the site itself.'
       ]],
       ['Services your browser calls', [
-        'To show details about each work, your browser queries public services directly, so they receive your IP address and browser type, as with any image loaded on the web. We send them no data about you.',
+        'To show details about each work, your browser queries public services directly, so they receive your IP address and browser type, as with any image loaded on the web. I send them no data about you.',
         '<b>TMDB</b> (The Movie Database): posters, synopses, trailers and streaming platforms — the latter come from JustWatch, through TMDB. <b>RAWG</b>: video game details and platforms. <b>Open Library</b>: book details. Trailers are links to YouTube: nothing loads from YouTube until you click.',
         'The “Where to read”, “Where to watch”, Ko-fi, calendar subscription and source links lead to other sites, which have their own rules. No affiliate links are used for now; if that changes, the line concerned will say so.'
       ]],
@@ -87,7 +87,7 @@ const TEXTE = {
         'Chronologeek’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.'
       ]],
       ['Your rights and contact', [
-        'Since we keep no data about you, there is nothing to access, correct or delete on our side: everything is on your device or in your Drive, under your control. For any question, write to us through the <a href="#contact" data-contact>Contact</a> link at the bottom of the page.',
+        'Since I keep no data about you, there is nothing to access, correct or delete on my side: everything is on your device or in your Drive, under your control. For any question, write to me through the <a href="#contact" data-contact>Contact</a> link at the bottom of the page.',
         'This page changes when the site changes. The update date is at the top.'
       ]]
     ]
@@ -98,7 +98,7 @@ const TEXTE = {
     maj: 'Actualizado el ' + MAJ.es,
     sections: [
       ['En resumen', [
-        'Chronologeek <b>no tiene cuentas, ni servidor de datos, ni cookies publicitarias</b>. Tu progreso, tus propias obras añadidas y tus ajustes se quedan en tu navegador, en tu dispositivo. No los vemos ni podemos verlos.',
+        'Chronologeek <b>no tiene cuentas, ni servidor de datos, ni cookies publicitarias</b>. Tu progreso, tus propias obras añadidas y tus ajustes se quedan en tu navegador, en tu dispositivo. No los veo ni puedo verlos.',
         'El sitio es un proyecto fan independiente, llevado por una sola persona, sin publicidad y sin reventa de datos.'
       ]],
       ['Lo que se queda en tu dispositivo', [
@@ -107,7 +107,7 @@ const TEXTE = {
         'Para borrarlo todo, elimina los datos del sitio en los ajustes de tu navegador. Los archivos que importas (exportaciones de Chronologeek, Letterboxd o Trakt) se leen en tu navegador y no se envían a ninguna parte.'
       ]],
       ['Medición de audiencia', [
-        'Contamos las visitas con <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, una herramienta de código abierto que <b>no pone cookies ni guarda tu dirección IP</b>. Registra la página vista, el sitio de procedencia, el tamaño de pantalla, el navegador y el país aproximado, sin poder identificarte ni seguirte de un sitio a otro.',
+        'Cuento las visitas con <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, una herramienta de código abierto que <b>no pone cookies ni guarda tu dirección IP</b>. Registra la página vista, el sitio de procedencia, el tamaño de pantalla, el navegador y el país aproximado, sin poder identificarte ni seguirte de un sitio a otro.',
         'Un voto para la próxima línea se cuenta igual, como un evento anónimo. Los totales de votos son públicos.',
         'Un bloqueador de anuncios que bloquee GoatCounter no rompe nada del sitio, salvo los votos.'
       ]],
@@ -115,7 +115,7 @@ const TEXTE = {
         'El sitio está alojado en <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a>. Como cualquier alojamiento, GitHub recibe tu dirección IP para servirte las páginas y proteger su servicio; consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>. Las fuentes del sitio las sirve el propio sitio.'
       ]],
       ['Servicios a los que llama tu navegador', [
-        'Para mostrar los detalles de cada obra, tu navegador consulta directamente servicios públicos, que reciben así tu dirección IP y el tipo de navegador, como con cualquier imagen cargada en la web. No les enviamos ningún dato sobre ti.',
+        'Para mostrar los detalles de cada obra, tu navegador consulta directamente servicios públicos, que reciben así tu dirección IP y el tipo de navegador, como con cualquier imagen cargada en la web. No les envío ningún dato sobre ti.',
         '<b>TMDB</b> (The Movie Database): pósteres, sinopsis, tráileres y plataformas de streaming; estas últimas vienen de JustWatch, a través de TMDB. <b>RAWG</b>: datos y plataformas de los videojuegos. <b>Open Library</b>: datos de los libros. Los tráileres son enlaces a YouTube: no se carga nada de YouTube hasta que haces clic.',
         'Los enlaces «Dónde leer», «Dónde ver», Ko-fi, suscripción al calendario y fuentes llevan a otros sitios, que tienen sus propias normas. De momento no se usa ningún enlace de afiliado; si eso cambia, la línea correspondiente lo dirá.'
       ]],
@@ -125,7 +125,7 @@ const TEXTE = {
         'El uso que hace Chronologeek de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.'
       ]],
       ['Tus derechos y contacto', [
-        'Como no guardamos ningún dato sobre ti, no hay nada que consultar, corregir o borrar por nuestra parte: todo está en tu dispositivo o en tu Drive, bajo tu control. Para cualquier pregunta, escríbenos con el enlace <a href="#contact" data-contact>Contacto</a> al pie de la página.',
+        'Como no guardo ningún dato sobre ti, no hay nada que consultar, corregir o borrar por mi parte: todo está en tu dispositivo o en tu Drive, bajo tu control. Para cualquier pregunta, escríbeme con el enlace <a href="#contact" data-contact>Contacto</a> al pie de la página.',
         'Esta página cambia cuando cambia el sitio. La fecha de actualización está arriba.'
       ]]
     ]
@@ -136,7 +136,7 @@ const TEXTE = {
     maj: 'Atualizado em ' + MAJ.pt,
     sections: [
       ['Em resumo', [
-        'O Chronologeek <b>não tem contas, nem servidor de dados, nem cookies de publicidade</b>. Seu progresso, as obras que você mesmo adicionou e suas configurações ficam no seu navegador, no seu dispositivo. Nós não os vemos e não temos como vê-los.',
+        'O Chronologeek <b>não tem contas, nem servidor de dados, nem cookies de publicidade</b>. Seu progresso, as obras que você mesmo adicionou e suas configurações ficam no seu navegador, no seu dispositivo. Eu não os vejo e não tenho como vê-los.',
         'O site é um projeto independente de fã, mantido por uma só pessoa, sem publicidade e sem revenda de dados.'
       ]],
       ['O que fica no seu dispositivo', [
@@ -145,7 +145,7 @@ const TEXTE = {
         'Para apagar tudo, exclua os dados do site nas configurações do seu navegador. Os arquivos que você importa (exportações do Chronologeek, do Letterboxd ou do Trakt) são lidos no seu navegador e não são enviados para lugar nenhum.'
       ]],
       ['Medição de audiência', [
-        'Contamos as visitas com o <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, uma ferramenta de código aberto que <b>não usa cookies nem guarda seu endereço IP</b>. Ele registra a página vista, o site de origem, o tamanho da tela, o navegador e o país aproximado, sem conseguir identificar você nem segui-lo de um site para outro.',
+        'Conto as visitas com o <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, uma ferramenta de código aberto que <b>não usa cookies nem guarda seu endereço IP</b>. Ele registra a página vista, o site de origem, o tamanho da tela, o navegador e o país aproximado, sem conseguir identificar você nem segui-lo de um site para outro.',
         'Um voto para a próxima linha é contado do mesmo jeito, como um evento anônimo. Os totais de votos são públicos.',
         'Um bloqueador de anúncios que bloqueie o GoatCounter não quebra nada no site, exceto os votos.'
       ]],
@@ -153,7 +153,7 @@ const TEXTE = {
         'O site é hospedado no <a href="https://pages.github.com/" rel="noopener">GitHub Pages</a>. Como qualquer hospedagem, o GitHub recebe seu endereço IP para servir as páginas e proteger o serviço; veja a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaração de privacidade do GitHub</a>. As fontes do site são servidas pelo próprio site.'
       ]],
       ['Serviços que seu navegador chama', [
-        'Para mostrar os detalhes de cada obra, seu navegador consulta diretamente serviços públicos, que recebem assim seu endereço IP e o tipo de navegador, como em qualquer imagem carregada na web. Não enviamos nenhum dado sobre você a eles.',
+        'Para mostrar os detalhes de cada obra, seu navegador consulta diretamente serviços públicos, que recebem assim seu endereço IP e o tipo de navegador, como em qualquer imagem carregada na web. Não envio nenhum dado sobre você a eles.',
         '<b>TMDB</b> (The Movie Database): pôsteres, sinopses, trailers e plataformas de streaming; estas últimas vêm do JustWatch, por meio do TMDB. <b>RAWG</b>: dados e plataformas dos videogames. <b>Open Library</b>: dados dos livros. Os trailers são links para o YouTube: nada do YouTube é carregado até você clicar.',
         'Os links “Onde ler”, “Onde assistir”, Ko-fi, assinatura da agenda e fontes levam a outros sites, que têm suas próprias regras. Por enquanto nenhum link de afiliado é usado; se isso mudar, a linha correspondente vai dizer.'
       ]],
@@ -163,7 +163,7 @@ const TEXTE = {
         'O uso que o Chronologeek faz das informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.'
       ]],
       ['Seus direitos e contato', [
-        'Como não guardamos nenhum dado sobre você, não há nada para consultar, corrigir ou apagar do nosso lado: tudo está no seu dispositivo ou no seu Drive, sob seu controle. Para qualquer dúvida, escreva para nós pelo link <a href="#contact" data-contact>Contato</a> no rodapé da página.',
+        'Como não guardo nenhum dado sobre você, não há nada para consultar, corrigir ou apagar do meu lado: tudo está no seu dispositivo ou no seu Drive, sob seu controle. Para qualquer dúvida, escreva para mim pelo link <a href="#contact" data-contact>Contato</a> no rodapé da página.',
         'Esta página muda quando o site muda. A data de atualização está no topo.'
       ]]
     ]

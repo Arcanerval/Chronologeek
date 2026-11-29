@@ -41,7 +41,7 @@ const T = {
   en: {
     titre: f => `What to Watch Before ${f}`, h1: f => `What to watch before <em>${f}</em>`,
     kick: d => `In theaters ${d}`, jours: n => n === 1 ? 'day to go' : 'days to go', sorti: 'Now in theaters',
-    dek: 'Spoiler-free. Marvel’s official list put back in story order, or one of our three routes. Set your pace and see if you’ll make it in time.',
+    dek: 'Spoiler-free. Marvel’s official list put back in story order, or one of my three routes. Set your pace and see if you’ll make it in time.',
     desc: (o, h) => `Marvel’s official ${o} titles in story order (${h} h), or three spoiler-free routes from the films alone to every essential. Will you finish in time?`,
     rythme: 'I watch', parJour: h => `${h} h a day`,
     routes: {
@@ -55,14 +55,14 @@ const T = {
     ordre: 'in story order', visionnage: 'of watching', ou: 'Where it fits',
     types: { film: 'Film', serie: 'Series', special: 'Special', video: 'Post-credits scene', anime: 'Animated series', filmanim: 'Animated film' },
     scene: 'scene', fin: 'end of the line', tout2: 'Open the full Marvel timeline', fil: 'Home', marvel: 'Marvel',
-    ban: { k: d => `Next stop · ${d}`, p: 'Marvel’s official list in story order, or our three routes. Set your pace and see if you’ll make it in time.',
+    ban: { k: d => `Next stop · ${d}`, p: 'Marvel’s official list in story order, or my three routes. Set your pace and see if you’ll make it in time.',
            off: 'official', sag: 'saga stops', ess: 'essentials', go: 'Plan my route' },
     officielSrc: 'List published by Marvel Studios and Disney in August 2026.',
   },
   fr: {
     titre: f => `Que regarder avant ${f}`, h1: f => `Que regarder avant <em>${f}</em>`,
     kick: d => `Au cinéma le ${d}`, jours: n => n === 1 ? 'jour' : 'jours', sorti: 'Au cinéma',
-    dek: 'Sans spoil. La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de nos trois parcours. Choisissez votre rythme : vous saurez si vous finirez à temps.',
+    dek: 'Sans spoil. La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez si vous finirez à temps.',
     desc: (o, h) => `Les ${o} titres officiels de Marvel dans l’ordre de l’histoire (${h} h), ou trois parcours sans spoil, des films seuls à tous les essentiels. Finirez-vous à temps ?`,
     rythme: 'Je regarde', parJour: h => `${h} h par jour`,
     routes: {
@@ -76,14 +76,14 @@ const T = {
     ordre: 'dans l’ordre de l’histoire', visionnage: 'de visionnage', ou: 'Où la placer',
     types: { film: 'Film', serie: 'Série', special: 'Spécial', video: 'Scène post-générique', anime: 'Série animée', filmanim: 'Film animé' },
     scene: 'scène', fin: 'terminus', tout2: 'Ouvrir toute la timeline Marvel', fil: 'Accueil', marvel: 'Marvel',
-    ban: { k: d => `Prochain arrêt · ${d}`, p: 'La liste officielle de Marvel dans l’ordre de l’histoire, ou nos trois parcours. Choisissez votre rythme : finirez-vous à temps ?',
+    ban: { k: d => `Prochain arrêt · ${d}`, p: 'La liste officielle de Marvel dans l’ordre de l’histoire, ou mes trois parcours. Choisissez votre rythme : finirez-vous à temps ?',
            off: 'officiels', sag: 'arrêts de la saga', ess: 'essentiels', go: 'Mon itinéraire' },
     officielSrc: 'Liste publiée par Marvel Studios et Disney en août 2026.',
   },
   es: {
     titre: f => `Qué ver antes de ${f}`, h1: f => `Qué ver antes de <em>${f}</em>`,
     kick: d => `En cines el ${d}`, jours: n => n === 1 ? 'día' : 'días', sorti: 'Ya en cines',
-    dek: 'Sin spoilers. La lista oficial de Marvel en el orden de la historia, o una de nuestras tres rutas. Elige tu ritmo y descubre si llegas a tiempo.',
+    dek: 'Sin spoilers. La lista oficial de Marvel en el orden de la historia, o una de mis tres rutas. Elige tu ritmo y descubre si llegas a tiempo.',
     desc: (o, h) => `Los ${o} títulos oficiales de Marvel en el orden de la historia (${h} h), o tres rutas sin spoilers, de las películas a todo lo esencial. ¿Llegarás a tiempo?`,
     rythme: 'Veo', parJour: h => `${h} h al día`,
     routes: {
@@ -97,14 +97,14 @@ const T = {
     ordre: 'en el orden de la historia', visionnage: 'de visionado', ou: 'Dónde va',
     types: { film: 'Película', serie: 'Serie', special: 'Especial', video: 'Escena poscréditos', anime: 'Serie animada', filmanim: 'Película animada' },
     scene: 'escena', fin: 'terminal', tout2: 'Abrir toda la línea de Marvel', fil: 'Inicio', marvel: 'Marvel',
-    ban: { k: d => `Próxima parada · ${d}`, p: 'La lista oficial de Marvel en el orden de la historia, o nuestras tres rutas. Elige tu ritmo: ¿llegarás a tiempo?',
+    ban: { k: d => `Próxima parada · ${d}`, p: 'La lista oficial de Marvel en el orden de la historia, o mis tres rutas. Elige tu ritmo: ¿llegarás a tiempo?',
            off: 'oficiales', sag: 'paradas de la saga', ess: 'esenciales', go: 'Mi ruta' },
     officielSrc: 'Lista publicada por Marvel Studios y Disney en agosto de 2026.',
   },
   pt: {
     titre: f => `O que assistir antes de ${f}`, h1: f => `O que assistir antes de <em>${f}</em>`,
     kick: d => `Nos cinemas em ${d}`, jours: n => n === 1 ? 'dia' : 'dias', sorti: 'Já nos cinemas',
-    dek: 'Sem spoilers. A lista oficial da Marvel na ordem da história, ou uma das nossas três rotas. Escolha seu ritmo e veja se você chega a tempo.',
+    dek: 'Sem spoilers. A lista oficial da Marvel na ordem da história, ou uma das minhas três rotas. Escolha seu ritmo e veja se você chega a tempo.',
     desc: (o, h) => `Os ${o} títulos oficiais da Marvel na ordem da história (${h} h), ou três rotas sem spoilers, dos filmes a todo o essencial. Você chega a tempo?`,
     rythme: 'Eu assisto', parJour: h => `${h} h por dia`,
     routes: {
@@ -118,7 +118,7 @@ const T = {
     ordre: 'na ordem da história', visionnage: 'de maratona', ou: 'Onde se encaixa',
     types: { film: 'Filme', serie: 'Série', special: 'Especial', video: 'Cena pós-créditos', anime: 'Série animada', filmanim: 'Filme animado' },
     scene: 'cena', fin: 'terminal', tout2: 'Abrir toda a linha da Marvel', fil: 'Início', marvel: 'Marvel',
-    ban: { k: d => `Próxima parada · ${d}`, p: 'A lista oficial da Marvel na ordem da história, ou nossas três rotas. Escolha seu ritmo: você chega a tempo?',
+    ban: { k: d => `Próxima parada · ${d}`, p: 'A lista oficial da Marvel na ordem da história, ou minhas três rotas. Escolha seu ritmo: você chega a tempo?',
            off: 'oficiais', sag: 'paradas da saga', ess: 'essenciais', go: 'Minha rota' },
     officielSrc: 'Lista publicada pela Marvel Studios e Disney em agosto de 2026.',
   },
