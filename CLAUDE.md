@@ -3981,6 +3981,14 @@ Live, notes de Niko dans `data-twd-en.js`. TWD rend ses repères de façon gén�
 `"parallel": "PARALLEL"` dans `markLabels` et `--m-parallel:#67e8f9` dans
 `en-twd.html` suffisent, rien à toucher dans `marks()`.
 
+**Jurassic World, en rewatch seulement** : `jw-r-cc-s1b` (« During Jurassic World ») et
+`jw-r-ct-s3` (« During Jurassic World: Dominion ») portent `tags:["parallel"]` et leur
+`note` dans `erasRewatch`, ce qui remplace le FLASHBACK hérité de la série ; la
+découverte garde ses deux flashbacks. **Resident Evil** : RE 2 (« During Outbreak »)
+et RE 3 (« During Outbreak and Resident Evil 2 ») ; les notes « Same week as… »
+d'Outbreak, de son DLC et des deux remakes sont retirées (Niko). RE rend comme TWD
+(`--m-parallel`), Jurassic comme Star Wars (`.ft.prl`).
+
 Les autres timelines suivront univers par univers : le rendu (`row()`, la légende
 `.marks`, la règle `.ft.prl`) est à recopier dans chaque page, avec l'encadré
 (`RETOUCHES` de `traduire.mjs` ou la source anglaise des chaînes inversées) et ses

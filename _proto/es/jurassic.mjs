@@ -1,5 +1,10 @@
 /* Jurassic World en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
+  "FLASHBACKS &amp; PARALLELS": "FLASHBACKS Y PARALELOS",
+  "Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.": "Algunos sucesos se entienden mejor como FLASHBACK, y están marcados como tales. Otros ocurren al mismo tiempo que una obra anterior y, como no puedes ver las dos a la vez, están marcados EN PARALELO y se detallan para que entiendas mejor la cronología.",
+  "PARALLEL": "EN PARALELO",
+  "During Jurassic World": "Durante Jurassic World",
+  "During Jurassic World: Dominion": "Durante Jurassic World: Dominion",
   "Chronologeek — Jurassic World (proto E)": "Chronologeek — Jurassic World (proto E)",
   "Movies · Animated Shows · Books": "Películas · Series animadas · Libros",
   "Movies · Animated Shows · Books — all the Jurassic World franchise in its most optimized order.":

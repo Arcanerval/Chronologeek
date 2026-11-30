@@ -1007,6 +1007,7 @@ section.ln-hero>.wrap{padding-bottom:66px}
 .bu-tags{gap:6px;margin-bottom:6px}
 .bu-tags .b{clip-path:none;border-radius:3px;border:2px solid var(--ink);padding:1px 7px;font-size:10.5px;font-weight:800}
 .bu-tags .ft{border-radius:3px}
+.ft.prl{color:#67e8f9;border-color:#67e8f9}
 .bu-tags .lv{display:inline-grid;place-items:center;line-height:0}
 .bu-tags .lv .ic{width:20px;height:20px}
 .bu-title{font-size:25px;line-height:1}
@@ -1603,7 +1604,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="sgroup" id="f-levels"><span class="lab">Nivel</span></div>
     <div class="sgroup" id="f-types"><span class="lab">Tipos de obra</span></div>
     <div class="srow">
-      <div class="marks"><span>Marcas</span><span class="ft">FLASHBACK</span></div>
+      <div class="marks"><span>Marcas</span><span class="ft">FLASHBACK</span><span class="ft prl">EN PARALELO</span></div>
       <button class="last" type="button" id="hide-done" aria-pressed="false">Ocultar lo terminado</button>
     </div>
       </div>
@@ -2009,7 +2010,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
   function row(e){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
-    var fb=(e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '';
+    var fb=((e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '')+((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft prl">EN PARALELO</span>' : '');
     var vo=(e.lang==='vo' && T.lang!=='en') ? '<span class="vo" title="'+esc(T.voTitle||'')+'">VO</span>' : '';
     var d=rt(e);
     return '<article class="bu rv'+(prog[e.id]?' done':'')+'" id="'+e.id+'" data-id="'+e.id+'">'+

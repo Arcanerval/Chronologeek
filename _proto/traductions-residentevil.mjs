@@ -127,9 +127,12 @@ export const RE_TRADUCTIONS = [
   ['Back to Horror', 'Retour à l’horreur'],
 
   /* ── les notes de placement ──────────────────────────────────────── */
-  ['Same week as RE 2 and 3', 'La même semaine que RE 2 et 3'],
-  ['Same week as RE Outbreak and 3', 'La même semaine que RE Outbreak et 3'],
-  ['Same week as RE Outbreak and 2', 'La même semaine que RE Outbreak et 2'],
+  ['Flashbacks &amp; Parallels', 'Flashbacks &amp; parallèles'],
+  ['Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.',
+   'Certains événements se comprennent mieux en FLASHBACK, et sont signalés comme tels. D’autres se déroulent en même temps qu’un média qui les précède : comme on ne peut pas regarder les deux à la fois, ils sont marqués EN PARALLÈLE et détaillés pour mieux comprendre la timeline.'],
+  ['PARALLEL', 'EN PARALLÈLE'],
+  ['During Outbreak', 'Pendant Outbreak'],
+  ['During Outbreak and Resident Evil 2', 'Pendant Outbreak et Resident Evil 2'],
   ['Prequel demo for RE 7: Biohazard', 'Démo préquelle de RE 7 : Biohazard'],
   ['Prequel demo for RE: Village', 'Démo préquelle de RE : Village'],
   ['Watch the video', 'Voir la vidéo'],

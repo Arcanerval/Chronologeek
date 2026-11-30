@@ -4,6 +4,11 @@ import { memes } from './outils.mjs';
 
 export default {
   ...memes(ES),
+  "FLASHBACKS &amp; PARALLELS": "FLASHBACKS E PARALELOS",
+  "Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.": "Alguns acontecimentos se entendem melhor como FLASHBACK, e são marcados como tal. Outros acontecem ao mesmo tempo que uma obra anterior e, como não dá para assistir aos dois ao mesmo tempo, são marcados EM PARALELO e detalhados para você entender melhor a cronologia.",
+  "PARALLEL": "EM PARALELO",
+  "During Jurassic World": "Durante Jurassic World",
+  "During Jurassic World: Dominion": "Durante Jurassic World: Dominion",
   "Movies · Animated Shows · Books": "Filmes · Séries animadas · Livros",
   "Movies · Animated Shows · Books — all the Jurassic World franchise in its most optimized order.": "Filmes · Séries animadas · Livros: toda a franquia Jurassic World na ordem mais otimizada.",
   "Jurassic World line map": "Mapa da linha Jurassic World",

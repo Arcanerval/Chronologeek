@@ -54,6 +54,13 @@ export const JW_RETROUVES = [
 ];
 
 export const JW_TRADUCTIONS = [
+  // Le repère EN PARALLÈLE, 30 novembre 2026, rewatch seulement
+  ['FLASHBACKS &amp; PARALLELS', 'FLASHBACKS &amp; PARALLÈLES'],
+  ['Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.',
+   'Certains événements se comprennent mieux en FLASHBACK, et sont signalés comme tels. D’autres se déroulent en même temps qu’un média qui les précède : comme on ne peut pas regarder les deux à la fois, ils sont marqués EN PARALLÈLE et détaillés pour mieux comprendre la timeline.'],
+  ['PARALLEL', 'EN PARALLÈLE'],
+  ['During Jurassic World', 'Pendant Jurassic World'],
+  ['During Jurassic World: Dominion', 'Pendant Jurassic World : Le Monde d’après'],
   // « Remaining » et « completed » à l'accroche depuis le 21 septembre 2026
   ['Remaining', 'Restant'],
   ['Check off what you\'ve completed — your progress is saved.', 'Cochez ce que vous avez complété, votre progression est sauvegardée.'],
