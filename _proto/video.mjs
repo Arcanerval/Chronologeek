@@ -331,7 +331,7 @@ function echelle(st, total) {
   };
 }
 
-function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv) {
+function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}) {
   const t = T[lang];
   const U = UNIVERS[cle];
   const encre = U.encre;
@@ -659,9 +659,9 @@ ${suite.join('')}
 <section class="f out">
   <span class="tmk"></span>
   <p class="k">${esc(t.fin)}</p>
-  <h2>${esc(t.outro1)}</h2>
-  <div class="tk"><span class="stub">${esc(U.code)}</span><div class="tx"><em>${esc(t.prochain)}</em><b>${esc(t.cta)}</b><span>${esc(t.outro2)}</span></div></div>
-  <p class="t">${esc(t.outro3(...decompte()))}</p>
+  <h2>${esc(fin.titre || t.outro1)}</h2>
+  <div class="tk"><span class="stub">${esc(U.code)}</span><div class="tx"><em>${esc(t.prochain)}</em><b>${esc(t.cta)}</b><span>${esc(fin.sous || t.outro2)}</span></div></div>
+  <p class="t">${esc(fin.pied || t.outro3(...decompte()))}</p>
   <span class="rail12"></span>
 </section>`;
 }
@@ -741,6 +741,11 @@ async function main() {
      --sel nomme cette liste a l'accroche et dans la voix, --nom le fichier. */
   const ids = a.includes('--ids') ? new Set(String(val('--ids')).split(',').map(x => x.trim()).filter(Boolean)) : null;
   const nomSel = val('--sel', null);
+  /* --fin-titre, --fin-sous, --fin-pied et --fin-dit reecrivent l'ecran de fin et sa
+     voix : la video Doomsday montre la liste officielle et annonce, a la fin, que la
+     page propose quatre parcours sans les derouler (demande de Niko, 30/11/2026). */
+  const fin = { titre: val('--fin-titre', null), sous: val('--fin-sous', null), pied: val('--fin-pied', null) };
+  const finDit = val('--fin-dit', null);
 
   if (!cle) {
     console.error('usage : node _proto/video.mjs <' + Object.keys(UNIVERS).join('|') +
@@ -803,14 +808,15 @@ async function main() {
     const d = T[lang].dit;
     const debut = sel ? d.sel(nomDit, sel.nom) : D.erasReplay ? d.jeu(nomDit) : D.erasRewatch ? d.vue(nomDit) : d.ordre(nomDit);
     const wD = path.join(dossier, '_voix-debut.wav'), wF = path.join(dossier, '_voix-fin.wav');
-    const tD = parle(debut, lang, wD), tF = parle(d.fin, lang, wF);
+    const ditFin = finDit || d.fin;
+    const tD = parle(debut, lang, wD), tF = parle(ditFin, lang, wF);
     ACCROCHE = Math.max(ACCROCHE, VOIX_ENTREE + tD + VOIX_SOUFFLE);
     FIN = Math.max(FIN, VOIX_ENTREE + tF + FIN_APRES);
     if (cible) parCarte();
-    voix = [{ wav: wD, t: VOIX_ENTREE, dit: debut }, { wav: wF, fin: true, dit: d.fin }];
+    voix = [{ wav: wD, t: VOIX_ENTREE, dit: debut }, { wav: wF, fin: true, dit: ditFin }];
   }
 
-  const html = page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv);
+  const html = page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin);
   const apercu = path.join(dossier, '_apercu.html');
   fs.writeFileSync(apercu, html, 'utf8');
 
