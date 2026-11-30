@@ -216,6 +216,19 @@ function morceauEpisodes(x, m, tous, BYID, M, U, RT) {
   return out;
 }
 
+/* Une œuvre reprise entière par `ref` hérite des repères de placement de son
+   entrée (flashback, parallèle) : ils ne disent rien dans l’ordre de sortie.
+   Ajouté le 30 novembre 2026 avec EN PARALLÈLE — Marvel le portait sur sept
+   œuvres reprises entières. Les autres repères (« nc ») restent. */
+function sansPlace(x, BYID) {
+  if (!x.ref || (x.drop || []).includes('tags')) return x;
+  const PLACE = ['flashback', 'flashforward', 'parallel'];
+  const tags = (BYID[x.ref] || {}).tags || [];
+  if (!tags.some(t => PLACE.includes(t))) return x;
+  if (tags.every(t => PLACE.includes(t))) return { ...x, drop: [...(x.drop || []), 'tags'] };
+  return { ...x, tags: tags.filter(t => !PLACE.includes(t)) };
+}
+
 /* Un numéro ne se dit qu'avec son chiffre : « #5 », « #5-8 ». Rien à traduire,
    et c'est ce que porte la couverture dans les deux langues. */
 function morceauNumeros(x, m, BYID, M) {
@@ -356,7 +369,7 @@ async function detaille(nom, U) {
       const debut = m[0].d, fin = m[m.length - 1].fin || m[m.length - 1].d;
       /* Une carte qui ne se coupe pas reste ce qu'elle était. */
       if (nbParCarte.get(m[0].carte) === 1 && m.length === c.atomes.length) {
-        sortie[eraCourante].entries.push({ ...c.x, rel: relDe(debut, fin) });
+        sortie[eraCourante].entries.push(sansPlace({ ...c.x, rel: relDe(debut, fin) }, BYID));
       } else {
         sortie[eraCourante].entries.push(m[0].num ? morceauNumeros(c.x, m, BYID, M)
           : morceauEpisodes(c.x, m, c.atomes, BYID, M, U, RT));

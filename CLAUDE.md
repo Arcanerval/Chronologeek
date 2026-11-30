@@ -3950,12 +3950,29 @@ l'accroche devient « Flashbacks & parallèles » ; l'anglais est le texte de Ni
 de placement comme `flashback` : il tombe dans l'ordre de sortie (`PLACE` de
 `detailler-sortie.mjs`).
 
-**Posé sur Star Wars seulement** : Tales of the Jedi 4 et 5 (5 reçoit « Pendant
-The Clone Wars »), Tales of the Empire 1 et 4, The Clone Wars S7E9-12 en
-parallèle ; Zero Company et Tales of the Empire 3 en flashback et parallèle.
-Les autres timelines suivront univers par univers : le rendu (`row()` et la
-légende `.marks`) est à recopier dans chaque page, avec l'encadré et ses
-traductions ES/PT (`es/<u>.mjs`, `pt/<u>.mjs`).
+**Sa couleur est le cyan `#67e8f9`** (`.ft.par`), pas l'or du flashback, demandé
+par Niko. **Il ne se pose que quand ça sert** (règle de Niko, dite dans la FAQ de
+l'accueil) : une histoire à l'autre bout de la galaxie, sans incidence, n'a pas le
+repère même si elle se passe au même moment.
+
+**Star Wars** : Tales of the Jedi 4 et 5 (5 reçoit « Pendant The Clone Wars »),
+Tales of the Empire 1 et 4, The Clone Wars S7E9-12 en parallèle ; Zero Company et
+Tales of the Empire 3 en flashback et parallèle. **Marvel**, le même jour : Iron
+Man 2, L'Incroyable Hulk, Thor, Agents of S.H.I.E.L.D. S2E20-22, S3E19-22, S4 et
+S5E19-22 (qui gardent « nc »), Luke Cage S1, Black Panther, Daredevil S3, Jessica
+Jones S3 et la première scène post-crédits d'Ant-Man et la Guêpe — notes de Niko
+(« During Daredevil S2 »…). Deux FAQ corrigées au passage : S3E19-22 disait
+« Infinity War » au lieu de Civil War, et **Ant-Man et la Guêpe portait la FAQ de
+Quantumania depuis la prod d'avant la refonte** ; la sienne est écrite par moi.
+
+**Une œuvre reprise entière dans l'ordre de sortie** (`ref`) perd aussi ses
+repères de placement : `sansPlace()` de `detailler-sortie.mjs`, qui garde « nc ».
+Sans lui, sept œuvres Marvel gardaient PARALLEL dans l'ordre de sortie.
+
+Les autres timelines suivront univers par univers : le rendu (`row()`, la légende
+`.marks`, la règle `.ft.par`) est à recopier dans chaque page, avec l'encadré
+(`RETOUCHES` de `traduire.mjs` ou la source anglaise des chaînes inversées) et ses
+traductions ES/PT.
 
 ### La FAQ de l'accueil, posée le 29 novembre 2026
 

@@ -438,6 +438,7 @@ body[data-parcours="release"] .pc-release{display:inline-flex}
   clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .ft{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
   padding:2px 8px;color:var(--hot);border:1px solid var(--hot)}
+.ft.par{color:#67e8f9;border-color:#67e8f9}
 .bu-title{display:block;font-family:'Big Shoulders Display';font-weight:700;font-size:23px;
   line-height:1.02;text-transform:uppercase}
 .bu-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:6px;
@@ -1635,7 +1636,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="sgroup" id="f-levels"><span class="lab">Nivel</span></div>
     <div class="sgroup" id="f-types"><span class="lab">Tipos de obra</span></div>
     <div class="srow">
-      <div class="marks"><span>Marcas</span><span class="ft">FLASHBACK</span><span class="ft">EN PARALELO</span></div>
+      <div class="marks"><span>Marcas</span><span class="ft">FLASHBACK</span><span class="ft par">EN PARALELO</span></div>
       <button class="last" type="button" id="hide-done" aria-pressed="false">Ocultar lo terminado</button>
     </div>
       </div>
@@ -2038,7 +2039,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   function row(e){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
     var fb=((e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '')+
-      ((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft">EN PARALELO</span>' : '');
+      ((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft par">EN PARALELO</span>' : '');
     var d=rt(e);
     return '<article class="bu rv'+(prog[e.id]?' done':'')+'" id="'+e.id+'" data-id="'+e.id+'">'+
       '<span class="bu-side">'+

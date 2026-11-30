@@ -120,6 +120,22 @@ const APPOINT = [
    anglaise, citée en commentaire, pour ne pas introduire un registre
    qui détonnerait au milieu des 900 autres entrées. */
 const TRADUCTIONS = [
+  /* ── Marvel, le 30 novembre 2026 : les notes « EN PARALLÈLE » (l’anglais est celui
+     de Niko) et deux FAQ corrigées — Agents of S.H.I.E.L.D. S3E19-22 (Civil War, pas
+     Infinity War) et Ant-Man et la Guêpe, qui portait celle de Quantumania. */
+  ["Pendant Iron Man 2", "During Iron Man 2"],
+  ["Pendant Iron Man 2 et L'Incroyable Hulk", "During Iron Man 2 and The Incredible Hulk"],
+  ["Pendant Avengers : l'Ère d'Ultron", "During Avengers: Age of Ultron"],
+  ["Pendant Daredevil saison 2", "During Daredevil S2"],
+  ["Pendant Captain America : Civil War", "During Captain America: Civil War"],
+  ["Pendant Black Widow", "During Black Widow"],
+  ["Pendant Doctor Strange", "During Doctor Strange"],
+  ["Pendant Iron Fist saison 2", "During Iron Fist S2"],
+  ["Pendant The Punisher saison 2", "During The Punisher S2"],
+  ["Pendant Avengers : Infinity War", "During Avengers: Infinity War"],
+  ["Les épisodes se déroulent en parallèle des évènements de Captain America : Civil War", "The episodes take place in parallel with the events of Captain America: Civil War"],
+  ["Le film se déroule en 2018, deux ans après Captain America : Civil War, juste avant Avengers : Infinity War", "The movie takes place in 2018, two years after Captain America: Civil War, just before Avengers: Infinity War"],
+  ["La première scène post-crédits se déroule pendant Avengers : Infinity War : elle a sa propre place plus loin dans la timeline. La deuxième est un gag sans incidence que vous pouvez regarder", "The first post-credits scene takes place during Avengers: Infinity War: it has its own spot later in the timeline. The second is a gag with no consequence that you can watch"],
   /* ── le vouvoiement, posé partout le 30 septembre 2026 ──
      Quatre libellés de CG.t tutoyaient encore là où le reste du site
      vouvoie. Leur phrase française ne correspond plus à celle de la
@@ -733,6 +749,10 @@ const CUTS_MCU_A = '<div class="cut"><dt>Prelude comics</dt>'
   + ' Thor\'s Hammer</dt><dd>Completely optional and very short.</dd></div>'
   + '</dl>';
 const RETOUCHES = [
+  /* Marvel : le même encadré « Flashbacks & Parallels » le 30 novembre 2026. */
+  { quoi: 'Marvel · l’encadré « Flashbacks & Parallels »',
+    ou: 'MCU', de: 'Flashbacks</div><p>Some events work better as a <strong>FLASHBACK</strong> for understanding, and are marked as such.</p>',
+    a: 'Flashbacks &amp; Parallels</div><p>Some events work better as a <strong>FLASHBACK</strong> for understanding, and are marked as such.</p><p>Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked <strong>PARALLEL</strong> and are detailed further so you understand better the timeline.</p>' },
   /* Star Wars : l’encadré « Flashbacks » devient « Flashbacks & Parallels » le
      30 novembre 2026 ; l’anglais est le texte de Niko, « detailled » corrigé. */
   { quoi: 'Star Wars · l’encadré « Flashbacks & Parallels »',
