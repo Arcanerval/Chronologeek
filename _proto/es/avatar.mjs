@@ -131,4 +131,11 @@ export default {
   "The Korra Era completed": "Era de Korra completada",
   "Fully Realized Avatar": "Avatar plenamente realizado",
   "Avatar Legends 100% completed": "Avatar Legends completado al 100 %",
+  // repère EN PARALLÈLE et ses notes (30 novembre 2026)
+  "Flashbacks &amp; Parallels": "Flashbacks y paralelos",
+  "Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.": "Otros ocurren al mismo tiempo que una obra anterior y, como no puedes ver las dos a la vez, están marcados EN PARALELO y se detallan para que entiendas mejor la cronología.",
+  "During The Last Airbender S1": "Durante The Last Airbender T1",
+  "During The Last Airbender S3": "Durante The Last Airbender T3",
+  "During Smoke and Shadow 1": "Durante Smoke and Shadow 1",
+  "PARALLEL": "EN PARALELO",
 };

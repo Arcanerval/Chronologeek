@@ -3965,6 +3965,12 @@ Jones S3 et la première scène post-crédits d'Ant-Man et la Guêpe — notes d
 « Infinity War » au lieu de Civil War, et **Ant-Man et la Guêpe portait la FAQ de
 Quantumania depuis la prod d'avant la refonte** ; la sienne est écrite par moi.
 
+**Avatar Legends**, le même jour : The Kyoshi Warriors (« During The Last Airbender
+S1 »), The Rift (« During Smoke and Shadow 1 ») en parallèle ; Suki, Alone et City of
+Echoes en flashback et parallèle (« During The Last Airbender S3 »). Chez Avatar,
+l'accroche se traduit d'un seul bloc dans `traductions-avatar.mjs` : l'encadré s'y
+change dans la clé française **et** dans l'anglais. Son titre disait « Les flashback ».
+
 **Une œuvre reprise entière dans l'ordre de sortie** (`ref`) perd aussi ses
 repères de placement : `sansPlace()` de `detailler-sortie.mjs`, qui garde « nc ».
 Sans lui, sept œuvres Marvel gardaient PARALLEL dans l'ordre de sortie.

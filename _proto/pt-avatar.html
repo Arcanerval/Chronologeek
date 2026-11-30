@@ -453,6 +453,7 @@ body[data-parcours="release"] .pc-release{display:inline-flex}
   clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .ft{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
   padding:2px 8px;color:var(--hot);border:1px solid var(--hot)}
+.ft.prl{color:#67e8f9;border-color:#67e8f9}
 /* « VO » signale l'absence de version française. Il se distingue du badge de
    type par le trait plutôt que par l'aplat : c'est une réserve sur l'entrée,
    pas une catégorie de plus. Le dessin est celui du Dossier Star Wars, qui a
@@ -1625,7 +1626,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="sgroup" id="f-levels"><span class="lab">Nível</span></div>
     <div class="sgroup" id="f-types"><span class="lab">Tipos de obra</span></div>
     <div class="srow">
-      <div class="marks"><span>Marcações</span><span class="ft">FLASHBACK</span></div>
+      <div class="marks"><span>Marcações</span><span class="ft">FLASHBACK</span><span class="ft prl">EM PARALELO</span></div>
       <button class="last" type="button" id="hide-done" aria-pressed="false">Ocultar o que foi concluído</button>
     </div>
       </div>
@@ -2052,7 +2053,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
   function row(e,k,a,era){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
-    var fb=(e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '';
+    var fb=((e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '')+
+      ((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft prl">EM PARALELO</span>' : '');
     /* Avatar a ses romans et comics pour moitié en VO : le badge ne se pose
        qu'en français ; pour qui lit l'anglais, « pas de version française »
        n'a pas d'objet. */
