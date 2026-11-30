@@ -108,8 +108,8 @@ const NOTES =
   'it.</p></div>' +
   /* l'encadre des flashbacks, que Niko avait oublie dans ce document : sa
      phrase, donnee le 16 novembre 2026 */
-  '<div class="key"><div class="key-h">' + ic.flash + 'Flashbacks</div>' +
-  '<p>Some events work better as a FLASHBACK for understanding, and are marked as such.</p></div>' +
+  '<div class="key"><div class="key-h">' + ic.flash + 'Flashbacks &amp; Parallels</div>' +
+  '<p>Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.</p></div>' +
   '<div class="key"><div class="key-h">' + ic.user + 'Character choices</div>' +
   '<p>The 4 (sometimes more with the DLC) Vault Hunters that you can choose from at the beginning ' +
   'of each game are ALL canonically present through the events of the story, even if you play ' +
@@ -160,10 +160,10 @@ const E = [
     desc: 'A short animated prologue to Tiny Tina’s tabletop game: before the dice start rolling, Brick, Mordecai and Lilith get their characters ready.',
     title: '+5 to Punching: A Bunkers & Badasses Prologue', date: 'Year 6', img: 'plus5topunching.webp' },
   { ere: 1, id: 'bl-dragonkeep', type: 'dlc', level: 'bonus', media: 'game',
-    note: 'During Tales from the Borderlands Episodes 1-3',
     title: 'Borderlands 2: Tiny Tina\'s Assault on Dragon Keep', date: 'Year 6', img: 'tinytinaassault.webp' },
 
-  { ere: 1, id: 'bl-tales-1', type: 'jeu', level: 'important', media: 'game',
+  { ere: 1, id: 'bl-tales-1', type: 'jeu', level: 'important', media: 'game', tags: ['parallel'],
+    note: 'During Tiny Tina\'s Assault on Dragon Keep',
     title: 'Tales from the Borderlands', subitems: ['Episodes 1-3'], date: 'Year 6', img: 'talesfromtheborderlands.webp' },
   { ere: 1, id: 'bl-presequel', type: 'jeu', level: 'must', media: 'game',
     title: 'Borderlands: The Pre-Sequel', date: 'Year 2 & 6', img: 'borderlandsthepresequel.webp' },
@@ -171,8 +171,8 @@ const E = [
     title: 'Borderlands: The Pre-Sequel - Claptastic Voyage', date: 'Year 2 & 6', img: 'claptasticvoyage.webp' },
   { ere: 1, id: 'bl-holodome', type: 'dlc', level: 'bonus', media: 'game',
     title: 'Borderlands: The Pre-Sequel - The Holodome Onslaught', date: 'Year 2 & 6', img: 'holodomeonslaught.webp' },
-  { ere: 1, id: 'bl-tales-2', type: 'jeu', level: 'important', media: 'game', tags: ['flashback'],
-    note: 'You can play them after The Pre-Sequel\'s intro if you don\'t want to wait many hours before finishing it, it happens at the same time',
+  { ere: 1, id: 'bl-tales-2', type: 'jeu', level: 'important', media: 'game', tags: ['parallel'],
+    note: 'During the present sections of The Pre-Sequel, play it just after its intro if you don\'t want to wait many hours before finishing it',
     title: 'Tales from the Borderlands', subitems: ['Episodes 4-5'], date: 'Year 6', img: 'talesfromtheborderlands.webp' },
   { ere: 1, id: 'bl-debtoralive', type: 'roman', level: 'bonus', lang: 'vo',
     desc: 'Fiona and Sasha, the con-artist sisters from Tales from the Borderlands, are back on Pandora with a fortune to spend and a long list of people who would like a piece of it — or of them.',
@@ -228,7 +228,8 @@ const E = [
      YouTube du 20 juillet au 28 septembre 2026 ; le lien mene a la liste de
      lecture. Niveau et synopsis poses ici, le synopsis ecrit sans recopier
      celui de Gearbox. */
-  { ere: 3, id: 'bl-deadechos', type: 'audio', level: 'bonus', lang: 'vo', tags: ['flashback'],
+  { ere: 3, id: 'bl-deadechos', type: 'audio', level: 'bonus', lang: 'vo', tags: ['flashback', 'parallel'],
+    note: 'Before and During Borderlands 4',
     links: [{ href: 'https://www.youtube.com/playlist?list=PLrIrx8C5BtV3AO4l3K_EiQlJzac5vWVko', label: 'Listen on YouTube' }],
     desc: 'Gearbox’s first scripted audio drama. Watts, a bored DAHL ECHO operator, earns a little extra by selling the secrets he finds in undeliverable ECHO logs, until Junie, a stranger with a past she would rather keep quiet, turns his side hustle into something much more dangerous.',
     title: 'Borderlands: DeadECHOs', date: '~Year 17-18', img: 'borderlandsdeadechos.webp' }
@@ -338,7 +339,7 @@ const CG = {
     jeu: ['bj', 'VIDEO GAME'], dlc: ['bd', 'DLC'], video: ['bv', 'VIDEO'],
     roman: ['br', 'BOOK'], comic: ['bc', 'COMIC'], audio: ['bau', 'AUDIO']
   },
-  markLabels: { flashback: 'FLASHBACK' },
+  markLabels: { flashback: 'FLASHBACK', parallel: 'PARALLEL' },
   badges: BADGES,
   resetMsg: 'Reset your Borderlands progress?',
   tmdbLang: 'en-US',
@@ -369,7 +370,7 @@ const DATA = {
       if (!e) throw new Error('Ordre de sortie : entree inconnue ' + a);
       x.rel = rel;
       const d = [...(drop || [])];
-      if ((e.tags || []).includes('flashback')) d.push('tags');
+      if ((e.tags || []).some(t => t === 'flashback' || t === 'parallel')) d.push('tags');
       if (d.length) x.drop = d;
       return x;
     })

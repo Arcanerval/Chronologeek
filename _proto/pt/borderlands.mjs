@@ -48,9 +48,14 @@ export default {
   "Handsome Jack": "Jack Bonitão",
   "Children of the Vault": "Filhos da Arca",
 
-  "During Tales from the Borderlands Episodes 1-3": "Durante Tales from the Borderlands, episódios 1 a 3",
-  "You can play them after The Pre-Sequel's intro if you don't want to wait many hours before finishing it, it happens at the same time":
-    "Você pode jogá-los depois da introdução de The Pre-Sequel se não quiser esperar muitas horas até terminá-lo: eles se passam ao mesmo tempo",
+  "During Tiny Tina's Assault on Dragon Keep": "Durante Tiny Tina's Assault on Dragon Keep",
+  "During the present sections of The Pre-Sequel, play it just after its intro if you don't want to wait many hours before finishing it":
+    "Durante as partes no presente de The Pre-Sequel: jogue logo depois da introdução se não quiser esperar muitas horas até terminá-lo",
+  "Before and During Borderlands 4": "Antes e durante Borderlands 4",
+  "Flashbacks &amp; Parallels": "Flashbacks e paralelos",
+  "Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
+    "Alguns acontecimentos se entendem melhor como FLASHBACK, e são marcados como tal. Outros acontecem ao mesmo tempo que uma obra anterior e, como não dá para assistir aos dois ao mesmo tempo, são marcados EM PARALELO e detalhados para você entender melhor a cronologia.",
+  "PARALLEL": "EM PARALELO",
 
   "A short animated prologue to Tiny Tina’s tabletop game: before the dice start rolling, Brick, Mordecai and Lilith get their characters ready.":
     "Um curto prólogo animado da partida de RPG de Tiny Tina: antes de os dados rolarem, Brick, Mordecai e Lilith preparam seus personagens.",

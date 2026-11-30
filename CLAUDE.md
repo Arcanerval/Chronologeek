@@ -3989,6 +3989,12 @@ et RE 3 (« During Outbreak and Resident Evil 2 ») ; les notes « Same week as�
 d'Outbreak, de son DLC et des deux remakes sont retirées (Niko). RE rend comme TWD
 (`--m-parallel`), Jurassic comme Star Wars (`.ft.prl`).
 
+**Borderlands** : dans `construire-borderlands.mjs` (la source), *Tales from the
+Borderlands* 1-3 (« During Tiny Tina's Assault on Dragon Keep », dont la note est
+retirée), 4-5 (perd FLASHBACK, note réécrite par Niko) et DeadECHOs (flashback et
+parallèle, « Before and During Borderlands 4 »). L'ordre de sortie retire les deux
+repères (`drop:['tags']` posé par le script pour `flashback` et `parallel`).
+
 Les autres timelines suivront univers par univers : le rendu (`row()`, la légende
 `.marks`, la règle `.ft.prl`) est à recopier dans chaque page, avec l'encadré
 (`RETOUCHES` de `traduire.mjs` ou la source anglaise des chaînes inversées) et ses

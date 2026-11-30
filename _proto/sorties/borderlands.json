@@ -66,7 +66,10 @@
    },
    {
     "ref": "bl-tales-1",
-    "rel": "2014"
+    "rel": "2014",
+    "drop": [
+     "tags"
+    ]
    },
    {
     "ref": "bl-holodome",

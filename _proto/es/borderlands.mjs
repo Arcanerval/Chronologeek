@@ -50,9 +50,14 @@ export default {
   "Borderlands 3 · 2019-2022": "Borderlands 3 · 2019-2022",
   "Borderlands 4 · 2024-2026": "Borderlands 4 · 2024-2026",
 
-  "During Tales from the Borderlands Episodes 1-3": "Durante Tales from the Borderlands, episodios 1 a 3",
-  "You can play them after The Pre-Sequel's intro if you don't want to wait many hours before finishing it, it happens at the same time":
-    "Puedes jugarlos después de la introducción de The Pre-Sequel si no quieres esperar muchas horas hasta terminarlo: transcurren al mismo tiempo",
+  "During Tiny Tina's Assault on Dragon Keep": "Durante Tiny Tina's Assault on Dragon Keep",
+  "During the present sections of The Pre-Sequel, play it just after its intro if you don't want to wait many hours before finishing it":
+    "Durante las partes en el presente de The Pre-Sequel: juégalo justo después de su introducción si no quieres esperar muchas horas hasta terminarlo",
+  "Before and During Borderlands 4": "Antes y durante Borderlands 4",
+  "Flashbacks &amp; Parallels": "Flashbacks y paralelos",
+  "Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
+    "Algunos sucesos se entienden mejor como FLASHBACK, y están marcados como tales. Otros ocurren al mismo tiempo que una obra anterior y, como no puedes ver las dos a la vez, están marcados EN PARALELO y se detallan para que entiendas mejor la cronología.",
+  "PARALLEL": "EN PARALELO",
 
   "A short animated prologue to Tiny Tina’s tabletop game: before the dice start rolling, Brick, Mordecai and Lilith get their characters ready.":
     "Un breve prólogo animado a la partida de rol de Tiny Tina: antes de que rueden los dados, Brick, Mordecai y Lilith preparan sus personajes.",

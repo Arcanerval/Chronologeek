@@ -139,12 +139,17 @@ export const BL_TRADUCTIONS = [
 
 
   /* ── les deux notes de placement ─────────────────────────────────── */
-  ['During Tales from the Borderlands Episodes 1-3',
-   'Pendant Tales from the Borderlands, épisodes 1 à 3'],
-  ['You can play them after The Pre-Sequel\'s intro if you don\'t want to wait many hours before '
-   + 'finishing it, it happens at the same time',
-   'Vous pouvez y jouer après l’introduction de The Pre-Sequel si vous ne voulez pas attendre des '
-   + 'heures avant de le finir : ils se déroulent en même temps'],
+  ['During Tiny Tina\'s Assault on Dragon Keep',
+   'Pendant Tiny Tina et la Forteresse du Dragon'],
+  ['During the present sections of The Pre-Sequel, play it just after its intro if you don\'t want '
+   + 'to wait many hours before finishing it',
+   'Pendant les passages au présent de The Pre-Sequel : jouez-y juste après son introduction si vous '
+   + 'ne voulez pas attendre des heures avant de le finir'],
+  ['Before and During Borderlands 4', 'Avant et pendant Borderlands 4'],
+  ['Flashbacks &amp; Parallels', 'Flashbacks &amp; parallèles'],
+  ['Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.',
+   'Certains événements se comprennent mieux en FLASHBACK, et sont signalés comme tels. D’autres se déroulent en même temps qu’un média qui les précède : comme on ne peut pas regarder les deux à la fois, ils sont marqués EN PARALLÈLE et détaillés pour mieux comprendre la timeline.'],
+  ['PARALLEL', 'EN PARALLÈLE'],
 
   /* ── les neuf synopsis : sept vidéos, le roman et le comic ───────── */
   ['A short animated prologue to Tiny Tina’s tabletop game: before the dice start rolling, Brick, '
