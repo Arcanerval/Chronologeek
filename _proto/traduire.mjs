@@ -733,6 +733,11 @@ const CUTS_MCU_A = '<div class="cut"><dt>Prelude comics</dt>'
   + ' Thor\'s Hammer</dt><dd>Completely optional and very short.</dd></div>'
   + '</dl>';
 const RETOUCHES = [
+  /* Star Wars : l’encadré « Flashbacks » devient « Flashbacks & Parallels » le
+     30 novembre 2026 ; l’anglais est le texte de Niko, « detailled » corrigé. */
+  { quoi: 'Star Wars · l’encadré « Flashbacks & Parallels »',
+    ou: 'SW', de: 'Flashbacks</div><p>Some events work better as a <strong>FLASHBACK</strong> for understanding, and are marked as such.</p>',
+    a: 'Flashbacks &amp; Parallels</div><p>Some events work better as a <strong>FLASHBACK</strong> for understanding, and are marked as such.</p><p>Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked <strong>PARALLEL</strong> and are detailed further so you understand better the timeline.</p>' },
   /* Star Wars : la carte « The Clone Wars » remplace « Les jeux vidéo » le
      15 novembre 2026 ; l'anglais est le texte de Niko, deux fautes corrigées
      (« developps », « i »). */

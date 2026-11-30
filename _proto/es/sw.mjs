@@ -148,6 +148,12 @@ export default {
   'During The Phantom Menace': 'Durante The Phantom Menace',
   'During Revenge of the Sith': 'Durante Revenge of the Sith',
   'During The Clone Wars': 'Durante The Clone Wars',
+  // l’encadré « Flashbacks & Parallels » et le repère PARALLEL (30 novembre 2026)
+  'Flashbacks &amp; Parallels': 'Flashbacks y paralelos',
+  'Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked':
+    'Otros ocurren al mismo tiempo que una obra anterior y, como no puedes ver las dos a la vez, están marcados',
+  'PARALLEL': 'EN PARALELO',
+  'and are detailed further so you understand better the timeline.': 'y se detallan para que entiendas mejor la cronología.',
   'Season 7 Episode 12 (epilogue ~17 BBY)': 'Temporada 7 Episodio 12 (epílogo ~17 BBY)',
   'Episode 1 during Revenge of the Sith': 'Episodio 1 durante Revenge of the Sith',
   'Prologue before Revenge of the Sith; the death of this episode\'s character happens in the novel Dark Disciple (read a summary if you\'re curious)':

@@ -252,6 +252,9 @@ for (const [proto, prod] of REGISTRE) {
    « shown » pour les entrées filtrées, « movies » et « shows » pour les
    films et les séries. On ne réinvente pas un lexique en parallèle. */
 const TRADUCTIONS = [
+  // ── le repère EN PARALLÈLE, posé le 30 novembre 2026 (Niko) : une œuvre qui se
+  //    passe en même temps que celle d’avant, à côté du FLASHBACK.
+  ['EN PARALLÈLE', 'PARALLEL'],
   // ── la pastille du h1, posée le 5 septembre 2026 ────────────────
   // Elle vivait au-dessus du titre, hors de lui : le h1 des neuf univers
   // ne portait donc que le nom nu de la franchise — « DC » tout court —

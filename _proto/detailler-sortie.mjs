@@ -206,7 +206,7 @@ function morceauEpisodes(x, m, tous, BYID, M, U, RT) {
      il n'a plus lieu d'être ici — la carte entière l'avait retiré pour son
      propre premier bloc, qui n'est pas forcément celui du morceau. */
   const tags = BYID[covers[0]].tags || [];
-  const PLACE = ['flashback', 'flashforward'];
+  const PLACE = ['flashback', 'flashforward', 'parallel'];
   if (tags.some(t => PLACE.includes(t))) {
     if (tags.every(t => PLACE.includes(t))) drop.add('tags');
     else out.tags = tags.filter(t => !PLACE.includes(t));

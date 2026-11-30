@@ -3938,6 +3938,25 @@ jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publ
   BEFORE DOOMSDAY" --nom doomsday`. `--ids` garde ces entrées et les renumérote, et la case
   du milieu de l'accroche dit alors les heures de visionnage, pas le total de la page.
 
+### Le repère EN PARALLÈLE, posé le 30 novembre 2026
+
+Demandé par Niko, à côté de FLASHBACK : une œuvre qui **se passe en même temps
+que celle d'avant** (on ne peut pas regarder les deux à la fois). Tag `parallel`
+dans `tags`, pastille `.ft` « EN PARALLÈLE » / « PARALLEL » / « EN PARALELO » /
+« EM PARALELO », et le détail dans `note` (« Pendant La Revanche des Sith »).
+Une œuvre peut porter les deux (`["flashback","parallel"]`). L'encadré de
+l'accroche devient « Flashbacks & parallèles » ; l'anglais est le texte de Niko
+(`RETOUCHES` de `traduire.mjs`, « detailled » corrigé). `parallel` est un repère
+de placement comme `flashback` : il tombe dans l'ordre de sortie (`PLACE` de
+`detailler-sortie.mjs`).
+
+**Posé sur Star Wars seulement** : Tales of the Jedi 4 et 5 (5 reçoit « Pendant
+The Clone Wars »), Tales of the Empire 1 et 4, The Clone Wars S7E9-12 en
+parallèle ; Zero Company et Tales of the Empire 3 en flashback et parallèle.
+Les autres timelines suivront univers par univers : le rendu (`row()` et la
+légende `.marks`) est à recopier dans chaque page, avec l'encadré et ses
+traductions ES/PT (`es/<u>.mjs`, `pt/<u>.mjs`).
+
 ### La FAQ de l'accueil, posée le 29 novembre 2026
 
 Demandée par Niko, qui a donné les trois premières questions (premier visionnage /

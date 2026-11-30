@@ -1635,7 +1635,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="sgroup" id="f-levels"><span class="lab">Niveau</span></div>
     <div class="sgroup" id="f-types"><span class="lab">Types de média</span></div>
     <div class="srow">
-      <div class="marks"><span>Repères</span><span class="ft">FLASHBACK</span></div>
+      <div class="marks"><span>Repères</span><span class="ft">FLASHBACK</span><span class="ft">EN PARALLÈLE</span></div>
       <button class="last" type="button" id="hide-done" aria-pressed="false">Masquer les terminés</button>
     </div>
       </div>
@@ -2037,7 +2037,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
   function row(e){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
-    var fb=(e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '';
+    var fb=((e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '')+
+      ((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft">EN PARALLÈLE</span>' : '');
     var d=rt(e);
     return '<article class="bu rv'+(prog[e.id]?' done':'')+'" id="'+e.id+'" data-id="'+e.id+'">'+
       '<span class="bu-side">'+
