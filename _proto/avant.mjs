@@ -4,7 +4,9 @@
 // pour chaque grosse sortie ». Une sortie de plus = une entrée dans SORTIES, rien d'autre.
 // Les parcours sont calculés depuis les données de l'univers, comme tout le site :
 //   - `officiel` : une liste publiée par le studio, remise dans l'ordre du guide ;
-//   - `films`, `saga`, `tout` : les essentiels du guide, filtrés ;
+//   - `chronologeek` : la liste de Niko, « la spéciale Chronologeek », remise dans l'ordre du guide
+//     (30/11/2026, à la place des seuls films) ;
+//   - `saga`, `tout` : les essentiels du guide, filtrés ;
 //   - `voie` : une voie qu'on ajoute en option (les X-Men de la Fox pour Doomsday).
 // La page est écrite à la publication (`publier.mjs`), à l'habillage des fiches d'œuvres
 // (menu, pied, `/works/fiche.css`). Le parcours par défaut est rendu dans le HTML, pour
@@ -31,6 +33,13 @@ export const SORTIES = [
     // la liste publiée par Marvel/Disney (août 2026), dans l'ordre où elle a été donnée
     officiel: ['mcu-xm1','mcu-xm2','mcu-cap1','mcu-av1','mcu-iw','mcu-eg','mcu-loki1','mcu-sc','mcu-nwh',
                'mcu-mom','mcu-bp2','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff'],
+    // la spéciale Chronologeek, choisie par Niko le 30/11/2026 (ordre indifférent : la page
+    // suit celui du guide). Il avait écrit Spider-Man: Homecoming deux fois.
+    chronologeek: ['mcu-cap1','mcu-im1','mcu-thor1','mcu-av1','mcu-cap2','mcu-aou','mcu-antman1','mcu-cw',
+                   'mcu-bw','mcu-bp1','mcu-sm1','mcu-ds1','mcu-thor3','mcu-antman2','mcu-thor3pc','mcu-iw',
+                   'mcu-antman2pc','mcu-eg','mcu-loki1','mcu-wv','mcu-sc','mcu-fatws','mcu-nwh','mcu-mom',
+                   'mcu-bwpc','mcu-hawkeye','mcu-bp2','mcu-loki2','mcu-xm1','mcu-xm2','mcu-dp1','mcu-logan',
+                   'mcu-dp2','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff','mcu-tb-pc2','mcu-egenc'],
     // à partir de quelle ère la « saga » commence (titre en anglais, données anglaises)
     saga: /PHASE IV/,
     voie: { special: 'fox', encre: '#f5c842' },
@@ -42,11 +51,11 @@ const T = {
     titre: f => `What to Watch Before ${f}`, h1: f => `What to watch before <em>${f}</em>`,
     kick: d => `In theaters ${d}`, jours: n => n === 1 ? 'day to go' : 'days to go', sorti: 'Now in theaters',
     dek: 'Spoiler-free. Marvel’s official list put back in story order, or one of my three routes. Set your pace and see if you’ll make it in time.',
-    desc: (o, h) => `Marvel’s official ${o} titles in story order (${h} h), or three spoiler-free routes from the films alone to every essential. Will you finish in time?`,
+    desc: (o, h) => `Marvel’s official ${o} titles in story order (${h} h), or three spoiler-free routes, my own list included, up to every essential. Will you finish in time?`,
     rythme: 'I watch', parJour: h => `${h} h a day`,
     routes: {
       officiel: ['Marvel’s official list', 'The 15 titles Marvel Studios picked, put back in the order of the story.'],
-      films: ['The films', 'Every essential film of the Multiverse Saga. The fastest way in.'],
+      chronologeek: ['The Chronologeek special', 'My own list: the films, series and scenes I’d watch before Doomsday, X-Men included.'],
       saga: ['The Multiverse Saga', 'Every essential since Loki: films, series and the post-credits scenes that matter.'],
       tout: ['Every essential', 'The whole MCU from the start, essentials only. For newcomers with time.'],
     },
@@ -63,11 +72,11 @@ const T = {
     titre: f => `Que regarder avant ${f}`, h1: f => `Que regarder avant <em>${f}</em>`,
     kick: d => `Au cinéma le ${d}`, jours: n => n === 1 ? 'jour' : 'jours', sorti: 'Au cinéma',
     dek: 'Sans spoil. La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez si vous finirez à temps.',
-    desc: (o, h) => `Les ${o} titres officiels de Marvel dans l’ordre de l’histoire (${h} h), ou trois parcours sans spoil, des films seuls à tous les essentiels. Finirez-vous à temps ?`,
+    desc: (o, h) => `Les ${o} titres officiels de Marvel dans l’ordre de l’histoire (${h} h), ou trois parcours sans spoil, dont ma propre liste. Finirez-vous à temps ?`,
     rythme: 'Je regarde', parJour: h => `${h} h par jour`,
     routes: {
       officiel: ['La liste officielle de Marvel', 'Les 15 titres choisis par Marvel Studios, remis dans l’ordre de l’histoire.'],
-      films: ['Les films', 'Tous les films essentiels de la Saga du Multivers. Le chemin le plus court.'],
+      chronologeek: ['La spéciale Chronologeek', 'Ma propre liste : les films, séries et scènes que je regarderais avant Doomsday, X-Men compris.'],
       saga: ['La Saga du Multivers', 'Tous les essentiels depuis Loki : films, séries et scènes post-générique qui comptent.'],
       tout: ['Tous les essentiels', 'Le MCU depuis le début, essentiels seulement. Pour qui découvre et a le temps.'],
     },
@@ -84,11 +93,11 @@ const T = {
     titre: f => `Qué ver antes de ${f}`, h1: f => `Qué ver antes de <em>${f}</em>`,
     kick: d => `En cines el ${d}`, jours: n => n === 1 ? 'día' : 'días', sorti: 'Ya en cines',
     dek: 'Sin spoilers. La lista oficial de Marvel en el orden de la historia, o una de mis tres rutas. Elige tu ritmo y descubre si llegas a tiempo.',
-    desc: (o, h) => `Los ${o} títulos oficiales de Marvel en el orden de la historia (${h} h), o tres rutas sin spoilers, de las películas a todo lo esencial. ¿Llegarás a tiempo?`,
+    desc: (o, h) => `Los ${o} títulos oficiales de Marvel en el orden de la historia (${h} h), o tres rutas sin spoilers, incluida mi propia lista. ¿Llegarás a tiempo?`,
     rythme: 'Veo', parJour: h => `${h} h al día`,
     routes: {
       officiel: ['La lista oficial de Marvel', 'Los 15 títulos elegidos por Marvel Studios, en el orden de la historia.'],
-      films: ['Las películas', 'Todas las películas esenciales de la Multiverse Saga. El camino más corto.'],
+      chronologeek: ['La especial Chronologeek', 'Mi propia lista: las películas, series y escenas que vería antes de Doomsday, X-Men incluidos.'],
       saga: ['La Multiverse Saga', 'Todo lo esencial desde Loki: películas, series y las escenas poscréditos que importan.'],
       tout: ['Todo lo esencial', 'El MCU desde el principio, solo lo esencial. Para quien empieza y tiene tiempo.'],
     },
@@ -105,11 +114,11 @@ const T = {
     titre: f => `O que assistir antes de ${f}`, h1: f => `O que assistir antes de <em>${f}</em>`,
     kick: d => `Nos cinemas em ${d}`, jours: n => n === 1 ? 'dia' : 'dias', sorti: 'Já nos cinemas',
     dek: 'Sem spoilers. A lista oficial da Marvel na ordem da história, ou uma das minhas três rotas. Escolha seu ritmo e veja se você chega a tempo.',
-    desc: (o, h) => `Os ${o} títulos oficiais da Marvel na ordem da história (${h} h), ou três rotas sem spoilers, dos filmes a todo o essencial. Você chega a tempo?`,
+    desc: (o, h) => `Os ${o} títulos oficiais da Marvel na ordem da história (${h} h), ou três rotas sem spoilers, incluindo minha própria lista. Você chega a tempo?`,
     rythme: 'Eu assisto', parJour: h => `${h} h por dia`,
     routes: {
       officiel: ['A lista oficial da Marvel', 'Os 15 títulos escolhidos pela Marvel Studios, na ordem da história.'],
-      films: ['Os filmes', 'Todos os filmes essenciais da Multiverse Saga. O caminho mais curto.'],
+      chronologeek: ['A especial Chronologeek', 'Minha própria lista: os filmes, séries e cenas que eu veria antes de Doomsday, X-Men incluídos.'],
       saga: ['A Multiverse Saga', 'Todo o essencial desde Loki: filmes, séries e as cenas pós-créditos que importam.'],
       tout: ['Todo o essencial', 'O MCU desde o começo, só o essencial. Para quem está começando e tem tempo.'],
     },
@@ -157,11 +166,11 @@ function parcours(racine, s, langue) {
         rt: x.rt || RT[x.id] || 0 });
     }
   });
-  for (const id of s.officiel) if (!tous.some(a => a.id === id)) throw new Error(`avant.mjs : « ${id} » absent des données`);
-  const off = new Set(s.officiel);
+  for (const id of [...s.officiel, ...s.chronologeek]) if (!tous.some(a => a.id === id)) throw new Error(`avant.mjs : « ${id} » absent des données`);
+  const off = new Set(s.officiel), cg = new Set(s.chronologeek);
   const regles = {
     officiel: a => off.has(a.id),
-    films: a => a.saga && a.niv === 'must' && a.type === 'film',
+    chronologeek: a => cg.has(a.id),
     saga: a => a.saga && a.niv === 'must',
     tout: a => a.niv === 'must',
   };

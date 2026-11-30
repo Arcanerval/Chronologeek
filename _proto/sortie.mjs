@@ -55,10 +55,10 @@ const SORTIES = {
         dit: 'Avengers: Doomsday hits theaters on December 18. So, what should you watch before it?' },
       { t: 'parcours', lit: '*4 routes*, no spoilers',
         dit: 'On Chronologeek, I offer four routes to get there. All in story order, all spoiler-free.' },
-      { t: 'parcours', r: 'officiel', lit: 'Marvel’s *official list*',
+      { t: 'parcours', r: 'officiel', lit: '*Marvel’s* list',
         dit: 'Marvel’s own list, put back in the order of the story.' },
-      { t: 'parcours', r: 'films', lit: 'Just *the films*',
-        dit: 'Just the films: every essential movie of the Multiverse Saga. The fastest way in.' },
+      { t: 'parcours', r: 'chronologeek', lit: '*My own* list',
+        dit: 'My own list, the Chronologeek special: what I’d watch before Doomsday, X-Men included.' },
       { t: 'parcours', r: 'saga', lit: 'The *Multiverse Saga*',
         dit: 'The Multiverse Saga: every essential since Loki, series and post-credits scenes included.' },
       { t: 'parcours', r: 'tout', lit: '*Every* essential',
@@ -206,7 +206,7 @@ const ETOILE = '<svg class="lvi" viewBox="0 0 24 24" aria-hidden="true">' +
   '<path d="m12 3.6 2.5 5.4 5.9.8-4.3 4.1 1.1 5.9-5.2-2.8-5.2 2.8 1.1-5.9L3.6 9.8l5.9-.8z"/></svg>';
 
 /* l'encre d'un parcours sur la video : l'officiel a l'or, les autres aux badges du site */
-const ENCRE_PARCOURS = { officiel: '#f0c97c', films: '#64b5f6', saga: '#e23636', tout: '#81c784' };
+const ENCRE_PARCOURS = { officiel: '#f0c97c', chronologeek: '#c084fc', saga: '#e23636', tout: '#81c784' };
 
 const SOUFFLE = 0.35, ENTREE = 0.12, FIN_EN_PLUS = 1.6;
 
@@ -586,8 +586,8 @@ em{font-style:normal;color:var(--hot)}
 .url{margin-top:30px;text-align:center;font-weight:900;font-size:44px;letter-spacing:.04em;color:var(--hot)}
 
 /* ---- les parcours ---- */
-.trajets{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:86px;margin-top:20px}
-.tj .tjn{font-family:'Big Shoulders Display';font-weight:900;font-size:84px;line-height:.95;text-transform:uppercase;color:var(--paper)}
+.trajets{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:56px;margin-top:30px}
+.tj .tjn{font-family:'Big Shoulders Display';font-weight:900;font-size:76px;line-height:.95;text-transform:uppercase;color:var(--paper)}
 .tjv{margin-top:26px;height:22px;border-radius:11px;background:rgba(255,253,247,.12)}
 .tjv i{position:relative;display:block;height:100%;border-radius:9px;background:var(--c)}
 .tja,.tjz{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--paper);border:8px solid var(--c);box-shadow:0 0 0 5px var(--ink)}
@@ -596,7 +596,7 @@ em{font-style:normal;color:var(--hot)}
 .tjc b{color:var(--hot);font-weight:900}.tjc i{font-style:normal;color:rgba(255,253,247,.4)}
 .tj.off{opacity:.22}
 .tj.on .tjn{color:var(--c)}
-.url.bas{margin-top:auto}
+.url.bas{margin-top:auto;padding-top:40px}
 /* ---- le rythme ---- */
 .pace{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;text-align:center}
 .pk2{font-family:'Big Shoulders Display';font-weight:800;font-size:54px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,247,.8)}
