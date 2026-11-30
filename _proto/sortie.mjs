@@ -52,7 +52,7 @@ const SORTIES = {
     univers: 'mcu', avant: 'doomsday',
     en: [
       { t: 'hook', kick: 'Next stop', lit: 'What to watch before *Doomsday*?',
-        dit: 'Avengers: Doomsday hits theaters on December 18. So, what should you watch before it?' },
+        dit: 'Avengers Doomsday hits theaters on December 18. So, what should you watch before it?' },
       { t: 'parcours', lit: '*4 routes*, no spoilers',
         dit: 'On Chronologeek, I offer four routes to get there. All in story order, all spoiler-free.' },
       { t: 'parcours', r: 'officiel', lit: '*Marvel’s* list',
