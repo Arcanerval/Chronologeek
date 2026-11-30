@@ -3927,12 +3927,12 @@ jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publ
   URL, titre local (PT : *Vingadores*), liste officielle par identifiants.
 - **Quatre parcours, l'officiel en tête** (choix de Niko) : la liste de Marvel (15 titres,
   publiée en août 2026) **remise dans l'ordre du guide**, c'est l'angle que Marvel n'a pas ;
-  puis **la spéciale Chronologeek** (`chronologeek` de `SORTIES`, 39 titres choisis par Niko
+  puis **la spéciale Chronologeek** (`chronologeek` de `SORTIES`, 34 titres choisis par Niko (39, puis 34 le même jour pour finir à 5 h par jour)
   le 30 novembre 2026, à la place des seuls films, eux aussi remis dans l'ordre du guide),
   la saga (essentiels depuis la Phase IV) et tous les essentiels, calculés depuis les données.
 - **La vidéo** d'annonce est `node _proto/sortie.mjs avant-doomsday` : elle dit que la page
   propose quatre parcours **sans en dérouler un seul** (aucun titre à l'écran), demandée par
-  Niko le 30 novembre 2026 ; ses chiffres viennent de `trajets()` d'`avant.mjs`. La voie X-Men (segment Fox, hors `bonus`) s'ajoute en option. Le
+  Niko le 30 novembre 2026 ; ses chiffres viennent de `trajets()` d'`avant.mjs`. X-Men, X2, Deadpool et Logan sont dans la saga et dans tous les essentiels (`plus` de `SORTIES`) ; la case « voie X-Men » a été retirée le 30 novembre 2026, à la demande de Niko. Le
   rythme (1 à 5 h par jour) dit si l'on finit à temps.
 - **Le parcours officiel est rendu dans le HTML**, avec un `ItemList` : les autres sont
   dans le JSON `AV` de la page.

@@ -7,7 +7,9 @@
 //   - `chronologeek` : la liste de Niko, « la spéciale Chronologeek », remise dans l'ordre du guide
 //     (30/11/2026, à la place des seuls films) ;
 //   - `saga`, `tout` : les essentiels du guide, filtrés ;
-//   - `voie` : une voie qu'on ajoute en option (les X-Men de la Fox pour Doomsday).
+//   - `plus` : des œuvres ajoutées à la saga et à tous les essentiels (X-Men, X2, Deadpool et
+//     Logan pour Doomsday, 30/11/2026 : la case « voie X-Men » a été retirée à la demande de Niko).
+//   - `voie` : l'ère dont les stations prennent l'encre de la voie (la Fox).
 // La page est écrite à la publication (`publier.mjs`), à l'habillage des fiches d'œuvres
 // (menu, pied, `/works/fiche.css`). Le parcours par défaut est rendu dans le HTML, pour
 // les moteurs ; les autres sont dans un JSON de la page, et le script ne fait que basculer.
@@ -35,13 +37,11 @@ export const SORTIES = [
                'mcu-mom','mcu-bp2','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff'],
     // la spéciale Chronologeek, choisie par Niko le 30/11/2026 (ordre indifférent : la page
     // suit celui du guide). Il avait écrit Spider-Man: Homecoming deux fois.
-    chronologeek: ['mcu-cap1','mcu-im1','mcu-thor1','mcu-av1','mcu-cap2','mcu-aou','mcu-antman1','mcu-cw',
-                   'mcu-bw','mcu-bp1','mcu-sm1','mcu-ds1','mcu-thor3','mcu-antman2','mcu-thor3pc','mcu-iw',
-                   'mcu-antman2pc','mcu-eg','mcu-loki1','mcu-wv','mcu-sc','mcu-fatws','mcu-nwh','mcu-mom',
-                   'mcu-bwpc','mcu-hawkeye','mcu-bp2','mcu-loki2','mcu-xm1','mcu-xm2','mcu-dp1','mcu-logan',
-                   'mcu-dp2','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff','mcu-tb-pc2','mcu-egenc'],
+    chronologeek: ['mcu-cap1','mcu-im1','mcu-thor1','mcu-av1','mcu-aou','mcu-antman1','mcu-cw','mcu-bw','mcu-sm1','mcu-ds1','mcu-thor3','mcu-antman2','mcu-thor3pc','mcu-iw','mcu-antman2pc','mcu-eg','mcu-loki1','mcu-wv','mcu-sc','mcu-fatws','mcu-nwh','mcu-mom','mcu-bp2','mcu-loki2','mcu-xm1','mcu-xm2','mcu-dp1','mcu-logan','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff','mcu-tb-pc2','mcu-egenc'],
     // à partir de quelle ère la « saga » commence (titre en anglais, données anglaises)
     saga: /PHASE IV/,
+    // ajoutés à la saga et à tous les essentiels (Niko, 30/11/2026)
+    plus: ['mcu-xm1','mcu-xm2','mcu-dp1','mcu-logan'],
     voie: { special: 'fox', encre: '#f5c842' },
   },
 ];
@@ -56,10 +56,9 @@ const T = {
     routes: {
       officiel: ['Marvel’s official list', 'The 15 titles Marvel Studios picked, put back in the order of the story.'],
       chronologeek: ['The Chronologeek special', 'My own list: the films, series and scenes I’d watch before Doomsday, X-Men included.'],
-      saga: ['The Multiverse Saga', 'Every essential since Loki: films, series and the post-credits scenes that matter.'],
-      tout: ['Every essential', 'The whole MCU from the start, essentials only. For newcomers with time.'],
+      saga: ['The Multiverse Saga', 'Every essential since Loki: films, series and the post-credits scenes that matter, plus X-Men, X2, Deadpool and Logan.'],
+      tout: ['Every essential', 'The whole MCU from the start, essentials only, plus X-Men, X2, Deadpool and Logan. For newcomers with time.'],
     },
-    voie: (n, h) => `+ The X-Men lane`, voieSub: (n, h) => `${n} Fox films, ${h} h. The guide calls them important, and Doomsday brings the X-Men in.`,
     arrets: 'stops', h: 'h', fini: d => `Done by ${d}`, aTemps: 'on time', retard: n => `${n} day${n > 1 ? 's' : ''} late`,
     ordre: 'in story order', visionnage: 'of watching', ou: 'Where it fits',
     types: { film: 'Film', serie: 'Series', special: 'Special', video: 'Post-credits scene', anime: 'Animated series', filmanim: 'Animated film' },
@@ -77,10 +76,9 @@ const T = {
     routes: {
       officiel: ['La liste officielle de Marvel', 'Les 15 titres choisis par Marvel Studios, remis dans l’ordre de l’histoire.'],
       chronologeek: ['La spéciale Chronologeek', 'Ma propre liste : les films, séries et scènes que je regarderais avant Doomsday, X-Men compris.'],
-      saga: ['La Saga du Multivers', 'Tous les essentiels depuis Loki : films, séries et scènes post-générique qui comptent.'],
-      tout: ['Tous les essentiels', 'Le MCU depuis le début, essentiels seulement. Pour qui découvre et a le temps.'],
+      saga: ['La Saga du Multivers', 'Tous les essentiels depuis Loki : films, séries et scènes post-générique qui comptent, plus X-Men, X-Men 2, Deadpool et Logan.'],
+      tout: ['Tous les essentiels', 'Le MCU depuis le début, essentiels seulement, plus X-Men, X-Men 2, Deadpool et Logan. Pour qui découvre et a le temps.'],
     },
-    voie: () => '+ La voie X-Men', voieSub: (n, h) => `${n} films de la Fox, ${h} h. Le guide les juge importants, et Doomsday fait entrer les X-Men.`,
     arrets: 'arrêts', h: 'h', fini: d => `Fini le ${d}`, aTemps: 'à temps', retard: n => `${n} jour${n > 1 ? 's' : ''} de retard`,
     ordre: 'dans l’ordre de l’histoire', visionnage: 'de visionnage', ou: 'Où la placer',
     types: { film: 'Film', serie: 'Série', special: 'Spécial', video: 'Scène post-générique', anime: 'Série animée', filmanim: 'Film animé' },
@@ -98,10 +96,9 @@ const T = {
     routes: {
       officiel: ['La lista oficial de Marvel', 'Los 15 títulos elegidos por Marvel Studios, en el orden de la historia.'],
       chronologeek: ['La especial Chronologeek', 'Mi propia lista: las películas, series y escenas que vería antes de Doomsday, X-Men incluidos.'],
-      saga: ['La Multiverse Saga', 'Todo lo esencial desde Loki: películas, series y las escenas poscréditos que importan.'],
-      tout: ['Todo lo esencial', 'El MCU desde el principio, solo lo esencial. Para quien empieza y tiene tiempo.'],
+      saga: ['La Multiverse Saga', 'Todo lo esencial desde Loki: películas, series y las escenas poscréditos que importan, más X-Men, X2, Deadpool y Logan.'],
+      tout: ['Todo lo esencial', 'El MCU desde el principio, solo lo esencial, más X-Men, X2, Deadpool y Logan. Para quien empieza y tiene tiempo.'],
     },
-    voie: () => '+ La vía X-Men', voieSub: (n, h) => `${n} películas de Fox, ${h} h. La guía las considera importantes, y Doomsday trae a los X-Men.`,
     arrets: 'paradas', h: 'h', fini: d => `Terminas el ${d}`, aTemps: 'a tiempo', retard: n => `${n} día${n > 1 ? 's' : ''} tarde`,
     ordre: 'en el orden de la historia', visionnage: 'de visionado', ou: 'Dónde va',
     types: { film: 'Película', serie: 'Serie', special: 'Especial', video: 'Escena poscréditos', anime: 'Serie animada', filmanim: 'Película animada' },
@@ -119,10 +116,9 @@ const T = {
     routes: {
       officiel: ['A lista oficial da Marvel', 'Os 15 títulos escolhidos pela Marvel Studios, na ordem da história.'],
       chronologeek: ['A especial Chronologeek', 'Minha própria lista: os filmes, séries e cenas que eu veria antes de Doomsday, X-Men incluídos.'],
-      saga: ['A Multiverse Saga', 'Todo o essencial desde Loki: filmes, séries e as cenas pós-créditos que importam.'],
-      tout: ['Todo o essencial', 'O MCU desde o começo, só o essencial. Para quem está começando e tem tempo.'],
+      saga: ['A Multiverse Saga', 'Todo o essencial desde Loki: filmes, séries e as cenas pós-créditos que importam, mais X-Men, X2, Deadpool e Logan.'],
+      tout: ['Todo o essencial', 'O MCU desde o começo, só o essencial, mais X-Men, X2, Deadpool e Logan. Para quem está começando e tem tempo.'],
     },
-    voie: () => '+ A via X-Men', voieSub: (n, h) => `${n} filmes da Fox, ${h} h. O guia os considera importantes, e Doomsday traz os X-Men.`,
     arrets: 'paradas', h: 'h', fini: d => `Termina em ${d}`, aTemps: 'a tempo', retard: n => `${n} dia${n > 1 ? 's' : ''} de atraso`,
     ordre: 'na ordem da história', visionnage: 'de maratona', ou: 'Onde se encaixa',
     types: { film: 'Filme', serie: 'Série', special: 'Especial', video: 'Cena pós-créditos', anime: 'Série animada', filmanim: 'Filme animado' },
@@ -166,16 +162,15 @@ function parcours(racine, s, langue) {
         rt: x.rt || RT[x.id] || 0 });
     }
   });
-  for (const id of [...s.officiel, ...s.chronologeek]) if (!tous.some(a => a.id === id)) throw new Error(`avant.mjs : « ${id} » absent des données`);
-  const off = new Set(s.officiel), cg = new Set(s.chronologeek);
+  for (const id of [...s.officiel, ...s.chronologeek, ...(s.plus || [])]) if (!tous.some(a => a.id === id)) throw new Error(`avant.mjs : « ${id} » absent des données`);
+  const off = new Set(s.officiel), cg = new Set(s.chronologeek), plus = new Set(s.plus || []);
   const regles = {
     officiel: a => off.has(a.id),
     chronologeek: a => cg.has(a.id),
-    saga: a => a.saga && a.niv === 'must',
-    tout: a => a.niv === 'must',
+    saga: a => (a.saga && a.niv === 'must') || plus.has(a.id),
+    tout: a => a.niv === 'must' || plus.has(a.id),
   };
-  const voie = a => a.voie && a.niv !== 'bonus';
-  return { tous, regles, voie };
+  return { tous, regles };
 }
 
 const heures = l => Math.round(l.reduce((m, a) => m + a.rt, 0) / 60);
@@ -235,10 +230,6 @@ const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 .av-eta{font-size:14px;font-weight:700;padding:4px 8px;border-radius:3px;align-self:flex-start;background:var(--rest,#3b3a41)}
 .av-eta.ok{background:#3ddc84;color:#131215}.av-eta.ko{background:var(--av);color:#fff}
 .av-rt[data-r=officiel]{border-left:6px solid var(--hot)}
-.av-xl{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--plaque,#1c1b20);border-left:5px solid var(--voie);padding:14px 16px;border-radius:3px;cursor:pointer}
-.av-xl input{width:20px;height:20px;accent-color:var(--voie);flex:none}
-.av-xl b{display:block;font:900 20px 'Big Shoulders Display',sans-serif;text-transform:uppercase}
-.av-xl span{color:rgba(255,253,247,.65);font-size:14px}
 .av-ligne{margin-top:44px}
 .av-ligne>h2{font:900 34px 'Big Shoulders Display',sans-serif;text-transform:uppercase}
 .av-meta{color:rgba(255,253,247,.6);margin:2px 0 8px}
@@ -269,7 +260,7 @@ const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 
 export function avant({ racine, langue, ch, site, fiches, s }) {
   const t = T[langue], film = s.film[langue], moi = s.url[langue];
-  const { tous, regles, voie } = parcours(racine, s, langue);
+  const { tous, regles } = parcours(racine, s, langue);
   const listes = {};
   for (const k of Object.keys(regles)) listes[k] = tous.filter(regles[k]);
   const off = listes.officiel, hOff = heures(off);
@@ -284,15 +275,13 @@ export function avant({ racine, langue, ch, site, fiches, s }) {
       `<span class="sub">${esc(t.routes[k][1])}</span><span class="num"><i>${l.length}</i> ${esc(t.arrets)} · <i>${heures(l)} ${t.h}</i></span>` +
       `<span class="av-eta" data-h="${l.reduce((m, a) => m + a.rt, 0)}"></span></button>`;
   }).join('');
-  const lv = tous.filter(voie);
   // ce que le script reçoit : les arrêts une fois, chaque parcours en rangs
   const JS = {
     a: tous.map(a => [a.id, a.titre, a.type, a.rt, a.img, a.ere, a.nomEre, a.voie ? 1 : 0, fiches[a.id] || '']),
     r: Object.fromEntries(Object.keys(regles).map(k => [k, tous.map((a, i) => regles[k](a) ? i : -1).filter(i => i >= 0)])),
-    v: tous.map((a, i) => voie(a) ? i : -1).filter(i => i >= 0),
     sortie: s.date[langue], loc: LOC[langue], base: `${BASES[langue]}/${s.route}/`,
     t: { routes: Object.fromEntries(Object.keys(regles).map(k => [k, t.routes[k][0]])), arrets: t.arrets, h: t.h,
-         visionnage: t.visionnage, ordre: t.ordre, ou: t.ou, types: t.types, scene: t.scene, voie: t.voie(),
+         visionnage: t.visionnage, ordre: t.ordre, ou: t.ou, types: t.types, scene: t.scene,
          fini: t.fini('§'), aTemps: t.aTemps, retard: [t.retard(1), t.retard(2)], jours: [t.jours(1), t.jours(2)], sorti: t.sorti },
   };
   const ld = [
@@ -346,7 +335,6 @@ ${header}
 <div class="av">
 <div class="av-pace"><h2>${esc(t.rythme)}</h2>${[1, 2, 3, 5].map(h => `<button data-h="${h}" aria-pressed="${h === 2}">${esc(t.parJour(h))}</button>`).join('')}</div>
 <div class="av-routes" id="av-routes">${cartes}</div>
-<label class="av-xl"><input type="checkbox" id="av-x"><div><b>${esc(t.voie())}</b><span>${esc(t.voieSub(lv.length, heures(lv)))}</span></div></label>
 <section class="av-ligne">
 <h2 id="av-t">${esc(t.routes.officiel[0])}</h2>
 <p class="av-meta" id="av-m">${off.length} ${esc(t.arrets)} · ${hOff} ${t.h} ${esc(t.visionnage)} · ${esc(t.ordre)}</p>
@@ -371,16 +359,16 @@ ${ch.footer}
            plan: { langue, url: moi }, chiffres: { officiel: off.length, hOff, saga: listes.saga.length, tout: listes.tout.length } };
 }
 
-// Le script de la page : compte à rebours, rythme, bascule des parcours, voie en option.
+// Le script de la page : compte à rebours, rythme, bascule des parcours.
 const SCRIPT = `(function(){
-var A=AV,t=A.t,etat={r:'officiel',h:2,x:false};
+var A=AV,t=A.t,etat={r:'officiel',h:2};
 var auj=new Date();auj.setHours(0,0,0,0);
 var J=Math.round((new Date(A.sortie+'T00:00:00')-auj)/864e5);
 var jb=document.getElementById('av-j'),jl=document.getElementById('av-jl');
 if(J>0){jb.textContent=J;jl.textContent=J===1?t.jours[0]:t.jours[1];}
 else{document.querySelector('.av-cd').hidden=true;document.getElementById('av-k').textContent=t.sorti;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function liste(k){var s={};A.r[k].forEach(function(i){s[i]=1;});if(etat.x)A.v.forEach(function(i){s[i]=1;});
+function liste(k){var s={};A.r[k].forEach(function(i){s[i]=1;});
   return Object.keys(s).map(Number).sort(function(a,b){return a-b;}).map(function(i){return A.a[i];});}
 function min(l){return l.reduce(function(m,a){return m+a[3];},0);}
 function eta(m){if(J<=0)return'';var j=Math.ceil(m/60/etat.h),f=new Date(auj.getTime()+j*864e5);
@@ -390,7 +378,7 @@ function cartes(){document.querySelectorAll('.av-rt').forEach(function(b){var l=
   b.querySelector('.num').innerHTML='<i>'+l.length+'</i> '+t.arrets+' · <i>'+Math.round(min(l)/60)+' '+t.h+'</i>';
   b.setAttribute('aria-pressed',b.dataset.r===etat.r);s.className='av-eta '+(e[0]||'');s.textContent=e[1]||'';s.hidden=!e;});}
 function ligne(){var l=liste(etat.r),h='',ere=null;
-  document.getElementById('av-t').textContent=t.routes[etat.r]+(etat.x?' + X-Men':'');
+  document.getElementById('av-t').textContent=t.routes[etat.r];
   document.getElementById('av-m').textContent=l.length+' '+t.arrets+' · '+Math.round(min(l)/60)+' '+t.h+' '+t.visionnage+' · '+t.ordre;
   document.getElementById('av-src').hidden=etat.r!=='officiel';
   l.forEach(function(a){if(a[5]!==ere){if(ere!==null)h+='</ol>';ere=a[5];
@@ -404,7 +392,6 @@ document.addEventListener('click',function(ev){
   var b=ev.target.closest('.av-rt');if(b){etat.r=b.dataset.r;cartes();ligne();return;}
   var p=ev.target.closest('.av-pace button');if(p){etat.h=+p.dataset.h;
     document.querySelectorAll('.av-pace button').forEach(function(x){x.setAttribute('aria-pressed',x===p);});cartes();}});
-document.getElementById('av-x').addEventListener('change',function(){etat.x=this.checked;cartes();ligne();});
 cartes();
 })();`;
 
