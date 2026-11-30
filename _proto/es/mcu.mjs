@@ -510,4 +510,6 @@ export default {
   "The movie takes place in 2018, two years after Captain America: Civil War, just before Avengers: Infinity War": "La película transcurre en 2018, dos años después de Captain America: Civil War, justo antes de Avengers: Infinity War",
   "The first post-credits scene takes place during Avengers: Infinity War: it has its own spot later in the timeline. The second is a gag with no consequence that you can watch": "La primera escena poscréditos transcurre durante Avengers: Infinity War: tiene su propio lugar más adelante en la cronología. La segunda es un gag sin consecuencias que puedes ver",
   "During Avengers: Infinity War": "Durante Avengers: Infinity War",
+  "Because the episodes mention the events of Captain America: Civil War, and watching them earlier would be a spoiler":
+    "Porque los episodios mencionan los hechos de Captain America: Civil War, y verlos antes sería un spoiler",
 };

@@ -133,6 +133,7 @@ const TRADUCTIONS = [
   ["Pendant Iron Fist saison 2", "During Iron Fist S2"],
   ["Pendant The Punisher saison 2", "During The Punisher S2"],
   ["Pendant Avengers : Infinity War", "During Avengers: Infinity War"],
+  ["Parce que les épisodes mentionnent les évènements de Captain America : Civil War et que regarder avant serait un spoil", "Because the episodes mention the events of Captain America: Civil War, and watching them earlier would be a spoiler"],
   ["Les épisodes se déroulent en parallèle des évènements de Captain America : Civil War", "The episodes take place in parallel with the events of Captain America: Civil War"],
   ["Le film se déroule en 2018, deux ans après Captain America : Civil War, juste avant Avengers : Infinity War", "The movie takes place in 2018, two years after Captain America: Civil War, just before Avengers: Infinity War"],
   ["La première scène post-crédits se déroule pendant Avengers : Infinity War : elle a sa propre place plus loin dans la timeline. La deuxième est un gag sans incidence que vous pouvez regarder", "The first post-credits scene takes place during Avengers: Infinity War: it has its own spot later in the timeline. The second is a gag with no consequence that you can watch"],

@@ -471,7 +471,7 @@ body[data-parcours="release"] .pc-release{display:inline-flex}
   clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .ft{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
   padding:2px 8px;color:var(--hot);border:1px solid var(--hot)}
-.ft.par{color:#67e8f9;border-color:#67e8f9}
+.ft.prl{color:#67e8f9;border-color:#67e8f9}
 /* la canonicité non confirmée se signale comme le flashback, en rouge pâle */
 .nt{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
   padding:2px 8px;color:#ff8f8f;border:1px solid #ff8f8f}
@@ -1728,7 +1728,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <div class="onc" id="f-nc"></div>
     </div>
     <div class="srow">
-      <div class="marks"><span>Marcações</span><span class="ft">FLASHBACK</span><span class="ft par">EM PARALELO</span>
+      <div class="marks"><span>Marcações</span><span class="ft">FLASHBACK</span><span class="ft prl">EM PARALELO</span>
         <span class="nt">CANONICIDADE NÃO CONFIRMADA</span>
         <span class="dim">OUTRAS REALIDADES</span></div>
       <button class="last" type="button" id="hide-done" aria-pressed="false">Ocultar o que foi concluído</button>
@@ -2180,7 +2180,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   function row(e,k,a,era){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
     var fb=((e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '')+
-      ((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft par">EM PARALELO</span>' : '');
+      ((e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft prl">EM PARALELO</span>' : '');
     var nc=(e.tags||[]).indexOf('nc')>-1 ? '<span class="nt">'+esc(T.ncTag)+'</span>' : '';
     var dim=e.dim ? '<span class="dim">'+esc(e.dim)+'</span>' : '';
     var d=rt(e);

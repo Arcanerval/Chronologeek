@@ -3950,7 +3950,7 @@ l'accroche devient « Flashbacks & parallèles » ; l'anglais est le texte de Ni
 de placement comme `flashback` : il tombe dans l'ordre de sortie (`PLACE` de
 `detailler-sortie.mjs`).
 
-**Sa couleur est le cyan `#67e8f9`** (`.ft.par`), pas l'or du flashback, demandé
+**Sa couleur est le cyan `#67e8f9`** (`.ft.prl`), pas l'or du flashback, demandé
 par Niko. **Il ne se pose que quand ça sert** (règle de Niko, dite dans la FAQ de
 l'accueil) : une histoire à l'autre bout de la galaxie, sans incidence, n'a pas le
 repère même si elle se passe au même moment.
@@ -3970,7 +3970,7 @@ repères de placement : `sansPlace()` de `detailler-sortie.mjs`, qui garde « nc
 Sans lui, sept œuvres Marvel gardaient PARALLEL dans l'ordre de sortie.
 
 Les autres timelines suivront univers par univers : le rendu (`row()`, la légende
-`.marks`, la règle `.ft.par`) est à recopier dans chaque page, avec l'encadré
+`.marks`, la règle `.ft.prl`) est à recopier dans chaque page, avec l'encadré
 (`RETOUCHES` de `traduire.mjs` ou la source anglaise des chaînes inversées) et ses
 traductions ES/PT.
 
