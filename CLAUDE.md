@@ -3975,6 +3975,12 @@ change dans la clé française **et** dans l'anglais. Son titre disait « Les fl
 repères de placement : `sansPlace()` de `detailler-sortie.mjs`, qui garde « nc ».
 Sans lui, sept œuvres Marvel gardaient PARALLEL dans l'ordre de sortie.
 
+**The Walking Dead**, le même jour : Flight 462 et Passage (qui perdent FLASHBACK),
+Fear saison 4, TWD saison 9 épisodes 6-15, saison 11 épisodes 13-24 et The Ones Who
+Live, notes de Niko dans `data-twd-en.js`. TWD rend ses repères de façon générique :
+`"parallel": "PARALLEL"` dans `markLabels` et `--m-parallel:#67e8f9` dans
+`en-twd.html` suffisent, rien à toucher dans `marks()`.
+
 Les autres timelines suivront univers par univers : le rendu (`row()`, la légende
 `.marks`, la règle `.ft.prl`) est à recopier dans chaque page, avec l'encadré
 (`RETOUCHES` de `traduire.mjs` ou la source anglaise des chaînes inversées) et ses
