@@ -171,6 +171,16 @@ function parcours(racine, s, langue) {
 
 const heures = l => Math.round(l.reduce((m, a) => m + a.rt, 0) / 60);
 
+/* Le nombre d'arrêts et d'heures de chaque parcours, pour la vidéo de la sortie
+   (`sortie.mjs`), qui annonce les parcours sans en dérouler un seul. */
+export function trajets(racine, s, langue = 'en') {
+  const { tous, regles } = parcours(racine, s, langue);
+  return Object.fromEntries(Object.entries(regles).map(([k, r]) => {
+    const l = tous.filter(r);
+    return [k, { n: l.length, h: heures(l), nom: T[langue].routes[k][0], sous: T[langue].routes[k][1] }];
+  }));
+}
+
 function ligneHtml(l, t, fiches, langue, s) {
   let html = '', ere = null;
   for (const a of l) {

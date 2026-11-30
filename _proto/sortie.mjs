@@ -29,6 +29,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { VOIX, DEBIT, parle, duree } from './voix.mjs';
+import { SORTIES as AVANT, trajets } from './avant.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(ICI, '..');
@@ -42,6 +43,31 @@ const UNIVERS = {
 /* Une sortie : son univers, ses plans. `ere` designe une station par son
    titre dans les donnees anglaises (le meme rang sert le francais). */
 const SORTIES = {
+  /* « Que regarder avant Doomsday » (30/11/2026, demandé par Niko) : la vidéo annonce
+     que la page propose quatre parcours, sans en dérouler un seul — aucun titre à
+     l'écran. `avant` désigne la sortie dans SORTIES d'avant.mjs : le film n'est pas
+     dans les données, l'affiche et la date viennent de là, et les arrêts et heures
+     de chaque parcours se calculent comme sur la page (`trajets`). */
+  'avant-doomsday': {
+    univers: 'mcu', avant: 'doomsday',
+    en: [
+      { t: 'hook', kick: 'Next stop', lit: 'What to watch before *Doomsday*?',
+        dit: 'Avengers: Doomsday hits theaters on December 18. So, what should you watch before it?' },
+      { t: 'parcours', lit: '*4 routes*, no spoilers',
+        dit: 'On Chronologeek, I offer four routes to get there. All in story order, all spoiler-free.' },
+      { t: 'parcours', r: 'officiel', lit: 'Marvel’s *official list*',
+        dit: 'Marvel’s own list, put back in the order of the story.' },
+      { t: 'parcours', r: 'films', lit: 'Just *the films*',
+        dit: 'Just the films: every essential movie of the Multiverse Saga. The fastest way in.' },
+      { t: 'parcours', r: 'saga', lit: 'The *Multiverse Saga*',
+        dit: 'The Multiverse Saga: every essential since Loki, series and post-credits scenes included.' },
+      { t: 'parcours', r: 'tout', lit: '*Every* essential',
+        dit: 'Or every essential from the very beginning, if you’re new to the MCU.' },
+      { t: 'rythme', r: 'officiel', h: 3, lit: 'Set *your pace*',
+        dit: 'Then set your pace, from one to five hours a day, and I’ll tell you if you’ll make it in time.' },
+      { t: 'fin', dit: 'Find your route on Chronologeek dot app.' },
+    ],
+  },
   'avt-seven-havens-s1': {
     univers: 'avatar',
     en: [
@@ -179,6 +205,9 @@ const TRAIN = '<svg class="train" viewBox="0 0 38 20" aria-hidden="true">' +
 const ETOILE = '<svg class="lvi" viewBox="0 0 24 24" aria-hidden="true">' +
   '<path d="m12 3.6 2.5 5.4 5.9.8-4.3 4.1 1.1 5.9-5.2-2.8-5.2 2.8 1.1-5.9L3.6 9.8l5.9-.8z"/></svg>';
 
+/* l'encre d'un parcours sur la video : l'officiel a l'or, les autres aux badges du site */
+const ENCRE_PARCOURS = { officiel: '#f0c97c', films: '#64b5f6', saga: '#e23636', tout: '#81c784' };
+
 const SOUFFLE = 0.35, ENTREE = 0.12, FIN_EN_PLUS = 1.6;
 
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -251,7 +280,8 @@ const dateLongue = (iso, lang) => iso ? new Date(iso + 'T12:00:00Z').toLocaleDat
 function page(ctx) {
   const { lang, U, ST, cible, sCible, ink, art, F, fiche, essentiels, nomUnivers, typeLib, stops, oeuvre, revise } = ctx;
   /* le rang de la sortie sur la ligne, dans l'ordre du monde */
-  const rang = ST.flatMap(s => s.entrees).findIndex(x => x.id === cible.id) + 1;
+  const rang = cible ? ST.flatMap(s => s.entrees).findIndex(x => x.id === cible.id) + 1 : 0;
+  const R = ctx.routes || {};
   const t = T[lang];
   const oeil = `<p class="eye"><span class="code">${esc(U.code)}</span>${esc(nomUnivers)} · ${esc(t.ordre)}</p>`;
   const titre = (pl, cls = '') => `<h2 class="lit ${cls}">${or(pl.lit || '')}</h2>`;
@@ -272,7 +302,7 @@ function page(ctx) {
     if (pl.t === 'hook') return `<section class="f hook">
       <div class="flou" style="background-image:url('${esc(fiche.affiche || art(sCible))}')"></div>
       <div class="filet"></div>
-      <p class="kick"><span class="code">${esc(U.code)}</span>${esc(t.nouveau)}</p>
+      <p class="kick"><span class="code">${esc(U.code)}</span>${esc(pl.kick || t.nouveau)}</p>
       <div class="aff"><img src="${esc(fiche.affiche || art(sCible))}" alt="">${revise ? `<span class="tampon">${esc(t.revise)}</span>` : ''}</div>
       <h1>${or(pl.lit)}</h1>
       <p class="sous">${esc([fiche.date, fiche.reseau].filter(Boolean).join(' · '))}</p>
@@ -378,6 +408,41 @@ function page(ctx) {
       </div>
       ${mini(sCible.k)}
     </section>`;
+
+    /* les parcours d'une sortie (`avant`) : une voie par parcours, longue de ses
+       heures, et son decompte. Aucun titre : la video annonce, la page deroule.
+       `r` met un parcours en avant et eteint les trois autres. */
+    if (pl.t === 'parcours') {
+      const max = Math.max(...Object.values(R).map(x => x.h));
+      return `<section class="f std">
+      ${oeil}${titre(pl)}
+      <div class="trajets">
+        ${Object.entries(R).map(([k, x]) => `<div class="tj${pl.r ? (k === pl.r ? ' on' : ' off') : ''}" style="--c:${ENCRE_PARCOURS[k]}">
+          <p class="tjn">${esc(x.nom)}</p>
+          <div class="tjv"><i style="width:${(12 + 88 * x.h / max).toFixed(1)}%"><span class="tja"></span><span class="tjz"></span></i></div>
+          <p class="tjc"><b>${x.n}</b> ${esc(t.stops)} <i>·</i> <b>${x.h} h</b></p>
+        </div>`).join('')}
+      </div>
+      <p class="url bas">${esc(t.cta)}</p>
+    </section>`;
+    }
+
+    /* le rythme : des heures par jour, et ce que ca donne sur un parcours */
+    if (pl.t === 'rythme') {
+      const x = R[pl.r], jours = Math.ceil(x.h / pl.h);
+      return `<section class="f std">
+      ${oeil}${titre(pl)}
+      <div class="pace">
+        <p class="pk2">I watch</p>
+        <div class="pas">${[1, 2, 3, 4, 5].map(h => `<span${h === pl.h ? ' class="on"' : ''}>${h} h</span>`).join('')}</div>
+        <p class="pk2">a day</p>
+        <div class="tj on" style="--c:${ENCRE_PARCOURS[pl.r]}"><p class="tjn">${esc(x.nom)}</p></div>
+        <div class="diodes calc"><b>${x.h} h</b><i>÷</i><b>${pl.h} h</b><i>=</i><b>${jours} days</b></div>
+        <p class="pk2 ok">${esc(fiche.date)}</p>
+      </div>
+      <p class="url bas">${esc(t.cta)}</p>
+    </section>`;
+    }
 
     if (pl.t === 'fin') return `<section class="f fin">
       <div class="filet"></div>
@@ -520,6 +585,28 @@ em{font-style:normal;color:var(--hot)}
 .train{width:76px;height:40px}.train .body{fill:var(--hot);stroke:var(--ink);stroke-width:2}.train .win{fill:var(--ink)}
 .url{margin-top:30px;text-align:center;font-weight:900;font-size:44px;letter-spacing:.04em;color:var(--hot)}
 
+/* ---- les parcours ---- */
+.trajets{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:86px;margin-top:20px}
+.tj .tjn{font-family:'Big Shoulders Display';font-weight:900;font-size:84px;line-height:.95;text-transform:uppercase;color:var(--paper)}
+.tjv{margin-top:26px;height:22px;border-radius:11px;background:rgba(255,253,247,.12)}
+.tjv i{position:relative;display:block;height:100%;border-radius:9px;background:var(--c)}
+.tja,.tjz{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--paper);border:8px solid var(--c);box-shadow:0 0 0 5px var(--ink)}
+.tja{left:-6px}.tjz{right:-6px;border-radius:8px;background:var(--c);border-color:var(--paper)}
+.tjc{margin-top:24px;font-family:'Big Shoulders Display';font-weight:800;font-size:56px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,253,247,.75)}
+.tjc b{color:var(--hot);font-weight:900}.tjc i{font-style:normal;color:rgba(255,253,247,.4)}
+.tj.off{opacity:.22}
+.tj.on .tjn{color:var(--c)}
+.url.bas{margin-top:auto}
+/* ---- le rythme ---- */
+.pace{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;text-align:center}
+.pk2{font-family:'Big Shoulders Display';font-weight:800;font-size:54px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,247,.8)}
+.pk2.ok{margin-top:20px;color:var(--hot)}
+.pas{display:flex;gap:16px}
+.pas span{font-family:'Big Shoulders Display';font-weight:900;font-size:64px;padding:16px 26px 12px;border:4px solid rgba(255,253,247,.3);border-radius:3px;color:rgba(255,253,247,.5)}
+.pas span.on{background:var(--hot);border-color:var(--hot);color:var(--ink)}
+.pace .tj{margin-top:40px}
+.diodes.calc{margin-top:6px}
+.diodes.calc b{font-size:84px}
 /* ---- fin ---- */
 .fin{align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 50% at 50% 45%,#1b1b2c,#08080f 70%)}
 .fin .logo{width:860px;height:auto;margin-top:-120px}
@@ -576,8 +663,11 @@ async function main() {
   const { D, CG, src } = charge(lang === 'en' ? U.data + '-en' : U.data);
   const STen = stationsMonde(Den), ST = stationsMonde(D);
   ST.forEach((s, k) => { s.titreAff = s.titre; s.titre = STen[k].titre; });
-  const sCible = ST.find(s => s.entrees.some(x => x.id === id));
-  const cible = sCible.entrees.find(x => x.id === id);
+  const A = S.avant ? AVANT.find(x => x.cle === S.avant) : null;
+  if (S.avant && !A) throw new Error(`avant.mjs ne connait pas la sortie « ${S.avant} »`);
+  /* une sortie a venir n'est pas dans les donnees : la ligne est la, le train au terminus */
+  const sCible = A ? ST[ST.length - 1] : ST.find(s => s.entrees.some(x => x.id === id));
+  const cible = A ? null : sCible.entrees.find(x => x.id === id);
 
   const { eres, arts } = encres(U.page);
   const ink = s => eres[s.k + 1] || U.encre;
@@ -602,7 +692,11 @@ async function main() {
   /* TMDB : l'affiche, la date, le diffuseur, les episodes */
   const cle = (src.match(/\b[a-f0-9]{32}\b/) || [])[0];
   const fiche = {};
-  if (cle && cible.tmdb && cible.tmdb !== '0') {
+  if (A) {
+    fiche.affiche = A.affiche.replace('/w342/', '/w780/');
+    fiche.date = `${lang === 'fr' ? 'En salles le' : 'In theaters'} ${dateLongue(A.date[lang] || A.date.en, lang)}`;
+  }
+  if (cle && cible && cible.tmdb && cible.tmdb !== '0') {
     const j = await tmdb(cle, cible.media || 'tv', cible.tmdb, lang);
     if (j.poster_path) fiche.affiche = 'https://image.tmdb.org/t/p/w780' + j.poster_path;
     if (j.backdrop_path) fiche.fond = 'https://image.tmdb.org/t/p/w1280' + j.backdrop_path;
@@ -646,7 +740,8 @@ async function main() {
     if (!st) throw new Error(`oeuvre inconnue : ${x}`);
     return { e: st.entrees.find(y => y.id === x), s: st };
   };
-  const html = page({ lang, U, ST, cible, sCible, ink, art, F: t.fin, fiche, essentiels, plans, stops,
+  const routes = A ? trajets(RACINE, A, lang) : null;
+  const html = page({ lang, U, ST, cible, sCible, ink, art, F: t.fin, fiche, essentiels, plans, stops, routes,
     nomUnivers: decode(D.title), typeLib, oeuvre, revise: !!S.revise });
   const apercu = path.join(dossier, '_apercu.html');
   fs.writeFileSync(apercu, html, 'utf8');
