@@ -1317,7 +1317,7 @@ saison en deux, et une saison sortie d'un coup reste une carte.
 | Assassin's Creed | 99 | 133 |
 | The Walking Dead | 37 | 74 |
 | Avatar Legends | 54 | 71 |
-| Star Wars | 40 | 62 |
+| Star Wars | 42 | 75 |
 | The Witcher | 43 | 47 |
 | Dragon Age | 37 | 38 |
 | Blade Runner | 15 | 33 |
@@ -3942,6 +3942,25 @@ jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publ
   BEFORE DOOMSDAY" --nom doomsday`. `--ids` garde ces entrées et les renumérote, et la case
   du milieu de l'accroche dit alors les heures de visionnage, pas le total de la page.
 
+### Resistance dans la timeline Star Wars, posée le 1er décembre 2026
+
+Décidé par Niko, qui l'avait écartée jusque-là : Griff (Galactic Racer), le père
+de Kaz (The Mandalorian), Phasma et Poe y gagnent du lore. Deux cartes `bonus` en
+découverte (S1 en FLASHBACK + EN PARALLÈLE après le 7, S2 après le 8), et **le
+découpage de Niko en reprise** : S1 É1-19, puis Battlefront II M12 (EN PARALLÈLE,
+« Pendant Resistance S1 », date « 34 ABY »), le 7, S1 É20-21 + S2 É1 pendant le 7
+(un morceau qui couvre les deux saisons), Résurrection (FLASHBACK + EN PARALLÈLE dans
+les deux parcours), le 8, S2 É2-19 entre le 8 et le 9 — le 8 tient en un ou deux
+jours. **Numérotation du guide** : *The Recruit* et *The Escape* comptent double
+(`doubles` d'`ordre-sortie.mjs`, `79093|1` et `79093|2`). Les fillers ne sont pas
+retirés (quatre au plus, selon Niko). Les **courts métrages** prennent sa place dans
+« Ce qui est écarté », texte anglais de Niko (`RETOUCHES` de `traduire.mjs`). Pas de
+carte aux Nouveautés : la série n'est pas une sortie.
+
+**« Où regarder » et « Où lire » suivent `covers`** depuis le même jour (`e-app.js`) :
+un morceau de second parcours n'avait pas de type et la ligne manquait sur tous les
+morceaux recollés ou découpés (The Clone Wars en reprise compris).
+
 ### Le repère EN PARALLÈLE, posé le 30 novembre 2026
 
 Demandé par Niko, à côté de FLASHBACK : une œuvre qui **se passe en même temps
@@ -4797,7 +4816,7 @@ rien ne le signale.
 DC et Avatar écrivent `imp` là où Star Wars et Marvel écrivent `important` : un
 parseur doit accepter les deux.
 Répartitions actuelles :
-Star Wars 62 (9 must / 37 important / 16 bonus), Marvel 123 (49 / 27 / 47),
+Star Wars 65 (9 must / 37 important / 19 bonus), Marvel 123 (49 / 27 / 47),
 DC 147 (117 imp / 30 bonus), Avatar 73 (19 / 18 / 36),
 The Walking Dead 45 (29 must / 3 important / 13 bonus),
 Dragon Age 44 (15 must / 10 important / 19 bonus),

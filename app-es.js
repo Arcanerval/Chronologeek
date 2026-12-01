@@ -6364,7 +6364,8 @@ function cgBillet(){
           (era.entries || []).forEach(function(e){
             if (!e || !e.id) return;
             if (e.type) TYPES[e.id] = e.type;
-            else if (e.ref) refs.push([e.id, e.ref]);
+            /* un morceau de second parcours (`covers`) hérite du type de son premier bloc */
+            else if (e.ref || (e.covers && e.covers[0])) refs.push([e.id, e.ref || e.covers[0]]);
             if (e.title) TITRES[e.id] = e.title;
           });
         });
@@ -6836,7 +6837,7 @@ function cgBillet(){
         (D[cle] || []).forEach(function(era){
           (era.entries || []).forEach(function(e){
             if (!e || !e.id) return;
-            if (e.ref && !e.type) { refs.push([e.id, e.ref]); return; }
+            if (!e.type && (e.ref || (e.covers && e.covers[0]))) { refs.push([e.id, e.ref || e.covers[0]]); return; }
             FICHES[e.id] = { type: e.type, titre: dec(e.title), vo: e.lang === 'vo', isbn: e.isbn || '',
               /* gratuit sur YouTube (le podcast DeadECHOs) : rien à chercher en boutique */
               yt: /youtube\.com|youtu\.be/.test(JSON.stringify(e.links || e.link || '')) };

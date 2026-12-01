@@ -259,6 +259,28 @@ const TRADUCTIONS = [
   ['Ajouté à la timeline Star Wars, en 19-18 BBY, juste après Star Wars Jedi : Fallen Order.',
    'Added to the Star Wars timeline, in 19-18 BBY, just after Star Wars Jedi: Fallen Order.'],
 
+  /* ── Resistance, entrée à la timeline Star Wars le 1er décembre 2026 ──
+     Deux cartes en découverte, quatre morceaux en reprise, au découpage de
+     Niko. La note de Battlefront II reprend sa formule, « During Resistance S1 ». */
+  ['Se termine pendant Le Réveil de la Force', 'Ends during The Force Awakens'],
+  ['Pendant Le Réveil de la Force', 'During The Force Awakens'],
+  ['Pendant Resistance S1', 'During Resistance S1'],
+  ['La saison se déroule dans les mois qui précèdent Le Réveil de la Force, et ses derniers épisodes en même temps que le film',
+   'The season takes place in the months before The Force Awakens, and its last episodes at the same time as the film'],
+  ['Parce qu\x27il vaut mieux découvrir Poe, Phasma et le Premier Ordre dans le film, et la fin de la saison spoile la base Starkiller',
+   'Because it is better to discover Poe, Phasma and the First Order in the film, and the end of the season spoils Starkiller Base'],
+  ['La saison commence pendant Le Réveil de la Force, et se déroule ensuite entre Les Derniers Jedi et L\x27Ascension de Skywalker',
+   'The season begins during The Force Awakens, then takes place between The Last Jedi and The Rise of Skywalker'],
+  ['Les épisodes se déroulent dans les mois qui précèdent Le Réveil de la Force',
+   'The episodes take place in the months before The Force Awakens'],
+  ['Les épisodes se déroulent en même temps que Le Réveil de la Force',
+   'The episodes take place at the same time as The Force Awakens'],
+  ['Les épisodes se déroulent entre Les Derniers Jedi et L\x27Ascension de Skywalker',
+   'The episodes take place between The Last Jedi and The Rise of Skywalker'],
+  /* « Ce qui est écarté » : l'anglais est le texte de Niko, mot pour mot. */
+  ['La série elle-même est remplie de fillers et peu importante, les courts-métrages encore moins.',
+   'The series itself is full of fillers and not very important, the shorts are even less.'],
+
   // whats-new.html emploie « Deep Dive » au singulier, et `nav.deep`
   // « Deep Dives » au pluriel : c'est le nom anglais du Dossier.
   ['Voir dans la timeline', 'See in the timeline'],
@@ -750,6 +772,12 @@ const CUTS_MCU_A = '<div class="cut"><dt>Prelude comics</dt>'
   + ' Thor\'s Hammer</dt><dd>Completely optional and very short.</dd></div>'
   + '</dl>';
 const RETOUCHES = [
+  /* Star Wars : Resistance entre à la timeline le 1er décembre 2026 ; ses
+     courts métrages prennent sa place dans « Ce qui est écarté », texte
+     anglais de Niko mot pour mot. */
+  { quoi: 'Star Wars · « Ce qui est écarté » : Resistance laisse la place à ses courts métrages',
+    ou: 'SW', de: "<dt>Resistance</dt><dd>A fairly childish animated show, packed with fillers, that adds very little to the saga as a whole.</dd>",
+    a: "<dt>Resistance Shorts</dt><dd>The series itself is full of fillers and not very important, the shorts are even less.</dd>" },
   /* Marvel : le même encadré « Flashbacks & Parallels » le 30 novembre 2026. */
   { quoi: 'Marvel · l’encadré « Flashbacks & Parallels »',
     ou: 'MCU', de: 'Flashbacks</div><p>Some events work better as a <strong>FLASHBACK</strong> for understanding, and are marked as such.</p>',
@@ -1328,6 +1356,9 @@ const GLOBAL = new Lexique();
    Ce n'est PAS l'endroit d'un titre traduit : celui-là va dans
    TRADUCTIONS, où son emploi est consigné et part en relecture. */
 const TITRES_IDENTIQUES = [
+  // Star Wars · Resistance, ajoutée le 1er décembre 2026, et ses courts métrages
+  'Resistance',
+  'Resistance Shorts',
   // DC · le film Clayface, ajouté le 24 octobre 2026, et sa date
   'Clayface',
   '~202X',

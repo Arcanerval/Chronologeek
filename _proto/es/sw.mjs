@@ -60,8 +60,9 @@ export default {
   "Only watch them if you're a true fan of the character, and watch them whenever you want: his youth takes place before Episode I but doesn't add much.":
     'Velos solo si eres muy fan del personaje, y cuando quieras: su juventud transcurre antes del Episodio I, pero no aporta gran cosa.',
   'Resistance': 'Resistance',
-  'A fairly childish animated show, packed with fillers, that adds very little to the saga as a whole.':
-    'Una serie animada bastante infantil, llena de relleno, que aporta muy poco al conjunto de la saga.',
+  'Resistance Shorts': 'Resistance Shorts',
+  'The series itself is full of fillers and not very important, the shorts are even less.':
+    'La serie en sí está llena de relleno y no es muy importante, los cortos todavía menos.',
   "Kids' shows": 'Series infantiles',
   "Only watch them if you're under 10.": 'Velas solo si tienes menos de 10 años.',
   'Mobile games': 'Juegos para celular y móvil',
@@ -338,4 +339,18 @@ export default {
   'When does {name} take place in the Star Wars universe?': '¿Cuándo transcurre {name} en el universo Star Wars?',
   'Why watch {name} at this point in the timeline?': '¿Por qué ver {name} en este punto de la cronología?',
   'Why play {name} at this point in the timeline?': '¿Por qué jugar a {name} en este punto de la cronología?',
+
+  /* ── Resistance, 1er décembre 2026 ─────────────────────────────────── */
+  'Ends during The Force Awakens': 'Termina durante The Force Awakens',
+  'During The Force Awakens': 'Durante The Force Awakens',
+  'During Resistance S1': 'Durante Resistance T1',
+  'The season takes place in the months before The Force Awakens, and its last episodes at the same time as the film':
+    'La temporada transcurre en los meses previos a The Force Awakens, y sus últimos episodios al mismo tiempo que la película',
+  'Because it is better to discover Poe, Phasma and the First Order in the film, and the end of the season spoils Starkiller Base':
+    'Porque es mejor descubrir a Poe, Phasma y la Primera Orden en la película, y el final de la temporada hace spoiler de la base Starkiller',
+  'The season begins during The Force Awakens, then takes place between The Last Jedi and The Rise of Skywalker':
+    'La temporada empieza durante The Force Awakens y luego transcurre entre The Last Jedi y The Rise of Skywalker',
+  'The episodes take place in the months before The Force Awakens': 'Los episodios transcurren en los meses previos a The Force Awakens',
+  'The episodes take place at the same time as The Force Awakens': 'Los episodios transcurren al mismo tiempo que The Force Awakens',
+  'The episodes take place between The Last Jedi and The Rise of Skywalker': 'Los episodios transcurren entre The Last Jedi y The Rise of Skywalker',
 };

@@ -377,6 +377,24 @@
      "faq.pourquoi",
      "faq.play"
     ]
+   },
+   {
+    "ref": "sw-resistance-s1",
+    "rel": "2018",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-resistance-s2",
+    "rel": "2019",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
    }
   ]
  },

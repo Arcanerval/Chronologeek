@@ -53,7 +53,7 @@ export const UNIVERS = {
          Wars : la carte commence au septième. */
       'sw-rl-tcw-s4': '2011-10-28',
     },
-    doubles: { '60554|3': [1] },
+    doubles: { '60554|3': [1], '79093|1': [1], '79093|2': [18] },
   },
   mcu: {
     fichier: '_proto/data-mcu.js', global: 'DATA_MCU',
