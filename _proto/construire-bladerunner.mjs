@@ -19,8 +19,8 @@
      Runner 2099, nommee par Niko.
    - Les niveaux, eux, sont dans le document : « E » vaut `must`, « I »
      `important`, et une ligne sans marque est `bonus` — « they are bonus
-     content ». La serie Black Lotus n'en porte pas : elle sort donc en
-     `bonus`, comme les comics.
+     content ». La serie Black Lotus n'en porte pas, mais Niko l'a passee en
+     `important` le 1er decembre 2026.
    - Les cinq badges.
 
    Les fiches : les deux films, les trois courts et la serie passent par TMDB.
@@ -166,7 +166,7 @@ const E = [
   { ere: 1, id: 'br-2029', type: 'comic', level: 'bonus',
     desc: 'Los Angeles, 2029. Replicants are banned and the Tyrell Corporation is bankrupt. Back on the job as a Blade Runner, Ash investigates replicants said to be working on the Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier — who is now raising an army.',
     title: 'Blade Runner 2029', date: '2029', img: vignette('bladerunner2029.webp') },
-  { ere: 2, id: 'br-blacklotus', type: 'anime', level: 'bonus', lang: 'vo', tmdb: '84553', media: 'tv',
+  { ere: 2, id: 'br-blacklotus', type: 'anime', level: 'important', lang: 'vo', tmdb: '84553', media: 'tv',
     title: 'Blade Runner: Black Lotus', date: '2032',
     img: vignette('blacklotus.webp', '/vRyC5WT7ytRflfEFFyRmGeZc0Cf.jpg') },
   { ere: 2, id: 'br-bl-leavingla', type: 'comic', level: 'bonus', lang: 'vo',

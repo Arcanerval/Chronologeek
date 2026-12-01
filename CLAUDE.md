@@ -567,7 +567,7 @@ dix des seize arrêts sont des comics. Code de ligne **BR**, trois stations
 - **Trois ères posées par moi**, le document étant une liste plate, validées à
   l'écran : The Tyrell Era (2009-2019), The Blackout (2022-2029), The Wallace
   Era (2032-2049), qui s'ouvre sur *Black Lotus* depuis le 5 novembre 2026, décision de Niko. Les niveaux, eux, sont dans le document : E = `must`,
-  I = `important`, sans marque = `bonus` — Black Lotus comprise.
+  I = `important`, sans marque = `bonus`, sauf la série *Black Lotus*, passée en `important` par Niko le 1er décembre 2026.
 - **L'orange `#ff5f1f`** est demandé par Niko — le logo Tyrell, les titres de
   2049. Il est poussé vers le vermillon et saturé à fond parce que Dragon Age
   tient déjà un orange brûlé (`#e07b39`) : deux oranges voisins sur l'accueil
@@ -4814,7 +4814,7 @@ jeux de la ligne principale en `must` ; les quatre films d'animation, la
 série Infinite Darkness, les deux Outbreak et les deux Chronicles — qui
 récapitulent ce qui a déjà été joué — en `important` ; le reste en `bonus`,
 dont les deux démos, Beginning Hour et Maiden.
-Blade Runner 16 (2 must / 3 important / 11 bonus) — les marques « E » et « I »
+Blade Runner 18 (3 must / 4 important / 11 bonus) — les marques « E » et « I »
 du document, le reste étant « bonus content ».
 
 **Star Trek a ses niveaux depuis le 13 novembre 2026**, donnés par Niko série par

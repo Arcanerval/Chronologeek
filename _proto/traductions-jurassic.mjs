@@ -108,7 +108,7 @@ export const JW_TRADUCTIONS = [
   ['THE INGEN ISLANDS', 'LES ÎLES D’INGEN'],
   ['THE PARK REOPENS', 'LE PARC ROUVRE'],
   ['A WORLD OF DINOSAURS', 'UN MONDE DE DINOSAURES'],
-  ['A NEW ERA', 'UNE NOUVELLE ÈRE'],
+  ['THE LAST DINOSAURS', 'LES DERNIERS DINOSAURES'],
 
   /* l'ordre de sortie, posé le 21 octobre 2026 : ses trois ères et son
      accroche, sur le modèle de Star Wars et de Marvel */
