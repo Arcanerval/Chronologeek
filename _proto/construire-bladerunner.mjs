@@ -15,7 +15,7 @@
      et ce qui le suit ; puis les annees Wallace, qui s'ouvrent avec
      Black Lotus en 2032, sur decision de Niko, et menent a 2049. Ce sont des intitules de
      structure, l'exception que le CLAUDE.md admet quand la prose n'en a pas.
-     Une quatrieme, « The New Era », ouverte le 26 novembre 2026 par Blade
+     Une quatrieme, « The Replicants Era » (d'abord « The New Era », renommée par Niko le 1er décembre 2026), ouverte le 26 novembre 2026 par Blade
      Runner 2099, nommee par Niko.
    - Les niveaux, eux, sont dans le document : « E » vaut `must`, « I »
      `important`, et une ligne sans marque est `bonus` — « they are bonus
@@ -212,8 +212,8 @@ const ERES = [
     art: art('blackoutera.webp', '/7gZR9nztTzZIskcRCuDfhvrd5Ds.jpg') },
   { title: 'The Wallace Era', phase: 'ERA 3', ink: 3,
     art: art('wallaceera.webp', '/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg') },
-  { title: 'The New Era', phase: 'ERA 4', ink: 4,
-    art: art('newera.webp', '/rACaCUxa8WAxkqdpZl0vGqBmIJg.jpg') }
+  { title: 'The Replicants Era', phase: 'ERA 4', ink: 4,
+    art: art('replicantsera.webp', '/rACaCUxa8WAxkqdpZl0vGqBmIJg.jpg') }
 ];
 
 /* ── L'ordre de sortie ─────────────────────────────────────────────────
@@ -257,7 +257,7 @@ const BADGES = [
     label: 'Cells Interlinked', desc: 'The Wallace era completed' },
   { id: 'br_newera', universe: 'br', icon: '🌆', color: '#3d6bd9', trigger: 'oeuvre',
     ids: E.filter(e => e.ere === 3).map(e => e.id),
-    label: 'A New Los Angeles', desc: 'The New Era completed' },
+    label: 'A New Los Angeles', desc: 'The Replicants Era completed' },
   { id: 'br_screen', universe: 'br', icon: '🎬', color: '#64b5f6', trigger: 'oeuvre',
     ids: ECRAN,
     label: 'Blade Runner', desc: 'Everything on screen watched' },

@@ -22,7 +22,7 @@ export default {
 
   "The Tyrell Era": "La era Tyrell",
   "The Blackout": "El Apagón",
-  "The Wallace Era": "La era Wallace", "The New Era": "La nueva era",
+  "The Wallace Era": "La era Wallace", "The Replicants Era": "La era de los replicantes",
   "The Films · 1982-2017": "Las películas · 1982-2017",
   "The Titan Comics · 2019-2021": "Los cómics de Titan · 2019-2021",
   "The Black Lotus Era · 2021-2026": "La era Black Lotus · 2021-2026",
@@ -60,6 +60,6 @@ export default {
   "More Human Than Human": "Más humano que los humanos", "The Tyrell era completed": "Era Tyrell completada",
   "Lights Out": "Luces fuera", "The Blackout completed": "El Apagón completado",
   "Cells Interlinked": "Células interconectadas", "The Wallace era completed": "Era Wallace completada",
-  "A New Los Angeles": "Una nueva Los Ángeles", "The New Era completed": "Nueva era completada",
+  "A New Los Angeles": "Una nueva Los Ángeles", "The Replicants Era completed": "Era de los replicantes completada",
   "Tears in Rain": "Lágrimas en la lluvia", "Blade Runner 100% completed": "Blade Runner completado al 100 %",
 };

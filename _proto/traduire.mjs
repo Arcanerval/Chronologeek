@@ -565,8 +565,8 @@ const TRADUCTIONS = [
   ['Saison 5', 'Season 5'],
 
   /* ── la carte Blade Runner 2099 du 26 novembre 2026 ────────────── */
-  ["Ajouté à la fin de la timeline Blade Runner, en 2099 : la série ouvre une quatrième ère, la nouvelle ère.",
-   'Added at the end of the Blade Runner timeline, in 2099: the series opens a fourth era, The New Era.'],
+  ["Ajouté à la fin de la timeline Blade Runner, en 2099 : la série ouvre une quatrième ère, l’ère des réplicants.",
+   'Added at the end of the Blade Runner timeline, in 2099: the series opens a fourth era, The Replicants Era.'],
 
   /* ── la carte Seven Havens du 10 octobre 2026 ────────────────────
      La saison 1 ouvre une neuvième ère en fin de timeline Avatar Legends.

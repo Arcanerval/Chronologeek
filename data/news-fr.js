@@ -40,7 +40,7 @@ window.CG_NEWS = {
       { nat:"media", uni:"bladerunner", kind:"serie",
         title:"Blade Runner 2099", meta:"2099",
         txt:"Ajouté à la fin de la timeline Blade Runner, en 2099 : la série "+
-            "ouvre une quatrième ère, la nouvelle ère.",
+            "ouvre une quatrième ère, l’ère des réplicants.",
         img:"/images/bladerunner2099.webp",
         href:"/fr/bladerunner#br-2099", cta:"Voir dans la timeline" },
 

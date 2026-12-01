@@ -78,6 +78,7 @@ export const BR_TRADUCTIONS = [
   ['What’s left out and why?', 'Ce qui n’y est pas, et pourquoi ?'],
   ['Novels and novelizations', 'Les romans et les novélisations'],
   ['Novels and novelizations: not canon', 'Les romans et les novélisations : pas canon'],
+  ['Flashbacks', 'Les flashbacks'],
   ['Games', 'Les jeux'],
   ['Games: not canon, not available anymore, VR only or no global story',
    'Les jeux : pas canon, plus disponibles, uniquement en VR ou sans histoire d’ensemble'],
@@ -86,7 +87,7 @@ export const BR_TRADUCTIONS = [
   ['The Tyrell Era', 'L’ère Tyrell'],
   ['The Blackout', 'Le Blackout'],
   ['The Wallace Era', 'L’ère Wallace'],
-  ['The New Era', 'La nouvelle ère'],
+  ['The Replicants Era', 'L’ère des réplicants'],
   ['ERA 1', 'ÈRE 1'], ['ERA 2', 'ÈRE 2'], ['ERA 3', 'ÈRE 3'], ['ERA 4', 'ÈRE 4'],
 
   /* ── la note du film, comme « Version Ultimate Edition !!! » chez DC ── */
@@ -169,7 +170,7 @@ export const BR_TRADUCTIONS = [
   ['The Wallace era completed', 'L’ère Wallace terminée'],
   ['A New Los Angeles', 'Un nouveau Los Angeles'],
   ['SERIES', 'SÉRIE'],
-  ['The New Era completed', 'La nouvelle ère terminée'],
+  ['The Replicants Era completed', 'L’ère des réplicants terminée'],
   ['Everything on screen watched', 'Les films, les courts et la série vus'],
   ['Tears in Rain', 'Des larmes dans la pluie'],
   ['Blade Runner 100% completed', 'Blade Runner terminé à 100 %'],
