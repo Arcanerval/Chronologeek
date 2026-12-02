@@ -38,7 +38,7 @@ header .cg-roue{border:0!important;background:none!important;box-shadow:none!imp
   --c-doss:#a99cf9; --c-upc:#f06292; --c-news:#4fc3f7;
   /* badges de type, charte du site */
   --t-film:#64b5f6; --t-filmanim:#90caf9; --t-serie:#81c784;
-  --t-anime:#ce93d8; --t-jeu:#ffb74d;
+  --t-anime:#ce93d8; --t-jeu:#ffb74d; --t-video:#f472b6;
   --era:var(--era1);
 }
 *{box-sizing:border-box;margin:0;padding:0}

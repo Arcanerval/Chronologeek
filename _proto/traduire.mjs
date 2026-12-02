@@ -281,6 +281,68 @@ const TRADUCTIONS = [
   ['La série elle-même est remplie de fillers et peu importante, les courts-métrages encore moins.',
    'The series itself is full of fillers and not very important, the shorts are even less.'],
 
+  /* ── Forces of Destiny, neuf courts entrés à la timeline Star Wars le
+     2 décembre 2026, aux places données par Niko. Le titre anglais est
+     celui de Lucasfilm ; le lien change de langue par `LIENS_EN`. Trois
+     blocs se coupent pour les recevoir (The Clone Wars 21 BBY, Rebels
+     saison 1 et saison 2) : leurs FAQ réécrites sont ici aussi. */
+  ['Voir la vidéo', 'Watch the video'],
+  ['VIDÉO', 'VIDEO'],
+  ['Forces du Destin', 'Forces of Destiny'],
+  ['Forces du Destin — Te former, je vais', 'Forces of Destiny — Teach You, I Will'],
+  ['Forces du Destin — Compagnie inattendue', 'Forces of Destiny — Unexpected Company'],
+  ['Forces du Destin — Une leçon désarmante', 'Forces of Destiny — A Disarming Lesson'],
+  ['Forces du Destin — L\x27Étrangère', 'Forces of Destiny — The Stranger'],
+  ['Forces du Destin — Alliées de circonstance', 'Forces of Destiny — Accidental Allies'],
+  ['Forces du Destin — L\x27Attaque des chasseurs de primes', 'Forces of Destiny — Bounty of Trouble'],
+  ['Forces du Destin — Histoire de l\x27art', 'Forces of Destiny — Art History'],
+  ['Forces du Destin — Chasse au chasseur de primes', 'Forces of Destiny — Bounty Hunted'],
+  ['Forces du Destin — Le Festin impérial', 'Forces of Destiny — An Imperial Feast'],
+  ['Le court-métrage se déroule entre les épisodes 9 et 10 de la saison 3 de The Clone Wars',
+   'The short takes place between episodes 9 and 10 of The Clone Wars season 3'],
+  ['Le court-métrage se déroule entre la saison 1 et la saison 2 de Rebels',
+   'The short takes place between Rebels season 1 and season 2'],
+  ['Le court-métrage se déroule entre les épisodes 10 et 11 de la saison 2 de Rebels',
+   'The short takes place between episodes 10 and 11 of Rebels season 2'],
+  ['Le court-métrage se déroule entre les épisodes 15 et 16 de la saison 2 de Rebels',
+   'The short takes place between episodes 15 and 16 of Rebels season 2'],
+  ['Le court-métrage se déroule en 2 BBY, pendant la saison 3 de Rebels',
+   'The short takes place in 2 BBY, during Rebels season 3'],
+  ['Le court-métrage se déroule entre L\x27Empire Contre-Attaque et Le Retour du Jedi',
+   'The short takes place between The Empire Strikes Back and Return of the Jedi'],
+  ['Le court-métrage se déroule juste après Le Retour du Jedi',
+   'The short takes place just after Return of the Jedi'],
+  ['Au Temple Jedi, Yoda prend en main l\x27entraînement d\x27Ahsoka, qui peine encore à manier ses deux sabres.',
+   'At the Jedi Temple, Yoda takes over the training of Ahsoka, who still struggles to wield two lightsabers.'],
+  ['Anakin espérait une mission seul avec Padmé, mais Ahsoka débarque pour les accompagner.',
+   'Anakin hoped for a mission alone with Padmé, but Ahsoka shows up to join them.'],
+  ['Ahsoka surprend Ezra en train de s\x27entraîner avec son premier sabre laser, et lui donne une leçon à sa façon.',
+   'Ahsoka comes across Ezra training with his first lightsaber, and gives him a lesson of her own.'],
+  ['Dans les rues de Garel, Jyn Erso vient en aide à une petite fille dont des stormtroopers confisquent le chat.',
+   'In the streets of Garel City, Jyn Erso steps in when stormtroopers confiscate a little girl\x27s cat.'],
+  ['En pleine fuite, Sabine perd une carte volée à l\x27Empire, et c\x27est Jyn Erso qui la ramasse.',
+   'While on the run, Sabine drops a map stolen from the Empire, and Jyn Erso is the one who picks it up.'],
+  ['Sabine doit faire semblant d\x27enlever la princesse Leia pour récupérer des données impériales.',
+   'Sabine has to fake the kidnapping of Princess Leia to collect Imperial data.'],
+  ['Sabine et son frère Tristan découvrent un avant-poste impérial installé autour de la statue d\x27un de leurs ancêtres.',
+   'Sabine and her brother Tristan find an Imperial outpost set up around the statue of one of their ancestors.'],
+  ['Après Cloud City, Leia, Chewbacca et R2-D2 vont chercher de l\x27aide auprès de Maz Kanata.',
+   'After Cloud City, Leia, Chewbacca and R2-D2 go looking for help from Maz Kanata.'],
+  ['Après la bataille d\x27Endor, les Ewoks préparent un festin avec des stormtroopers au menu, et Leia n\x27est pas d\x27accord.',
+   'After the Battle of Endor, the Ewoks prepare a feast with stormtroopers on the menu, and Leia disagrees.'],
+  ['Saison 2 Épisode 10 (L\x27Avenir de la Force)', 'Season 2 Episode 10 (The Future of the Force)'],
+  ['Saison 2 Épisodes 11-15 (L\x27Appel)', 'Season 2 Episodes 11-15 (The Call)'],
+  ['Les courts-métrages et la première saison se déroulent entre 5 et 4 BBY',
+   'The shorts and the first season take place between 5 and 4 BBY'],
+  ['Le début de la saison 2 se déroule en 4 BBY', 'The beginning of season 2 takes place in 4 BBY'],
+  ['La suite de la saison 2 se déroule en 3 BBY', 'The rest of season 2 takes place in 3 BBY'],
+  ['La fin de la saison 2 se déroule en 3 BBY et la saison 3 se déroule en 2 BBY',
+   'The end of season 2 takes place in 3 BBY and season 3 takes place in 2 BBY'],
+  /* « Ce qui est écarté » : l'anglais est le texte de Niko, « eachothers »
+     corrigé en « each other ». */
+  ['Tous les épisodes qui ne font pas avancer l\x27histoire, qui se déroulent pendant un film ou qui ne font pas se rencontrer des personnages différents.',
+   'All the episodes that don\x27t make the story move, happen during a movie or don\x27t make different characters meet each other.'],
+
   // whats-new.html emploie « Deep Dive » au singulier, et `nav.deep`
   // « Deep Dives » au pluriel : c'est le nom anglais du Dossier.
   ['Voir dans la timeline', 'See in the timeline'],
@@ -772,6 +834,14 @@ const CUTS_MCU_A = '<div class="cut"><dt>Prelude comics</dt>'
   + ' Thor\'s Hammer</dt><dd>Completely optional and very short.</dd></div>'
   + '</dl>';
 const RETOUCHES = [
+  /* Star Wars : Forces of Destiny entre à la timeline le 2 décembre 2026, et
+     ses épisodes écartés rejoignent « Ce qui est écarté », juste après les
+     courts de Resistance. Texte anglais de Niko. Placée avant la retouche
+     de Resistance : elle s'accroche à l'ancien texte de la prod, et les
+     deux s'appliquent dans l'ordre. */
+  { quoi: 'Star Wars · « Ce qui est écarté » : les épisodes écartés de Forces of Destiny',
+    ou: 'SW', de: "<dt>Resistance</dt><dd>A fairly childish animated show, packed with fillers, that adds very little to the saga as a whole.</dd></div>",
+    a: "<dt>Resistance</dt><dd>A fairly childish animated show, packed with fillers, that adds very little to the saga as a whole.</dd></div><div class=\"cut\"><dt>Forces of Destiny</dt><dd>All the episodes that don't make the story move, happen during a movie or don't make different characters meet each other.</dd></div>" },
   /* Star Wars : Resistance entre à la timeline le 1er décembre 2026 ; ses
      courts métrages prennent sa place dans « Ce qui est écarté », texte
      anglais de Niko mot pour mot. */
@@ -1090,6 +1160,21 @@ const TEXTUEL_SI_DOSSIER = new Set(['type']);
    partent à la relecture comme les autres. */
 const TRAD = new Map([...TRADUCTIONS, ...AVATAR_TRADUCTIONS]);
 
+/* Les liens qui changent de langue : la vidéo française → l'anglaise.
+   Forces of Destiny, 2 décembre 2026 : liens de Niko, sans leurs
+   paramètres de playlist et de recherche. */
+const LIENS_EN = new Map([
+  ['https://www.youtube.com/watch?v=AqwcrbMduoI', 'https://www.youtube.com/watch?v=pdX4FvUu7qg'], // Teach You, I Will
+  ['https://www.youtube.com/watch?v=syPIOeQJrkk', 'https://www.dailymotion.com/video/x6h1jas'],   // Unexpected Company
+  ['https://www.youtube.com/watch?v=FgnUQTXm9Bo', 'https://www.dailymotion.com/video/x6s2rs5'],   // A Disarming Lesson
+  ['https://www.youtube.com/watch?v=0g4T8GNJV54', 'https://www.youtube.com/watch?v=SZxvHJFxWYk'], // The Stranger
+  ['https://www.youtube.com/watch?v=YiuRGjoNaVI', 'https://www.dailymotion.com/video/x684gb7'],   // Accidental Allies
+  ['https://www.youtube.com/watch?v=iB1OMg985Ew', 'https://www.youtube.com/watch?v=nGtYcspy9g4'], // Bounty of Trouble
+  ['https://www.youtube.com/watch?v=Vjy7ulJBtp8', 'https://www.facebook.com/reel/1910723028979289'], // Art History
+  ['https://www.youtube.com/watch?v=Awo9dmXYE8k', 'https://www.dailymotion.com/video/x8heozn'],   // Bounty Hunted
+  ['https://www.youtube.com/watch?v=RkdrXaNhrT8', 'https://www.youtube.com/watch?v=4ceQeN8AvR4'], // An Imperial Feast
+]);
+
 /* Jamais traduits : ce sont des clés, des chemins ou des couleurs. */
 const TECHNIQUES = new Set([
   'id', 'tmdb', 'img', 'media', 'level', 'k', 'c', 'kind', 'color', 'glow',
@@ -1219,6 +1304,10 @@ export function creerTraducteur(lex, manques, contexte, identiques) {
     for (const [k, v] of Object.entries(fr)) {
       const sous = refEn && typeof refEn === 'object' ? refEn[k] : undefined;
       const sousFr = refFr && typeof refFr === 'object' ? refFr[k] : undefined;
+      /* Un lien qui existe dans les deux langues : la vidéo française d'un
+         court de Forces of Destiny devient l'anglaise, et l'espagnol et le
+         portugais, qui descendent de l'anglais, la reprennent. */
+      if (k === 'href' && LIENS_EN.has(v)) { out[k] = LIENS_EN.get(v); continue; }
       if (TECHNIQUES.has(k) || estIdentique(k)) { out[k] = v; continue; }
       if (estTextuel(k)) { out[k] = valeur(k, v, sous, `${chemin}.${k}`, sousFr); continue; }
       if (v && typeof v === 'object') { out[k] = objet(v, sous, `${chemin}.${k}`, sousFr); continue; }
@@ -1359,6 +1448,12 @@ const TITRES_IDENTIQUES = [
   // Star Wars · Resistance, ajoutée le 1er décembre 2026, et ses courts métrages
   'Resistance',
   'Resistance Shorts',
+  // Star Wars · Forces of Destiny, 2 decembre 2026 : le type, son badge,
+  // et les deux blocs coupes qui n'ont pas d'homologue en prod
+  'video',
+  'bv',
+  'The Clone Wars',
+  '4 BBY',
   // DC · le film Clayface, ajouté le 24 octobre 2026, et sa date
   'Clayface',
   '~202X',
@@ -1928,7 +2023,7 @@ if (!CHECK) {
     if (ka !== kb) { anomalies.push(`${nom} ${chemin} : clés ${ka} vs ${kb}`); return; }
     for (const k of Object.keys(a)) {
       if (technique(k)) {
-        if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) {
+        if (JSON.stringify(a[k]) !== JSON.stringify(b[k]) && !(k === 'href' && LIENS_EN.get(a[k]) === b[k])) {
           anomalies.push(`${nom} ${chemin}.${k} : ${JSON.stringify(a[k])} → ${JSON.stringify(b[k])}`);
         }
       } else if (a[k] && typeof a[k] === 'object') {

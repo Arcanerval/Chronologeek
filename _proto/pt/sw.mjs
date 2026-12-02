@@ -280,4 +280,38 @@ export default {
   'The episodes take place in the months before The Force Awakens': 'Os episódios se passam nos meses antes de The Force Awakens',
   'The episodes take place at the same time as The Force Awakens': 'Os episódios se passam ao mesmo tempo que The Force Awakens',
   'The episodes take place between The Last Jedi and The Rise of Skywalker': 'Os episódios se passam entre The Last Jedi e The Rise of Skywalker',
+
+  /* ── Forces of Destiny, 2 de dezembro de 2026 ──────────────────────── */
+  'Forces of Destiny': 'Forces of Destiny',
+  "All the episodes that don't make the story move, happen during a movie or don't make different characters meet each other.":
+    'Todos os episódios que não fazem a história avançar, que se passam durante um filme ou que não fazem personagens diferentes se encontrarem.',
+  'The short takes place between episodes 9 and 10 of The Clone Wars season 3': 'O curta se passa entre os episódios 9 e 10 da temporada 3 de The Clone Wars',
+  'The short takes place between Rebels season 1 and season 2': 'O curta se passa entre a temporada 1 e a temporada 2 de Rebels',
+  'The short takes place between episodes 10 and 11 of Rebels season 2': 'O curta se passa entre os episódios 10 e 11 da temporada 2 de Rebels',
+  'The short takes place between episodes 15 and 16 of Rebels season 2': 'O curta se passa entre os episódios 15 e 16 da temporada 2 de Rebels',
+  'The short takes place in 2 BBY, during Rebels season 3': 'O curta se passa em 2 BBY, durante a temporada 3 de Rebels',
+  'The short takes place between The Empire Strikes Back and Return of the Jedi': 'O curta se passa entre The Empire Strikes Back e Return of the Jedi',
+  'The short takes place just after Return of the Jedi': 'O curta se passa logo depois de Return of the Jedi',
+  'The shorts and the first season take place between 5 and 4 BBY': 'Os curtas e a primeira temporada se passam entre 5 e 4 BBY',
+  'The beginning of season 2 takes place in 4 BBY': 'O começo da temporada 2 se passa em 4 BBY',
+  'The rest of season 2 takes place in 3 BBY': 'A continuação da temporada 2 se passa em 3 BBY',
+  'The end of season 2 takes place in 3 BBY and season 3 takes place in 2 BBY': 'O final da temporada 2 se passa em 3 BBY e a temporada 3 em 2 BBY',
+  'At the Jedi Temple, Yoda takes over the training of Ahsoka, who still struggles to wield two lightsabers.':
+    'No Templo Jedi, Yoda assume o treinamento de Ahsoka, que ainda tem dificuldade em usar dois sabres de luz.',
+  'Anakin hoped for a mission alone with Padmé, but Ahsoka shows up to join them.':
+    'Anakin esperava uma missão a sós com Padmé, mas Ahsoka aparece para acompanhá-los.',
+  'Ahsoka comes across Ezra training with his first lightsaber, and gives him a lesson of her own.':
+    'Ahsoka flagra Ezra treinando com seu primeiro sabre de luz e lhe dá uma lição do jeito dela.',
+  "In the streets of Garel City, Jyn Erso steps in when stormtroopers confiscate a little girl's cat.":
+    'Nas ruas de Garel, Jyn Erso intervém quando stormtroopers confiscam o gato de uma menina.',
+  'While on the run, Sabine drops a map stolen from the Empire, and Jyn Erso is the one who picks it up.':
+    'Em plena fuga, Sabine deixa cair um mapa roubado do Império, e é Jyn Erso quem o pega.',
+  'Sabine has to fake the kidnapping of Princess Leia to collect Imperial data.':
+    'Sabine precisa fingir o sequestro da princesa Leia para conseguir dados imperiais.',
+  'Sabine and her brother Tristan find an Imperial outpost set up around the statue of one of their ancestors.':
+    'Sabine e o irmão, Tristan, encontram um posto imperial instalado ao redor da estátua de um de seus antepassados.',
+  'After Cloud City, Leia, Chewbacca and R2-D2 go looking for help from Maz Kanata.':
+    'Depois da Cidade das Nuvens, Leia, Chewbacca e R2-D2 vão buscar a ajuda de Maz Kanata.',
+  'After the Battle of Endor, the Ewoks prepare a feast with stormtroopers on the menu, and Leia disagrees.':
+    'Depois da batalha de Endor, os ewoks preparam um banquete com stormtroopers no cardápio, e Leia não concorda.',
 };

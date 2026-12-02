@@ -64,7 +64,7 @@
   --c-doss:#a99cf9; --c-upc:#f06292; --c-news:#4fc3f7;
   /* badges de type, charte du site */
   --t-film:#64b5f6; --t-filmanim:#90caf9; --t-serie:#81c784;
-  --t-anime:#ce93d8; --t-jeu:#ffb74d;
+  --t-anime:#ce93d8; --t-jeu:#ffb74d; --t-video:#f472b6;
   --era:var(--era1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1473,43 +1473,43 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 .lm-st.lo .lm-lb{bottom:auto;top:calc(100% + 11px + var(--lv,0px))}
 .net .lm-st:not(.lo) .lm-lb{top:auto;bottom:calc(var(--s) / 2 + var(--hh, 44px) + var(--lv,0px))}
 .net .lm-st.lo .lm-lb{bottom:auto;top:calc(var(--s) / 2 + var(--hh, 44px) + var(--lv,0px))}
-/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
-   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
-   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
-   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
-:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
-.ln-bg{filter:none;opacity:1;transform:none;inset:0}
-.ln-hero::before{background:rgba(19,18,21,.8)}
-.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
-.ln-board .s{border-right:2px solid var(--ink)}
-.ln-board .s:last-child{border-right:0}
-.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
-.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
-.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
-.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
-.rows>.ici::before{animation:none}
-.sieve{background:var(--ink)}
-/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
-.stn-plate{box-shadow:none}
-.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
-.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
-  border-left:3px solid var(--paper)}
-.stn-img::before{display:none}
-.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
-.stn-meta b{color:var(--paper)}
-.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
-/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
-.bu-card{border-color:transparent;background:var(--plaque)}
-.bu.done .bu-card,.bu-card:hover{border-color:transparent}
-.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
-.bu-time{background:var(--plaque2);border-right:0}
-.bu-fig{border:0;box-shadow:none}
-.bu-panel{border-top:2px solid var(--ink)}
-@media(max-width:720px){
-  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
-  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
-  .stn-txt{grid-row:2}
-}
+/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
+   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
+   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
+   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
+:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
+.ln-bg{filter:none;opacity:1;transform:none;inset:0}
+.ln-hero::before{background:rgba(19,18,21,.8)}
+.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
+.ln-board .s{border-right:2px solid var(--ink)}
+.ln-board .s:last-child{border-right:0}
+.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
+.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
+.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
+.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
+.rows>.ici::before{animation:none}
+.sieve{background:var(--ink)}
+/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
+.stn-plate{box-shadow:none}
+.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
+.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
+  border-left:3px solid var(--paper)}
+.stn-img::before{display:none}
+.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
+.stn-meta b{color:var(--paper)}
+.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
+/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
+.bu-card{border-color:transparent;background:var(--plaque)}
+.bu.done .bu-card,.bu-card:hover{border-color:transparent}
+.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
+.bu-time{background:var(--plaque2);border-right:0}
+.bu-fig{border:0;box-shadow:none}
+.bu-panel{border-top:2px solid var(--ink)}
+@media(max-width:720px){
+  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
+  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
+  .stn-txt{grid-row:2}
+}
 /* ══ fin des aplats ══ */
 </style>
 </head>
@@ -2243,8 +2243,16 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
     if(!id||id==='0'||!CFG.tmdbKey){
       /* sans identifiant TMDB ni description, le dépliant restait vide :
-         on le dit, la FAQ juste en dessous porte le reste. */
-      box.innerHTML='<div class="expand-synopsis">'+esc(e.desc||T.noSynopsis)+'</div>';
+         on le dit, la FAQ juste en dessous porte le reste. Les courts de
+         Forces of Destiny n'ont pas de fiche : leur lien YouTube (`links`,
+         adresse et libellé, jamais du HTML) se pose sous le résumé, comme
+         chez Borderlands. */
+      var lk=(e.links||[]).map(function(x){
+        return '<a class="expand-trailer-link" href="'+esc(x.href)+
+          '" target="_blank" rel="noopener">▶ '+esc(x.label)+'</a>'; }).join('');
+      box.innerHTML=lk?'<div class="expand-info"><div class="expand-synopsis">'+esc(e.desc||T.noSynopsis)+
+          '</div>'+meta([[T.mPeriod,e.date]])+lk+'</div>'
+        :'<div class="expand-synopsis">'+esc(e.desc||T.noSynopsis)+'</div>';
       return;
     }
 

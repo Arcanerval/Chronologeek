@@ -76,6 +76,7 @@
      "sw-tcw-pre",
      "sw-tcw-22",
      "sw-tcw-21",
+     "sw-tcw-21b",
      "sw-tcw-20",
      "sw-tcw-19",
      "sw-tcw-rsith"
@@ -263,8 +264,10 @@
    {
     "id": "sw-rl-rebels-s2",
     "covers": [
-     "sw-rebels-s1",
-     "sw-rebels-s2"
+     "sw-rebels-s1b",
+     "sw-rebels-s2",
+     "sw-rebels-s2b",
+     "sw-rebels-s2c"
     ],
     "date": "4–3 BBY",
     "rel": "2015-2016",
@@ -292,7 +295,7 @@
    {
     "id": "sw-rl-rebels-s3",
     "covers": [
-     "sw-rebels-s2",
+     "sw-rebels-s2c",
      "sw-rebels-s3"
     ],
     "date": "2 BBY",
@@ -390,6 +393,87 @@
    {
     "ref": "sw-resistance-s2",
     "rel": "2019",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-stranger",
+    "rel": "2017",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-bountytrouble",
+    "rel": "2017",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-teach",
+    "rel": "2017",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-allies",
+    "rel": "2017",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-feast",
+    "rel": "2017",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-company",
+    "rel": "2018",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-bountyhunted",
+    "rel": "2018",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-disarming",
+    "rel": "2018",
+    "drop": [
+     "tags",
+     "faq.pourquoi",
+     "faq.play"
+    ]
+   },
+   {
+    "ref": "sw-fod-arthistory",
+    "rel": "2018",
     "drop": [
      "tags",
      "faq.pourquoi",

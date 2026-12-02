@@ -353,4 +353,38 @@ export default {
   'The episodes take place in the months before The Force Awakens': 'Los episodios transcurren en los meses previos a The Force Awakens',
   'The episodes take place at the same time as The Force Awakens': 'Los episodios transcurren al mismo tiempo que The Force Awakens',
   'The episodes take place between The Last Jedi and The Rise of Skywalker': 'Los episodios transcurren entre The Last Jedi y The Rise of Skywalker',
+
+  /* ── Forces of Destiny, 2 de diciembre de 2026 ─────────────────────── */
+  'Forces of Destiny': 'Forces of Destiny',
+  "All the episodes that don't make the story move, happen during a movie or don't make different characters meet each other.":
+    'Todos los episodios que no hacen avanzar la historia, que transcurren durante una película o que no hacen que se encuentren personajes distintos.',
+  'The short takes place between episodes 9 and 10 of The Clone Wars season 3': 'El corto transcurre entre los episodios 9 y 10 de la temporada 3 de The Clone Wars',
+  'The short takes place between Rebels season 1 and season 2': 'El corto transcurre entre la temporada 1 y la temporada 2 de Rebels',
+  'The short takes place between episodes 10 and 11 of Rebels season 2': 'El corto transcurre entre los episodios 10 y 11 de la temporada 2 de Rebels',
+  'The short takes place between episodes 15 and 16 of Rebels season 2': 'El corto transcurre entre los episodios 15 y 16 de la temporada 2 de Rebels',
+  'The short takes place in 2 BBY, during Rebels season 3': 'El corto transcurre en 2 BBY, durante la temporada 3 de Rebels',
+  'The short takes place between The Empire Strikes Back and Return of the Jedi': 'El corto transcurre entre The Empire Strikes Back y Return of the Jedi',
+  'The short takes place just after Return of the Jedi': 'El corto transcurre justo después de Return of the Jedi',
+  'The shorts and the first season take place between 5 and 4 BBY': 'Los cortos y la primera temporada transcurren entre 5 y 4 BBY',
+  'The beginning of season 2 takes place in 4 BBY': 'El inicio de la temporada 2 transcurre en 4 BBY',
+  'The rest of season 2 takes place in 3 BBY': 'La continuación de la temporada 2 transcurre en 3 BBY',
+  'The end of season 2 takes place in 3 BBY and season 3 takes place in 2 BBY': 'El final de la temporada 2 transcurre en 3 BBY y la temporada 3 en 2 BBY',
+  'At the Jedi Temple, Yoda takes over the training of Ahsoka, who still struggles to wield two lightsabers.':
+    'En el Templo Jedi, Yoda se encarga del entrenamiento de Ahsoka, a quien todavía le cuesta manejar dos sables de luz.',
+  'Anakin hoped for a mission alone with Padmé, but Ahsoka shows up to join them.':
+    'Anakin esperaba una misión a solas con Padmé, pero Ahsoka aparece para acompañarlos.',
+  'Ahsoka comes across Ezra training with his first lightsaber, and gives him a lesson of her own.':
+    'Ahsoka sorprende a Ezra entrenando con su primer sable de luz y le da una lección a su manera.',
+  "In the streets of Garel City, Jyn Erso steps in when stormtroopers confiscate a little girl's cat.":
+    'En las calles de Garel, Jyn Erso interviene cuando unos stormtroopers le quitan el gato a una niña.',
+  'While on the run, Sabine drops a map stolen from the Empire, and Jyn Erso is the one who picks it up.':
+    'En plena huida, Sabine pierde un mapa robado al Imperio, y es Jyn Erso quien lo recoge.',
+  'Sabine has to fake the kidnapping of Princess Leia to collect Imperial data.':
+    'Sabine tiene que fingir el secuestro de la princesa Leia para conseguir datos imperiales.',
+  'Sabine and her brother Tristan find an Imperial outpost set up around the statue of one of their ancestors.':
+    'Sabine y su hermano Tristan descubren un puesto imperial instalado alrededor de la estatua de uno de sus antepasados.',
+  'After Cloud City, Leia, Chewbacca and R2-D2 go looking for help from Maz Kanata.':
+    'Después de Ciudad Nube, Leia, Chewbacca y R2-D2 van a buscar la ayuda de Maz Kanata.',
+  'After the Battle of Endor, the Ewoks prepare a feast with stormtroopers on the menu, and Leia disagrees.':
+    'Tras la batalla de Endor, los ewoks preparan un festín con stormtroopers en el menú, y Leia no está de acuerdo.',
 };

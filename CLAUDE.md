@@ -3961,6 +3961,34 @@ carte aux Nouveautés : la série n'est pas une sortie.
 un morceau de second parcours n'avait pas de type et la ligne manquait sur tous les
 morceaux recollés ou découpés (The Clone Wars en reprise compris).
 
+### Forces of Destiny dans la timeline Star Wars, posé le 2 décembre 2026
+
+Demandé par Niko : neuf courts, type **`video`** (badge VIDÉO `#f472b6`, `--t-video`
+dans `e-starwars.html`), niveau `bonus`, places données par Niko : *Teach You, I Will*
+et *Unexpected Company* entre TCW S3E9 et S3E10, *A Disarming Lesson* entre Rebels S1
+et S2, *The Stranger* et *Accidental Allies* entre Rebels S2E10 et E11, *Bounty of
+Trouble* entre S2E15 et E16, *Art History* juste avant Andor S2E7 (Niko l'a écrit
+« après Legacy of Mandalore », S3E16 ; la carte Rebels finit à S3E17 et n'a pas été
+coupée pour un épisode), *Bounty Hunted* entre Outlaws et l'Épisode VI, *An Imperial
+Feast* entre l'Épisode VI et le prologue de Battlefront II. Titres français ceux de
+Star Wars Kids France (« Forces du Destin — … »), anglais ceux de Lucasfilm.
+
+- **Trois blocs coupés pour les recevoir**, l'identifiant d'origine gardé sur le
+  premier morceau : `sw-tcw-21` / `sw-tcw-21b`, `sw-rebels-s1` / `sw-rebels-s1b`,
+  `sw-rebels-s2` / `-s2b` / `-s2c`. Une coche posée avant sur le bloc entier ne passe
+  pas aux morceaux neufs. Leurs durées sont relevées chez TMDB dans `RT`.
+- **Le lien change de langue** : `links` porte la vidéo française, et `LIENS_EN` de
+  `traduire.mjs` la remplace par l'anglaise (YouTube, Dailymotion, Facebook) ;
+  l'espagnol et le portugais, qui descendent de l'anglais, la reprennent. Le contrôle
+  de structure l'accepte (`CLE_TECHNIQUE`, même table).
+- **La fiche n'a pas de TMDB** (`tmdb:"0"`, `media:"video"`) : `loadRich()` pose le
+  résumé (`desc`, écrit ici), la période et « ▶ Voir la vidéo ». Durée `rt` dans
+  l'entrée, dates de mise en ligne dans `dates` d'`ordre-sortie.mjs` (Wookieepedia).
+- **« Ce qui est écarté »** : « Forces of Destiny », texte anglais de Niko
+  (« eachothers » corrigé), posé par `RETOUCHES` après les courts de Resistance.
+- **Pas de case « Vidéos » dans la bande du premier écran** : elle ne passe pas à la
+  ligne sur téléphone.
+
 ### Le repère EN PARALLÈLE, posé le 30 novembre 2026
 
 Demandé par Niko, à côté de FLASHBACK : une œuvre qui **se passe en même temps
@@ -4816,7 +4844,7 @@ rien ne le signale.
 DC et Avatar écrivent `imp` là où Star Wars et Marvel écrivent `important` : un
 parseur doit accepter les deux.
 Répartitions actuelles :
-Star Wars 65 (9 must / 37 important / 19 bonus), Marvel 123 (49 / 27 / 47),
+Star Wars 78 (9 must / 41 important / 28 bonus), Marvel 123 (49 / 27 / 47),
 DC 147 (117 imp / 30 bonus), Avatar 73 (19 / 18 / 36),
 The Walking Dead 45 (29 must / 3 important / 13 bonus),
 Dragon Age 44 (15 must / 10 important / 19 bonus),

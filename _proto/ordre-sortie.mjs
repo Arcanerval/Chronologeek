@@ -49,6 +49,17 @@ export const UNIVERS = {
       'sw-outlaws': '2024-08-30',     // Outlaws
       'sw-zerocompany': '2026-08',    // Zero Company, mois seul
       'sw-galacticracer': '2026-10-06', // Galactic Racer
+      /* Les neuf courts de Forces of Destiny, à leur mise en ligne
+         (Wookieepedia, « airdate »). */
+      'sw-fod-stranger': '2017-07-09',
+      'sw-fod-bountytrouble': '2017-07-09',
+      'sw-fod-teach': '2017-10-01',
+      'sw-fod-allies': '2017-10-29',
+      'sw-fod-feast': '2017-10-29',
+      'sw-fod-company': '2018-03-19',
+      'sw-fod-bountyhunted': '2018-03-19',
+      'sw-fod-disarming': '2018-05-04',
+      'sw-fod-arthistory': '2018-05-04',
       /* Le guide saute les six premiers épisodes de la saison 4 de The Clone
          Wars : la carte commence au septième. */
       'sw-rl-tcw-s4': '2011-10-28',
