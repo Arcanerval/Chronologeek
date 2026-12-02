@@ -18,7 +18,14 @@ export default {
     "La primera película adapta la novela de 1968 «Do Androids Dream of Electric Sheep?» de Philip K. Dick, y ese libro tiene secuelas, precuelas y varias adaptaciones. Aquí solo seguimos el canon en torno a esta película y su secuela.",
   "Novels and novelizations": "Novelas y novelizaciones",
   "Novels and novelizations: not canon": "Novelas y novelizaciones: no canon",
-  "Games: not canon, not available anymore, VR only or no global story": "Juegos: no canon, ya no disponibles, solo en realidad virtual o sin historia de conjunto",
+  "Not canon": "No canon",
+  "The Roleplaying Game": "El juego de rol",
+  "Canon story but hard to fit in a timeline": "Historia canon, pero difícil de ubicar en una línea temporal",
+  "1997 Video game": "El videojuego de 1997",
+  "Canon story in parallel with the first movie, old point and click game, I prefer not to include it because this timeline is not made for gamers but you can watch the entire game on YouTube or play it":
+    "Historia canon, en paralelo a la primera película. Es un viejo point and click, y prefiero no incluirlo porque esta línea temporal no está hecha para gamers, pero puedes ver el juego entero en YouTube o jugarlo",
+  "VR and mobile games": "Juegos de realidad virtual y móviles",
+  "Same thing": "Lo mismo",
 
   "The Tyrell Era": "La era Tyrell",
   "The Blackout": "El Apagón",

@@ -79,9 +79,14 @@ export const BR_TRADUCTIONS = [
   ['Novels and novelizations', 'Les romans et les novélisations'],
   ['Novels and novelizations: not canon', 'Les romans et les novélisations : pas canon'],
   ['Flashbacks', 'Les flashbacks'],
-  ['Games', 'Les jeux'],
-  ['Games: not canon, not available anymore, VR only or no global story',
-   'Les jeux : pas canon, plus disponibles, uniquement en VR ou sans histoire d’ensemble'],
+  ['Not canon', 'Pas canon'],
+  ['The Roleplaying Game', 'Le jeu de rôle'],
+  ['Canon story but hard to fit in a timeline', 'Histoire canon, mais difficile à placer dans une timeline'],
+  ['1997 Video game', 'Le jeu vidéo de 1997'],
+  ['Canon story in parallel with the first movie, old point and click game, I prefer not to include it because this timeline is not made for gamers but you can watch the entire game on YouTube or play it',
+   'Histoire canon, en parallèle du premier film. C’est un vieux point and click, et je préfère ne pas l’inclure parce que cette timeline n’est pas faite pour les joueurs, mais vous pouvez regarder le jeu en entier sur YouTube ou y jouer'],
+  ['VR and mobile games', 'Les jeux VR et mobiles'],
+  ['Same thing', 'Même chose'],
 
   /* ── les trois ères ──────────────────────────────────────────────── */
   ['The Tyrell Era', 'L’ère Tyrell'],

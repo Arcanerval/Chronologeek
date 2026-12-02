@@ -70,8 +70,10 @@ const ic = {
 };
 
 const ECARTES = [
-  ['Novels and novelizations', 'Novels and novelizations: not canon'],
-  ['Games', 'Games: not canon, not available anymore, VR only or no global story']
+  ['Novels and novelizations', 'Not canon'],
+  ['The Roleplaying Game', 'Canon story but hard to fit in a timeline'],
+  ['1997 Video game', 'Canon story in parallel with the first movie, old point and click game, I prefer not to include it because this timeline is not made for gamers but you can watch the entire game on YouTube or play it'],
+  ['VR and mobile games', 'Same thing']
 ];
 
 const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
