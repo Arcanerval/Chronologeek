@@ -3957,6 +3957,16 @@ retirés (quatre au plus, selon Niko). Les **courts métrages** prennent sa plac
 « Ce qui est écarté », texte anglais de Niko (`RETOUCHES` de `traduire.mjs`). Pas de
 carte aux Nouveautés : la série n'est pas une sortie.
 
+**Au Dossier, six repères écran le 3 décembre 2026**, places de Niko : S1E1-16 entre
+*La Décrypteuse* et *Phasma*, S1E17-19 juste avant l'Épisode VII, S1E20-S2E1 entre
+*Black Spire* et *Attack on Starkiller Base*, S2E2-10 entre *Path of the Lightsaber* et
+*Poe Dameron 26-31*, S2E11-17 entre *Renaissance* et *Allégeance*, S2E18-19 juste avant
+l'Épisode IX. Titres d'épisodes de TMDB, anglais dans `TRADUCTIONS` de `traduire.mjs`.
+**69 repères écran** depuis, écrits à la main dans `e-dossiers.html` (trois fois) et
+`traduire-pages.mjs`. **Les repères s'apparient à la référence par leur titre**, plus par
+leur rang (`pairesEcran` de `traduire.mjs`) : un repère neuf décalait l'anglais de tous
+ceux qui le suivent.
+
 **« Où regarder » et « Où lire » suivent `covers`** depuis le même jour (`e-app.js`) :
 un morceau de second parcours n'avait pas de type et la ligne manquait sur tous les
 morceaux recollés ou découpés (The Clone Wars en reprise compris).
