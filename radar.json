@@ -1,39 +1,5 @@
 [
  {
-  "universe": "starwars",
-  "title": "The Fall of Kylo Ren 5",
-  "date_sort": "2026-12-02",
-  "date_txt": "02/12/2026",
-  "kind": "Comic",
-  "source": "Wookieepedia",
-  "precision": "day",
-  "era": "",
-  "syn": "The Fall of Kylo Ren 5 is the fifth and final issue of the 2026 canon comic book miniseries Star Wars: The Fall of Kylo Ren set between the events of The Last Jedi and The Rise of Skywalker. The issue was written by Charles Soule, illustrated by Will Sliney and Guru-eFX, and published by Marvel Comics on December 2, 2026.",
-  "wiki": "The Fall of Kylo Ren 5",
-  "syn_fr": "The Fall of Kylo Ren 5 est le cinquième et dernier numéro de la série de bandes dessinées Star Wars: The Fall of Kylo Ren écrit par Charles Soule.",
-  "kindKey": "comic",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": ""
- },
- {
-  "universe": "bladerunner",
-  "title": "Blade Runner: Tokyo Nexus: Die With Honor #2",
-  "date_sort": "2026-12-02",
-  "date_txt": "02/12/2026",
-  "kind": "Comic",
-  "source": "Blade Runner Wiki",
-  "precision": "day",
-  "era": "",
-  "syn": "Blade Runner: Tokyo Nexus is a comic book series by Titan Comics.",
-  "wiki": "",
-  "syn_fr": "",
-  "kindKey": "comic",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": ""
- },
- {
   "universe": "witcher",
   "title": "Andrzej Sapkowski's The Witcher: The Last Wish–The Complete Collection",
   "date_sort": "2026-12-15",
@@ -66,7 +32,7 @@
   "title_fr": "",
   "date_sort_fr": "2026-12-16",
   "date_txt_fr": "16/12/2026",
-  "poster": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+  "poster": "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
   "tmdb": 1003596,
   "media": "movie"
  },
@@ -345,7 +311,7 @@
   "title_fr": "",
   "date_sort_fr": "2027-05-26",
   "date_txt_fr": "26/05/2027",
-  "poster": "/2LJy4MIFK658ix4mWHYwBAS6aKv.jpg",
+  "poster": "/rUK3Q0MvGoUHmqh2ARsmyEWJGZZ.jpg",
   "tmdb": 1417668,
   "media": "movie"
  },

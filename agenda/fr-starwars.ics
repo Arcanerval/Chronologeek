@@ -7,18 +7,6 @@ X-WR-CALNAME:Chronologeek — sorties · Star Wars
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:66add89a65343b227b35-fr@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261203
-SUMMARY:The Fall of Kylo Ren 5
-DESCRIPTION:Comic\n\nThe Fall of Kylo Ren 5 est le cinquième et dernier nu
- méro de la série de bandes dessinées Star Wars: The Fall of Kylo Ren é
- crit par Charles Soule.\n\nhttps://chronologeek.app/fr/a-venir
-URL:https://chronologeek.app/fr/a-venir
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:5083f2adeae7d9c5dc5a-fr@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270120

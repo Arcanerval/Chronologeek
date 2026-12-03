@@ -7,21 +7,6 @@ X-WR-CALNAME:Chronologeek — releases · Star Wars
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:66add89a65343b227b35-en@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261203
-SUMMARY:The Fall of Kylo Ren 5
-DESCRIPTION:The Fall of Kylo Ren 5 is the fifth and final issue of the 2026
-  canon comic book miniseries Star Wars: The Fall of Kylo Ren set between t
- he events of The Last Jedi and The Rise of Skywalker. The issue was writte
- n by Charles Soule\, illustrated by Will Sliney and Guru-eFX\, and publish
- ed by Marvel Comics on December 2\, 2026.\n\nhttps://chronologeek.app/upco
- ming
-URL:https://chronologeek.app/upcoming
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:5083f2adeae7d9c5dc5a-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270120
