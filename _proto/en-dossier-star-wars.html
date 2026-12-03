@@ -1472,7 +1472,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
    Le Dossier passe au plan de la ligne Star Wars : une ère est une
    station, une lecture est un arrêt. Ses 536 lignes se parcourent d'un
    œil — pas de vignette ni de fiche, l'horaire et le titre suffisent —,
-   et les 63 repères écran sont des correspondances avec la timeline :
+   et les 69 repères écran sont des correspondances avec la timeline :
    la voie passe à côté sans s'y arrêter. */
 :root{--uni:var(--sw);--era1:#3c6b1f;--era2:#0f6d63;--era3:#a8331b;--era4:#2b2f6b;
   --era5:#8a6a12;--era6:#134a72;--era7:#5c2060}
@@ -1548,43 +1548,43 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   .scr-t{font-size:16px;flex-basis:100%}
   .scr-y{display:none}
 }
-/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
-   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
-   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
-   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
-:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
-.ln-bg{filter:none;opacity:1;transform:none;inset:0}
-.ln-hero::before{background:rgba(19,18,21,.8)}
-.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
-.ln-board .s{border-right:2px solid var(--ink)}
-.ln-board .s:last-child{border-right:0}
-.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
-.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
-.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
-.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
-.rows>.ici::before{animation:none}
-.sieve{background:var(--ink)}
-/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
-.stn-plate{box-shadow:none}
-.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
-.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
-  border-left:3px solid var(--paper)}
-.stn-img::before{display:none}
-.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
-.stn-meta b{color:var(--paper)}
-.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
-/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
-.bu-card{border-color:transparent;background:var(--plaque)}
-.bu.done .bu-card,.bu-card:hover{border-color:transparent}
-.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
-.bu-time{background:var(--plaque2);border-right:0}
-.bu-fig{border:0;box-shadow:none}
-.bu-panel{border-top:2px solid var(--ink)}
-@media(max-width:720px){
-  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
-  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
-  .stn-txt{grid-row:2}
-}
+/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
+   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
+   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
+   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
+:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
+.ln-bg{filter:none;opacity:1;transform:none;inset:0}
+.ln-hero::before{background:rgba(19,18,21,.8)}
+.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
+.ln-board .s{border-right:2px solid var(--ink)}
+.ln-board .s:last-child{border-right:0}
+.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
+.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
+.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
+.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
+.rows>.ici::before{animation:none}
+.sieve{background:var(--ink)}
+/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
+.stn-plate{box-shadow:none}
+.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
+.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
+  border-left:3px solid var(--paper)}
+.stn-img::before{display:none}
+.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
+.stn-meta b{color:var(--paper)}
+.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
+/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
+.bu-card{border-color:transparent;background:var(--plaque)}
+.bu.done .bu-card,.bu-card:hover{border-color:transparent}
+.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
+.bu-time{background:var(--plaque2);border-right:0}
+.bu-fig{border:0;box-shadow:none}
+.bu-panel{border-top:2px solid var(--ink)}
+@media(max-width:720px){
+  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
+  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
+  .stn-txt{grid-row:2}
+}
 /* ══ fin des aplats ══ */
 </style>
 </head>
@@ -1633,7 +1633,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
 <!-- ══ LE PREMIER ÉCRAN : le titre, puis le plan de la ligne ══════════
      Le Dossier est une ligne de correspondance : il prolonge la ligne
-     Star Wars dans l'écrit. Sept stations, 536 arrêts, et les 63 repères
+     Star Wars dans l'écrit. Sept stations, 536 arrêts, et les 69 repères
      écran sont les correspondances avec la timeline. -->
 <section class="ln-hero" id="top">
   <div class="ln-bg" aria-hidden="true"></div>
@@ -1797,7 +1797,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   };
 
   /* ── mise à plat : seules les entrées `it` comptent ────────────────
-     Les 63 `screen` sont des repères. Les compter dans la progression
+     Les 69 `screen` sont des repères. Les compter dans la progression
      ferait passer un titre de film pour une lecture. */
   /* ── les réglages : le Dossier ne charge pas e-perso.js ──────────────
      Même règle que les timelines (`CG_OPT.voit`, posé dans le <head>) :

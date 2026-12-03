@@ -298,6 +298,17 @@ const TRADUCTIONS = [
   ['Forces du Destin — Histoire de l\x27art', 'Forces of Destiny — Art History'],
   ['Forces du Destin — Chasse au chasseur de primes', 'Forces of Destiny — Bounty Hunted'],
   ['Forces du Destin — Le Festin impérial', 'Forces of Destiny — An Imperial Feast'],
+
+  /* ── Star Wars Resistance au Dossier, le 3 décembre 2026 : six repères
+     écran calés par Niko entre les livres et les comics. Titres
+     d'épisodes de TMDB (fr-FR / en-US), numéros du guide (The Recruit
+     compte double). */
+  ['STAR WARS RESISTANCE — S1E1-16 · LE NOUVEAU STORMTROOPER', 'STAR WARS RESISTANCE — S1E1-16 · THE NEW TROOPER'],
+  ['STAR WARS RESISTANCE — S1E17-19 · EN EAUX TROUBLES', 'STAR WARS RESISTANCE — S1E17-19 · DESCENT'],
+  ['STAR WARS RESISTANCE — S1E20-S2E1 · LE SAUT DANS L&#x27;INCONNU', 'STAR WARS RESISTANCE — S1E20-S2E1 · INTO THE UNKNOWN'],
+  ['STAR WARS RESISTANCE — S2E2-10 · LA MALÉDICTION DE KAZ', 'STAR WARS RESISTANCE — S2E2-10 · KAZ\x27S CURSE'],
+  ['STAR WARS RESISTANCE — S2E11-17 · RECONSTRUIRE LA RÉSISTANCE', 'STAR WARS RESISTANCE — S2E11-17 · REBUILDING THE RESISTANCE'],
+  ['STAR WARS RESISTANCE — S2E18-19 · L&#x27;ÉVASION', 'STAR WARS RESISTANCE — S2E18-19 · THE ESCAPE'],
   ['Le court-métrage se déroule entre les épisodes 9 et 10 de la saison 3 de The Clone Wars',
    'The short takes place between episodes 9 and 10 of The Clone Wars season 3'],
   ['Le court-métrage se déroule entre la saison 1 et la saison 2 de Rebels',
@@ -1683,6 +1694,35 @@ for (const T of TIMELINES) {
   const refEN = indexDossier(eresEN);
   const refFR = indexDossier(eresFR);
 
+  /* Les repères écran s'alignent sur la référence PAR LEUR TITRE depuis
+     le 3 décembre 2026, et plus par leur seul rang. Six repères de Star
+     Wars Resistance sont entrés ce jour-là : au rang, chacun aurait pris
+     l'anglais du repère suivant, et tout ce qui les suit aurait glissé
+     d'autant, jusqu'à l'Épisode IX. On avance donc dans la référence :
+     même titre, on apparie ; titre retrouvé plus loin, on saute jusqu'à
+     lui ; titre inconnu suivi d'un titre attendu, c'est un repère neuf,
+     sans homologue — il part au lexique ou en relecture ; sinon c'est un
+     repère renommé, apparié à sa place. */
+  const titreEcran = t => decodeEntites(String(t || '')).replace(/’/g, "'").toUpperCase().trim();
+  const ecransP = P.CGD.eras.flatMap(e => e.items).filter(it => !it.id);
+  const refT = refFR.ecrans.map(x => titreEcran(x.title));
+  const pairesEcran = [];
+  {
+    let k = 0;
+    ecransP.forEach((it, n) => {
+      const t = titreEcran(it.title);
+      if (k < refT.length && refT[k] === t) { pairesEcran.push(k++); return; }
+      const plusLoin = refT.indexOf(t, k);
+      if (plusLoin >= 0) { k = plusLoin; pairesEcran.push(k++); return; }
+      const suivant = ecransP[n + 1] ? titreEcran(ecransP[n + 1].title) : null;
+      if (k >= refT.length || (suivant !== null && refT.indexOf(suivant, k) === k)) {
+        pairesEcran.push(-1); return;
+      }
+      pairesEcran.push(k++);
+    });
+  }
+  const ecransNeufs = pairesEcran.filter(k => k < 0).length;
+
   let nEcran = 0;
   const inedits = [];
   const sortie = { ...P.CGD, eras: P.CGD.eras.map((era, i) => ({
@@ -1695,15 +1735,15 @@ for (const T of TIMELINES) {
         fr = refFR.parId.get(it.id);
         if (!en) inedits.push(it.id);
       } else {
-        en = refEN.ecrans[nEcran];
-        fr = refFR.ecrans[nEcran];
-        nEcran++;
+        const k = pairesEcran[nEcran++];
+        en = k >= 0 ? refEN.ecrans[k] : undefined;
+        fr = k >= 0 ? refFR.ecrans[k] : undefined;
       }
       return tr.objet(it, en, `#${it.id || `${i}.${j}`}`, fr);
     }),
   })) };
 
-  if (nEcran !== refEN.ecrans.length) {
+  if (nEcran - ecransNeufs !== refEN.ecrans.length) {
     console.log(`\n  ⚠ Dossier : ${nEcran} repère(s) écran dans le proto, `
       + `${refEN.ecrans.length} dans la référence — l'appariement par rang a glissé`);
   }
