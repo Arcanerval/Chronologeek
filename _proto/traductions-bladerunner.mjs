@@ -188,16 +188,16 @@ export const BR_TRADUCTIONS = [
    'Films · Courts métrages · Séries · Comics — tout l’univers Blade Runner dans son ordre le '
    + 'plus optimisé.'],
   ['Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
-   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands and The Legend of Zelda are '
+   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda and God of War are '
    + 'trademarks of their respective owners; Chronologeek is an independent fan project.',
    'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
-   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands et The Legend of Zelda sont des '
+   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda et God of War sont des '
    + 'marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.'],
   ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
-   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands and The Legend of Zelda are '
+   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda and God of War are '
    + 'trademarks of their respective owners; Chronologeek is an independent fan project.',
    '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
-   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands et The Legend of Zelda sont des '
+   + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda et God of War sont des '
    + 'marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.'],
   /* les cases du tableau du premier écran */
   ['Shorts', 'Courts'],

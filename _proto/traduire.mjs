@@ -518,6 +518,12 @@ const TRADUCTIONS = [
   ['Ajouté au Dossier Star Wars — le comic, en 1 BBY, juste après Rogue One : Cassian Andor et juste avant le film.',
    'Added to the Star Wars Deep Dive — the comic, in 1 BBY, just after Rogue One: Cassian Andor and just before the movie.'],
 
+  /* ── la carte God of War du 6 décembre 2026 ───────────────────── */
+  ['Décembre 2026', 'December 2026'],
+  ['Nouvelle timeline : God of War', 'New timeline: God of War'],
+  ["Les jeux, le DLC, les comics, le livre et les vidéos dans l'ordre chronologique — 17 œuvres, de Sparte à Midgard.",
+   'The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.'],
+
   /* ── la carte Zelda du 24 novembre 2026 ───────────────────────── */
   ['Nouvelle timeline : The Legend of Zelda', 'New timeline: The Legend of Zelda'],
   ["Tous les jeux à histoire dans l'ordre chronologique — 22 jeux, une chronologie qui se sépare en trois puis se rejoint.",

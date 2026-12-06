@@ -5,8 +5,15 @@
   <link rel="self" type="application/atom+xml" href="https://chronologeek.app/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://chronologeek.app/whats-new"/>
   <id>https://chronologeek.app/feed.xml</id>
-  <updated>2026-11-01T12:00:00Z</updated>
+  <updated>2026-12-01T12:00:00Z</updated>
   <author><name>Chronologeek</name></author>
+  <entry>
+    <title>New timeline: God of War</title>
+    <link rel="alternate" type="text/html" href="https://chronologeek.app/godofwar"/>
+    <id>tag:chronologeek.app,2026-12:new-timeline-god-of-war</id>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <summary>The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.</summary>
+  </entry>
   <entry>
     <title>Blade Runner 2099</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/bladerunner#br-2099"/>
@@ -209,12 +216,5 @@
     <id>tag:chronologeek.app,2026-08:new-timeline-star-trek</id>
     <updated>2026-08-01T11:52:00Z</updated>
     <summary>248 entries, from the 21st to the 43rd century — series, movies, animation and Short Treks in a single thread.</summary>
-  </entry>
-  <entry>
-    <title>Spider-Man: Brand New Day</title>
-    <link rel="alternate" type="text/html" href="https://chronologeek.app/marvel#mcu-smbnd"/>
-    <id>tag:chronologeek.app,2026-07:spider-man-brand-new-day</id>
-    <updated>2026-07-01T12:00:00Z</updated>
-    <summary>Added to the Marvel timeline, in 2028, right after The Punisher: One Last Kill.</summary>
   </entry>
 </feed>

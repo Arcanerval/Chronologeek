@@ -61,6 +61,7 @@ const BASE = {
   monsterverse: { page: 'en-monsterverse.html', sortie: 'monsterverse.html', donnees: [['data-monsterverse-en.js', 'data-monsterverse-{L}.js']] },
   borderlands: { page: 'en-borderlands.html', sortie: 'borderlands.html', donnees: [['data-borderlands-en.js', 'data-borderlands-{L}.js']] },
   zelda: { page: 'en-zelda.html', sortie: 'zelda.html', donnees: [['data-zelda-en.js', 'data-zelda-{L}.js']] },
+  godofwar: { page: 'en-godofwar.html', sortie: 'godofwar.html', donnees: [['data-godofwar-en.js', 'data-godofwar-{L}.js']] },
   avenir: { page: 'en-a-venir.html', sortie: 'a-venir.html' },
   nouveautes: { page: 'en-nouveautes.html', sortie: 'nouveautes.html', donnees: [['data-news-en.js', 'data-news-{L}.js']] },
   dossiers: { page: 'en-dossiers.html', sortie: 'dossiers.html' },
@@ -247,7 +248,7 @@ export async function traduireLangue(L, argv = process.argv.slice(2)) {
        une abréviation anglaise, pas une unité du monde comme BBY. Option A
        tranchée par Niko le 16 novembre 2026 (« −18 años », « Hoy ») : la
        table de l'univers les porte sous la clé « date:… ». */
-    if (cle === 'date' && /^~?Year \d/.test(o)) return traduit('date:' + o, `${chemin}`);
+    if (cle === 'date' && /^~?Year ~?-?\d/.test(o)) return traduit('date:' + o, `${chemin}`);
     /* Zelda, même exception (23 novembre 2026) : ses dates sont des durées en
        toutes lettres, « + ~200-500 YEARS », dont l'unité se traduit. */
     /* Le « + » ou le « - » de tête est ce qui les distingue : l'Arkhamverse

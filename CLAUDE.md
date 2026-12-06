@@ -91,6 +91,11 @@ sont la source, `node _proto/traduire-zelda.mjs` écrit `e-zelda.html` et
 `data-zelda.js`. Publié le 24 novembre 2026 sous `/zelda`, `/fr/zelda`,
 `/es/zelda` et `/pt/zelda` : seize univers. Voir « The Legend of Zelda, le
 seizième univers » plus bas.
+**God of War est le treizième** — `en-godofwar.html` + `data-godofwar-en.js`
+sont la source (écrite par `construire-godofwar.mjs`), `node _proto/traduire-godofwar.mjs`
+écrit `e-godofwar.html` et `data-godofwar.js`. Publié le 6 décembre 2026 sous
+`/godofwar`, `/fr/godofwar`, `/es/godofwar` et `/pt/godofwar` : dix-sept univers.
+Voir « God of War, le dix-septième univers » plus bas.
 
 `py sync.py check` vérifie ensuite la parité des deux langues.
 
@@ -107,7 +112,8 @@ DCAMU `#c084fc`, Arkhamverse `#4ade80`), Jurassic World `#45c46b`,
 The Witcher `#b0bec5` (colonnes Sapkowski `#d4a857`, CD Projekt RED `#e5484d`),
 Resident Evil `#dc0000`, Blade Runner `#ff5f1f`, Monsterverse `#d946ef`,
 Borderlands `#ffe600`, The Legend of Zelda `#43b02a` (branches Fallen Hero
-`#e5484d`, Child `#f5a524`, Adult `#38bdf8`).
+`#e5484d`, Child `#f5a524`, Adult `#38bdf8`), God of War `#ff9a1f` (ères
+`#7a3d12` bronze, `#1f4a6b` glacier).
 Chaque page pose `data-universe` sur `<body>` (`sw`, `mcu`, `dc`, `avatar`) et `--tl-color`.
 
 **Assassin's Creed est passé du rouge à l'or le 24 septembre 2026**, sur
@@ -739,6 +745,50 @@ jeux en a un.** Les DLC n'ont pas de fiche RAWG : ils pointent sur celle du jeu.
   (`images/vehicules/paravoile.webp`, son image) ; bouton « remonter » : ses deux
   Triforce (`zltop1/2.webp`, la première rendue depuis son SVG).
 - **Pas au radar.**
+
+## God of War, le dix-septième univers
+
+Publié le 6 décembre 2026, bâti sur la page Dragon Age : une ligne, **trois
+parcours** — « First play » (découverte, `eras`, quatre flashbacks : Rise,
+Ascension, Chains, Sons), « Playing again » (`erasReplay`, que des `{ref}`,
+`drop:['tags']` sur les flashbacks) et l'ordre de sortie (`erasRelease`, trois
+ères « LES ANNÉES PLAYSTATION 2 / PORTABLES ET PS3 / NORDIQUES »). Code **GOW**,
+deux stations : Greek Era / Ère grecque (`gowgreekera.webp`), North Era / Ère
+nordique (`gownorthera.webp`), un seul nom pour toute la période nordique (Niko).
+Pas de table `RT` : la timeline mêle comics, livre et vidéos.
+
+- **Les données sortent d'un script** : `node _proto/construire-godofwar.mjs` écrit
+  `data-godofwar-en.js` (les trois parcours compris) depuis le document de Niko
+  (`Desktop/God of War.txt`). C'est lui qu'on corrige ; la page `en-godofwar.html`
+  s'édite à la main. **L'ordre de sortie n'est pas détaillé numéro par numéro** :
+  les trois comics (Wildstorm, Dark Horse ×2) restent une carte chacun, avec leur
+  période dans `rel`. À faire par `sorties/godofwar.json` et `detailler-sortie.mjs`
+  le jour où Niko le demande.
+- **Le calendrier est la seule chose de la page qui ait demandé un arbitrage** :
+  aucune timeline officielle, les années comptent depuis le premier jeu (Year 0 =
+  God of War 2005), « An N » / « Año N » / « Ano N » (`GW_DATE` de
+  `traductions-godofwar.mjs`, clés `date:` des tables ES/PT ; `traduire-langue.mjs`
+  lit aussi les années négatives depuis ce jour). La partie visible ne spoile rien ;
+  les indices (GoW III à 4 603 jours du premier, *Lore and Legends* : Týr 140 ans,
+  Kratos 115, les parents d'Atreus 40, le vase grec du coffre de Týr, d'où 13 + 139
+  = 152) sont dans un bandeau replié `.bn.major.cal-sp`, au dessin de Zelda. Texte
+  validé par Niko : ne pas y rajouter « GoW III est avant 2018 ».
+- **Le synopsis de *Betrayal*** est écrit (le jeu Java de 2007) et dit qu'on le trouve
+  encore sur internet, sans spoiler : ni l'Olympe, ni Argos, ni le messager.
+- **Badge VO** : le comic Wildstorm, *Fallen God*, *Lore and Legends* et les deux
+  vidéos (`SANS_DOUBLAGE` de `titres-es.mjs` / `titres-pt.mjs`). Le comic Dark Horse
+  a son édition française (Mana Books, 2019).
+- **Les vidéos** portent `link` (au singulier, comme Dragon Age) ; le jeu Facebook
+  de *Rise of the Warrior* et *A Call From the Wilds* n'existent plus qu'en vidéo.
+- **« Où jouer »** passe par RAWG ; `CONSOLES_FIXES` corrige *God of War III* (PS4,
+  PS3) et *Valhalla* (PS5, PC, PS4). *Betrayal* n'a pas de ligne, et c'est juste.
+- **Le orange `#ff9a1f`** est celui des logos de la saga grecque (Niko), plus jaune
+  que l'orange de Dragon Age (`#e07b39`) et que le vermillon de Blade Runner.
+- **Le bouton « remonter »** : `gowtop1.webp` (doré) au repos, `gowtop2.webp` (bleu)
+  au survol — Niko a corrigé l'inversion.
+- **Pas de véhicule** : la page roule avec le train doré tant que Niko n'en fournit
+  pas (`VEHICULES` d'`e-app.js`).
+- **Pas au radar** : rien n'est daté après *Valhalla* et *Sons of Sparta*.
 
 ## L'espagnol, troisième langue, posé le 14 novembre 2026
 
@@ -4112,9 +4162,9 @@ titres viennent de `/search-<langue>.json`. Les ajouts `p-` n'y sont pas.
 Bouton « Voter pour la prochaine ligne » à côté de « Suggérer une timeline », sur la
 case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Dix
 candidats choisis par Niko, dans `CANDIDATS` : Alien / Predator,
-Stargate, God of War, Gears of War, Mass Effect, Donjons & Dragons,
+Stargate, Gears of War, Mass Effect, Donjons & Dragons,
 Terminator, Avatar (les films de Cameron), Pokémon, Dragons. Borderlands en est
-sorti à sa publication, le 16 novembre 2026, et Zelda le 24 : **un univers publié
+sorti à sa publication, le 16 novembre 2026, Zelda le 24 et God of War le 6 décembre : **un univers publié
 quitte le vote**.
 **La clé d'un
 candidat ne bouge plus une fois des votes reçus** : c'est l'événement GoatCounter
@@ -4873,6 +4923,7 @@ récapitulent ce qui a déjà été joué — en `important` ; le reste en `bonu
 dont les deux démos, Beginning Hour et Maiden.
 Blade Runner 18 (3 must / 4 important / 11 bonus) — les marques « E » et « I »
 du document, le reste étant « bonus content ».
+God of War 17 (6 must / 3 important / 8 bonus), *Sons of Sparta* en `bonus` (Niko).
 
 **Star Trek a ses niveaux depuis le 13 novembre 2026**, donnés par Niko série par
 série : essentiels The Original Series, The Next Generation, les films I à VI,

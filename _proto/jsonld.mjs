@@ -89,6 +89,7 @@ export const SOURCES = {
   monsterverse: { fr: ['data-monsterverse.js', 'MONSTERVERSE'], en: ['data-monsterverse-en.js', 'MONSTERVERSE'] },
   borderlands: { fr: ['data-borderlands.js', 'BORDERLANDS'], en: ['data-borderlands-en.js', 'BORDERLANDS'] },
   zelda: { fr: ['data-zelda.js', 'ZELDA'], en: ['data-zelda-en.js', 'ZELDA'] },
+  godofwar: { fr: ['data-godofwar.js', 'GODOFWAR'], en: ['data-godofwar-en.js', 'GODOFWAR'] },
 };
 
 /* L'espagnol, posé le 14 novembre 2026, univers par univers : un univers
@@ -367,7 +368,7 @@ export function jsonLd({ racine, site, cle, langue, moi, urls, imagesUnivers, li
   if (cle === 'accueil') {
     blocs.push(blocSite(site, t, moi));
     // Les dix univers : la liste que l'accueil montre, et la seule de la page.
-    const huit = ['sw', 'mcu', 'dc', 'avatar', 'startrek', 'twd', 'dragonage', 'assassinscreed', 'dcanimation', 'jurassic', 'witcher', 'residentevil', 'bladerunner', 'monsterverse', 'borderlands', 'zelda'].map(k => ({
+    const huit = ['sw', 'mcu', 'dc', 'avatar', 'startrek', 'twd', 'dragonage', 'assassinscreed', 'dcanimation', 'jurassic', 'witcher', 'residentevil', 'bladerunner', 'monsterverse', 'borderlands', 'zelda', 'godofwar'].map(k => ({
       t: 'CollectionPage',
       nom: nomUnivers(k),
       url: site + urls[k],

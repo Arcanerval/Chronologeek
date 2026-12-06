@@ -700,5 +700,31 @@
       "desc": "Zelda em ordem cronológica ou de lançamento: 22 jogos, de Skyward Sword a Tears of the Kingdom, e três linhas do tempo que voltam a se juntar.",
       "image": "https://chronologeek.app/images/zelda.webp"
     }
+  },
+  "godofwar": {
+    "fr": {
+      "title": "God of War dans l’ordre chronologique | Chronologeek",
+      "ogTitle": "Timeline God of War — Chronologeek",
+      "desc": "La timeline God of War dans l’ordre chronologique ou de sortie — 17 œuvres, jeux, comics, livre et vidéos, de Sparte à Midgard.",
+      "image": "https://chronologeek.app/images/gowtimeline.webp"
+    },
+    "en": {
+      "title": "God of War Timeline in Chronological Order | Chronologeek",
+      "ogTitle": "God of War Timeline — Chronologeek",
+      "desc": "The God of War timeline in chronological or release order — 17 works, games, comics, a book and videos, from Sparta to Midgard.",
+      "image": "https://chronologeek.app/images/gowtimeline.webp"
+    },
+    "es": {
+      "title": "God of War en orden cronológico | Chronologeek",
+      "ogTitle": "God of War en orden — Chronologeek",
+      "desc": "God of War en orden cronológico o de lanzamiento: 17 obras, juegos, cómics, un libro y vídeos, de Esparta a Midgard.",
+      "image": "https://chronologeek.app/images/gowtimeline.webp"
+    },
+    "pt": {
+      "title": "God of War em ordem cronológica | Chronologeek",
+      "ogTitle": "God of War em ordem — Chronologeek",
+      "desc": "God of War em ordem cronológica ou de lançamento: 17 obras, jogos, quadrinhos, um livro e vídeos, de Esparta a Midgard.",
+      "image": "https://chronologeek.app/images/gowtimeline.webp"
+    }
   }
 }

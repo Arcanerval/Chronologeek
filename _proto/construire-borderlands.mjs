@@ -59,7 +59,7 @@ T.nav.borderlands = 'Borderlands';
 T.markWatched = 'Mark “{t}” as done';
 T.legal3 = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, ' +
   'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, ' +
-  'Borderlands and The Legend of Zelda are trademarks of their respective owners; Chronologeek is an independent fan project.';
+  'Borderlands, The Legend of Zelda and God of War are trademarks of their respective owners; Chronologeek is an independent fan project.';
 
 /* ── L'accroche, decoupee du document ──────────────────────────────────── */
 const ic = {

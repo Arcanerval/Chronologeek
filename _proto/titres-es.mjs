@@ -58,6 +58,7 @@ const SANS_DOUBLAGE = new Set([
   'ac-ascendance-1', 'ac-iii-abstergo-hacked-1',
   'jw-babr', 'br-blackout2022', 'br-nexusdawn', 'br-nowheretorun',
   'bl-punching', 'bl-vex', 'bl-rafa', 'bl-amon', 'bl-harlowe', 'bl-c4sh', 'bl-loveless',
+  'gow-rise', 'gow-call',
 ]);
 /* Ce que la BNE ignore ou confond : `{ id: { es: 'titre' } }` ou `{ id: { vo: false } }`. */
 const CORRECTIONS = {
@@ -172,7 +173,7 @@ const FRANCHISE = {
   sw: /star wars/, mcu: /marvel/, dc: /\b(dc|batman|superman)\b/, avatar: /avatar|korra|aang|kyoshi|yangchen|roku/,
   startrek: /star trek/, twd: /walking dead/, dragonage: /dragon age/, assassinscreed: /assassin/,
   dcanimation: /\b(dc|batman|superman)\b/, jurassic: /jurassic/, witcher: /witcher|brujo|sapkowski/,
-  residentevil: /resident evil|biohazard/, bladerunner: /blade runner/, monsterverse: /godzilla|kong|monsterverse/, borderlands: /borderlands/, zelda: /zelda/,
+  residentevil: /resident evil|biohazard/, bladerunner: /blade runner/, monsterverse: /godzilla|kong|monsterverse/, borderlands: /borderlands/, zelda: /zelda/, godofwar: /god of war|kratos/,
 };
 async function ecrit(e, nature, univers) {
   const brut = decode(e.title);

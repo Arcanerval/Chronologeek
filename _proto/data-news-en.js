@@ -6,6 +6,9 @@
    Ne pas editer a la main : relancer le script. */
 window.CG_NEWS = {
   months: [
+    { key:"2026-12", label:"December 2026", items:[
+      {"nat":"site","uni":"godofwar","kind":"timeline","title":"New timeline: God of War","txt":"The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.","img":"/images/gowtimeline.webp","href":"en-godofwar.html","cta":"Open the timeline"}
+    ]},
     { key:"2026-11", label:"November 2026", items:[
       {"nat":"media","uni":"bladerunner","kind":"serie","title":"Blade Runner 2099","meta":"2099","txt":"Added at the end of the Blade Runner timeline, in 2099: the series opens a fourth era, The Replicants Era.","img":"/images/bladerunner2099.webp","href":"en-bladerunner.html#br-2099","cta":"See in the timeline"},
       {"nat":"site","uni":"zelda","kind":"timeline","title":"New timeline: The Legend of Zelda","txt":"Every story game in chronological order — 22 games, one timeline that splits in three and comes back together.","img":"/images/zelda.webp","href":"en-zelda.html","cta":"Open the timeline"},

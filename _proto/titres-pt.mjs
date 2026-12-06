@@ -60,6 +60,7 @@ const SANS_DOUBLAGE = new Set([
   'ac-ascendance-1', 'ac-iii-abstergo-hacked-1',
   'jw-babr', 'br-blackout2022', 'br-nexusdawn', 'br-nowheretorun',
   'bl-punching', 'bl-vex', 'bl-rafa', 'bl-amon', 'bl-harlowe', 'bl-c4sh', 'bl-loveless',
+  'gow-rise', 'gow-call',
   'br-blacklotus',
 ]);
 /* Ce qu'Open Library ignore ou confond : `{ id: { br: 'titre' } }` ou `{ id: { vo: false } }`. */

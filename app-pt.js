@@ -1831,6 +1831,7 @@ function cgBillet(){
     { u:'monsterverse',   prog:'cg-proto-monsterverse',   perso:'cg-perso-monsterverse',   alt:'cg-proto-monsterverse-alt' },
     { u:'borderlands',    prog:'cg-proto-borderlands',    perso:'cg-perso-borderlands',    alt:'cg-proto-borderlands-alt' },
     { u:'zelda',          prog:'cg-proto-zelda',          perso:'cg-perso-zelda',          alt:'cg-proto-zelda-alt' },
+    { u:'godofwar',       prog:'cg-proto-godofwar',       perso:'cg-perso-godofwar',       alt:'cg-proto-godofwar-alt' },
     { u:'dossier-sw',     prog:'cg-proto-dossier-sw',     perso:null }
   ];
 
@@ -2912,7 +2913,8 @@ function cgBillet(){
     startrek: 'cg-proto-st', twd: 'cg-proto-twd', dragonage: 'cg-proto-dragonage',
     assassinscreed: 'cg-proto-assassinscreed', dcanimation: 'cg-proto-dcanim', jurassic: 'cg-proto-jurassic',
     witcher: 'cg-proto-witcher', residentevil: 'cg-proto-re', bladerunner: 'cg-proto-bladerunner',
-    monsterverse: 'cg-proto-monsterverse', borderlands: 'cg-proto-borderlands', zelda: 'cg-proto-zelda' };
+    monsterverse: 'cg-proto-monsterverse', borderlands: 'cg-proto-borderlands', zelda: 'cg-proto-zelda',
+    godofwar: 'cg-proto-godofwar' };
   var T = FR ? {
     bouton: 'Importar Letterboxd',
     titre: 'Importar do Letterboxd',
@@ -3381,7 +3383,7 @@ function cgBillet(){
   var GC = 'https://arcanerval.goatcounter.com';
   var CANDIDATS = [
     ['alien-predator', 'Alien / Predator'],
-    ['stargate', 'Stargate'], ['god-of-war', 'God of War'], ['gears-of-war', 'Gears of War'],
+    ['stargate', 'Stargate'], ['gears-of-war', 'Gears of War'],
     ['mass-effect', 'Mass Effect'], ['dnd', FR ? 'Dungeons & Dragons' : 'Dungeons & Dragons'],
     ['terminator', 'Terminator'], ['avatar-cameron', FR ? 'Avatar (os filmes de James Cameron)' : 'Avatar (James Cameron’s films)'],
     ['pokemon', 'Pokémon'], ['dragons', FR ? 'How to Train Your Dragon' : 'How to Train Your Dragon']
@@ -4001,6 +4003,7 @@ function cgBillet(){
     zelda: [['Nintendo', 'https://www.nintendo.com/us/explore/characters/zelda/timeline/'], [WIKI],
             ['Fandom', 'https://zelda.fandom.com/wiki/The_Legend_of_Zelda_timeline'],
             ['Hyrule Historia']],
+    godofwar: [['Fandom', 'https://godofwar.fandom.com/wiki/God_of_War_(series)'], ['Reddit'], [WIKI]],
     witcher: [['Fandom', 'https://witcher.fandom.com/wiki/Timeline'],
               ['Mina86', 'https://mina86.com/2022/witcher-chronological-order/'], ['Reddit'], [WIKI],
               ['BVG', BVG + 'the-witcher-timeline-everything-in-chronological-order/']],
@@ -4301,7 +4304,8 @@ function cgBillet(){
     bladerunner:    { u: 'bladerunner' },
     monsterverse:   { u: 'monsterverse' },
     borderlands:    { u: 'borderlands' },
-    zelda:          { u: 'zelda' }
+    zelda:          { u: 'zelda' },
+    godofwar:       { u: 'godofwar' }
   };
 
   var T = FR ? {
@@ -4563,7 +4567,8 @@ function cgBillet(){
     ['bladerunner',    'Blade Runner'],
     ['monsterverse',   'Monsterverse'],
     ['borderlands',    'Borderlands'],
-    ['zelda',          'The Legend of Zelda']
+    ['zelda',          'The Legend of Zelda'],
+    ['godofwar',       'God of War']
   ];
 
   var T = FR ? {
@@ -6327,7 +6332,7 @@ function cgBillet(){
         jouer: 'Onde jogar', rawg: 'Dados: RAWG' };
   var ECRAN = { film: 1, filmanim: 1, serie: 1, anime: 1, short: 1, special: 1, web: 1 };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA',
-              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA'];
+              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR'];
 
   var CSS = [
     '.wt{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:10px;',
@@ -6565,7 +6570,12 @@ function cgBillet(){
     'zl-oot': ['Switch 2'],
     'zl-aoi': ['Switch 2'],
     'zl-botw': ['Switch 2', 'Switch', 'Wii U'],
-    'zl-totk': ['Switch 2', 'Switch']
+    'zl-totk': ['Switch 2', 'Switch'],
+    /* God of War, relevé le 3 décembre 2026 : RAWG range le Remastered de
+       God of War III à part, et oublie la version PC de Valhalla, livrée avec
+       celle de Ragnarök. */
+    'gow-3': ['PS4', 'PS3'],
+    'gow-valhalla': ['PS5', 'PC', 'PS4']
   };
   var COURTS = { 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'PlayStation 3': 'PS3', 'PlayStation 2': 'PS2',
     'PlayStation': 'PS1', 'Xbox Series S/X': 'Xbox Series', 'Nintendo Switch 2': 'Switch 2', 'Nintendo Switch': 'Switch',
@@ -6778,9 +6788,10 @@ function cgBillet(){
   var FRANCHISE = { starwars: 'Star Wars', 'star-wars': 'Star Wars', 'dossier-star-wars': 'Star Wars',
     avatar: 'Avatar', witcher: EN ? 'Witcher' : 'Witcher', assassinscreed: 'Assassin’s Creed',
     dragonage: 'Dragon Age', jurassic: 'Jurassic', jurassicworld: 'Jurassic', bladerunner: 'Blade Runner',
-    residentevil: 'Resident Evil', monsterverse: 'Godzilla', borderlands: 'Borderlands', zelda: 'Zelda' };
+    residentevil: 'Resident Evil', monsterverse: 'Godzilla', borderlands: 'Borderlands', zelda: 'Zelda',
+    godofwar: 'God of War' };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA', 'ASSASSINSCREED', 'DCANIM',
-              'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA'];
+              'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR'];
 
   var route = ((window.CG_CHEMIN || location.pathname).split('/').filter(Boolean).pop() || '')
     .replace(/\.html$/, '').replace(/^en?-/, '');

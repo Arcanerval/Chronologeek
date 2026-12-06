@@ -34,6 +34,9 @@
  "sw-tcw-21": {
   "pt": "Star Wars: A Guerra dos Clones"
  },
+ "sw-tcw-21b": {
+  "pt": "Star Wars: A Guerra dos Clones"
+ },
  "sw-tcw-20": {
   "pt": "Star Wars: A Guerra dos Clones"
  },
@@ -91,7 +94,16 @@
  "sw-rebels-s1": {
   "br": "Star Wars: Rebels"
  },
+ "sw-rebels-s1b": {
+  "br": "Star Wars: Rebels"
+ },
  "sw-rebels-s2": {
+  "br": "Star Wars: Rebels"
+ },
+ "sw-rebels-s2b": {
+  "br": "Star Wars: Rebels"
+ },
+ "sw-rebels-s2c": {
   "br": "Star Wars: Rebels"
  },
  "sw-rebels-s3": {
@@ -145,9 +157,15 @@
   "br": "Star Wars: O Despertar da Força",
   "pt": "Star Wars: Episódio VII - O Despertar da Força"
  },
+ "sw-resistance-s1": {
+  "br": "Star Wars: A Resistência"
+ },
  "sw-ep8": {
   "br": "Star Wars: Os Últimos Jedi",
   "pt": "Star Wars: Episódio VIII - Os Últimos Jedi"
+ },
+ "sw-resistance-s2": {
+  "br": "Star Wars: A Resistência"
  },
  "sw-ep9": {
   "br": "Star Wars: A Ascensão Skywalker",
@@ -2235,6 +2253,24 @@
   "vo": true
  },
  "bl-loveless": {
+  "vo": true
+ },
+ "bl-deadechos": {
+  "vo": true
+ },
+ "gow-dc": {
+  "vo": true
+ },
+ "gow-rise": {
+  "vo": true
+ },
+ "gow-fallen": {
+  "vo": true
+ },
+ "gow-call": {
+  "vo": true
+ },
+ "gow-lore": {
   "vo": true
  },
  "362-bby-the-high-republic-adventures-pathfinders-1-6": {

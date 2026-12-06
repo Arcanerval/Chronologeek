@@ -111,7 +111,7 @@ for (const s of ['Chronologeek — Avatar Legends (proto E)', 'Opening Credits',
 /* La refonte « ligne de métro » du 28 septembre 2026 : les codes de ligne,
    comme sur un plan, et les mots que le métro écrit pareil dans les deux
    langues. */
-for (const s of ['SW', 'MCU', 'DC', 'AV', 'ST', 'TWD', 'DA', 'AC', 'DCA', 'JW', 'TW', 'RE', 'BR', 'MV', 'BL', 'ZL',
+for (const s of ['SW', 'MCU', 'DC', 'AV', 'ST', 'TWD', 'DA', 'AC', 'DCA', 'JW', 'TW', 'RE', 'BR', 'MV', 'BL', 'ZL', 'GOW',
                  'DD', 'Station', 'Terminus', 'stations,', '· station', 'stations ·', '· from']) identiques.add(s);
 
 function ajoute(fr, en) {
@@ -425,8 +425,8 @@ const TRADUCTIONS = [
   /* ── la case Blade Runner de l'accueil, 12 octobre 2026 ──────── */
   ['Blade Runner', 'Blade Runner'],
   ['Films · Séries · Comics · Des origines à 2099', 'Movies · Shows · Comics · From the origins to 2099'],
-  ['Seize chronologies tenues à jour, en français et en anglais.',
-   'Sixteen timelines kept up to date, in French and English.'],
+  ['Dix-sept chronologies tenues à jour, en français et en anglais.',
+   'Seventeen timelines kept up to date, in French and English.'],
   /* ── la case Monsterverse de l'accueil, 7 novembre 2026 ──────── */
   ['Monsterverse', 'Monsterverse'],
   ['Films · Séries · Comics · De Skull Island au Nouvel Empire',
@@ -439,10 +439,14 @@ const TRADUCTIONS = [
   ['The Legend of Zelda', 'The Legend of Zelda'],
   ['Jeux · Trois timelines · De Skyward Sword à Tears of the Kingdom',
    'Games · Three timelines · From Skyward Sword to Tears of the Kingdom'],
+  /* ── la case God of War de l'accueil, 6 décembre 2026 ─────────── */
+  ['God of War', 'God of War'],
+  ['Jeux · Comics · Livre · De Sparte à Midgard',
+   'Games · Comics · Book · From Sparta to Midgard'],
   ['Jeux · Films · Mangas · De Raccoon City à Requiem',
    'Games · Movies · Mangas · From Raccoon City to Requiem'],
-  ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands et The Legend of Zelda sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
-   '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands and The Legend of Zelda are trademarks of their respective owners; Chronologeek is an independent fan project.'],
+  ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda et God of War sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
+   '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda and God of War are trademarks of their respective owners; Chronologeek is an independent fan project.'],
 
   /* ── la case The Witcher de l'accueil, 20 septembre 2026 ────────
      « faits » plutôt que « vus » : cette timeline se lit et se joue autant
@@ -599,8 +603,8 @@ const TRADUCTIONS = [
   // titres de référencement de `seo.json` et dans le pied de page.
   // Depuis le 30 septembre 2026 elle énumère les douze univers, suivis ou non
   // par le radar : aucun n'est terminé, une annonce peut tomber (Niko).
-  ['Toutes les prochaines sorties Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, DC Animation, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands et The Legend of Zelda — mises à jour chaque jour.',
-   'Every upcoming Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, DC Animation, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands and The Legend of Zelda release — updated every single day.'],
+  ['Toutes les prochaines sorties Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, DC Animation, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda et God of War — mises à jour chaque jour.',
+   'Every upcoming Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, DC Animation, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda and God of War release — updated every single day.'],
   // le plan de métro du radar, publié le 30 septembre 2026
   ['univers au départ', 'universes departing'],
   ['prochain départ', 'next departure'],
@@ -717,8 +721,8 @@ const TRADUCTIONS = [
      celui de la maquette que Niko a validée (maquette-accueil-train-en) ;
      celui de la page Star Wars est écrit ici, dans le même registre. */
   ['Tous les univers, dans l’ordre', 'Every universe, in order'],
-  ['Montez à bord du Train multiversel. Explorez les timelines de vos univers préférés. Seize lignes, un seul départ : le Nexus.',
-   'Hop aboard the Multiverse Train. Explore the timelines of your favorite universes. Sixteen tracks, one departure point: the Nexus.'],
+  ['Montez à bord du Train multiversel. Explorez les timelines de vos univers préférés. Dix-sept lignes, un seul départ : le Nexus.',
+   'Hop aboard the Multiverse Train. Explore the timelines of your favorite universes. Seventeen tracks, one departure point: the Nexus.'],
   ['arrêts.', 'stops.'],
   ['Chaque station est une ère, chaque arrêt une œuvre — dans l’ordre chronologique, tous supports confondus.',
    'Each station represents an era in a timeline, and each stop represents a new work—all in chronological order.'],
@@ -736,6 +740,7 @@ const TRADUCTIONS = [
   ['septembre 2026', 'September 2026'],
   ['octobre 2026', 'October 2026'],
   ['novembre 2026', 'November 2026'],
+  ['décembre 2026', 'December 2026'],
   ['août 2026', 'August 2026'],
   ['Lignes en', 'Lines under'],
   ['chantier', 'construction'],
