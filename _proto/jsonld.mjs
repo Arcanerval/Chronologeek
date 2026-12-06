@@ -47,6 +47,7 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { poseSynopsis } from './synopsis-jeux.mjs';
 
 /* ── Lecture des données ────────────────────────────────────────────────── */
 
@@ -59,12 +60,16 @@ import { join } from 'node:path';
 // un `new Function` il reste local, et l'objet est introuvable. On rapatrie donc
 // le global nommé quand on le connaît. Sans ce pont, la page Dragon Age et les
 // deux accueils sortaient en « Cannot read properties of undefined ».
-export function charge(racine, fichier, global) {
+//
+// Les résumés de jeux traduits (`synopsis-jeux.mjs`) y sont posés, comme la
+// page les pose depuis `/data/` : le pré-rendu et les fiches d'œuvres voient
+// le même texte qu'elle. `brut` les laisse de côté.
+export function charge(racine, fichier, global, brut) {
   const w = {};
   const src = readFileSync(join(racine, '_proto', fichier), 'utf8');
   const pont = global ? `;if(typeof ${global}!=='undefined')window[${JSON.stringify(global)}]=${global};` : '';
   new Function('window', 'document', src + pont)(w, {});
-  return w;
+  return brut ? w : poseSynopsis(w, fichier);
 }
 
 /* ── Correspondances ────────────────────────────────────────────────────── */

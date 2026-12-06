@@ -29,7 +29,8 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { jsonLd } from './jsonld.mjs';
 import { prerendu, comptePrerendu, accroche } from './prerendu.mjs';
-import { SOURCES } from './jsonld.mjs';
+import { SOURCES, charge } from './jsonld.mjs';
+import { scriptSynopsis, langueDe } from './synopsis-jeux.mjs';
 import { sitemap } from './sitemap.mjs';
 import { erreur404 } from './erreur404.mjs';
 import { recherche } from './recherche.mjs';
@@ -1269,11 +1270,15 @@ for (const r of [...ROUTES, ...ROUTES_LIGNES]) for (const l of LANGUES) if (r[l]
 
 /* ── Les données et le moteur, copiés sous leur nom de production ───────── */
 
+const GLOBAL_DE = {};
+for (const s of Object.values(SOURCES)) for (const l of ['fr', 'en', 'es', 'pt']) if (s[l]) GLOBAL_DE[s[l][0]] = s[l][1];
 const copies = [];
 for (const [src, dest] of Object.entries(ASSETS)) {
   const de = `_proto/${src}`;
   if (!existe(de)) { problemes.push(`${de} manquant`); continue; }
   let contenu = recabler(lire(de), dest, problemes);
+  // Les résumés de jeux traduits (synopsis-jeux.mjs), posés avant la page.
+  if (GLOBAL_DE[src]) contenu += scriptSynopsis(charge(RACINE, src, GLOBAL_DE[src], true)[GLOBAL_DE[src]], langueDe(src), GLOBAL_DE[src]);
   // Le CSS écrit par `e-app.js` et `e-perso.js` suit la même règle que les pages.
   if (/\.js$/.test(dest) && !/^\/data\//.test(dest)) contenu = repli(contenu).out;
   copies.push({ dest, octets: contenu.length });

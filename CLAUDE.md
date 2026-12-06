@@ -3730,6 +3730,25 @@ affichait ses `<br/>` et ses `<ul>` en toutes lettres, seule fiche sur les soixa
 relevées le 1er novembre 2026. `rawgSyn()` les retire, dans les quatre pages qui la
 portent.
 
+**Les résumés de jeux sont traduits depuis le 6 décembre 2026**, demandé par Niko : un
+jeu sans `desc` montrait le texte RAWG en anglais sur les pages FR, ES et PT. Ils vivent
+dans **`_proto/synopsis-jeux.json`** (versionné), `{clé: {titre, rawg, en, fr, es, pt}}`,
+la clé étant l'identifiant RAWG de l'entrée (`tmdb`), ou celui de l'entrée quand la page
+cherche le jeu au titre (les saisons de *Suicide Squad* chez DC Animation). `en` est le
+texte RAWG nettoyé comme la page le nettoie ; `fr` vouvoie, `es` est neutre et tutoie,
+`pt` est brésilien, titres comme le site les écrit. **Rien n'est écrit dans les sources** :
+`charge()` de `jsonld.mjs` pose le texte (pré-rendu, fiches d'œuvres, JSON-LD), et
+`publier.mjs` ajoute à chaque `/data/*.js` quelques lignes qui le posent avant la page
+(`scriptSynopsis()`). Seulement pour un jeu **sans** `desc`, jamais en anglais quand la
+page lit RAWG en direct.
+
+- **Un jeu ajouté** : `node _proto/synopsis-jeux.mjs` relève son texte et dit ce qui
+  reste à traduire ; écrire `fr`, `es`, `pt` dans le JSON, puis publier. Sans traduction,
+  la page garde le texte RAWG anglais, comme avant.
+- **`--rafraichir`** relit tout chez RAWG ; un texte qui a changé perd ses traductions.
+  `--check` sort en erreur s'il en manque.
+- Un jeu qui reçoit son propre `desc` dans les données n'utilise plus le JSON.
+
 **« Où lire » / « Where to read », posé le 13 novembre 2026** (même fichier, bloc juste
 après « Où regarder ») : romans, comics et livres audio des huit timelines qui en ont, et
 les 550 lectures du Dossier (bouton livre à côté du lien de partage, la ligne se déplie
