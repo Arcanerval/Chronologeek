@@ -132,8 +132,11 @@ EXCLUDE = {
     # comic qui adapte la série, chapitre par chapitre, et la série est déjà
     # au guide. Le chiffre du numéro suffit à les distinguer — la série,
     # elle, n'en porte pas.
+    # « The Hero Awakens » est un documentaire Disney+ sur le tournage de 1977
+    # (Lucasfilm, mai 2027) : il parle de la saga, il n'en est pas. Ecarte le
+    # 6 decembre 2026, demande par Niko.
     "starwars": [r"\blego\b", r"noveli[sz]ation", r"the ninth jedi",
-                 r"\bthe book of boba fett \d"],
+                 r"\bthe book of boba fett \d", r"\bthe hero awakens\b"],
     # « Spidey and the Avengers: Halloween Team-Up! » est un special de
     # « Spidey and His Amazing Friends », l'animation prescolaire de Disney
     # Junior : hors du perimetre du guide, qui suit le MCU. Meme regle que
