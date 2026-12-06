@@ -787,7 +787,8 @@ Pas de table `RT` : la timeline mêle comics, livre et vidéos.
 - **Le bouton « remonter »** : `gowtop1.webp` (doré) au repos, `gowtop2.webp` (bleu)
   au survol — Niko a corrigé l'inversion.
 - **Le véhicule est la barque** de Kratos et Atreus (`images/vehicules/barque.webp`,
-  250 × 110, silhouette de Niko du 6 décembre 2026, retournée tête de dragon à droite).
+  250 × 110, silhouette de Niko du 6 décembre 2026, retournée tête de dragon à droite,
+  remontée d’un quart (`dy` .25) : la voie passe derrière la coque, qui la cache — demandé par Niko).
 - **Pas au radar** : rien n'est daté après *Valhalla* et *Sons of Sparta*.
 
 ## L'espagnol, troisième langue, posé le 14 novembre 2026

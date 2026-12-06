@@ -154,7 +154,7 @@ window.CG_RES = function(cle, h){
     bladerunner: v('spinner', 204, 74), monsterverse: v('porteavions', 250, 138, .25),
     marvel: v('helicarrier', 250, 128), assassinscreed: v('aigle', 123, 146), dcanimation: v('batmobile', 250, 93),
     borderlands: v('helios', 88, 146), zelda: v('paravoile', 222, 146),
-    godofwar: v('barque', 250, 110)
+    godofwar: v('barque', 250, 110, .25)
   };
   // les noms des protos et du Dossier
   VEHICULES['star-wars'] = VEHICULES['dossier-star-wars'] = VEHICULES.starwars;
