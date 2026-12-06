@@ -252,6 +252,14 @@ un Hyrule Warriors, que le guide écarte, et le film (30/04/2027) n'est pas un j
 À trancher par Niko s'il veut le film. Les quatorze autres sont relevés par les
 sources existantes.
 
+**The Witcher : *The Last Wish – The Complete Collection* reste au radar** (Dark
+Horse, 15 décembre 2026), tranché par Niko le 6 décembre 2026. C'est un recueil
+des six adaptations des nouvelles déjà au guide (`wc-grain`, `wc-lesser`,
+`wc-edge`, `wc-lastwish`, `wc-price`, `wc-witcher`), plus une seule histoire
+inédite, l'adaptation de *The Voice of Reason*. **À sa sortie, seule cette
+adaptation entre dans la timeline**, colonne CD Projekt RED, en `bonus`, comme
+les six autres : le recueil lui-même n'y entre pas.
+
 **Un wiki muet reprend la veille**, depuis le 20 octobre 2026. Ce jour-là
 Fandom a rendu 503 à l'API et 403 à la page : les quatorze comics et romans
 Star Wars ont quitté le radar d'un coup, et rien d'autre que deux lignes de
