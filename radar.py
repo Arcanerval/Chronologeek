@@ -2017,6 +2017,18 @@ def ecrire_agendas(entries):
     log(f"Agendas   : {ecrits} fichier(s) dans {AGENDA_DIR}/")
 
 
+# La date dans l'univers d'une sortie à venir, quand elle est connue par une
+# annonce officielle : la carte l'affiche en « Période », comme les entrées de
+# Wookieepedia. Clé : titre normalisé (`normalize`). Format de la timeline de
+# l'univers, jamais traduit. Posé le 6 décembre 2026, demandé par Niko.
+ERAS = {
+    # Lucasfilm : cinq ans après L'Ascension de Skywalker (35 ABY).
+    ("starwars", "star wars starfighter"): "c. 40 ABY",
+    # Santa Monica : l'Everywhen, pendant God of War (2018) et Ragnarök.
+    ("godofwar", "god of war laufey"): "Year 152+",
+}
+
+
 def main():
     # `py radar.py --ics` refait les agendas depuis le radar.json en place,
     # sans rien demander au réseau.
@@ -2068,6 +2080,10 @@ def main():
             continue
         seen.add(k)
         uniq.append(e)
+    for e in uniq:
+        era = ERAS.get((e["universe"], normalize(e["title"])))
+        if era and not e.get("era"):
+            e["era"] = era
 
     # Un film et une série qui portent le même nom, le même jour, dans le même
     # univers, ne sont pas deux sorties : c'est une fiche de trop chez TMDB.
