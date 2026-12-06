@@ -789,7 +789,11 @@ Pas de table `RT` : la timeline mêle comics, livre et vidéos.
 - **Le véhicule est la barque** de Kratos et Atreus (`images/vehicules/barque.webp`,
   250 × 110, silhouette de Niko du 6 décembre 2026, retournée tête de dragon à droite,
   remontée d’un quart (`dy` .25) : la voie passe derrière la coque, qui la cache — demandé par Niko).
-- **Pas au radar** : rien n'est daté après *Valhalla* et *Sons of Sparta*.
+- **Au radar depuis le 6 décembre 2026**, pour *God of War Laufey* (20 mai 2027, PS5,
+  repoussé du 16 février le 4 novembre 2026). Ni TMDB ni RAWG ne datent juste un jeu :
+  `source_godofwar` de `radar.py` lit la table `GOW_ANNONCES`, tenue à la main (titre,
+  date, synopsis EN/FR sans spoil), comme `BR_ANNONCES`. **Un report se corrige là.**
+  Le site était déjà câblé (`RADAR`, `UNIS`, « À venir ») : seul `radar.py` manquait.
 
 ## L'espagnol, troisième langue, posé le 14 novembre 2026
 

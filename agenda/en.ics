@@ -198,6 +198,20 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:a1c52a4975627f81deac-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:God of War · God of War Laufey
+DESCRIPTION:The first God of War where Kratos is not the hero: you play Lau
+ fey\, called Faye\, the Jötunn warrior\, wife of Kratos and mother of Atr
+ eus. Set in the Everywhen\, during God of War (2018) and Ragnarök\, with 
+ Egyptian and Mongolian myths joining the Norse ones. PlayStation 5.\n\nhtt
+ ps://chronologeek.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:1afd42eef86df2de36e2-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270521

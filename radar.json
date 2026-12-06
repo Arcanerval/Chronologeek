@@ -270,6 +270,23 @@
   "date_txt_fr": ""
  },
  {
+  "universe": "godofwar",
+  "title": "God of War Laufey",
+  "date_sort": "2027-05-20",
+  "date_txt": "20/05/2027",
+  "kind": "Jeu vidéo",
+  "source": "Santa Monica Studio",
+  "precision": "day",
+  "era": "",
+  "syn": "The first God of War where Kratos is not the hero: you play Laufey, called Faye, the Jötunn warrior, wife of Kratos and mother of Atreus. Set in the Everywhen, during God of War (2018) and Ragnarök, with Egyptian and Mongolian myths joining the Norse ones. PlayStation 5.",
+  "wiki": "",
+  "syn_fr": "Le premier God of War dont Kratos n'est pas le héros : on y joue Laufey, dite Faye, la guerrière jötunn, épouse de Kratos et mère d'Atreus. Il se passe dans l'Everywhen, pendant God of War (2018) et Ragnarök, et les mythes égyptiens et mongols rejoignent ceux du Nord. PlayStation 5.",
+  "kindKey": "game",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
+ },
+ {
   "universe": "avatar",
   "title": "Avatar: Seven Havens",
   "date_sort": "2027-05-21",

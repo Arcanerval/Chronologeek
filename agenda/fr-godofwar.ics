@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chronologeek//Radar//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chronologeek — sorties · God of War
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a1c52a4975627f81deac-fr@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:God of War Laufey
+DESCRIPTION:Jeu vidéo\n\nLe premier God of War dont Kratos n'est pas le h
+ éros : on y joue Laufey\, dite Faye\, la guerrière jötunn\, épouse de 
+ Kratos et mère d'Atreus. Il se passe dans l'Everywhen\, pendant God of Wa
+ r (2018) et Ragnarök\, et les mythes égyptiens et mongols rejoignent ceu
+ x du Nord. PlayStation 5.\n\nhttps://chronologeek.app/fr/a-venir
+URL:https://chronologeek.app/fr/a-venir
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

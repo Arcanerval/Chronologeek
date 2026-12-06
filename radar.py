@@ -47,6 +47,7 @@ UNIVERSES = {
     "witcher":  {"label": "The Witcher", "color": "#b0bec5", "file": "witcher.html"},
     "bladerunner": {"label": "Blade Runner", "color": "#ff5f1f", "file": "bladerunner.html"},
     "monsterverse": {"label": "Monsterverse", "color": "#d946ef", "file": "monsterverse.html"},
+    "godofwar": {"label": "God of War", "color": "#ff9a1f", "file": "godofwar.html"},
 }
 
 # Sociétés recherchées par nom sur TMDB (les IDs sont résolus automatiquement)
@@ -1411,6 +1412,37 @@ BR_ANNONCES = {
 }
 
 
+# God of War : des jeux seulement, que ni TMDB ni RAWG ne datent juste (RAWG
+# met des dates de remplissage). Santa Monica annonce peu et de loin : la
+# table tient ses dates, relevées dans ses annonces, et se corrige à la main
+# au prochain report. God of War Laufey : annoncé le 2 juin 2026, daté au
+# 16 février 2027, repoussé le 4 novembre 2026 au 20 mai 2027 (PS5).
+GOW_ANNONCES = [
+    {"title": "God of War Laufey", "date": "2027-05-20", "kind": "Jeu vidéo",
+     "syn": "The first God of War where Kratos is not the hero: you play Laufey, "
+            "called Faye, the Jötunn warrior, wife of Kratos and mother of Atreus. "
+            "Set in the Everywhen, during God of War (2018) and Ragnarök, with "
+            "Egyptian and Mongolian myths joining the Norse ones. PlayStation 5.",
+     "syn_fr": "Le premier God of War dont Kratos n'est pas le héros : on y joue "
+               "Laufey, dite Faye, la guerrière jötunn, épouse de Kratos et mère "
+               "d'Atreus. Il se passe dans l'Everywhen, pendant God of War (2018) "
+               "et Ragnarök, et les mythes égyptiens et mongols rejoignent ceux du "
+               "Nord. PlayStation 5."},
+]
+
+
+def source_godofwar():
+    n = 0
+    for a in GOW_ANNONCES:
+        ds, dt, prec = loose_date(a["date"])
+        if prec != "day" or ds < TODAY.isoformat() or ds > HORIZON.isoformat():
+            continue
+        add("godofwar", a["title"], ds, dt, a["kind"], "Santa Monica Studio", prec,
+            syn=a["syn"], syn_fr=a["syn_fr"])
+        n += 1
+    log(f"God of War: {n} sortie(s) annoncée(s)")
+
+
 def source_bladerunner():
     try:
         r = requests.get(BR_WIKI, timeout=30, headers=UA_BROWSER, params={
@@ -2005,7 +2037,8 @@ def main():
              source_assassinscreed: "Assassin's Creed Wiki", source_witcher: "Witcher Wiki",
              source_bladerunner: "Blade Runner Wiki"}
     for fn in (source_tmdb, source_avatar_almanac, source_wookieepedia,
-               source_startrek, source_assassinscreed, source_witcher, source_bladerunner):
+               source_startrek, source_assassinscreed, source_witcher, source_bladerunner,
+               source_godofwar):
         avant = len(results)
         try:
             fn()
