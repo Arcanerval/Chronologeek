@@ -15,7 +15,10 @@
 //   - `publier.mjs` ajoute à chaque `/data/<univers>-<langue>.js` quelques
 //     lignes qui le posent avant que la page lise ses données.
 // Il ne vaut que pour une entrée de jeu **sans** `desc`. L'anglais garde RAWG
-// en direct, sauf là où la page ne lit pas RAWG (clé = identifiant d'entrée).
+// en direct, sauf là où la page ne lit pas RAWG (clé = identifiant d'entrée)
+// et pour un texte marqué `ecrit: true` : RAWG n'avait rien d'utilisable
+// (notice, texte coupé), on l'a écrit ou recollé, et il vaut aussi en anglais.
+// `--rafraichir` ne touche pas à un texte `ecrit`.
 //
 //   node _proto/synopsis-jeux.mjs                relève ce qui manque, dit ce qui reste à traduire
 //   node _proto/synopsis-jeux.mjs --rafraichir   relit tout chez RAWG ; un texte changé perd ses traductions
@@ -58,7 +61,8 @@ export function carteSynopsis(u, langue) {
   for (const e of entrees(u)) {
     if (e.desc) continue;
     const cle = cleJeu(e);
-    if (langue === 'en' && cle === rawgId(e)) continue;   // RAWG en direct
+    // RAWG en direct, sauf pour un texte écrit à la main (`ecrit`)
+    if (langue === 'en' && cle === rawgId(e) && !(T[cle] && T[cle].ecrit)) continue;
     const t = T[cle] && T[cle][langue];
     if (t) carte[e.id] = t;
   }
@@ -152,6 +156,7 @@ async function principal() {
 
   let releves = 0;
   if (!CHECK) for (const b of besoins.values()) {
+    if (T[b.cle] && T[b.cle].ecrit) continue;            // écrit à la main : RAWG n'y touche plus
     if (T[b.cle] && T[b.cle].en && !RAFRAICHIR) continue;
     let g = null;
     if (b.id) g = await json(`https://api.rawg.io/api/games/${b.id}?key=${cle0}`);

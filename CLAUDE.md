@@ -3748,6 +3748,13 @@ page lit RAWG en direct.
 - **`--rafraichir`** relit tout chez RAWG ; un texte qui a changé perd ses traductions.
   `--check` sort en erreur s'il en manque.
 - Un jeu qui reçoit son propre `desc` dans les données n'utilise plus le JSON.
+- **`ecrit: true`** : RAWG n'avait rien d'utilisable, le texte vaut alors aussi en
+  anglais et `--rafraichir` n'y touche plus. Cinq cas, tranchés par Niko le 6 décembre
+  2026 : *Umbrella Chronicles* (RAWG ne rend qu'une notice Virtual Console), *The Da
+  Vinci Disappearance* et *Dead Kings* (dates et prix seulement) sont écrits ;
+  *Darkside Chronicles* et le remake de *RE4* sont le texte RAWG recollé — RAWG coupe
+  ses lignes au milieu des phrases, et `rawgSyn()` n'en gardait que la première. Les
+  saisons de *Suicide Squad* gardent le résumé du jeu de base : RAWG n'a rien sur elles.
 
 **« Où lire » / « Where to read », posé le 13 novembre 2026** (même fichier, bloc juste
 après « Où regarder ») : romans, comics et livres audio des huit timelines qui en ont, et
