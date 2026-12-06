@@ -229,6 +229,29 @@ bladerunner.fandom.com : un tableau par série, un lien « … #2 » et sa date.
 ces dates, relevées dans les annonces de Titan chez Bleeding Cool, et le wiki
 l'emporte dès qu'il en a une.
 
+**La période dans l'univers, posée le 6 décembre 2026** (demandé par Niko) : la
+carte du radar affiche `era` en « Période », comme Wookieepedia le fait depuis
+toujours. Pour les autres sources, `ERAS` de `radar.py` la pose après le
+dédoublonnage, par `(univers, titre normalisé)`, au format de la timeline et
+jamais traduite. **Seulement quand une annonce officielle ou un wiki fiable la
+donne**, source en commentaire : *Starfighter* « c. 40 ABY » (Lucasfilm, cinq
+ans après l'Épisode IX), *God of War Laufey* « Year 152+ » (pendant 2018 et
+Ragnarök), *Seven Havens* S2 « 399 AG » (Avatar Almanac). L'Almanac donne aussi
+sa `Chronology` (« XX AG » quand elle est inconnue, écartée), lue comme période
+depuis le même jour, et son type s'arrête au champ suivant : la carte d'*Enter
+the Blue Spirit* affichait « Graphic Novel Chronology: XX AG Release Date… ».
+
+**Le relevé du 6 décembre 2026, univers par univers** : rien de daté au jour pour
+Dragon Age, DC Animation, Borderlands (story pack 2 sorti le 10/09/2026), Resident
+Evil (DLC de *Requiem* sans date), Assassin's Creed (*Hexe* en juin 2027 n'est
+qu'une fuite), Jurassic World (9 juin 2028 est une rumeur), Star Trek (*Starfleet
+Academy* S2 en mars 2027, *Strange New Worlds* S5 à l'été, sans jour), ni pour
+Marvel au-delà du radar (*Daredevil: Born Again* S3 en mars 2027, sans jour).
+**Zelda reste hors radar** : *Age of Calamity Definitive Edition* (25/02/2027) est
+un Hyrule Warriors, que le guide écarte, et le film (30/04/2027) n'est pas un jeu.
+À trancher par Niko s'il veut le film. Les quatorze autres sont relevés par les
+sources existantes.
+
 **Un wiki muet reprend la veille**, depuis le 20 octobre 2026. Ce jour-là
 Fandom a rendu 503 à l'API et 403 à la page : les quatorze comics et romans
 Star Wars ont quitté le radar d'un coup, et rien d'autre que deux lignes de

@@ -12,8 +12,7 @@ DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Enter the Blue Spirit
-DESCRIPTION:Graphic Novel Chronology: XX AG Release Date: February 23\, 2\n
- \nhttps://chronologeek.app/fr/a-venir
+DESCRIPTION:Graphic Novel\n\nhttps://chronologeek.app/fr/a-venir
 URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -63,8 +62,7 @@ DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270720
 DTEND;VALUE=DATE:20270721
 SUMMARY:The Tempest of Sonam
-DESCRIPTION:Young Adult Novel Release Date: July 20\, 2027\n\nhttps://chron
- ologeek.app/fr/a-venir
+DESCRIPTION:Young Adult Novel\n\nhttps://chronologeek.app/fr/a-venir
 URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT

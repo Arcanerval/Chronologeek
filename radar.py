@@ -739,17 +739,28 @@ def source_avatar_almanac():
                or re.fullmatch(r"\d{4} releases|undated releases", low):
                 continue
             # parcours en ordre document (et pas en fratrie : WordPress imbrique les blocs)
-            kind = date_raw = ""
+            kind = date_raw = chrono = ""
             for el in h.find_all_next():
                 if el.name and re.match(r"^h[1-5]$", el.name):
                     break
                 if el.name not in ("p", "li", "figcaption", "div", "span"):
                     continue
                 txt = el.get_text(" ", strip=True)
+                # Les trois champs arrivent parfois dans le même bloc : « Media
+                # Type: Graphic Novel Chronology: XX AG Release Date: … ». Le
+                # type s'arrête au champ suivant, sans quoi la carte affichait
+                # toute la ligne en guise de type (6 décembre 2026).
                 if not kind:
-                    m = re.search(r"Media Type:\s*(.+)$", txt)
+                    m = re.search(r"Media Type:\s*(.+?)\s*(?=Chronology:|Release Date:|$)", txt)
                     if m:
                         kind = m.group(1).strip()[:60]
+                # La chronologie de l'Almanac est la date dans l'univers
+                # (« ~158 AG ») : elle devient la Période de la carte. « XX AG »
+                # dit qu'elle n'est pas connue, et n'entre pas.
+                if not chrono:
+                    m = re.search(r"Chronology:\s*(.+?)\s*(?=Release Date:|Media Type:|$)", txt)
+                    if m and re.search(r"\d", m.group(1)):
+                        chrono = m.group(1).strip()[:30]
                 if not date_raw:
                     m = re.search(r"Release Date:\s*(.+)$", txt)
                     if m:
@@ -768,7 +779,7 @@ def source_avatar_almanac():
                 continue
             if ds < TODAY.isoformat():
                 continue
-            add("avatar", title, ds, dt, kind, "Avatar Almanac", prec)
+            add("avatar", title, ds, dt, kind, "Avatar Almanac", prec, era=chrono)
             n += 1
         log(f"Almanac   : {n} entrée(s) retenue(s), {skipped} écartée(s) "
             f"(goodies ou date non confirmée)")
@@ -2026,6 +2037,10 @@ ERAS = {
     ("starwars", "star wars starfighter"): "c. 40 ABY",
     # Santa Monica : l'Everywhen, pendant God of War (2018) et Ragnarök.
     ("godofwar", "god of war laufey"): "Year 152+",
+    # Avatar Almanac, « Chronology: 399 AG » sur la saison 2 (Book 2: Discovery).
+    # TMDB porte les épisodes, l'Almanac la date : elle vaut pour toute la
+    # saison 2. À revoir quand la saison 3 sera datée.
+    ("avatar", "avatar seven havens"): "399 AG",
 }
 
 
