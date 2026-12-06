@@ -786,8 +786,8 @@ Pas de table `RT` : la timeline mêle comics, livre et vidéos.
   que l'orange de Dragon Age (`#e07b39`) et que le vermillon de Blade Runner.
 - **Le bouton « remonter »** : `gowtop1.webp` (doré) au repos, `gowtop2.webp` (bleu)
   au survol — Niko a corrigé l'inversion.
-- **Pas de véhicule** : la page roule avec le train doré tant que Niko n'en fournit
-  pas (`VEHICULES` d'`e-app.js`).
+- **Le véhicule est la barque** de Kratos et Atreus (`images/vehicules/barque.webp`,
+  250 × 110, silhouette de Niko du 6 décembre 2026, retournée tête de dragon à droite).
 - **Pas au radar** : rien n'est daté après *Valhalla* et *Sons of Sparta*.
 
 ## L'espagnol, troisième langue, posé le 14 novembre 2026
@@ -4725,7 +4725,7 @@ détecte le fond, comble les trous, met la coque en or, tourne nez à droite. Fa
 Appa, Enterprise, camping-car (TWD), griffon (Dragon Age), Jeep (Jurassic), Ablette
 (The Witcher), hélicoptère (Resident Evil), Spinner, un porte-avions vu de trois quarts avant (Monsterverse ; l'Argo de Monarch a été essayée et écartée par Niko le même jour), remonté d'un quart de sa hauteur (`dy`, quatrième argument de `v()`) pour que sa coque, pas sa tour, soit sur la ligne — le décalage se fait dans le repère de l'image, donc il vaut aussi pour la ligne verticale,
 héliporteur du S.H.I.E.L.D. (Marvel), aigle (Assassin's Creed) ; DC Animation reprend
-la Batmobile, choix de Niko. Jamais d'image filigranée ou payante. La carte de
+la Batmobile, choix de Niko ; God of War a la barque de Kratos et Atreus (6 décembre 2026). Jamais d'image filigranée ou payante. La carte de
 partage et les wagons de l'accueil gardent le train.
 
 ## Les aplats, posés le 12 novembre 2026
