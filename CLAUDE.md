@@ -4161,10 +4161,10 @@ titres viennent de `/search-<langue>.json`. Les ajouts `p-` n'y sont pas.
 ### Le vote pour la prochaine ligne, posé le 13 novembre 2026
 
 Bouton « Voter pour la prochaine ligne » à côté de « Suggérer une timeline », sur la
-case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Dix
+case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Onze
 candidats choisis par Niko, dans `CANDIDATS` : Alien / Predator,
 Stargate, Gears of War, Mass Effect, Donjons & Dragons,
-Terminator, Avatar (les films de Cameron), Pokémon, Dragons. Borderlands en est
+Terminator, Avatar (les films de Cameron), Pokémon, Dragons, Runeterra (League of Legends), Indiana Jones (les deux derniers le 6 décembre 2026). Borderlands en est
 sorti à sa publication, le 16 novembre 2026, Zelda le 24 et God of War le 6 décembre : **un univers publié
 quitte le vote**.
 **La clé d'un
