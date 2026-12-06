@@ -249,7 +249,7 @@ Academy* S2 en mars 2027, *Strange New Worlds* S5 à l'été, sans jour), ni pou
 Marvel au-delà du radar (*Daredevil: Born Again* S3 en mars 2027, sans jour).
 **Zelda reste hors radar** : *Age of Calamity Definitive Edition* (25/02/2027) est
 un Hyrule Warriors, que le guide écarte, et le film (30/04/2027) n'est pas un jeu.
-À trancher par Niko s'il veut le film. Les quatorze autres sont relevés par les
+Le film n'est pas canon, tranché par Niko le même jour : ne pas le reproposer. Les quatorze autres sont relevés par les
 sources existantes.
 
 **The Witcher : *The Last Wish – The Complete Collection* reste au radar** (Dark
