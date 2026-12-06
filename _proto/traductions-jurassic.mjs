@@ -60,6 +60,16 @@ export const JW_TRADUCTIONS = [
    'Certains événements se comprennent mieux en FLASHBACK, et sont signalés comme tels. D’autres se déroulent en même temps qu’un média qui les précède : comme on ne peut pas regarder les deux à la fois, ils sont marqués EN PARALLÈLE et détaillés pour mieux comprendre la timeline.'],
   ['PARALLEL', 'EN PARALLÈLE'],
   ['During Jurassic World', 'Pendant Jurassic World'],
+  // Corrections de Niko du 6 décembre 2026 : repères de la découverte,
+  // et les sites de marketing viral dans « Ce qui est écarté »
+  ['During and after Jurassic World', 'Pendant et après Jurassic World'],
+  ['Before and during Dominion', 'Avant et pendant Le Monde d’après'],
+  ['The epilogue of the last episode of the show spoils a major element of Fallen Kingdom, if you care, stop the episode at the end when it flashforwards and watch the end after Fallen Kingdom',
+   'L’épilogue du dernier épisode de la série dévoile un élément majeur de Fallen Kingdom : si ça vous importe, arrêtez l’épisode quand il fait un bond dans le futur, et regardez la fin après Fallen Kingdom'],
+  ['The viral marketing websites', 'Les sites de marketing viral'],
+  ['You can find them', 'Vous les trouverez'],
+  ['here', 'ici'],
+  [', they add a bit of lore to the Jurassic World movies.', ', ils ajoutent un peu de lore aux films Jurassic World.'],
   ['During Jurassic World: Dominion', 'Pendant Jurassic World : Le Monde d’après'],
   // « Remaining » et « completed » à l'accroche depuis le 21 septembre 2026
   ['Remaining', 'Restant'],

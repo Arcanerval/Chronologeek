@@ -2039,6 +2039,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
             '<h3 class="bu-title">'+esc(e.title)+'</h3>'+
             '<span class="bu-meta">'+(d?'<span class="dur">'+hm(d)+'</span>':'')+'</span>'+
             (e.note?'<span class="bu-note">'+esc(e.note)+'</span>':'')+
+            (e.notes||[]).map(function(n){ return '<span class="bu-note">'+esc(n)+'</span>'; }).join('')+
           '</span>'+
           '<span class="bu-end">'+ICO.chev+'</span>'+
         '</button>'+
