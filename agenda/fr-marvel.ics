@@ -32,22 +32,6 @@ URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:0be967bd293514953a4e-fr@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20270616
-DTEND;VALUE=DATE:20270617
-SUMMARY:Spider-Man: Beyond the Spider-Verse
-DESCRIPTION:Film\n\nHunted by Miguel O’Hara’s Spider Society and uncert
- ain whether he can trust the friends who once stood beside him\, Miles fin
- ds himself trapped in a universe where he comes face-to-face with the Prow
- ler - an alternate version of himself who never became Spider-Man. With hi
- s father’s life at stake\, Miles has to find his way home and fight to c
- hange a future he refuses to believe is already written.\n\nhttps://chrono
- logeek.app/fr/a-venir
-URL:https://chronologeek.app/fr/a-venir
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:e6c628950e63a9c3bbec-fr@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20271215

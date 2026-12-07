@@ -392,26 +392,6 @@
   "media": "tv"
  },
  {
-  "universe": "marvel",
-  "title": "Spider-Man: Beyond the Spider-Verse",
-  "date_sort": "2027-06-18",
-  "date_txt": "18/06/2027",
-  "kind": "Film",
-  "source": "TMDB",
-  "precision": "day",
-  "era": "",
-  "syn": "Hunted by Miguel O’Hara’s Spider Society and uncertain whether he can trust the friends who once stood beside him, Miles finds himself trapped in a universe where he comes face-to-face with the Prowler - an alternate version of himself who never became Spider-Man. With his father’s life at stake, Miles has to find his way home and fight to change a future he refuses to believe is already written.",
-  "wiki": "",
-  "syn_fr": "",
-  "kindKey": "film",
-  "title_fr": "",
-  "date_sort_fr": "2027-06-16",
-  "date_txt_fr": "16/06/2027",
-  "poster": "/vhmHrWUrUKoctCwXhYTJzLGy0t9.jpg",
-  "tmdb": 911916,
-  "media": "movie"
- },
- {
   "universe": "dc",
   "title": "Man of Tomorrow",
   "date_sort": "2027-07-09",
