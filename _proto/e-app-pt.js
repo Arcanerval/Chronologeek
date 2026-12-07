@@ -7165,6 +7165,11 @@ function cgBillet(){
    Animation et The Witcher on reste sur la branche de l'arrivée, et chez Marvel
    les autres univers (`dim`) ne s'imposent pas à une œuvre de la ligne.
 
+   **Un départ depuis le 7 décembre 2026** (demandé par Niko : « de Civil War à
+   Endgame, parce qu'il s'est arrêté là à l'époque ») : l'arrêt choisi est vu, la
+   route part juste après. Et « Partager cet itinéraire » donne
+   `?de=<id>&vers=<id>&n=imp#release`, relu au chargement.
+
    **Le Dossier n'en a pas** : sans niveaux, l'itinéraire serait la ligne entière.
    Star Trek l'a depuis ses niveaux, le 13 novembre 2026. Le niveau dit ce que le guide juge essentiel, pas ce dont
    l'intrigue dépend : les libellés restent « essentiels », jamais « requis ». */
@@ -7229,7 +7234,16 @@ function cgBillet(){
     '.iti li button[aria-checked=true]{background:var(--uni,#f5c842)}',
     '.iti li a{color:inherit;text-decoration:none;font-weight:700}.iti li a:hover{text-decoration:underline}',
     '.iti li small{display:block;font-weight:400;opacity:.66;font-size:12.5px}',
-    '.iti li.fin a{color:var(--uni,#f5c842)}'
+    '.iti li.fin a{color:var(--uni,#f5c842)}',
+    '.iti-ad{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.iti-ad{grid-template-columns:1fr}}',
+    '.iti li.dep{opacity:.66}.iti li.dep::before{content:"";position:absolute;left:-30px;top:8px;width:18px;height:18px;',
+    'border-radius:50%;box-sizing:border-box;background:#101019;border:3px dashed var(--uni,#f5c842)}',
+    '.iti-sh{margin-top:12px;font-family:\'Big Shoulders Display\',sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;',
+    'text-transform:uppercase;padding:4px 11px;border-radius:3px;cursor:pointer;background:none;',
+    'border:2px solid var(--uni,#f5c842);color:var(--uni,#f5c842)}.iti-sh:hover{background:var(--uni,#f5c842);color:#101019}',
+    '.iti-sh[hidden],.iti-u[hidden]{display:none}',
+    '.iti-u{display:block;width:100%;margin-top:8px;font:13px/1.4 \'Chivo\',sans-serif;color:#fffdf7;background:#08080f;',
+    'border:1px solid rgba(255,253,247,.3);border-radius:3px;padding:6px 8px}'
   ].join('');
   document.head.appendChild(st);
 
@@ -7288,13 +7302,17 @@ function cgBillet(){
     ess:'Só essenciais', imp:'Essenciais e importantes', tout:'Tudo', deja:'Remover o que já marquei',
     fermer:'Fechar', arret:function(n){ return n + (n > 1 ? ' paradas' : ' parada'); }, finale:'Destino',
     retire:function(n){ return n + ' já marcadas, removidas'; },
-    guide:'Segundo os níveis do guia, na ordem do percurso na tela.', coche:'Marcar', moins:'no mínimo'
+    guide:'Segundo os níveis do guia, na ordem do percurso na tela.', coche:'Marcar', moins:'no mínimo',
+    dep:'Partida', debut:'Início da linha', depuis:'Sua partida', avant:'A partida deve vir antes do destino.',
+    partage:'Compartilhar este itinerário', copie:'Link copiado'
   } : {
     btn:'Plan my route', titre:'Your route', arr:'Destination', rang:'Stops',
     ess:'Essentials only', imp:'Essentials and important', tout:'All', deja:'Remove what I’ve already ticked',
     fermer:'Close', arret:function(n){ return n + (n > 1 ? ' stops' : ' stop'); }, finale:'Destination',
     retire:function(n){ return n + ' already ticked, removed'; },
-    guide:'Based on the guide’s levels, in the order of the route on screen.', coche:'Tick', moins:'at least'
+    guide:'Based on the guide’s levels, in the order of the route on screen.', coche:'Tick', moins:'at least',
+    dep:'Departure', debut:'Start of the line', depuis:'Your departure', avant:'The departure must come before the destination.',
+    partage:'Share this route', copie:'Link copied'
   };
 
   function dec(s){ var t = document.createElement('textarea'); t.innerHTML = String(s == null ? '' : s); return t.value; }
@@ -7305,18 +7323,31 @@ function cgBillet(){
   function titreDe(a){ var t = a.querySelector('.bu-title'); return t ? t.textContent.trim() : dec(info[a.getAttribute('data-id')].e.title); }
   function coche(a){ var c = a.querySelector('[data-check]'); return !!c && c.getAttribute('aria-checked') === 'true'; }
 
-  var dlg = null, sel, liste, resume;
+  var dlg = null, sel, dep, liste, resume, partage, champ;
 
   function calcule(){
     var rs = lignes();
     var cible = document.getElementById(sel.value);
     var i = rs.indexOf(cible);
     if (i < 0) { liste.textContent = ''; resume.textContent = ''; return; }
+    /* Le départ est l'arrêt où l'on s'est arrêté : il est vu, la route part
+       juste après lui. Sans départ, elle part du début de la ligne. */
+    var depart = dep.value ? document.getElementById(dep.value) : null;
+    var j = depart ? rs.indexOf(depart) : -1;
+    champ.hidden = true;
+    if (depart && j >= i) {
+      liste.textContent = '';
+      resume.querySelector('b').textContent = T.avant;
+      resume.querySelector('span').textContent = '';
+      partage.hidden = true;
+      return;
+    }
+    partage.hidden = false;
     var c = info[sel.value];
     var rang = (dlg.querySelector('[name=iti-n]:checked') || {}).value || 'ess';
     var sans = dlg.querySelector('#iti-d').checked;
     var etapes = [], retires = 0, min = 0, trou = false;
-    rs.slice(0, i).forEach(function(a){
+    rs.slice(j + 1, i).forEach(function(a){
       var f = info[a.getAttribute('data-id')];
       if (f.br && c.br && f.br !== c.br) return;
       if (f.e.dim && !c.e.dim && D === window.MCU) return;
@@ -7327,6 +7358,16 @@ function cgBillet(){
     });
     etapes.push(cible);
     liste.textContent = '';
+    if (depart) {
+      var ld = document.createElement('li');
+      ld.className = 'dep';
+      ld.textContent = titreDe(depart);
+      var sd = (info[dep.value].e.subitems || [])[0];
+      var sm = document.createElement('small');
+      sm.textContent = T.depuis + (sd ? ' · ' + dec(sd) : '');
+      ld.appendChild(sm);
+      liste.appendChild(ld);
+    }
     etapes.forEach(function(a){
       var id = a.getAttribute('data-id'), f = info[id];
       if (f.rt) min += f.rt; else trou = true;
@@ -7359,32 +7400,76 @@ function cgBillet(){
     dlg = document.createElement('dialog');
     dlg.className = 'iti';
     dlg.innerHTML = '<div class="iti-h"><h2>' + T.titre + '</h2><button type="button" class="iti-x" aria-label="' + T.fermer + '">✕</button></div>' +
-      '<label><span class="iti-t">' + T.arr + '</span><select id="iti-a"></select></label>' +
+      '<div class="iti-ad"><label><span class="iti-t">' + T.dep + '</span><select id="iti-de"></select></label>' +
+      '<label><span class="iti-t">' + T.arr + '</span><select id="iti-a"></select></label></div>' +
       '<fieldset><legend class="iti-t">' + T.rang + '</legend><div class="iti-o">' +
       '<label><input type="radio" name="iti-n" value="ess" checked> ' + T.ess + '</label>' +
       (aImp ? '<label><input type="radio" name="iti-n" value="imp"> ' + T.imp + '</label>' : '') +
       '<label><input type="radio" name="iti-n" value="tout"> ' + T.tout + '</label></div></fieldset>' +
       '<label class="iti-d"><input type="checkbox" id="iti-d" checked> ' + T.deja + '</label>' +
-      '<div class="iti-resume"><p class="iti-s"><b></b></p><p class="iti-p"><span></span></p></div><ol></ol>';
+      '<div class="iti-resume"><p class="iti-s"><b></b></p><p class="iti-p"><span></span></p></div>' +
+      '<button type="button" class="iti-sh">' + T.partage + '</button><input class="iti-u" readonly hidden><ol></ol>';
     document.body.appendChild(dlg);
     sel = dlg.querySelector('#iti-a');
+    dep = dlg.querySelector('#iti-de');
     liste = dlg.querySelector('ol');
     resume = dlg.querySelector('.iti-resume');
-    var vus = {};
-    lignes().forEach(function(a){
+    partage = dlg.querySelector('.iti-sh');
+    champ = dlg.querySelector('.iti-u');
+    /* Une option par arrêt, pour pouvoir partir du milieu d'une série
+       (« Agents of S.H.I.E.L.D. » en treize blocs) : un titre qui revient
+       prend son premier sous-titre, et seuls les vrais doublons tombent. */
+    var rs = lignes().filter(function(a){ return !/^p-/.test(a.getAttribute('data-id')); });
+    var n = {}, vus = {};
+    rs.forEach(function(a){ var k = titreDe(a) + '|' + info[a.getAttribute('data-id')].br; n[k] = (n[k] || 0) + 1; });
+    var o0 = document.createElement('option');
+    o0.value = '';
+    o0.textContent = T.debut;
+    dep.appendChild(o0);
+    rs.forEach(function(a){
       var id = a.getAttribute('data-id'), f = info[id], t = titreDe(a);
-      if (/^p-/.test(id)) return;
-      var k = t + '|' + f.br;
-      if (vus[k]) return;
-      vus[k] = 1;
+      var k = t + '|' + f.br, sub = (f.e.subitems || [])[0];
+      if (n[k] > 1 && sub) t += ' — ' + dec(sub);
+      if (vus[t + '|' + f.br]) return;
+      vus[t + '|' + f.br] = 1;
       var o = document.createElement('option');
       o.value = id;
       o.textContent = t;
       sel.appendChild(o);
+      dep.appendChild(o.cloneNode(true));
     });
+    partage.addEventListener('click', partager);
     dlg.querySelector('.iti-x').addEventListener('click', function(){ dlg.close(); });
     dlg.addEventListener('change', calcule);
     dlg.addEventListener('click', function(ev){ if (ev.target === dlg) dlg.close(); });
+  }
+  /* Le lien partagé : `?de=<id>&vers=<id>&n=imp`, plus le parcours affiché
+     (`#rewatch`, `#replay`, `#release`), les identifiants n'étant pas les
+     mêmes d'un parcours à l'autre. Chez qui l'ouvre, ses propres coches sont
+     retirées : c'est sa route, pas celle de qui l'envoie. */
+  function lien(){
+    var p = new URLSearchParams();
+    if (dep.value) p.set('de', dep.value);
+    p.set('vers', sel.value);
+    var r = (dlg.querySelector('[name=iti-n]:checked') || {}).value;
+    if (r && r !== 'ess') p.set('n', r);
+    var h = /^#(rewatch|replay|release)$/.test(location.hash) ? location.hash : '';
+    return location.origin + location.pathname + '?' + p.toString() + h;
+  }
+  function partager(){
+    var u = lien();
+    var txt = T.titre + ' : ' + (dep.value ? titreDe(document.getElementById(dep.value)) : T.debut) +
+      ' → ' + titreDe(document.getElementById(sel.value));
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: document.title, text: txt, url: u }).catch(function(){});
+      return;
+    }
+    function montre(){ champ.value = u; champ.hidden = false; champ.select(); }
+    if (!navigator.clipboard) { montre(); return; }
+    navigator.clipboard.writeText(u).then(function(){
+      partage.textContent = T.copie;
+      setTimeout(function(){ partage.textContent = T.partage; }, 2000);
+    }, montre);
   }
   function ouvre(id){
     if (!dlg) bati();
@@ -7407,23 +7492,35 @@ function cgBillet(){
 
   /* Un lien de page d'œuvre : `?vers=<id>`. On le retire de l'URL aussitôt,
      sans quoi recharger la page rouvrirait le dialogue. */
-  var q = null;
-  try { q = new URLSearchParams(location.search).get('vers'); } catch (_) {}
+  var q = null, qd = null, qn = null;
+  try {
+    var us = new URLSearchParams(location.search);
+    q = us.get('vers'); qd = us.get('de'); qn = us.get('n');
+  } catch (_) {}
+  /* Un identifiant d'un autre parcours se retrouve par l'œuvre qu'il reprend. */
+  function trouve(x){
+    var a = document.getElementById(x);
+    if (!a || !info[x]) a = lignes().filter(function(l){ return info[l.getAttribute('data-id')].src === x; })[0] || a;
+    return a && info[a.getAttribute('data-id')] ? a : null;
+  }
+  /* La liste ne garde qu'un représentant par vrai doublon : on y ajoute celui-ci. */
+  function assure(s, a){
+    var v = a.getAttribute('data-id');
+    if ([].some.call(s.options, function(o){ return o.value === v; })) return v;
+    var t = titreDe(a);
+    var op = [].filter.call(s.options, function(o){ return o.textContent.indexOf(t) === 0; })[0];
+    if (op) op.value = v;
+    return v;
+  }
   if (q) {
-    var cible = document.getElementById(q);
-    if (!cible || !info[q]) {
-      var t = lignes().filter(function(a){ return info[a.getAttribute('data-id')].src === q; })[0];
-      cible = t || cible;
-    }
-    if (cible && info[cible.getAttribute('data-id')]) {
-      var vid = cible.getAttribute('data-id');
+    var cible = trouve(q);
+    if (cible) {
       if (!dlg) bati();
-      /* La liste ne garde qu'un représentant par titre : on y ajoute celui-ci. */
-      var f = [].filter.call(sel.options, function(o){ return o.value === vid; })[0];
-      if (!f) {
-        var op = [].filter.call(sel.options, function(o){ return o.textContent === titreDe(cible); })[0];
-        if (op) op.value = vid;
-      }
+      var vid = assure(sel, cible);
+      var depart = qd && trouve(qd);
+      if (depart) { assure(dep, depart); dep.value = depart.getAttribute('data-id'); }
+      var rad = qn && dlg.querySelector('[name=iti-n][value="' + qn.replace(/[^a-z]/g, '') + '"]');
+      if (rad) rad.checked = true;
       ouvre(vid);
     }
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);

@@ -2382,7 +2382,10 @@ françaises en `noindex` + `refresh` : c'est voulu.
 et le dialogue rend les arrêts à voir, chaque case rejouant un vrai clic sur celle de la
 page. **Il ne filtre pas la timeline** : le rail de treize pages serait à redessiner, et
 les guides ne se réordonnent pas. Il suit le parcours affiché et la branche de l'arrivée.
-**Le Dossier n'en a pas**, faute de niveaux (Star Trek l'a depuis le 13 novembre 2026). Le niveau dit ce que le guide
+**Un départ depuis le 7 décembre 2026** (Niko : « de Civil War à Endgame ») :
+l'arrêt choisi est vu, la route part juste après ; la liste a une option par arrêt (un titre
+qui revient prend son premier sous-titre). « Partager cet itinéraire » donne
+`?de=<id>&vers=<id>&n=imp`, plus `#rewatch` / `#replay` / `#release`. **Le Dossier n'en a pas**, faute de niveaux (Star Trek l'a depuis le 13 novembre 2026). Le niveau dit ce que le guide
 juge essentiel, pas ce dont l'intrigue dépend : jamais « requis » dans les libellés.
 
 ### Vérifier avant de pousser

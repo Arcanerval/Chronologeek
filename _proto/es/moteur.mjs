@@ -302,6 +302,12 @@ export default {
   'Essentials only': 'Solo esenciales',
   'Your route': 'Tu itinerario',
   'Plan my route': 'Calcular mi itinerario',
+  'Departure': 'Salida',
+  'Start of the line': 'Inicio de la línea',
+  'Your departure': 'Tu salida',
+  'The departure must come before the destination.': 'La salida debe ir antes del destino.',
+  'Share this route': 'Compartir este itinerario',
+  'Link copied': 'Enlace copiado',
 
   /* ── réglages ──────────────────────────────────────────────────────── */
   'universe hidden': 'universo oculto',

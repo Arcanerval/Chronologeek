@@ -303,6 +303,12 @@ export default {
   'Essentials only': 'Só essenciais',
   'Your route': 'Seu itinerário',
   'Plan my route': 'Calcular meu itinerário',
+  'Departure': 'Partida',
+  'Start of the line': 'Início da linha',
+  'Your departure': 'Sua partida',
+  'The departure must come before the destination.': 'A partida deve vir antes do destino.',
+  'Share this route': 'Compartilhar este itinerário',
+  'Link copied': 'Link copiado',
 
   /* ── réglages ──────────────────────────────────────────────────────── */
   'universe hidden': 'universo oculto',
