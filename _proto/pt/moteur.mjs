@@ -308,6 +308,10 @@ export default {
   'Your departure': 'Sua partida',
   'The departure must come before the destination.': 'A partida deve vir antes do destino.',
   'Share this route': 'Compartilhar este itinerário',
+  'Already seen': 'Já visto',
+  'Full timeline': 'Cronologia completa',
+  'Edit': 'Modificar',
+  'Show my route': 'Ver meu itinerário',
   'Link copied': 'Link copiado',
 
   /* ── réglages ──────────────────────────────────────────────────────── */

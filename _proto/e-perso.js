@@ -92,8 +92,53 @@ window.CG_REL = function (rel, mot) {
       else if (e.covers && m[e.covers[0]] && avant[e.covers[0]] === e.title) e.title = m[e.covers[0]];
     }); });
   };
+  /* L'itinéraire en page, posé le 7 décembre 2026 (demandé par Niko : « tu vas
+     sur la page de Civil War, tu fais Plan my route jusqu'à Endgame et t'as une
+     page avec ta timeline »). `?a=<arrivée>&de=<départ>` ne garde que le trajet :
+     le départ (vu, mis en avant), puis tout jusqu'à l'arrivée. Comme les
+     réglages, sur `ERAS` et jamais sur `D.eras` : rien ne quitte le stockage.
+     Une branche autre que celle de l'arrivée tombe, comme les « autres
+     réalités » de Marvel quand l'arrivée n'en est pas. Les filtres de la page
+     font le reste, ils sont dans l'URL (`f`, lu par `e-app.js`). */
+  var ITI = null;
+  try {
+    var uq = new URLSearchParams(location.search);
+    if (uq.get('a')) ITI = { de: uq.get('de') || '', a: uq.get('a') };
+  } catch (_) {}
+  function vise(e, x){
+    return e.id === x || e.ref === x || (e.covers || []).indexOf(x) >= 0;
+  }
+  function trajet(eras){
+    if (!ITI) return eras;
+    var plat = [];
+    eras.forEach(function(era, i){ era.entries.forEach(function(e){ plat.push({ e:e, i:i }); }); });
+    var ia = -1, id = -1, k;
+    for (k = 0; k < plat.length && ia < 0; k++) if (vise(plat[k].e, ITI.a)) ia = k;
+    if (ia < 0) return eras;
+    if (ITI.de) for (k = 0; k < ia && id < 0; k++) if (vise(plat[k].e, ITI.de)) id = k;
+    if (ITI.de && id < 0) return eras;
+    var A = plat[ia], br = eras[A.i].branch || '', garde = {};
+    plat.forEach(function(p, n){
+      if (n < id || n > ia) return;
+      if (n !== id && n !== ia) {
+        var b = eras[p.i].branch || '';
+        if (b && br && b !== br) return;
+        if (p.e.dim && !A.e.dim) return;
+      }
+      garde[n] = 1;
+    });
+    var n = 0, out = [];
+    eras.forEach(function(era, i){
+      var k2 = era.entries.filter(function(){ return garde[n++]; });
+      if (!k2.some(arret)) return;
+      out.push(Object.assign({}, era, { entries: k2, rg: era.rg != null ? era.rg : i }));
+    });
+    O.iti = { de: id >= 0 ? plat[id].e.id : '', a: A.e.id };
+    return out;
+  }
   O.garde = function(eras, D){
     O.titres(eras, D);
+    eras = trajet(eras);
     if (!O.masque) return eras;
     var BY = {}, sansMust = true;
     D.eras.forEach(function(era){ era.entries.forEach(function(e){
@@ -125,7 +170,7 @@ window.CG_REL = function (rel, mot) {
       });
       var r = k.filter(arret).length;
       total += n; reste += r;
-      return n && !r ? null : Object.assign({}, era, { entries: k, rg: i });
+      return n && !r ? null : Object.assign({}, era, { entries: k, rg: era.rg != null ? era.rg : i });
     }).filter(Boolean);
     if (hors[cible]) vise = true;
     O.stat = { total: total, reste: reste, t: R.t, lv: R.lv, vf: R.vf };

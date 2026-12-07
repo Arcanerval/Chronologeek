@@ -2378,14 +2378,18 @@ les quatre langues. Les `/a-venir` et `/nouveautes` à la racine sont d'ancienne
 françaises en `noindex` + `refresh` : c'est voulu.
 
 **L'itinéraire**, même jour, à la fin de `e-app.js` : « Calculer mon itinéraire » dans
-`.ln-go`, ou `?vers=<id>` depuis une page d'œuvre. On choisit une arrivée et un niveau,
-et le dialogue rend les arrêts à voir, chaque case rejouant un vrai clic sur celle de la
-page. **Il ne filtre pas la timeline** : le rail de treize pages serait à redessiner, et
-les guides ne se réordonnent pas. Il suit le parcours affiché et la branche de l'arrivée.
-**Un départ depuis le 7 décembre 2026** (Niko : « de Civil War à Endgame ») :
-l'arrêt choisi est vu, la route part juste après ; la liste a une option par arrêt (un titre
-qui revient prend son premier sous-titre). « Partager cet itinéraire » donne
-`?de=<id>&vers=<id>&n=imp`, plus `#rewatch` / `#replay` / `#release`. **Le Dossier n'en a pas**, faute de niveaux (Star Trek l'a depuis le 13 novembre 2026). Le niveau dit ce que le guide
+`.ln-go`, ou `?vers=<id>` (et `de`) depuis une page d'œuvre, ouvre une fenêtre : départ,
+arrivée et **les filtres de la page** (copies de ses boutons, qui cliquent les vrais).
+**Depuis le 7 décembre 2026, l'itinéraire est une page** (Niko : « la petite fenêtre tu la
+fermes et t'as perdu ton truc ») : « Voir mon itinéraire » ouvre
+`?de=<id>&a=<id>&f=<boutons éteints>` (+ `#rewatch`/`#replay`/`#release`). `trajet()` de
+`e-perso.js` ne garde, avant le rendu, que le départ (vu, en pointillés) et tout jusqu'à
+l'arrivée, sur la branche de l'arrivée (et sans les autres réalités de Marvel) : plan,
+billet, compteurs et rail suivent seuls, rien ne quitte le stockage. Un bandeau en tête du
+premier écran dit le trajet, ses arrêts et son temps, avec Partager, Modifier et Toute la
+timeline. Les filtres de l'URL ne s'écrivent pas dans ceux que le visiteur a retenus. Ce
+qui est coché n'est plus retiré d'office (« Masquer les terminés » est l'un des filtres).
+**Le Dossier n'en a pas**, faute de niveaux (Star Trek l'a depuis le 13 novembre 2026). Le niveau dit ce que le guide
 juge essentiel, pas ce dont l'intrigue dépend : jamais « requis » dans les libellés.
 
 ### Vérifier avant de pousser
