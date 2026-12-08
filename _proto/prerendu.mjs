@@ -197,11 +197,11 @@ export function prerendu({ racine, cle, langue, oeuvres, ligne, lignes, nomsLign
  * recâblage** — elle porte des liens d'une page à l'autre depuis le 5 septembre
  * 2026, écrits `e-dcanimation.html` dans les données.
  */
-export function accroche({ racine, cle, langue }) {
+export function accroche({ racine, cle, langue, ligne, nomLigne }) {
   if (SOURCES[cle]) {
     const [fichier, global] = SOURCES[cle][langue];
     const D = charge(racine, fichier, global)[global];
-    return avecBref(D.notes || '', D, cle, langue);
+    return avecBref(D.notes || '', D, cle, langue, ligne, nomLigne);
   }
   if (cle === 'dossier-sw') {
     const [fichier, global] = DOSSIER[langue];

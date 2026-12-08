@@ -1177,7 +1177,7 @@ ${RES_ITI}` : '') +
   // 5 bis. l'accroche, **avant** le recâblage : elle porte des liens écrits
   //    `e-*.html` dans les données. Voir `accroche()` dans prerendu.mjs.
   try {
-    const acc = accroche({ racine: RACINE, cle: route.cle, langue });
+    const acc = accroche({ racine: RACINE, cle: route.cle, langue, ligne: route.ligne, nomLigne: route.nomLigne });
     if (acc) {
       const avantAcc = h;
       h = h.replace(/<div class="wrap">(<div class="intro" id="intro">)(<\/div>)/,
@@ -1282,7 +1282,8 @@ for (const [src, dest] of Object.entries(ASSETS)) {
   // Les résumés de jeux traduits (synopsis-jeux.mjs), posés avant la page.
   if (GLOBAL_DE[src]) contenu += scriptSynopsis(charge(RACINE, src, GLOBAL_DE[src], true)[GLOBAL_DE[src]], langueDe(src), GLOBAL_DE[src]);
   // « En bref » (bref.mjs) : le même bloc que l'accroche pré-rendue, posé dans `notes`.
-  if (CLE_DE[src]) contenu += scriptBref(charge(RACINE, src, GLOBAL_DE[src])[GLOBAL_DE[src]], CLE_DE[src][0], CLE_DE[src][1], GLOBAL_DE[src]);
+  if (CLE_DE[src]) contenu += scriptBref(charge(RACINE, src, GLOBAL_DE[src])[GLOBAL_DE[src]], CLE_DE[src][0], CLE_DE[src][1], GLOBAL_DE[src],
+    LIGNES.filter(L => L.cle === CLE_DE[src][0]).map(L => ({ ligne: L.ligne, nom: L.nom })));
   // Le CSS écrit par `e-app.js` et `e-perso.js` suit la même règle que les pages.
   if (/\.js$/.test(dest) && !/^\/data\//.test(dest)) contenu = repli(contenu).out;
   copies.push({ dest, octets: contenu.length });

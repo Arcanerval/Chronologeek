@@ -2066,7 +2066,11 @@ réponses IA de Google) : `_proto/bref.mjs` écrit, à la publication, une barre
 juste après « Ce qui est écarté », au même dessin (`details.cuts.bref`) — « Star Wars
 dans l'ordre, en bref · 9 essentiels » —, qui donne une phrase de réponse et la liste
 des `must` du parcours de découverte, blocs consécutifs d'une même œuvre fondus (Star
-Trek : 52 → 13). Rien d'écrit à la main ; DC n'en a pas (aucun `must` en multivers).
+Trek : 52 → 13). Rien d'écrit à la main. **DC et DC Animation : seulement sur les
+pages d'une ligne** (`/arrowverse`, `/dcau`…), jamais sur la page entière (Niko) ; les
+niveaux d'une ligne DC sont relus dans `NIVEAUX` de `e-dc.html`, et une ligne qui a moins
+de trois essentiels (le DCU) prend aussi ses importants. Un titre qui revient plus loin
+porte sa précision (« Arrow Saison 3 Épisode 4 »), sans quoi l'Arrowverse ne disait rien.
 **Repliée, c'est la décision de Niko** : un bloc ouvert en haut de page « prend dix
 fois trop de place ». Posée à deux endroits, le même HTML : l'accroche pré-rendue
 (`accroche()` de `prerendu.mjs`) et `/data/*.js` (`scriptBref()`, qui retouche `notes`
