@@ -26,6 +26,10 @@ export default {
     "Historia canon, en paralelo a la primera película. Es un viejo point and click, y prefiero no incluirlo porque esta línea temporal no está hecha para gamers, pero puedes ver el juego entero en YouTube o jugarlo",
   "VR and mobile games": "Juegos de realidad virtual y móviles",
   "Same thing": "Lo mismo",
+  "Soldier Movie": "La película Soldier",
+  "Not officially canon": "No es canon oficialmente",
+  "Alien Franchise": "La franquicia Alien",
+  "Only easter-eggs, not canon": "Solo easter eggs, no canon",
 
   "The Tyrell Era": "La era Tyrell",
   "The Blackout": "El Apagón",

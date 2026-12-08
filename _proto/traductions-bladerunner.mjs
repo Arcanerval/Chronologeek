@@ -87,6 +87,10 @@ export const BR_TRADUCTIONS = [
    'Histoire canon, en parallèle du premier film. C’est un vieux point and click, et je préfère ne pas l’inclure parce que cette timeline n’est pas faite pour les joueurs, mais vous pouvez regarder le jeu en entier sur YouTube ou y jouer'],
   ['VR and mobile games', 'Les jeux VR et mobiles'],
   ['Same thing', 'Même chose'],
+  ['Soldier Movie', 'Le film Soldier'],
+  ['Not officially canon', 'Pas officiellement canon'],
+  ['Alien Franchise', 'La franchise Alien'],
+  ['Only easter-eggs, not canon', 'Seulement des clins d’œil, pas canon'],
 
   /* ── les trois ères ──────────────────────────────────────────────── */
   ['The Tyrell Era', 'L’ère Tyrell'],
