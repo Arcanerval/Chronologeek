@@ -2061,6 +2061,18 @@ publique par nature : `e2b20f36dbee6819992c5982cf8f6cec.txt` à la racine, à ne
 supprimer, et son nom est écrit dans le script. Les commits des bots ne déclenchent
 pas le workflow (`GITHUB_TOKEN`).
 
+**« En bref », posé le 8 décembre 2026** (demandé par Niko, pour être la source des
+réponses IA de Google) : `_proto/bref.mjs` écrit, à la publication, une barre repliée
+juste après « Ce qui est écarté », au même dessin (`details.cuts.bref`) — « Star Wars
+dans l'ordre, en bref · 9 essentiels » —, qui donne une phrase de réponse et la liste
+des `must` du parcours de découverte, blocs consécutifs d'une même œuvre fondus (Star
+Trek : 52 → 13). Rien d'écrit à la main ; DC n'en a pas (aucun `must` en multivers).
+**Repliée, c'est la décision de Niko** : un bloc ouvert en haut de page « prend dix
+fois trop de place ». Posée à deux endroits, le même HTML : l'accroche pré-rendue
+(`accroche()` de `prerendu.mjs`) et `/data/*.js` (`scriptBref()`, qui retouche `notes`
+avant que la page l'écrive). Les sources `_proto/data*.js` n'en portent rien. La liste
+se met en colonnes par un bloc CSS à la fin de `e-app.js`, qui ne joue qu'à l'ouverture.
+
 **8. La page d'erreur**, même jour, dans `_proto/erreur404.mjs`. **Il n'y en
 avait aucune** : toute la navigation passe par des URL sans extension —
 `/starwars`, pas `/starwars.html` —, donc une faute de frappe ou un lien d'un

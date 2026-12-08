@@ -43,6 +43,7 @@
 // que pour sa description.
 
 import { charge, SOURCES, decode } from './jsonld.mjs';
+import { avecBref } from './bref.mjs';
 import { baseOeuvres } from './oeuvres.mjs';
 
 // Le segment d'URL d'un univers, quand il n'est pas sa clé.
@@ -199,7 +200,8 @@ export function prerendu({ racine, cle, langue, oeuvres, ligne, lignes, nomsLign
 export function accroche({ racine, cle, langue }) {
   if (SOURCES[cle]) {
     const [fichier, global] = SOURCES[cle][langue];
-    return charge(racine, fichier, global)[global].notes || '';
+    const D = charge(racine, fichier, global)[global];
+    return avecBref(D.notes || '', D, cle, langue);
   }
   if (cle === 'dossier-sw') {
     const [fichier, global] = DOSSIER[langue];

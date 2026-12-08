@@ -8247,3 +8247,19 @@ function cgBillet(){
     ouvre();
   });
 })();
+
+/* ══ « EN BREF », LA LISTE REPLIÉE SOUS « CE QUI EST ÉCARTÉ » ═══════════
+   Le bloc est écrit à la publication (`_proto/bref.mjs`), au dessin de
+   « Ce qui est écarté » ; seule sa liste a besoin d'une règle, et elle ne
+   se voit qu'une fois la barre ouverte : rien ne bouge au chargement. */
+(function(){
+  if (!document.querySelector('.cuts.bref')) return;
+  var st = document.createElement('style');
+  st.textContent =
+    '.cuts.bref .bref-l{margin:0 0 12px 1.6em;padding:0;columns:2;column-gap:34px}' +
+    '.cuts.bref .bref-l li{padding:3px 0;break-inside:avoid}' +
+    '.cuts.bref .bref-d{opacity:.6;font-size:.88em;white-space:nowrap}' +
+    '.cuts.bref .cuts-body>p{margin:0 0 10px}' +
+    '@media(max-width:640px){.cuts.bref .bref-l{columns:1}}';
+  document.head.appendChild(st);
+})();

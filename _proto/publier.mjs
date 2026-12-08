@@ -31,6 +31,7 @@ import { jsonLd } from './jsonld.mjs';
 import { prerendu, comptePrerendu, accroche } from './prerendu.mjs';
 import { SOURCES, charge } from './jsonld.mjs';
 import { scriptSynopsis, langueDe } from './synopsis-jeux.mjs';
+import { scriptBref } from './bref.mjs';
 import { sitemap } from './sitemap.mjs';
 import { erreur404 } from './erreur404.mjs';
 import { recherche } from './recherche.mjs';
@@ -1271,7 +1272,8 @@ for (const r of [...ROUTES, ...ROUTES_LIGNES]) for (const l of LANGUES) if (r[l]
 /* ── Les données et le moteur, copiés sous leur nom de production ───────── */
 
 const GLOBAL_DE = {};
-for (const s of Object.values(SOURCES)) for (const l of ['fr', 'en', 'es', 'pt']) if (s[l]) GLOBAL_DE[s[l][0]] = s[l][1];
+const CLE_DE = {};
+for (const [k, s] of Object.entries(SOURCES)) for (const l of ['fr', 'en', 'es', 'pt']) if (s[l]) { GLOBAL_DE[s[l][0]] = s[l][1]; CLE_DE[s[l][0]] = [k, l]; }
 const copies = [];
 for (const [src, dest] of Object.entries(ASSETS)) {
   const de = `_proto/${src}`;
@@ -1279,6 +1281,8 @@ for (const [src, dest] of Object.entries(ASSETS)) {
   let contenu = recabler(lire(de), dest, problemes);
   // Les résumés de jeux traduits (synopsis-jeux.mjs), posés avant la page.
   if (GLOBAL_DE[src]) contenu += scriptSynopsis(charge(RACINE, src, GLOBAL_DE[src], true)[GLOBAL_DE[src]], langueDe(src), GLOBAL_DE[src]);
+  // « En bref » (bref.mjs) : le même bloc que l'accroche pré-rendue, posé dans `notes`.
+  if (CLE_DE[src]) contenu += scriptBref(charge(RACINE, src, GLOBAL_DE[src])[GLOBAL_DE[src]], CLE_DE[src][0], CLE_DE[src][1], GLOBAL_DE[src]);
   // Le CSS écrit par `e-app.js` et `e-perso.js` suit la même règle que les pages.
   if (/\.js$/.test(dest) && !/^\/data\//.test(dest)) contenu = repli(contenu).out;
   copies.push({ dest, octets: contenu.length });
