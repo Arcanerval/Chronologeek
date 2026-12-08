@@ -2048,6 +2048,19 @@ Trois choses à savoir :
   le produisant. Le garde-fou vérifie qu'il sort autant d'URL que `ROUTES` a de
   pages.
 
+**IndexNow, posé le 8 décembre 2026** (demandé par Niko) : Google lit le plan du site
+et n'accepte plus qu'on le prévienne, mais Bing — dont l'index sert DuckDuckGo et les
+moteurs de réponse — prend une liste d'adresses. `.github/workflows/indexnow.yml` tourne
+à chaque push sur `main` qui touche du HTML, attend que GitHub Pages ait servi la
+nouvelle version (150 s), puis `_proto/indexnow.mjs` envoie les pages changées : la
+canonique lue dans le fichier, jamais une page en `noindex` ni une page dont la
+canonique désigne une autre (widgets, anciennes URL françaises), et les pages
+supprimées pour que Bing les retire. **Jamais depuis `publier.mjs`** : les pages n'y
+sont pas encore en ligne. « Run workflow » envoie tout `sitemap.xml`. La clé est
+publique par nature : `e2b20f36dbee6819992c5982cf8f6cec.txt` à la racine, à ne pas
+supprimer, et son nom est écrit dans le script. Les commits des bots ne déclenchent
+pas le workflow (`GITHUB_TOKEN`).
+
 **8. La page d'erreur**, même jour, dans `_proto/erreur404.mjs`. **Il n'y en
 avait aucune** : toute la navigation passe par des URL sans extension —
 `/starwars`, pas `/starwars.html` —, donc une faute de frappe ou un lien d'un

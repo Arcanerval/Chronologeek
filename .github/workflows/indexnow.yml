@@ -1,0 +1,44 @@
+name: IndexNow
+
+# Previent Bing des pages changees par chaque push (voir _proto/indexnow.mjs).
+# Attend que GitHub Pages ait servi la nouvelle version : sinon Bing viendrait
+# lire l'ancienne. "Run workflow" envoie tout le plan du site.
+#
+# Les commits des bots (radar, plateformes, runtime) poussent avec GITHUB_TOKEN
+# et ne declenchent donc pas ce workflow : ils ne touchent pas aux pages, sauf
+# runtime.yml, que l'on rattrape au push suivant.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Attendre GitHub Pages
+        run: sleep 150
+
+      - name: Envoyer les pages changees
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: git diff --name-status -M "${{ github.event.before }}" "${{ github.sha }}" | node _proto/indexnow.mjs
+
+      - name: Envoyer tout le plan du site
+        if: github.event_name == 'workflow_dispatch'
+        run: node _proto/indexnow.mjs --plan
