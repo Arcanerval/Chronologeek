@@ -70,10 +70,10 @@ const ic = {
    pas de raison — on ne repete pas l'intitule en guise de raison. */
 const ECARTES = [
   ['Movies novelizations', ''],
-  ['Mobile games', 'Mobile games: no story, not canon and/or not available anymore.'],
+  ['Mobile games', 'No story, not canon and/or not available anymore.'],
   ['Children books', ''],
-  ['Godzilla Awakening comic', 'Godzilla Awakening comic: not canon anymore since the release of the Monarch TV show.'],
-  ['Justice League crossover comics', 'Justice League crossover comics: not canon obviously.']
+  ['Godzilla Awakening comic', 'Not canon anymore since the release of the Monarch TV show.'],
+  ['Justice League crossover comics', 'Not canon obviously.']
 ];
 
 const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

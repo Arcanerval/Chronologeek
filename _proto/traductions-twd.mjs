@@ -164,7 +164,7 @@ export const TWD_TRADUCTIONS = [
      L'intitulé et le compteur sont ceux de Star Trek, au signe près. */
   ['What\'s left out and why?', 'Ce qui est écarté et pourquoi'],
   ['1 entry', '1 entrée'],
-  ['Video Games', 'Jeux vidéo'],
+  ['Video games', 'Jeux vidéo'],
   ['The 3 canonical games are either bad, not interesting or not available anymore.',
    'Les 3 jeux canoniques sont soit mauvais, soit sans intérêt, soit devenus introuvables.'],
 

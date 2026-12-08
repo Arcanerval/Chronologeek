@@ -28,7 +28,7 @@ export default {
   "During The Walking Dead S11 E13-24": "Durante The Walking Dead T11 episódios 13-24",
   "No official timeline exists for TWD universe so you'll maybe find some little continuity problems here and there but just don't overthink too much and enjoy. Actors might also be aging very fast in-universe in a span of a few months and go from child to teenager really fast, just pretend it's not a problem neither.":
     "Não existe uma cronologia oficial do universo TWD, então talvez você encontre um ou outro pequeno erro de continuidade aqui e ali; não pense demais e aproveite. Os atores também podem envelhecer muito rápido dentro do universo, em questão de meses, e passar de criança a adolescente num piscar de olhos: finja que isso também não é problema.",
-  "Video Games": "Videogames",
+  "Video games": "Videogames",
   "The 3 canonical games are either bad, not interesting or not available anymore.": "Os 3 jogos canônicos são ruins, pouco interessantes ou não estão mais disponíveis.",
   "Los Angeles & Mexico Outbreak": "Surto em Los Angeles e no México",
   "Atlanta Outbreak": "Surto em Atlanta",

@@ -26,9 +26,9 @@ export default {
   "This guide in based on the present timeline, we will go back and forth in history many times but it makes more sense like this.":
     "Esta guía se basa en la línea temporal del presente: iremos y vendremos muchas veces por la historia, pero así tiene más sentido.",
   "Mobile and web games (Pirates, Identity, Rebellion...)": "Juegos para móviles y de navegador (Pirates, Identity, Rebellion...)",
-  "Not available anymore or non-canon": "Ya no disponibles o no canon",
+  "Not available anymore or non-canon.": "Ya no disponibles o no canon.",
   "Game novelizations": "Novelizaciones de los juegos",
-  "it&#x27;s a game based timeline but if you just want to read replace all the games by their official novelization.": "es una cronología basada en los juegos, pero si solo quieres leer, sustituye cada juego por su novelización oficial.",
+  "It&#x27;s a game based timeline but if you just want to read replace all the games by their official novelization.": "Es una cronología basada en los juegos, pero si solo quieres leer, sustituye cada juego por su novelización oficial.",
   "Les Deux Royaumes comics": "Los cómics Les Deux Royaumes",
   "All the parts in the present are non-canon, the parts in the past are probably canon, you read them when you want keeping this in mind.":
     "Todas las partes en el presente son no canon y las del pasado probablemente sí; léelos cuando quieras teniéndolo en cuenta.",
@@ -39,8 +39,8 @@ export default {
     "Es una adaptación en manga de Chronicles China con una nueva historia en la época actual; se considera canon, pero no tiene sentido a nivel de historia... Si quieres leerla, transcurre después del último DLC de Odyssey.",
   "The roleplaying game": "El juego de rol",
   "Too hard to fit in the timeline but adds a lot of lore.": "Demasiado difícil de encajar en la cronología, pero aporta mucho lore.",
-  "The chinese books": "Los libros chinos",
-  "Unless you speak chinese...": "A menos que hables chino...",
+  "The Chinese books": "Los libros chinos",
+  "Unless you speak Chinese...": "A menos que hables chino...",
 
   /* ── les sagas ─────────────────────────────────────────────────────── */
   "Altaïr Saga": "Saga de Altaïr", "Ezio Saga": "Saga de Ezio", "Kenway Saga": "Saga Kenway",

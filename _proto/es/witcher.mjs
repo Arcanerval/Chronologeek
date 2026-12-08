@@ -34,10 +34,10 @@ export default {
   "Some little things conflict but otherwise you can read the books and then play the games.": "Algunos detalles chocan, pero por lo demás puedes leer los libros y luego jugar a los juegos.",
   "The comics follow their own canonicity since the games have different choices and endings.": "Los cómics siguen su propia canonicidad, ya que los juegos tienen decisiones y finales distintos.",
   "Netflix universe": "El universo de Netflix",
-  "adaptation of the books in its own universe.": "adaptación de los libros en su propio universo.",
+  "Adaptation of the books in its own universe.": "Adaptación de los libros en su propio universo.",
   "The Hexer film and series": "La película y la serie The Hexer",
   "Board games, mobile games, web games, GWENT games and paper RPG": "Juegos de mesa, para móviles, de navegador, juegos de GWENT y rol de papel",
-  "too hard to fit in the timeline.": "demasiado difíciles de encajar en la cronología.",
+  "Too hard to fit in the timeline.": "Demasiado difíciles de encajar en la cronología.",
 
   /* ── colonnes et ères ──────────────────────────────────────────────── */
   "Sapkowski's Timeline": "La cronología de Sapkowski",

@@ -104,15 +104,15 @@ export const JW_TRADUCTIONS = [
   /* ce qui est écarté */
   ['5 entries', '5 entrées'],
   ['Jurassic World: Live Tour', 'Jurassic World : Live Tour'],
-  ['A live theatrical show, its canonicity is not confirmed', 'Un spectacle vivant, sa canonicité n&#x27;est pas confirmée'],
+  ['A live theatrical show, its canonicity is not confirmed.', 'Un spectacle vivant, sa canonicité n&#x27;est pas confirmée.'],
   ['The Jurassic World: Apatosaurus VR Experience', 'L&#x27;expérience VR Jurassic World : Apatosaurus'],
-  ['A virtual reality experience with no story', 'Une expérience de réalité virtuelle sans histoire'],
+  ['A virtual reality experience with no story.', 'Une expérience de réalité virtuelle sans histoire.'],
   ['Jurassic World: Blue', 'Jurassic World : Blue'],
-  ['A virtual reality experience with a very light story around Blue', 'Une expérience de réalité virtuelle avec une histoire très légère autour de Blue'],
+  ['A virtual reality experience with a very light story around Blue.', 'Une expérience de réalité virtuelle avec une histoire très légère autour de Blue.'],
   ['The comics, Jurassic Park: Adventures novels and games', 'Les comics, les romans Jurassic Park : Adventures et les jeux'],
-  ['Not canon or soft-canon', 'Pas canon, ou à moitié'],
+  ['Not canon or soft-canon.', 'Pas canon, ou à moitié.'],
   ['The original novels', 'Les romans d&#x27;origine'],
-  ['In their own universe', 'Dans leur propre univers'],
+  ['In their own universe.', 'Dans leur propre univers.'],
 
   /* les quatre ères */
   ['THE INGEN ISLANDS', 'LES ÎLES D’INGEN'],
