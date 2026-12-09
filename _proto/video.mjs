@@ -419,6 +419,7 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
       e.flashforward && `<span class="mk" style="--k:#8fd6c4">FLASHFORWARD</span>`,
     ].filter(Boolean).join('');
     return `<section class="f card" style="--era:${encreEre(s)}">
+      ${e.img ? `<img class="cbg" src="${esc(visuel(e.img))}" alt="">` : ''}
       ${oeil}
       <div class="stop"><div class="row">
         <div class="rail"><span class="dot"></span></div>
@@ -577,8 +578,12 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
 
 /* ---- la plaque de station : l'image nette en bandeau, sous un filet
    papier, puis l'aplat de l'ere, comme sur les pages ---- */
-.plate .pbg{position:absolute;left:0;right:0;top:230px;z-index:-2;width:100%;height:760px;object-fit:cover;
-  border-top:6px solid var(--paper);border-bottom:6px solid var(--paper)}
+/* le fond : l'image de l'ere sur la plaque, la vignette de l'oeuvre sur l'arret,
+   nettes sous un voile uni, comme le premier ecran des pages. En bandeau, l'image
+   couvrait la voie ; sans fond, l'ecran etait vide (Niko, 9/12/2026). */
+.pbg,.cbg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.card::before,.plate::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(19,18,21,.86)}
+.plate::before{background:rgba(19,18,21,.5)}
 .pbody{flex:1;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;align-items:end;padding-bottom:30px}
 .prail{position:relative;align-self:stretch}
 .prail::before{content:"";position:absolute;left:50%;top:-40px;bottom:-40px;width:14px;margin-left:-7px;border-radius:7px;
@@ -809,7 +814,9 @@ async function main() {
   if (!a.includes('--muet')) {
     const nomDit = titre || decode(D.title || cle);
     const d = T[lang].dit;
-    const debut = accroche ? accroche : sel ? d.sel(nomDit, sel.nom) : D.erasReplay ? d.jeu(nomDit) : D.erasRewatch ? d.vue(nomDit) : d.ordre(nomDit);
+    const defaut = sel ? d.sel(nomDit, sel.nom) : D.erasReplay ? d.jeu(nomDit) : D.erasRewatch ? d.vue(nomDit) : d.ordre(nomDit);
+    /* la phrase d'accroche, puis la presentation de la timeline (Niko, 9/12/2026) */
+    const debut = accroche ? accroche + ' ' + defaut : defaut;
     const wD = path.join(dossier, '_voix-debut.wav'), wF = path.join(dossier, '_voix-fin.wav');
     const ditFin = finDit || d.fin;
     const tD = parle(debut, lang, wD), tF = parle(ditFin, lang, wF);
