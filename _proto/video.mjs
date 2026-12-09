@@ -501,7 +501,9 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
    bas, et la colonne des boutons 130 a droite. Rien de lisible n'y va : la
    premiere version posait « STOP 25 / 45 » et l'adresse a 1 550 px, sous la
    legende de TikTok, et le numero d'arret sous ses boutons. */
-.card,.plate{padding:150px 130px 440px 56px}
+/* centre, comme la colonne des pages : 130 px de chaque cote, ce que les
+   boutons demandent a droite (9/12/2026) */
+.card,.plate{padding:150px 130px 440px}
 /* au-dessus de la voie : sur les plaques elle monte jusqu'a la pastille et la coupait */
 .eye{position:relative;z-index:3;display:flex;align-items:center;gap:16px;font-weight:800;font-size:31px;letter-spacing:.14em;
   text-transform:uppercase;color:rgba(255,253,247,.66);white-space:nowrap;overflow:hidden}
@@ -513,7 +515,7 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
 /* l'arret se centre dans la place qui reste ; la ligne court au-dela de la
    bulle jusqu'aux bords de cette place, et s'y coupe (overflow) */
 .stop{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
-  margin-top:22px;--dy:568px}
+  margin-top:22px;--dy:522px}
 .row{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px}
 .rail{position:relative}
 .rail::before{content:"";position:absolute;left:50%;top:-1600px;bottom:-1600px;width:14px;margin-left:-7px;border-radius:7px;
@@ -584,11 +586,14 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
 .pbg,.cbg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .card::before,.plate::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(19,18,21,.86)}
 .plate::before{background:rgba(19,18,21,.5)}
-.pbody{flex:1;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;align-items:end;padding-bottom:30px}
+/* la voie va du meme point au meme point que sur un arret : de sous l'en-tete
+   au-dessus du petit plan. Elle montait jusqu'au code de ligne sur les plaques. */
+.pbody{flex:1 1 auto;min-height:0;margin-top:22px;overflow:hidden;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;align-items:end;padding-bottom:30px}
 .prail{position:relative;align-self:stretch}
-.prail::before{content:"";position:absolute;left:50%;top:-40px;bottom:-40px;width:14px;margin-left:-7px;border-radius:7px;
-  background:linear-gradient(var(--uni) 0 76%,var(--rest) 76%)}
-.pdot{position:absolute;left:50%;top:76%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
+.prail::before,.prail::after{content:"";position:absolute;left:50%;width:14px;margin-left:-7px;border-radius:7px}
+.prail::before{top:-2000px;bottom:24%;background:var(--uni)}
+.prail::after{top:76%;bottom:-2000px;background:var(--rest)}
+.pdot{position:absolute;z-index:1;left:50%;top:76%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
   background:var(--paper);border:14px solid var(--ink);box-shadow:0 0 0 7px var(--uni)}
 .ptxt{padding:30px 36px 34px;border:4px solid var(--paper);border-radius:3px;background:var(--era);
   display:flex;flex-direction:column;gap:16px}
