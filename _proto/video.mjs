@@ -334,6 +334,25 @@ function echelle(st, total) {
   };
 }
 
+/* Le vehicule de l'univers sur le petit plan, a la place du train (9/12/2026) :
+   la table VEHICULES de e-app.js, relue plutot que recopiee — un vehicule ajoute
+   au site arrive seul dans les videos. Cle de la video -> route du site. */
+const ROUTE_VEH = { sw: 'starwars', mcu: 'marvel', twd: 'walkingdead', jurassic: 'jurassicworld' };
+function vehicule(cle) {
+  const src = fs.readFileSync(path.join(RACINE, '_proto', 'e-app.js'), 'utf8');
+  const route = ROUTE_VEH[cle] || cle;
+  const m = src.match(new RegExp('\\b' + route + String.raw`:\s*v\('(\w+)',\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)`));
+  if (!m) return null;
+  const r = m[2] / m[3];
+  /* tous a la meme surface, comme sur le site, avec des plafonds pour les formes extremes */
+  let h = Math.sqrt(4200 / r), w = h * r;
+  if (w > 132) { w = 132; h = w / r; }
+  const hmax = r < .6 ? 92 : 66;
+  if (h > hmax) { h = hmax; w = h * r; }
+  return { img: 'file:///' + path.join(RACINE, 'images', 'vehicules', m[1] + '.webp').replace(/\\/g, '/'),
+           w: Math.round(w), h: Math.round(h), dy: Number(m[4] || 0) };
+}
+
 function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}, accroche = null) {
   const t = T[lang];
   const U = UNIVERS[cle];
@@ -346,6 +365,7 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
     : 'file:///' + path.resolve(RACINE, couv).replace(/\\/g,'/')) : couverture(cle);
   /* Dragon Age se rejoue (#replay), il ne se revoit pas : la page le dit, la video aussi */
   const parcours = D.erasReplay ? t.premiereJeu : D.erasRewatch ? t.premiere : t.ordre;
+  const VEH = vehicule(cle);
   const ST = stations(D, cartes);
   const X = echelle(ST, cartes.length);
   const encreEre = s => inkEre[s.ere.ink || s.i + 1] || encre;
@@ -379,7 +399,9 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
           return `<span class="mst${x <= pos + 1e-6 ? ' v' : ''}${k === cur ? ' cur' : ''}" style="left:${(x * 100).toFixed(2)}%"></span>`;
         }).join('')}
         <span class="mst tm${pos >= 1 ? ' v' : ''}" style="left:100%"></span>
-        <span class="mtrain" style="left:${(pos * 100).toFixed(2)}%">${TRAIN}</span>
+        <span class="mtrain" style="left:${(pos * 100).toFixed(2)}%${VEH ? `;width:${VEH.w}px;height:${VEH.h}px` : ''}">${VEH
+          ? `<span class="veh" style="background-image:url('${VEH.img}')${VEH.dy ? `;transform:translateY(${-VEH.dy * 100}%)` : ''}"></span>`
+          : TRAIN}</span>
       </div>
       ${legende ? `<p class="mlab"><span>${legende}</span><span class="url">${esc(T[lang].cta)}</span></p>` : ''}
     </div>`;
@@ -570,6 +592,7 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
 .mst.cur{box-shadow:0 0 0 5px var(--hot)}
 .mst.tm{border-radius:3px;width:34px;height:34px}
 .mtrain{position:absolute;top:50%;z-index:2;width:66px;height:34px;transform:translate(-50%,-50%)}
+.veh{display:block;width:100%;height:100%;background:center/contain no-repeat}
 .train{display:block;width:100%;height:100%;overflow:visible}
 .train .body{fill:var(--hot);stroke:var(--ink);stroke-width:2.2}
 .train .win{fill:var(--ink)}
