@@ -1,5 +1,5 @@
 /* Videos verticales 1080x1920 (TikTok, Reels, Shorts) produites depuis les donnees.
-   node _proto/video.mjs <univers> [--lang en|fr] [--dur 0.62 | --total 60] [--only must|must+] [--types jeu,dlc] [--ere N] [--sans N,N] [--plus id,id] [--titre "..."] [--muet] [--cadre 0%] [--couv img]
+   node _proto/video.mjs <univers> [--lang en|fr] [--dur 0.62 | --total 60] [--only must|must+] [--types jeu,dlc] [--ere N] [--sans N,N] [--plus id,id] [--titre "..."] [--accroche "..."] [--muet] [--cadre 0%] [--couv img]
 
    --cadre cale la couverture de l'accroche (object-position horizontal) : la
    bannière DC montre l'Arrowverse à gauche et le DCEU à droite, et une vidéo
@@ -334,7 +334,7 @@ function echelle(st, total) {
   };
 }
 
-function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}) {
+function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}, accroche = null) {
   const t = T[lang];
   const U = UNIVERS[cle];
   const encre = U.encre;
@@ -381,7 +381,7 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
         <span class="mst tm${pos >= 1 ? ' v' : ''}" style="left:100%"></span>
         <span class="mtrain" style="left:${(pos * 100).toFixed(2)}%">${TRAIN}</span>
       </div>
-      ${legende ? `<p class="mlab">${legende}</p>` : ''}
+      ${legende ? `<p class="mlab"><span>${legende}</span><span class="url">${esc(T[lang].cta)}</span></p>` : ''}
     </div>`;
 
   const oeil = `<p class="eye"><span class="code">${esc(U.code)}</span>${esc(nom)} · ${esc(parcours)}</p>`;
@@ -399,7 +399,6 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
         </div>
       </div>
       ${plan(X(k, 0), k, `<b>${esc(t.station)} ${k + 1}</b> / ${ST.length}`)}
-      <p class="url">${esc(t.cta)}</p>
     </section>`;
 
   /* ---- l'arret : une oeuvre ---- */
@@ -442,7 +441,6 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
         </div>
       </div></div>
       ${plan(X(k, i - s.debut), k, `<b>${esc(t.stop)} ${i + 1}</b> / ${cartes.length}`)}
-      <p class="url">${esc(t.cta)}</p>
     </section>`;
   };
 
@@ -457,7 +455,8 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
   /* le plan vertical de l'accroche : toute la ligne d'un coup d'oeil, avant
      d'y monter. Le pas se resserre avec le nombre de stations — sept chez
      Assassin's Creed, quatorze chez The Walking Dead. */
-  const pas = Math.min(96, Math.floor(690 / ST.length));
+  /* avec une phrase d'accroche, la ligne se resserre : tout doit tenir au-dessus de 1 480 px */
+  const pas = Math.min(96, Math.floor((accroche ? 600 : 690) / ST.length));
   const corps = Math.min(46, Math.round(pas * 0.5));
   const vplan = `<div class="vplan" style="--pas:${pas}px;--corps:${corps}px">
       ${ST.map((s, k) => `<div class="vs" style="--era:${encreEre(s)}"><span class="vd${k === 0 ? ' cur' : ''}"></span>` +
@@ -483,180 +482,178 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
 @font-face{font-family:'Chivo';font-weight:100 900;src:url(${police('chivo-latin-ext.woff2')}) format('woff2');
   unicode-range:U+0100-02BA,U+1E00-1E9F}
-:root{--ink:#0d0b12;--paper:#fffdf7;--line:rgba(255,253,247,.26);--hot:#f0c97c;--uni:${encre};
-  --rest:color-mix(in srgb,var(--uni) 26%,#1c1a26);--board:#07060b;--memory:#e2515f;
-  --led:radial-gradient(rgba(255,253,247,.07) 1.6px,transparent 2.2px) 0 0/7px 7px}
+/* Les aplats du site, depuis le 9 decembre 2026 (le site y est passe le
+   12 novembre) : ni lueur, ni flou, ni diodes, ni degrade decoratif, des
+   coins a 3 px au plus. Les ronds restent ronds, les pastilles aussi. */
+:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--paper:#fffdf7;--line:rgba(255,253,247,.26);--hot:#f0c97c;--uni:${encre};
+  --rest:#3b3a41;--board:#0b0a0d;--memory:#e2515f}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.disp,h1,h2,.eye,.code,.b,.mk,.url,.mlab,.tn,.d,.mem,.pk,.pm,.vs,.st,.lg,.tk{font-family:'Big Shoulders Display',sans-serif}
+.disp,h1,h2,.eye,.code,.b,.mk,.url,.mlab,.tn,.d,.mem,.pk,.pm,.vs,.sl,.lg,.tk,.hk{font-family:'Big Shoulders Display',sans-serif}
 .f{position:relative;isolation:isolate;width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--paper);
    display:flex;flex-direction:column;--era:var(--uni)}
 /* rien ne se tasse : un tableau ecrase perdait ses libelles sans un mot */
 .f>*{flex-shrink:0}
-.f::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(120% 42% at 50% 0%,color-mix(in srgb,var(--era) 42%,transparent),transparent 62%)}
 
-/* le haut et le bas de l'ecran appartiennent a l'application : l'en-tete
-   de TikTok couvre environ 130 px, la legende, les boutons et le nom du
-   compte environ 300. Rien de lisible n'y descend. */
-.card,.plate{padding:140px 56px 300px}
+/* Les zones sures, communes a TikTok, Reels et Shorts : l'en-tete couvre
+   environ 150 px, la legende, le nom du compte et la musique environ 440 en
+   bas, et la colonne des boutons 130 a droite. Rien de lisible n'y va : la
+   premiere version posait « STOP 25 / 45 » et l'adresse a 1 550 px, sous la
+   legende de TikTok, et le numero d'arret sous ses boutons. */
+.card,.plate{padding:150px 130px 440px 56px}
 /* au-dessus de la voie : sur les plaques elle monte jusqu'a la pastille et la coupait */
 .eye{position:relative;z-index:3;display:flex;align-items:center;gap:16px;font-weight:800;font-size:31px;letter-spacing:.14em;
   text-transform:uppercase;color:rgba(255,253,247,.66);white-space:nowrap;overflow:hidden}
 .code{display:inline-grid;place-items:center;flex:none;background:var(--uni);color:var(--ink);border:3px solid var(--ink);
-  border-radius:9px;padding:3px 13px 1px;font-weight:900;font-size:32px;letter-spacing:.04em;line-height:1.1;
+  border-radius:3px;padding:3px 13px 1px;font-weight:900;font-size:32px;letter-spacing:.04em;line-height:1.1;
   box-shadow:0 0 0 2px var(--paper)}
 
 /* ---- l'arret ---- */
 /* l'arret se centre dans la place qui reste ; la ligne court au-dela de la
    bulle jusqu'aux bords de cette place, et s'y coupe (overflow) */
 .stop{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
-  margin-top:26px;--dy:626px}
-.row{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;padding:0 12px 12px 0}
+  margin-top:22px;--dy:568px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px}
 .rail{position:relative}
 .rail::before{content:"";position:absolute;left:50%;top:-1600px;bottom:-1600px;width:14px;margin-left:-7px;border-radius:7px;
   background:linear-gradient(var(--uni) 0 calc(1600px + var(--dy)),var(--rest) calc(1600px + var(--dy)))}
 .dot{position:absolute;left:50%;top:var(--dy);width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
-  background:var(--uni);border:6px solid var(--paper);box-shadow:0 0 0 6px var(--ink),0 0 34px 8px color-mix(in srgb,var(--hot) 55%,transparent)}
+  background:var(--uni);border:6px solid var(--paper);box-shadow:0 0 0 6px var(--ink)}
 .rail::after{content:"";position:absolute;top:var(--dy);left:calc(50% + 30px);right:-22px;height:10px;margin-top:-5px;background:var(--uni)}
-.bulle{border:3px solid var(--line);border-radius:22px;overflow:hidden;align-self:start;
-  background:color-mix(in srgb,var(--era) 16%,#0f0d16);box-shadow:10px 10px 0 #000}
-.vis{position:relative;aspect-ratio:16/10;background:#16141f;border-bottom:3px solid var(--ink)}
+.bulle{border:3px solid var(--line);border-radius:3px;overflow:hidden;align-self:start;background:var(--plaque)}
+.vis{position:relative;aspect-ratio:16/10;background:var(--plaque2);border-bottom:3px solid var(--ink)}
 .vis img{width:100%;height:100%;object-fit:cover;display:block}
-.vis .ph{width:100%;height:100%;background:#16141f}
+.vis .ph{width:100%;height:100%;background:var(--plaque2)}
 .mks{position:absolute;left:22px;top:22px;display:flex;gap:12px}
-.mk{font-style:normal;display:inline-block;background:var(--k);color:var(--ink);border:3px solid var(--ink);border-radius:9px;
-  font-weight:900;font-size:38px;letter-spacing:.1em;line-height:1;padding:10px 18px 7px;box-shadow:0 6px 22px #000a}
-/* l'horaire, en diodes : le numero de l'arret, la date en or, les souvenirs */
-.time{height:150px;display:flex;align-items:center;gap:30px;padding:0 34px;background:var(--led),var(--board);
+.mk{font-style:normal;display:inline-block;background:var(--k);color:var(--ink);border:3px solid var(--ink);border-radius:3px;
+  font-weight:900;font-size:38px;letter-spacing:.1em;line-height:1;padding:10px 18px 7px}
+/* l'horaire : le numero de l'arret, la date en or, les souvenirs */
+.time{height:140px;display:flex;align-items:center;gap:28px;padding:0 30px;background:var(--plaque2);
   border-bottom:3px dashed rgba(255,253,247,.16)}
-.tn{display:flex;flex-direction:column;align-items:center;padding-right:30px;border-right:3px dashed rgba(255,253,247,.16)}
+.tn{display:flex;flex-direction:column;align-items:center;padding-right:28px;border-right:3px dashed rgba(255,253,247,.16)}
 .tn small{font-weight:800;font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,253,247,.55)}
 .tn b{font-weight:900;font-size:62px;line-height:.9;font-variant-numeric:tabular-nums}
-.d{flex:1;font-weight:900;font-size:84px;line-height:.9;color:var(--hot);text-shadow:0 0 22px rgba(240,201,124,.45);white-space:nowrap}
-.d.dl{font-size:62px}
-.mem{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 18px 9px;border-radius:10px;
-  border:2px solid color-mix(in srgb,var(--memory) 60%,transparent);background:color-mix(in srgb,var(--memory) 16%,transparent);color:var(--memory)}
+.d{flex:1;font-weight:900;font-size:80px;line-height:.9;color:var(--hot);white-space:nowrap}
+.d.dl{font-size:58px}
+.mem{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px 9px;border-radius:3px;
+  border:2px solid var(--memory);background:color-mix(in srgb,var(--memory) 18%,var(--plaque2));color:var(--memory)}
 .mem small{font-weight:800;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
-.mem b{font-weight:900;font-size:44px;line-height:1;white-space:nowrap}
-.txt{padding:30px 34px 38px}
+.mem b{font-weight:900;font-size:42px;line-height:1;white-space:nowrap}
+.txt{padding:28px 30px 34px}
 .tags{display:flex;align-items:center;gap:14px;margin-bottom:18px;min-width:0}
-.b{display:inline-block;flex:none;background:var(--k);color:var(--ink);border:3px solid var(--ink);border-radius:9px;
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 40%,transparent);
+.b{display:inline-block;flex:none;background:var(--k);color:var(--ink);border:3px solid var(--ink);border-radius:3px;
   font-weight:800;font-size:32px;letter-spacing:.09em;text-transform:uppercase;line-height:1;padding:8px 14px 6px}
 .lvi{width:50px;height:50px;flex:none;fill:none;stroke-width:2;stroke-linejoin:miter;stroke-linecap:square}
 .lvi.must{stroke:var(--hot);fill:color-mix(in srgb,var(--hot) 30%,transparent)}
 .lvi.imp{stroke:#ff9d5c}
 .sn{margin-left:auto;font-family:'Big Shoulders Display';font-weight:800;font-size:28px;letter-spacing:.12em;
   text-transform:uppercase;color:color-mix(in srgb,var(--era) 45%,var(--paper));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.txt h2{font-weight:900;font-size:112px;line-height:.92;text-transform:uppercase;text-wrap:balance;text-shadow:5px 5px 0 var(--ink)}
-.txt h2.t2{font-size:94px} .txt h2.t3{font-size:76px;line-height:.96}
-.eps{margin-top:24px;padding-top:20px;border-top:3px dashed rgba(255,253,247,.16);
-  font-family:'Big Shoulders Display';font-weight:800;font-size:44px;line-height:1.2;letter-spacing:.03em;color:#e4e1ee}
-.eps p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.eps.e2{font-size:39px} .eps.e3{font-size:35px}
+.txt h2{font-weight:900;font-size:104px;line-height:.92;text-transform:uppercase;text-wrap:balance}
+.txt h2.t2{font-size:88px} .txt h2.t3{font-size:72px;line-height:.96}
+.eps{margin-top:22px;padding-top:18px;border-top:3px dashed rgba(255,253,247,.16);
+  font-family:'Big Shoulders Display';font-weight:800;font-size:42px;line-height:1.2;letter-spacing:.03em;color:#e4e1ee}
+.eps p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.eps.e2{font-size:37px} .eps.e3{font-size:33px}
 .eps b{display:block;font-weight:900;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:6px}
 
-/* ---- le plan en miniature, en bas ---- */
-.mini{flex:none;margin-top:34px;padding:0 36px}
+/* ---- le plan en miniature, en bas : le numero d'arret et l'adresse sur
+   une seule ligne, a gauche, loin des boutons ---- */
+.mini{flex:none;margin-top:30px;padding:0 20px 0 36px}
 .mtrack{position:relative;height:16px;border-radius:8px;background:var(--rest);box-shadow:0 0 0 4px var(--ink)}
 .mfill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--uni)}
 .mst{position:absolute;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;
   background:var(--paper);border:5px solid var(--ink);box-shadow:0 0 0 3px var(--rest)}
 .mst.v{background:var(--uni);border-color:var(--paper);box-shadow:0 0 0 3px var(--ink)}
 .mst.cur{box-shadow:0 0 0 5px var(--hot)}
-.mst.tm{border-radius:7px;width:36px;height:36px}
+.mst.tm{border-radius:3px;width:34px;height:34px}
 .mtrain{position:absolute;top:50%;z-index:2;width:66px;height:34px;transform:translate(-50%,-50%)}
-.train{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 12px var(--hot))}
+.train{display:block;width:100%;height:100%;overflow:visible}
 .train .body{fill:var(--hot);stroke:var(--ink);stroke-width:2.2}
 .train .win{fill:var(--ink)}
-.mlab{margin-top:34px;text-align:right;font-weight:800;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,247,.6)}
+.mlab{margin-top:30px;display:flex;align-items:baseline;gap:18px;font-weight:800;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,247,.6)}
 .mlab b{color:var(--hot);font-weight:900}
-.url{margin-top:14px;text-align:center;font-weight:800;font-size:38px;letter-spacing:.19em;text-transform:uppercase;color:rgba(255,253,247,.66)}
+.mlab .url{margin:0;font-size:30px;color:rgba(255,253,247,.6)}
+.mlab .url::before{content:"·";margin-right:18px}
 
-/* ---- la plaque de station ---- */
-.plate .pbg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
-.plate::before{z-index:-1;background:
-  linear-gradient(180deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 55%,transparent) 22%,
-    color-mix(in srgb,var(--era) 30%,transparent) 50%,color-mix(in srgb,var(--era) 78%,var(--ink)) 72%,var(--ink) 100%)}
-.pbody{flex:1;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;align-items:end;padding-bottom:40px}
+/* ---- la plaque de station : l'image nette en bandeau, sous un filet
+   papier, puis l'aplat de l'ere, comme sur les pages ---- */
+.plate .pbg{position:absolute;left:0;right:0;top:230px;z-index:-2;width:100%;height:760px;object-fit:cover;
+  border-top:6px solid var(--paper);border-bottom:6px solid var(--paper)}
+.pbody{flex:1;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:22px;align-items:end;padding-bottom:30px}
 .prail{position:relative;align-self:stretch}
 .prail::before{content:"";position:absolute;left:50%;top:-40px;bottom:-40px;width:14px;margin-left:-7px;border-radius:7px;
-  background:linear-gradient(var(--uni) 0 70%,var(--rest) 70%)}
-.pdot{position:absolute;left:50%;top:70%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
-  background:var(--paper);border:14px solid var(--ink);box-shadow:0 0 0 7px var(--uni),0 0 44px 10px color-mix(in srgb,var(--hot) 45%,transparent)}
-.ptxt{padding:34px 40px 38px;border:4px solid var(--paper);border-radius:22px;background:color-mix(in srgb,var(--era) 64%,rgba(13,11,18,.55));
-  box-shadow:12px 12px 0 var(--ink);display:flex;flex-direction:column;gap:18px}
-.pk{display:flex;align-items:center;gap:16px;font-weight:800;font-size:34px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,253,247,.9)}
-.ptxt h2{font-weight:900;font-size:150px;line-height:.86;text-transform:uppercase;text-shadow:7px 7px 0 var(--ink);text-wrap:balance}
-.ptxt h2.n2{font-size:124px} .ptxt h2.n3{font-size:100px;line-height:.9}
-.pm{font-weight:800;font-size:40px;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 6px var(--ink)}
+  background:linear-gradient(var(--uni) 0 76%,var(--rest) 76%)}
+.pdot{position:absolute;left:50%;top:76%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
+  background:var(--paper);border:14px solid var(--ink);box-shadow:0 0 0 7px var(--uni)}
+.ptxt{padding:30px 36px 34px;border:4px solid var(--paper);border-radius:3px;background:var(--era);
+  display:flex;flex-direction:column;gap:16px}
+.pk{display:flex;align-items:center;gap:16px;font-weight:800;font-size:32px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,253,247,.92)}
+.ptxt h2{font-weight:900;font-size:140px;line-height:.86;text-transform:uppercase;text-wrap:balance}
+.ptxt h2.n2{font-size:116px} .ptxt h2.n3{font-size:94px;line-height:.9}
+.pm{font-weight:800;font-size:38px;letter-spacing:.12em;text-transform:uppercase}
 .pm b{color:var(--hot);font-weight:900}
 
 /* ---- l'accroche ---- */
-.out{padding:0 56px 300px}
 /* l'accroche est la couverture : TikTok et Instagram la rognent en 3:4 au
-   centre (y 240 a 1680) sur la grille du profil. Tout se centre donc sur la
-   hauteur, symetrique, et rien ne doit deborder de cette bande. */
-.hook{padding:0 56px;justify-content:center}
+   centre (y 240 a 1680) sur la grille du profil, et la legende couvre le bas
+   pendant la lecture. Tout tient donc entre 240 et 1 480, centre. */
+.hook{padding:240px 110px 440px;justify-content:center}
 .filet{position:absolute;left:0;right:0;top:0;height:14px;background:${FILET};border-bottom:3px solid var(--paper)}
-.hook .bg{position:absolute;inset:-30px;z-index:-2;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;
-  filter:blur(5px) saturate(.85);opacity:.4}
-.hook::before{background:radial-gradient(140% 90% at 50% 26%,rgba(13,11,18,.2) 0%,rgba(13,11,18,.78) 60%,var(--ink) 100%)}
+.hook .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hook::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(19,18,21,.82)}
+/* la phrase qui arrete le pouce : celle que la voix dit, en or, avant tout */
+.hk{align-self:center;max-width:860px;text-align:center;font-weight:900;font-size:82px;line-height:.98;text-transform:uppercase;
+  text-wrap:balance;color:var(--hot);margin-bottom:34px}
+.hk.h2{font-size:68px}
 .hook .tag{align-self:center;background:var(--paper);color:var(--ink);font-family:'Big Shoulders Display';
-  font-weight:900;font-size:38px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px 6px;border-radius:8px;box-shadow:6px 6px 0 var(--ink)}
-.hook h1{margin-top:22px;text-align:center;font-weight:900;font-size:172px;line-height:.84;text-transform:uppercase;
-  text-shadow:9px 9px 0 var(--ink);text-wrap:balance}
-.vplan{position:relative;margin:48px auto 0;width:max-content;max-width:100%;padding-left:6px}
+  font-weight:900;font-size:36px;letter-spacing:.14em;text-transform:uppercase;padding:8px 20px 5px;border-radius:3px}
+.hook h1{margin-top:20px;text-align:center;font-weight:900;font-size:172px;line-height:.84;text-transform:uppercase;text-wrap:balance}
+.sl{align-self:center;margin-top:26px;font-weight:900;font-size:44px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);white-space:nowrap}
+.sl b{color:var(--hot);font-weight:900}
+.sl i{font-style:normal;color:rgba(255,253,247,.45);margin:0 14px}
+.vplan{position:relative;margin:40px auto 0;width:max-content;max-width:100%;padding-left:6px}
 .vplan::before{content:"";position:absolute;left:calc(6px + 23px);top:calc(var(--pas) / 2);bottom:calc(var(--pas) / 2);width:12px;
   margin-left:-6px;border-radius:6px;background:var(--rest);box-shadow:0 0 0 4px var(--ink)}
 .vs{position:relative;display:flex;align-items:center;gap:26px;height:var(--pas)}
 .vd{flex:none;position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--paper);border:8px solid var(--ink);
   box-shadow:0 0 0 5px var(--era)}
-.vd.cur{box-shadow:0 0 0 6px var(--hot),0 0 26px 6px color-mix(in srgb,var(--hot) 50%,transparent)}
-.vs.tm .vd{border-radius:10px;background:var(--paper);box-shadow:0 0 0 5px var(--rest)}
-.vs b{font-weight:900;font-size:var(--corps);letter-spacing:.03em;text-transform:uppercase;line-height:1;text-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.vd.cur{background:var(--hot);box-shadow:0 0 0 6px var(--hot)}
+.vs.tm .vd{border-radius:3px;background:var(--paper);box-shadow:0 0 0 5px var(--rest)}
+.vs b{font-weight:900;font-size:var(--corps);letter-spacing:.03em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .vs small{font-weight:800;font-size:calc(var(--corps) * .6);letter-spacing:.12em;text-transform:uppercase;color:var(--hot);white-space:nowrap}
 .vs.tm b{color:rgba(255,253,247,.7)}
-.st{display:flex;align-self:center;margin-top:44px;background:var(--led),var(--board);border:3px solid var(--paper);border-radius:16px;
-  overflow:hidden;box-shadow:9px 9px 0 var(--ink)}
-.st div{padding:18px 36px 18px;border-right:3px dashed rgba(255,253,247,.16);text-align:center}
-.st div:last-child{border-right:0}
-.st b{display:block;font-weight:900;font-size:74px;line-height:.9;color:var(--hot);text-shadow:0 0 18px rgba(240,201,124,.45);white-space:nowrap}
-.st span{display:block;margin-top:8px;font-family:Chivo;font-weight:700;font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,247,.7)}
-.lg{display:flex;justify-content:center;align-items:center;gap:40px;margin-top:40px;flex-wrap:wrap;font-weight:800;font-size:36px;
+.lg{display:flex;justify-content:center;align-items:center;gap:36px;margin-top:36px;flex-wrap:wrap;font-weight:800;font-size:34px;
   letter-spacing:.12em;text-transform:uppercase;color:#e4e1ee}
 .lg span{display:flex;align-items:center;gap:12px}
-.lg .mk{font-size:28px;padding:8px 14px 5px;box-shadow:none}
+.lg .mk{font-size:28px;padding:8px 14px 5px}
 
 /* ---- le terminus ---- */
-.out{justify-content:center;align-items:center;text-align:center}
-.out .tmk{width:120px;height:120px;border-radius:24px;background:var(--uni);border:16px solid var(--ink);box-shadow:0 0 0 8px var(--paper),0 0 50px 12px color-mix(in srgb,var(--hot) 40%,transparent)}
+.out{padding:150px 130px 440px;justify-content:center;align-items:center;text-align:center}
+.out .tmk{width:120px;height:120px;border-radius:3px;background:var(--uni);border:16px solid var(--ink);box-shadow:0 0 0 8px var(--paper)}
 .out .k{margin-top:46px;font-family:'Big Shoulders Display';font-weight:800;font-size:40px;letter-spacing:.24em;text-transform:uppercase;color:var(--hot)}
-.out h2{margin-top:14px;font-weight:900;font-size:136px;line-height:.86;text-transform:uppercase;text-shadow:8px 8px 0 #000}
-.tk{--st:150px;display:flex;align-items:stretch;margin-top:64px;background:var(--paper);color:var(--ink);text-align:left;transform:rotate(-1.6deg);
+.out h2{margin-top:14px;font-weight:900;font-size:130px;line-height:.86;text-transform:uppercase}
+.tk{--st:140px;display:flex;align-items:stretch;margin-top:60px;background:var(--paper);color:var(--ink);text-align:left;transform:rotate(-1.6deg);
   -webkit-mask:radial-gradient(circle 16px at var(--st) 0,#0000 98%,#000) top/100% 51% no-repeat,
     radial-gradient(circle 16px at var(--st) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
 .tk .stub{flex:0 0 var(--st);display:grid;place-items:center;background:var(--uni);border-right:4px dashed var(--ink);
-  font-weight:900;font-size:54px}
-.tk .tx{padding:24px 40px 26px 32px}
+  font-weight:900;font-size:50px}
+.tk .tx{padding:24px 34px 26px 30px}
 .tk em{display:block;font-style:normal;font-weight:800;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:#6b6480}
-.tk b{display:block;font-weight:900;font-size:78px;line-height:.95;text-transform:uppercase;margin:4px 0 6px}
+.tk b{display:block;font-weight:900;font-size:72px;line-height:.95;text-transform:uppercase;margin:4px 0 6px}
 .tk span{display:block;font-family:Chivo;font-weight:600;font-size:30px;color:#3a3548}
-.out .t{margin-top:70px;font-family:'Big Shoulders Display';font-weight:800;font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,247,.55)}
-.out .rail12{position:absolute;left:0;right:0;bottom:250px;height:14px;background:${FILET};border-top:3px solid var(--paper)}
+.out .t{margin-top:64px;font-family:'Big Shoulders Display';font-weight:800;font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,247,.55)}
+.out .rail12{position:absolute;left:0;right:0;top:0;height:14px;background:${FILET};border-bottom:3px solid var(--paper)}
 </style>
 
 <section class="f hook" style="--era:${encre}">
   ${cover ? `<img class="bg" src="${esc(cover)}"${cadre ? ` style="object-position:${esc(cadre)} 50%"` : ''} alt="">` : ''}
   <span class="filet"></span>
+  ${accroche ? `<p class="hk${accroche.length > 46 ? ' h2' : ''}">${esc(accroche)}</p>` : ''}
   <p class="tag">${esc(ouv.ord)}</p>
-  <h1 style="font-size:${nom.length > 22 ? 120 : nom.length > 14 ? 150 : 172}px">${esc(nom)}</h1>
+  <h1 style="font-size:${(accroche ? [100, 124, 140] : [120, 150, 172])[nom.length > 22 ? 0 : nom.length > 14 ? 1 : 2]}px">${esc(nom)}</h1>
+  <p class="sl">${ouv.st.map(([b, s]) => `<b>${esc(b)}</b> ${esc(s)}`).join('<i>·</i>')}</p>
   ${vplan}
-  <div class="st">
-    ${ouv.st.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('\n    ')}
-  </div>
-  ${legende.length ? `<div class="lg">${legende.join('')}</div>` : ''}
+  ${legende.length && !accroche ? `<div class="lg">${legende.join('')}</div>` : ''}
 </section>
 ${suite.join('')}
 <section class="f out">
@@ -749,10 +746,13 @@ async function main() {
      page propose quatre parcours sans les derouler (demande de Niko, 30/11/2026). */
   const fin = { titre: val('--fin-titre', null), sous: val('--fin-sous', null), pied: val('--fin-pied', null) };
   const finDit = val('--fin-dit', null);
+  /* --accroche : la phrase qui arrete le pouce, en or en tete de la couverture,
+     et c'est elle que la voix dit (9 decembre 2026). Une par video, ecrite a la main. */
+  const accroche = val('--accroche', null);
 
   if (!cle) {
     console.error('usage : node _proto/video.mjs <' + Object.keys(UNIVERS).join('|') +
-      '> [--lang en|fr] [--dur 0.62 | --total 60] [--only must|must+] [--types jeu,dlc] [--ere N] [--sans N,N] [--plus id,id] [--couv img] [--audio piste.mp3]');
+      '> [--lang en|fr] [--dur 0.62 | --total 60] [--only must|must+] [--types jeu,dlc] [--ere N] [--sans N,N] [--plus id,id] [--couv img] [--accroche "phrase"] [--audio piste.mp3]');
     process.exit(1);
   }
   if (audio && !fs.existsSync(audio)) throw new Error(`--audio : fichier introuvable "${audio}"`);
@@ -809,7 +809,7 @@ async function main() {
   if (!a.includes('--muet')) {
     const nomDit = titre || decode(D.title || cle);
     const d = T[lang].dit;
-    const debut = sel ? d.sel(nomDit, sel.nom) : D.erasReplay ? d.jeu(nomDit) : D.erasRewatch ? d.vue(nomDit) : d.ordre(nomDit);
+    const debut = accroche ? accroche : sel ? d.sel(nomDit, sel.nom) : D.erasReplay ? d.jeu(nomDit) : D.erasRewatch ? d.vue(nomDit) : d.ordre(nomDit);
     const wD = path.join(dossier, '_voix-debut.wav'), wF = path.join(dossier, '_voix-fin.wav');
     const ditFin = finDit || d.fin;
     const tD = parle(debut, lang, wD), tF = parle(ditFin, lang, wF);
@@ -819,7 +819,7 @@ async function main() {
     voix = [{ wav: wD, t: VOIX_ENTREE, dit: debut }, { wav: wF, fin: true, dit: ditFin }];
   }
 
-  const html = page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin);
+  const html = page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin, accroche);
   const apercu = path.join(dossier, '_apercu.html');
   fs.writeFileSync(apercu, html, 'utf8');
 
