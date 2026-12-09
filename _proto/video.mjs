@@ -253,7 +253,9 @@ function ouverture(D, cartes, lang, total, sel) {
   /* un univers a deux parcours ne peut montrer que l'un des deux : la video suit
      `eras`, la decouverte, et le dit — "in order" seul laisserait croire a la
      chronologie du monde, qui est l'autre parcours. */
-  const eres = new Set(cartes.map(c => c.ere)).size;
+  /* par rang, pas par nom : TWD repasse trois fois par « Back to Virginia », et
+     le nom seul annoncait 12 stations sur une ligne qui en aligne 14. */
+  const eres = new Set(cartes.map(c => c.ereI)).size;
   if (!sel) return {
     ord: D.erasReplay ? t.premiereJeu : D.erasRewatch ? t.premiere : t.ordre,
     /* --sans retire des eres : la video complete ne montre alors plus toute la
