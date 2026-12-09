@@ -37,7 +37,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import net from 'node:net';
+import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { parle } from './voix.mjs';
@@ -178,7 +179,9 @@ function suite(D, opts) {
       out.push({ ...e, rang, ereI: i, ere: ere.title || '', must: niveau === 'must' || !!force,
         imp: IMPORTANT.has(niveau) && !force,
         flashback: (e.tags || []).includes('flashback'),
-        flashforward: (e.tags || []).includes('flashforward') });
+        flashforward: (e.tags || []).includes('flashforward'),
+        /* le repere EN PARALLELE du site, depuis le 30 novembre 2026 */
+        parallel: (e.tags || []).includes('parallel') });
     }
   });
   return out;
@@ -193,6 +196,12 @@ const VOIX_ENTREE = 0.2, VOIX_SOUFFLE = 0.5, FIN_APRES = 0.9;
 /* la plaque de station se lit en un regard — un nom et un decompte — mais
    elle doit tenir plus qu'un arret : c'est elle qui dit qu'on change d'ere */
 const PLAQUE = 1.0;
+/* Le rythme (9/12/2026) : un essentiel reste plus longtemps, un bonus passe plus
+   vite, pour la meme duree totale. Toutes les cartes a la meme duree sonnaient
+   comme un metronome. Une entree sans niveau vaut 1. */
+const POIDS = { must: 1.35, imp: 1, bonus: 0.7 };
+const poidsCarte = c => c.must ? POIDS.must : c.imp ? POIDS.imp : c.level === 'bonus' ? POIDS.bonus : 1;
+const PARALLELE = { en: 'PARALLEL', fr: 'EN PARALLÈLE' };
 
 /* Les episodes d'une entree, en une ligne qui se lit en moins d'une seconde.
    Sans eux, six cartes "The Clone Wars" se suivent sans qu'on comprenne
@@ -353,6 +362,54 @@ function vehicule(cle) {
            w: Math.round(w), h: Math.round(h), dy: Number(m[4] || 0) };
 }
 
+/* Le vrai site sur l'ecran de fin (9/12/2026) : la page de l'univers, servie en
+   local par serveur.py comme GitHub Pages la sert, ouverte a 390 px. Elle montre
+   qu'on arrive sur un outil, pas sur une liste. Ce qui est capture est ce qui est
+   publie : relancer publier.mjs avant si une source a change. Sans serveur ou
+   sans page, l'ecran de fin reste celui d'avant. */
+function portLibre() {
+  return new Promise((ok, ko) => {
+    const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => ok(p)); });
+    s.on('error', ko);
+  });
+}
+async function captureSite(nav, cle, lang, dossier) {
+  const route = (lang === 'fr' ? '/fr/' : '/') + (ROUTE_VEH[cle] || cle);
+  const port = await portLibre();
+  const srv = spawn('py', [path.join(RACINE, '_proto', 'serveur.py'), String(port)], { cwd: RACINE, stdio: 'ignore' });
+  const img = path.join(dossier, '_site.png');
+  try {
+    for (let i = 0; i < 50; i++) {
+      const pret = await new Promise(ok => { const c = net.connect(port, '127.0.0.1', () => { c.end(); ok(true); }); c.on('error', () => ok(false)); });
+      if (pret) break;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    const p = await nav.newPage({ viewport: { width: 390, height: 700 }, deviceScaleFactor: 2 });
+    /* nos passages ne se comptent pas dans l'audience */
+    await p.route(/goatcounter/, r => r.abort());
+    const rep = await p.goto(`http://localhost:${port}${route}`, { waitUntil: 'load' });
+    if (!rep || !rep.ok()) throw new Error(`${route} : ${rep ? rep.status() : 'pas de reponse'}`);
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(700);
+    /* la question du parcours et les barres du bas sont pour un visiteur, pas pour la capture */
+    await p.evaluate(() => {
+      document.querySelectorAll('dialog[open]').forEach(d => d.close());
+      /* `.cgbar` est la barre d'installation et le rappel de sauvegarde ; jamais
+         `.cg-bar`, que porte <html> : la page entiere partirait avec */
+      document.querySelectorAll('body .cgbar').forEach(n => n.remove());
+      window.scrollTo(0, 0);
+    });
+    await p.screenshot({ path: img });
+    await p.close();
+    return 'file:///' + img.replace(/\\/g, '/');
+  } catch (e) {
+    console.warn(`  ⚠ capture du site impossible (${e.message}) : l'ecran de fin reste sans telephone`);
+    return null;
+  } finally {
+    srv.kill();
+  }
+}
+
 function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}, accroche = null) {
   const t = T[lang];
   const U = UNIVERS[cle];
@@ -439,8 +496,9 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
     const marques = [
       e.flashback && `<span class="mk" style="--k:#f0c97c">FLASHBACK</span>`,
       e.flashforward && `<span class="mk" style="--k:#8fd6c4">FLASHFORWARD</span>`,
+      e.parallel && `<span class="mk" style="--k:#67e8f9">${PARALLELE[lang]}</span>`,
     ].filter(Boolean).join('');
-    return `<section class="f card" style="--era:${encreEre(s)}">
+    return `<section class="f card" data-w="${poidsCarte(e)}" style="--era:${encreEre(s)}">
       ${e.img ? `<img class="cbg" src="${esc(visuel(e.img))}" alt="">` : ''}
       ${oeil}
       <div class="stop"><div class="row">
@@ -473,6 +531,7 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
     cartes.some(c => c.imp) && `<span>${TRIANGLE}${esc(t.important)}</span>`,
     cartes.some(c => c.flashback) && `<span><i class="mk" style="--k:#f0c97c">FLASHBACK</i></span>`,
     cartes.some(c => c.flashforward) && `<span><i class="mk" style="--k:#8fd6c4">FLASHFORWARD</i></span>`,
+    cartes.some(c => c.parallel) && `<span><i class="mk" style="--k:#67e8f9">${PARALLELE[lang]}</i></span>`,
   ].filter(Boolean);
 
   /* le plan vertical de l'accroche : toute la ligne d'un coup d'oeil, avant
@@ -675,6 +734,16 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
 .tk b{display:block;font-weight:900;font-size:72px;line-height:.95;text-transform:uppercase;margin:4px 0 6px}
 .tk span{display:block;font-family:Chivo;font-weight:600;font-size:30px;color:#3a3548}
 .out .t{margin-top:64px;font-family:'Big Shoulders Display';font-weight:800;font-size:34px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,253,247,.55)}
+/* le vrai site dans un telephone, le billet pose sur son bas */
+.out .tel{margin-top:36px;width:420px;padding:12px;border-radius:44px;background:#0b0a0d;border:3px solid rgba(255,253,247,.3)}
+.out .tel img{display:block;width:390px;height:700px;object-fit:cover;object-position:top;border-radius:32px}
+.out.avec-site h2{font-size:104px}
+.out.avec-site .k{margin-top:0}
+.out.avec-site .tk{margin-top:-70px;position:relative;z-index:1}
+.out.avec-site .t{margin-top:34px}
+/* la question au lecteur : en or, la derniere chose qu'on lit avant de commenter */
+.out .q{margin-top:44px;max-width:820px;font-family:'Big Shoulders Display';font-weight:900;font-size:58px;line-height:1;
+  text-transform:uppercase;color:var(--hot);text-wrap:balance}
 .out .rail12{position:absolute;left:0;right:0;top:0;height:14px;background:${FILET};border-bottom:3px solid var(--paper)}
 </style>
 
@@ -689,11 +758,13 @@ body{background:#000;font-family:Chivo,"Segoe UI",sans-serif;-webkit-font-smooth
   ${legende.length && !accroche ? `<div class="lg">${legende.join('')}</div>` : ''}
 </section>
 ${suite.join('')}
-<section class="f out">
-  <span class="tmk"></span>
+<section class="f out${fin.site ? ' avec-site' : ''}">
+  ${fin.site ? '' : '<span class="tmk"></span>'}
   <p class="k">${esc(t.fin)}</p>
   <h2>${esc(fin.titre || t.outro1)}</h2>
+  ${fin.site ? `<div class="tel"><img src="${esc(fin.site)}" alt=""></div>` : ''}
   <div class="tk"><span class="stub">${esc(U.code)}</span><div class="tx"><em>${esc(t.prochain)}</em><b>${esc(t.cta)}</b><span>${esc(fin.sous || t.outro2)}</span></div></div>
+  ${fin.question ? `<p class="q">${esc(fin.question)}</p>` : ''}
   <p class="t">${esc(fin.pied || t.outro3(...decompte()))}</p>
   <span class="rail12"></span>
 </section>`;
@@ -701,7 +772,30 @@ ${suite.join('')}
 
 /* ---------- assemblage ---------- */
 
-function monte(dossier, plans, sortie, audio, voix) {
+function monte(dossier, plans, sortie, audio, voixSeule, sons = []) {
+  /* la voix et le carillon se posent de la meme facon : un fichier, un instant */
+  const voix = [...(voixSeule || []), ...sons];
+  if (!voix.length) return monte0(dossier, plans, sortie, audio, null);
+  return monte0(dossier, plans, sortie, audio, voix);
+}
+
+/* Le carillon des stations (9/12/2026) : deux notes descendantes, comme l'annonce
+   d'une rame, generees par ffmpeg — aucun fichier tiers, aucun droit a payer, rien
+   que Content ID puisse reclamer sur YouTube. Fabrique une fois par video. */
+function carillon(dossier) {
+  const wav = path.join(dossier, '_carillon.wav');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error',
+    '-f', 'lavfi', '-i', 'sine=frequency=1175:duration=0.9:sample_rate=48000',
+    '-f', 'lavfi', '-i', 'sine=frequency=880:duration=1.1:sample_rate=48000',
+    '-filter_complex',
+    '[0:a]afade=t=out:st=0:d=0.9:curve=exp,volume=0.22[a];' +
+    '[1:a]afade=t=out:st=0:d=1.1:curve=exp,volume=0.22,adelay=230:all=1[b];' +
+    '[a][b]amix=inputs=2:duration=longest:normalize=0,aformat=channel_layouts=stereo',
+    wav]);
+  return wav;
+}
+
+function monte0(dossier, plans, sortie, audio, voix) {
   /* le demuxer concat rejoue la derniere image sans duree : elle est repetee,
      sinon ffmpeg coupe la fin de la video au lieu de la tenir. */
   const liste = plans.map(p =>
@@ -782,6 +876,13 @@ async function main() {
   /* --accroche : la phrase qui arrete le pouce, en or en tete de la couverture,
      et c'est elle que la voix dit (9 decembre 2026). Une par video, ecrite a la main. */
   const accroche = val('--accroche', null);
+  /* --question : la question au lecteur sur l'ecran de fin, la meme que dans la
+     legende Instagram — les commentaires sont ce que l'algorithme lit d'abord.
+     --sans-site retire la capture du site dans le telephone, --sans-carillon le
+     carillon des stations (9/12/2026). */
+  fin.question = val('--question', null);
+  const avecSite = !a.includes('--sans-site');
+  const avecCarillon = !a.includes('--sans-carillon');
 
   if (!cle) {
     console.error('usage : node _proto/video.mjs <' + Object.keys(UNIVERS).join('|') +
@@ -808,8 +909,11 @@ async function main() {
      d'un ajout a l'autre. L'accroche et la fin gardent leurs 3 et 3,4 s. */
   const parCarte = () => {
     const nPlaques = new Set(cartes.map(c => c.ereI)).size;
-    dur = (cible - ACCROCHE - FIN - nPlaques * PLAQUE) / cartes.length;
-    if (dur < 0.3) throw new Error(`--total ${cible} : ${dur.toFixed(2)} s par carte, illisible`);
+    /* `dur` est la duree d'une carte de poids 1 : les essentiels en prennent plus,
+       les bonus moins, et la somme tombe juste */
+    dur = (cible - ACCROCHE - FIN - nPlaques * PLAQUE) / cartes.reduce((s, c) => s + poidsCarte(c), 0);
+    const court = dur * Math.min(...cartes.map(poidsCarte));
+    if (court < 0.3) throw new Error(`--total ${cible} : ${court.toFixed(2)} s pour la carte la plus courte, illisible`);
   };
   if (cible) parCarte();
 
@@ -854,11 +958,13 @@ async function main() {
     voix = [{ wav: wD, t: VOIX_ENTREE, dit: debut }, { wav: wF, fin: true, dit: ditFin }];
   }
 
+  const nav = await chromium.launch();
+  if (avecSite) fin.site = await captureSite(nav, cle, lang, dossier);
+
   const html = page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin, accroche);
   const apercu = path.join(dossier, '_apercu.html');
   fs.writeFileSync(apercu, html, 'utf8');
 
-  const nav = await chromium.launch();
   const p = await nav.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await p.goto('file:///' + apercu.replace(/\\/g,'/'), { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
@@ -870,8 +976,8 @@ async function main() {
     const img = path.join(dossier, String(i).padStart(3, '0') + '.png');
     await cadres[i].screenshot({ path: img });
     /* l'accroche et la fin tiennent plus longtemps : on y lit une adresse */
-    const plaque = await cadres[i].evaluate(n => n.classList.contains('plate'));
-    plans.push({ img, dur: i === 0 ? ACCROCHE : i === cadres.length - 1 ? FIN : plaque ? PLAQUE : dur });
+    const [plaque, w] = await cadres[i].evaluate(n => [n.classList.contains('plate'), Number(n.dataset.w || 1)]);
+    plans.push({ img, plaque, dur: i === 0 ? ACCROCHE : i === cadres.length - 1 ? FIN : plaque ? PLAQUE : dur * w });
   }
   await nav.close();
 
@@ -880,7 +986,14 @@ async function main() {
     const total = plans.reduce((s, p) => s + p.dur, 0);
     voix[1].t = total - FIN + VOIX_ENTREE;
   }
-  monte(dossier, plans, mp4, audio, voix);
+  /* le carillon : au debut de chaque plaque, le changement de station s'entend */
+  const sons = [];
+  if (avecCarillon) {
+    const wav = carillon(dossier);
+    let t = 0;
+    for (const pl of plans) { if (pl.plaque) sons.push({ wav, t: t + 0.05 }); t += pl.dur; }
+  }
+  monte(dossier, plans, mp4, audio, voix, sons);
   if (voix) console.log(voix.map(v => '  voix : « ' + v.dit + ' »').join('\n'));
 
   const secondes = plans.reduce((s, p) => s + p.dur, 0);
