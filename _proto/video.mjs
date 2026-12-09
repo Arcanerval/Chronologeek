@@ -196,11 +196,6 @@ const VOIX_ENTREE = 0.2, VOIX_SOUFFLE = 0.5, FIN_APRES = 0.9;
 /* la plaque de station se lit en un regard — un nom et un decompte — mais
    elle doit tenir plus qu'un arret : c'est elle qui dit qu'on change d'ere */
 const PLAQUE = 1.0;
-/* Le rythme (9/12/2026) : un essentiel reste plus longtemps, un bonus passe plus
-   vite, pour la meme duree totale. Toutes les cartes a la meme duree sonnaient
-   comme un metronome. Une entree sans niveau vaut 1. */
-const POIDS = { must: 1.35, imp: 1, bonus: 0.7 };
-const poidsCarte = c => c.must ? POIDS.must : c.imp ? POIDS.imp : c.level === 'bonus' ? POIDS.bonus : 1;
 const PARALLELE = { en: 'PARALLEL', fr: 'EN PARALLÈLE' };
 
 /* Les episodes d'une entree, en une ligne qui se lit en moins d'une seconde.
@@ -498,7 +493,7 @@ function page(cle, D, CG, cartes, lang, total, sel, titre, cadre, couv, fin = {}
       e.flashforward && `<span class="mk" style="--k:#8fd6c4">FLASHFORWARD</span>`,
       e.parallel && `<span class="mk" style="--k:#67e8f9">${PARALLELE[lang]}</span>`,
     ].filter(Boolean).join('');
-    return `<section class="f card" data-w="${poidsCarte(e)}" style="--era:${encreEre(s)}">
+    return `<section class="f card" style="--era:${encreEre(s)}">
       ${e.img ? `<img class="cbg" src="${esc(visuel(e.img))}" alt="">` : ''}
       ${oeil}
       <div class="stop"><div class="row">
@@ -772,30 +767,7 @@ ${suite.join('')}
 
 /* ---------- assemblage ---------- */
 
-function monte(dossier, plans, sortie, audio, voixSeule, sons = []) {
-  /* la voix et le carillon se posent de la meme facon : un fichier, un instant */
-  const voix = [...(voixSeule || []), ...sons];
-  if (!voix.length) return monte0(dossier, plans, sortie, audio, null);
-  return monte0(dossier, plans, sortie, audio, voix);
-}
-
-/* Le carillon des stations (9/12/2026) : deux notes descendantes, comme l'annonce
-   d'une rame, generees par ffmpeg — aucun fichier tiers, aucun droit a payer, rien
-   que Content ID puisse reclamer sur YouTube. Fabrique une fois par video. */
-function carillon(dossier) {
-  const wav = path.join(dossier, '_carillon.wav');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error',
-    '-f', 'lavfi', '-i', 'sine=frequency=1175:duration=0.9:sample_rate=48000',
-    '-f', 'lavfi', '-i', 'sine=frequency=880:duration=1.1:sample_rate=48000',
-    '-filter_complex',
-    '[0:a]afade=t=out:st=0:d=0.9:curve=exp,volume=0.22[a];' +
-    '[1:a]afade=t=out:st=0:d=1.1:curve=exp,volume=0.22,adelay=230:all=1[b];' +
-    '[a][b]amix=inputs=2:duration=longest:normalize=0,aformat=channel_layouts=stereo',
-    wav]);
-  return wav;
-}
-
-function monte0(dossier, plans, sortie, audio, voix) {
+function monte(dossier, plans, sortie, audio, voix) {
   /* le demuxer concat rejoue la derniere image sans duree : elle est repetee,
      sinon ffmpeg coupe la fin de la video au lieu de la tenir. */
   const liste = plans.map(p =>
@@ -878,11 +850,9 @@ async function main() {
   const accroche = val('--accroche', null);
   /* --question : la question au lecteur sur l'ecran de fin, la meme que dans la
      legende Instagram — les commentaires sont ce que l'algorithme lit d'abord.
-     --sans-site retire la capture du site dans le telephone, --sans-carillon le
-     carillon des stations (9/12/2026). */
+     --sans-site retire la capture du site dans le telephone (9/12/2026). */
   fin.question = val('--question', null);
   const avecSite = !a.includes('--sans-site');
-  const avecCarillon = !a.includes('--sans-carillon');
 
   if (!cle) {
     console.error('usage : node _proto/video.mjs <' + Object.keys(UNIVERS).join('|') +
@@ -909,11 +879,10 @@ async function main() {
      d'un ajout a l'autre. L'accroche et la fin gardent leurs 3 et 3,4 s. */
   const parCarte = () => {
     const nPlaques = new Set(cartes.map(c => c.ereI)).size;
-    /* `dur` est la duree d'une carte de poids 1 : les essentiels en prennent plus,
-       les bonus moins, et la somme tombe juste */
-    dur = (cible - ACCROCHE - FIN - nPlaques * PLAQUE) / cartes.reduce((s, c) => s + poidsCarte(c), 0);
-    const court = dur * Math.min(...cartes.map(poidsCarte));
-    if (court < 0.3) throw new Error(`--total ${cible} : ${court.toFixed(2)} s pour la carte la plus courte, illisible`);
+    /* toutes les cartes a la meme duree : un rythme pondere a ete essaye et refuse
+       par Niko le 9/12/2026, ne pas le reproposer */
+    dur = (cible - ACCROCHE - FIN - nPlaques * PLAQUE) / cartes.length;
+    if (dur < 0.3) throw new Error(`--total ${cible} : ${dur.toFixed(2)} s par carte, illisible`);
   };
   if (cible) parCarte();
 
@@ -950,7 +919,8 @@ async function main() {
     /* la phrase d'accroche, puis la presentation de la timeline (Niko, 9/12/2026) */
     const debut = accroche ? accroche + ' ' + defaut : defaut;
     const wD = path.join(dossier, '_voix-debut.wav'), wF = path.join(dossier, '_voix-fin.wav');
-    const ditFin = finDit || d.fin;
+    /* la voix de fin dit aussi la question a l'ecran (Niko, 9/12/2026) */
+    const ditFin = (finDit || d.fin) + (fin.question ? ' ' + fin.question : '');
     const tD = parle(debut, lang, wD), tF = parle(ditFin, lang, wF);
     ACCROCHE = Math.max(ACCROCHE, VOIX_ENTREE + tD + VOIX_SOUFFLE);
     FIN = Math.max(FIN, VOIX_ENTREE + tF + FIN_APRES);
@@ -976,8 +946,8 @@ async function main() {
     const img = path.join(dossier, String(i).padStart(3, '0') + '.png');
     await cadres[i].screenshot({ path: img });
     /* l'accroche et la fin tiennent plus longtemps : on y lit une adresse */
-    const [plaque, w] = await cadres[i].evaluate(n => [n.classList.contains('plate'), Number(n.dataset.w || 1)]);
-    plans.push({ img, plaque, dur: i === 0 ? ACCROCHE : i === cadres.length - 1 ? FIN : plaque ? PLAQUE : dur * w });
+    const plaque = await cadres[i].evaluate(n => n.classList.contains('plate'));
+    plans.push({ img, plaque, dur: i === 0 ? ACCROCHE : i === cadres.length - 1 ? FIN : plaque ? PLAQUE : dur });
   }
   await nav.close();
 
@@ -986,14 +956,7 @@ async function main() {
     const total = plans.reduce((s, p) => s + p.dur, 0);
     voix[1].t = total - FIN + VOIX_ENTREE;
   }
-  /* le carillon : au debut de chaque plaque, le changement de station s'entend */
-  const sons = [];
-  if (avecCarillon) {
-    const wav = carillon(dossier);
-    let t = 0;
-    for (const pl of plans) { if (pl.plaque) sons.push({ wav, t: t + 0.05 }); t += pl.dur; }
-  }
-  monte(dossier, plans, mp4, audio, voix, sons);
+  monte(dossier, plans, mp4, audio, voix);
   if (voix) console.log(voix.map(v => '  voix : « ' + v.dit + ' »').join('\n'));
 
   const secondes = plans.reduce((s, p) => s + p.dur, 0);
