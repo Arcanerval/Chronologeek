@@ -34,7 +34,7 @@ export default {
   "Georgia": "Georgia", "Virginia": "Virginia", "Texas": "Texas",
   "Back to Virginia": "De vuelta a Virginia", "Back to Texas": "De vuelta a Texas",
   "Roadtrip": "En la carretera", "Back to Georgia": "De vuelta a Georgia",
-  "CRM": "CRM", "Across the ocean": "Al otro lado del océano", "New-York": "Nueva York",
+  "CRM": "CRM", "Across the ocean": "Al otro lado del océano", "New York": "Nueva York",
   "THE ORIGINAL SERIES · 2010-2015": "LA SERIE ORIGINAL · 2010-2015",
   "FEAR AND THE WEB SERIES · 2015-2020": "FEAR Y LAS WEBSERIES · 2015-2020",
   "THE ENDINGS · 2020-2023": "LOS FINALES · 2020-2023",
@@ -42,7 +42,7 @@ export default {
 
   "Los Angeles Survivor": "Superviviente de Los Ángeles", "Fear the Walking Dead completed": "Fear the Walking Dead completada",
   "Atlanta Survivor": "Superviviente de Atlanta", "The Walking Dead completed": "The Walking Dead completada",
-  "New-York Survivor": "Superviviente de Nueva York", "Dead City completed": "Dead City completada",
+  "New York Survivor": "Superviviente de Nueva York", "Dead City completed": "Dead City completada",
   "European Survivor": "Superviviente europeo", "Daryl Dixon completed": "Daryl Dixon completada",
   "Ultimate Survivor": "Superviviente definitivo", "The Walking Dead 100% completed": "The Walking Dead completado al 100 %",
 };

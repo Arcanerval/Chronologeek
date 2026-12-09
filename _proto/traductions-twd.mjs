@@ -59,7 +59,7 @@ export const TWD_IDENTIQUES = [
   // deux titres de phase qui ne se traduisent pas : le sigle de la
   // Civic Republic Military, et une ville qui garde son nom.
   'CRM',
-  'New-York',
+  'New York',
   // valeurs de données et repères techniques croisés en chemin
   'bw',
   // le badge des webséries jamais doublées. Il ne s'écrit qu'en français —
@@ -189,7 +189,7 @@ export const TWD_TRADUCTIONS = [
      féminine, l'univers ne l'est pas — d'où le dernier au masculin. */
   ['Los Angeles Survivor', 'Survivant de Los Angeles'],
   ['Atlanta Survivor', 'Survivant d\'Atlanta'],
-  ['New-York Survivor', 'Survivant de New-York'],
+  ['New York Survivor', 'Survivant de New York'],
   ['European Survivor', 'Survivant d\'Europe'],
   ['Ultimate Survivor', 'Survivant ultime'],
   ['Fear the Walking Dead completed', 'Fear the Walking Dead terminée'],
