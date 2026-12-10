@@ -98,7 +98,7 @@ export default {
     "El segundo pack de expansión. Nuevas pruebas llevan a Link por todo Hyrule tras los pasos de los cuatro Elegidos, con nuevos recuerdos de su vida cien años antes y una nueva Bestia Divina a la que llegar.",
   "The first expansion pack. The Trial of the Sword strips Link of his gear and sends him through rooms of enemies one after the other, and new items and a map of the paths he has walked are hidden across Hyrule.":
     "El primer pack de expansión. La Prueba de la Espada deja a Link sin su equipo y lo hace pasar de sala en sala frente a enemigos, y por todo Hyrule se esconden nuevos objetos y un mapa de los caminos que ha recorrido.",
-  "An action game set in the far past of Hyrule, in the war its founders fought against the Demon King — the story told in Tears of the Kingdom, seen from the battlefield.":
+  "An action game set in the far past of Hyrule, in the war its founders fought against the Demon King: the story told in Tears of the Kingdom, seen from the battlefield.":
     "Un juego de acción ambientado en el pasado remoto de Hyrule, durante la guerra que sus fundadores libraron contra el Rey Demonio: la historia contada en Tears of the Kingdom, vista desde el campo de batalla.",
 
   "Loftwing Rider": "Jinete de pelícaro",

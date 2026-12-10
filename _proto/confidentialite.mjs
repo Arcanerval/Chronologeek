@@ -40,7 +40,7 @@ const TEXTE = {
       ]],
       ['Les services que votre navigateur appelle', [
         'Pour afficher les fiches, votre navigateur interroge directement des services publics, qui reçoivent donc votre adresse IP et votre type de navigateur, comme pour n’importe quelle image chargée sur le web. Aucune donnée vous concernant ne leur est transmise par moi.',
-        '<b>TMDB</b> (The Movie Database) : affiches, résumés, bandes-annonces et plateformes de streaming — ces dernières viennent de JustWatch, par TMDB. <b>RAWG</b> : fiches et plateformes des jeux vidéo. <b>Open Library</b> : fiches des livres. Les bandes-annonces sont des liens vers YouTube : rien n’est chargé chez YouTube tant que vous ne cliquez pas.',
+        '<b>TMDB</b> (The Movie Database) : affiches, résumés, bandes-annonces et plateformes de streaming, que TMDB tient de JustWatch. <b>RAWG</b> : fiches et plateformes des jeux vidéo. <b>Open Library</b> : fiches des livres. Les bandes-annonces sont des liens vers YouTube : rien n’est chargé chez YouTube tant que vous ne cliquez pas.',
         'Les liens « Où lire », « Où regarder », Ko-fi, l’abonnement à l’agenda et les sources citées mènent vers d’autres sites, qui ont leurs propres règles. Aucun lien affilié n’est utilisé pour l’instant ; s’il y en a un jour, la ligne concernée le dira.'
       ]],
       ['La synchro Google Drive', [
@@ -78,7 +78,7 @@ const TEXTE = {
       ]],
       ['Services your browser calls', [
         'To show details about each work, your browser queries public services directly, so they receive your IP address and browser type, as with any image loaded on the web. I send them no data about you.',
-        '<b>TMDB</b> (The Movie Database): posters, synopses, trailers and streaming platforms — the latter come from JustWatch, through TMDB. <b>RAWG</b>: video game details and platforms. <b>Open Library</b>: book details. Trailers are links to YouTube: nothing loads from YouTube until you click.',
+        '<b>TMDB</b> (The Movie Database): posters, synopses, trailers and streaming platforms, which TMDB gets from JustWatch. <b>RAWG</b>: video game details and platforms. <b>Open Library</b>: book details. Trailers are links to YouTube: nothing loads from YouTube until you click.',
         'The “Where to read”, “Where to watch”, Ko-fi, calendar subscription and source links lead to other sites, which have their own rules. No affiliate links are used for now; if that changes, the line concerned will say so.'
       ]],
       ['Google Drive sync', [

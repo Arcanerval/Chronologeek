@@ -147,7 +147,7 @@ export const BR_TRADUCTIONS = [
    + 'Runner 2029 : Ash est de retour dans les rues de Los Angeles, sept ans après le Blackout.'],
   ['Los Angeles, 2029. Replicants are banned and the Tyrell Corporation is bankrupt. Back on '
    + 'the job as a Blade Runner, Ash investigates replicants said to be working on the '
-   + 'Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier — who '
+   + 'Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier, who '
    + 'is now raising an army.',
    'Los Angeles, 2029. Les réplicants sont interdits et la Tyrell Corporation a fait faillite. '
    + 'Redevenue Blade Runner, Ash enquête sur des réplicants qui travailleraient sur la digue '

@@ -54,7 +54,7 @@ export default {
     "2026. Ash está longe de Los Angeles, escondida nas colônias fora da Terra, e um novo caçador de recompensas está na sua pista. O segundo e o terceiro arcos de Blade Runner 2019, os que a trazem de volta para casa.",
   "A short story from the Free Comic Book Day 2021 special, set alongside Blade Runner 2029: Ash is back on the streets of Los Angeles, seven years after the Blackout.":
     "Uma história curta do especial do Free Comic Book Day 2021, ambientada junto a Blade Runner 2029: Ash volta às ruas de Los Angeles, sete anos depois do Apagão.",
-  "Los Angeles, 2029. Replicants are banned and the Tyrell Corporation is bankrupt. Back on the job as a Blade Runner, Ash investigates replicants said to be working on the Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier — who is now raising an army.":
+  "Los Angeles, 2029. Replicants are banned and the Tyrell Corporation is bankrupt. Back on the job as a Blade Runner, Ash investigates replicants said to be working on the Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier, who is now raising an army.":
     "Los Angeles, 2029. Os replicantes estão proibidos e a Tyrell Corporation faliu. De volta ao trabalho como Blade Runner, Ash investiga replicantes que estariam trabalhando no dique de Sepulveda e cruza o caminho de um que ela não conseguiu aposentar anos antes, e que agora está formando um exército.",
   "Picks up right after the finale of the animated show: Elle leaves Los Angeles behind and tries to build herself a new life.":
     "Começa logo depois do final da série animada: Elle deixa Los Angeles para trás e tenta construir uma vida nova.",

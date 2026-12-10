@@ -81,7 +81,7 @@ export default {
     "O segundo pacote de expansão. Novos desafios levam Link por toda Hyrule seguindo os passos dos quatro Campeões, com novas memórias da vida deles cem anos antes e uma nova Fera Divina a alcançar.",
   "The first expansion pack. The Trial of the Sword strips Link of his gear and sends him through rooms of enemies one after the other, and new items and a map of the paths he has walked are hidden across Hyrule.":
     "O primeiro pacote de expansão. A Provação da Espada tira o equipamento de Link e o faz passar de sala em sala enfrentando inimigos, e novos itens e um mapa dos caminhos que ele percorreu estão escondidos por Hyrule.",
-  "An action game set in the far past of Hyrule, in the war its founders fought against the Demon King — the story told in Tears of the Kingdom, seen from the battlefield.":
+  "An action game set in the far past of Hyrule, in the war its founders fought against the Demon King: the story told in Tears of the Kingdom, seen from the battlefield.":
     "Um jogo de ação no passado distante de Hyrule, durante a guerra que seus fundadores travaram contra o Rei Demônio: a história contada em Tears of the Kingdom, vista do campo de batalha.",
 
   "Loftwing Rider": "Cavaleiro de Loftwing",

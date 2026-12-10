@@ -68,7 +68,7 @@ export default {
   'Edit your addition': 'Editar tu añadido',
   'Your browser refused to save: the image is most likely what tipped it over. Remove it, or pick a lighter one.':
     'Tu navegador no ha podido guardar: lo más probable es que sea por la imagen. Quítala o elige una más ligera.',
-  'Your browser refused to save — private browsing, or storage full. The addition was not kept.':
+  'Your browser refused to save: private browsing, or storage full. The addition was not kept.':
     'Tu navegador no ha podido guardar: navegación privada o almacenamiento lleno. El añadido no se ha guardado.',
   'Save': 'Guardar',
   'Add': 'Añadir',
@@ -110,7 +110,7 @@ export default {
   'On the installed app, or if the link opened somewhere else: paste it here.': 'En la app instalada, o si el enlace se abrió en otro sitio: pégalo aquí.',
   'Copied': 'Copiado',
   'Copy': 'Copiar',
-  'The images of your own additions don’t travel by link — the file carries them.': 'Las imágenes de tus añadidos no viajan por enlace: el archivo sí las lleva.',
+  'The images of your own additions don’t travel by link: the file carries them.': 'Las imágenes de tus añadidos no viajan por enlace: el archivo sí las lleva.',
   'Too much progress for a code readable on screen: use the link.': 'Demasiado progreso para un código legible en pantalla: usa el enlace.',
   'Open this link on the other device: send it to yourself by message or email. Your progress travels inside the link itself: nothing goes through a server.':
     'Abre este enlace en el otro dispositivo: envíatelo por mensaje o por correo. Tu progreso viaja dentro del propio enlace: nada pasa por un servidor.',
@@ -122,7 +122,7 @@ export default {
   'The browser refused to save: storage full, or private browsing.': 'El navegador no ha podido guardar: almacenamiento lleno o navegación privada.',
   'This file holds no progress.': 'Este archivo no contiene ningún progreso.',
   'This file is not a Chronologeek export.': 'Este archivo no es una exportación de Chronologeek.',
-  'Nothing completed yet — open a timeline and the file will follow.': 'Aún no has terminado nada: abre una cronología y el archivo vendrá después.',
+  'Nothing completed yet: open a timeline and the file will follow.': 'Aún no has terminado nada: abre una cronología y el archivo vendrá después.',
   'Export everything': 'Exportarlo todo',
   'What you’ve completed across every timeline and the Deep Dive, plus the works you added yourself. One file to carry to another device or browser, instead of exporting page by page.':
     'Lo que has terminado en todas las cronologías y en el Expediente, más las obras que añadiste tú. Un solo archivo para llevar a otro dispositivo o navegador, en lugar de exportar página por página.',
@@ -239,7 +239,7 @@ export default {
   'Google Calendar': 'Google Calendar',
   'Apple · Outlook': 'Apple · Outlook',
   'Universe': 'Universo',
-  'Subscribe once, and every dated release lands in your calendar on its own — episodes included, updated daily.':
+  'Subscribe once, and every dated release lands in your calendar on its own, episodes included, updated daily.':
     'Suscríbete una vez y cada estreno con fecha llegará solo a tu calendario, episodios incluidos, actualizado a diario.',
   'Releases in your calendar': 'Los estrenos en tu calendario',
 

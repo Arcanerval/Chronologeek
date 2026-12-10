@@ -168,7 +168,7 @@ const E = [
     title: 'FCBD 2021: Blade Runner 2029', date: '2029',
     img: vignette('fcbd2021bladerunner.webp') },
   { ere: 1, id: 'br-2029', type: 'comic', level: 'bonus',
-    desc: 'Los Angeles, 2029. Replicants are banned and the Tyrell Corporation is bankrupt. Back on the job as a Blade Runner, Ash investigates replicants said to be working on the Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier — who is now raising an army.',
+    desc: 'Los Angeles, 2029. Replicants are banned and the Tyrell Corporation is bankrupt. Back on the job as a Blade Runner, Ash investigates replicants said to be working on the Sepulveda Sea Wall, and crosses the path of one she failed to retire years earlier, who is now raising an army.',
     title: 'Blade Runner 2029', date: '2029', img: vignette('bladerunner2029.webp') },
   { ere: 2, id: 'br-blacklotus', type: 'anime', level: 'important', lang: 'vo', tmdb: '84553', media: 'tv',
     title: 'Blade Runner: Black Lotus', date: '2032',

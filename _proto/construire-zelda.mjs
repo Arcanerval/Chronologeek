@@ -223,7 +223,7 @@ const DESC = {
   'zl-eow': 'Rifts are swallowing Hyrule and its people, Link among them. This time Princess Zelda sets out herself, with a staff that lets her create echoes of the things around her.',
   'zl-aol': 'A mark appears on Link’s hand and leads him to a princess under an ancient sleeping spell. To wake her, he has to find a hidden Triforce, while Ganon’s followers hunt him down.',
   'zl-fsa': 'Dark copies of Link are roaming Hyrule, and the maidens who guard Vaati’s seal have been kidnapped. Link draws the Four Sword once more and splits into four to set things right.',
-  'zl-aoi': 'An action game set in the far past of Hyrule, in the war its founders fought against the Demon King — the story told in Tears of the Kingdom, seen from the battlefield.'
+  'zl-aoi': 'An action game set in the far past of Hyrule, in the war its founders fought against the Demon King: the story told in Tears of the Kingdom, seen from the battlefield.'
 };
 for (const e of E) {
   e.date = e.date.toUpperCase();

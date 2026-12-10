@@ -126,7 +126,7 @@ export const Z_TRADUCTIONS = [
     'Le second pack d’extension. De nouvelles épreuves envoient Link à travers Hyrule sur les traces des quatre Prodiges, avec de nouveaux souvenirs de leur vie cent ans plus tôt et une nouvelle Créature divine à atteindre.'],
   ['The first expansion pack. The Trial of the Sword strips Link of his gear and sends him through rooms of enemies one after the other, and new items and a map of the paths he has walked are hidden across Hyrule.',
     'Le premier pack d’extension. L’Épreuve de l’épée prive Link de son équipement et l’envoie de salle en salle face à des ennemis, et de nouveaux objets ainsi qu’une carte des chemins qu’il a parcourus sont cachés à travers Hyrule.'],
-  ['An action game set in the far past of Hyrule, in the war its founders fought against the Demon King — the story told in Tears of the Kingdom, seen from the battlefield.',
+  ['An action game set in the far past of Hyrule, in the war its founders fought against the Demon King: the story told in Tears of the Kingdom, seen from the battlefield.',
     'Un jeu d’action dans le passé lointain d’Hyrule, pendant la guerre que ses fondateurs ont menée contre le Roi Démon — l’histoire racontée dans Tears of the Kingdom, vue du champ de bataille.'],
 
   // la page
