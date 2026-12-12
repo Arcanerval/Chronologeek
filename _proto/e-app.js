@@ -4020,7 +4020,9 @@ function cgBillet(){
                 ['Avatar Almanac', 'https://avataralmanac.com/'],
                 ['Assassin’s Creed Wiki', 'https://assassinscreed.fandom.com/'],
                 ['Witcher Wiki', 'https://witcher.fandom.com/'],
-                ['Blade Runner Wiki', 'https://bladerunner.fandom.com/']]
+                ['Blade Runner Wiki', 'https://bladerunner.fandom.com/'],
+                ['Dark Horse', 'https://www.darkhorse.com/'], ['Titan Comics', 'https://titan-comics.com/'],
+                ['Steam', 'https://store.steampowered.com/']]
   };
   SOURCES.upcoming = SOURCES['a-venir'];
   var PROTO = { twd: 'walkingdead', jurassic: 'jurassicworld', 'dossier-star-wars': 'star-wars' };

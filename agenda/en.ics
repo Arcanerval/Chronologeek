@@ -7,21 +7,6 @@ X-WR-CALNAME:Chronologeek — releases
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:862b25a564295fb8b765-en@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:The Witcher · Andrzej Sapkowski's The Witcher: The Last Wish–The
-  Complete Collection
-DESCRIPTION:Andrzej Sapkowski's The Witcher: The Last Wish–The Complete C
- ollection is a book published by Dark Horse Comics that features the comic
-  adaptations of the short stories from and one never before published adap
- tation of The Voice of Reason. It will be released on December 15\, 2026.\
- n\nhttps://chronologeek.app/upcoming
-URL:https://chronologeek.app/upcoming
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:e85118a3183e90922f94-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -34,6 +19,19 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:76de73c57a5d0ec9103b-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:The Witcher · The Witcher: The Last Wish — The Complete Collecti
+ on
+DESCRIPTION:The six comic adaptations of The Last Wish in one volume\, with
+  a seventh never published before\, The Voice of Reason.\n\nhttps://chrono
+ logeek.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:3b88843dffe9339ba348-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -41,17 +39,6 @@ DTEND;VALUE=DATE:20270114
 SUMMARY:Marvel · Your Friendly Neighborhood Spider-Man · S2E01 · Premier
  e
 DESCRIPTION:https://chronologeek.app/upcoming
-URL:https://chronologeek.app/upcoming
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:9d348bab0adb5af9d98c-en@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20270113
-DTEND;VALUE=DATE:20270114
-SUMMARY:Blade Runner · Blade Runner: Tokyo Nexus: Die With Honor #3
-DESCRIPTION:Blade Runner: Tokyo Nexus is a comic book series by Titan Comic
- s.\n\nhttps://chronologeek.app/upcoming
 URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -78,6 +65,16 @@ DESCRIPTION:Ahsoka — Escape from Thrawn 1 is the first issue of the five-
  a. It will be written by Rodney Barnes using a story by Dave Filoni\, draw
  n by Andrea Di Vito\, and will be published by M…\n\nhttps://chronologee
  k.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ab5c2e2503c92ec5205c-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Blade Runner · Blade Runner: Tokyo Nexus: Die With Honor #2
+DESCRIPTION:https://chronologeek.app/upcoming
 URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -198,6 +195,16 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:9d348bab0adb5af9d98c-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Blade Runner · Blade Runner: Tokyo Nexus: Die With Honor #3
+DESCRIPTION:https://chronologeek.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:a1c52a4975627f81deac-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270520
@@ -260,6 +267,19 @@ DTSTART;VALUE=DATE:20270611
 DTEND;VALUE=DATE:20270612
 SUMMARY:Avatar Legends · Avatar: Seven Havens · S2E10 · Finale
 DESCRIPTION:https://chronologeek.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f9d15b4270e0d636f29c-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:The Witcher · The Witcher: Eternal Flame
+DESCRIPTION:Geralt and Dandelion meet a halfling merchant\, then a second o
+ ne\, his exact double: a doppler has taken his face and his business. The 
+ first of a series adapting Andrzej Sapkowski's Sword of Destiny.\n\nhttps:
+ //chronologeek.app/upcoming
 URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT

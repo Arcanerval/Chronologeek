@@ -10,7 +10,7 @@ radar.html.
 Chaque source est isolée : si l'une casse, les autres continuent.
 """
 
-import os, re, sys, json, html, hashlib, datetime, traceback
+import os, re, sys, json, html, hashlib, datetime, time, traceback
 try:
     from zoneinfo import ZoneInfo
     TZ = ZoneInfo("Europe/Paris")
@@ -48,6 +48,10 @@ UNIVERSES = {
     "bladerunner": {"label": "Blade Runner", "color": "#ff5f1f", "file": "bladerunner.html"},
     "monsterverse": {"label": "Monsterverse", "color": "#d946ef", "file": "monsterverse.html"},
     "residentevil": {"label": "Resident Evil", "color": "#dc0000", "file": "residentevil.html"},
+    # Rien de daté aujourd'hui : Steam et Dark Horse les surveillent, et leur
+    # agenda doit exister, la page « À venir » proposant de s'y abonner.
+    "borderlands": {"label": "Borderlands", "color": "#ffe600", "file": "borderlands.html"},
+    "zelda": {"label": "The Legend of Zelda", "color": "#43b02a", "file": "zelda.html"},
     "godofwar": {"label": "God of War", "color": "#ff9a1f", "file": "godofwar.html"},
 }
 
@@ -1417,14 +1421,10 @@ def source_witcher():
 # Blade Runner : TMDB porte les films et les séries, pas les comics de Titan. Le
 # wiki les tient, série par série, dans un tableau : un lien « … #2 » et sa date.
 BR_WIKI = "https://bladerunner.fandom.com/api.php"
-# Le wiki écrit « TBA » tant que personne ne l'a mis à jour, alors que Titan a
-# déjà annoncé la date. Elle sert en attendant, et le wiki l'emporte dès qu'il en
-# porte une. Relevé dans les annonces de Titan chez Bleeding Cool (décembre 2026,
-# janvier 2027).
-BR_ANNONCES = {
-    "Blade Runner: Tokyo Nexus: Die With Honor #2": "2026-12-02",
-    "Blade Runner: Tokyo Nexus: Die With Honor #3": "2027-01-13",
-}
+# Le wiki écrit « TBA » ou garde une date périmée : `source_titan` passe après lui
+# et l'emporte. Une table tenue à la main faisait ce travail jusqu'au 12 décembre
+# 2026 ; Titan avait repoussé Die With Honor #3 du 13 janvier au 19 mai 2027, et
+# le radar annonçait toujours janvier.
 
 
 # God of War : des jeux seulement, que ni TMDB ni RAWG ne datent juste (RAWG
@@ -1462,10 +1462,7 @@ def source_godofwar():
 # 12 décembre 2026, après les Game Awards.
 #  - `date` au jour : elle fait foi, relevée chez Capcom, et un report se corrige
 #    ici à la main.
-#  - `steam` sans date : la fiche Steam est relue chaque nuit, et le jeu entre au
-#    radar le jour où Capcom y pose un jour exact (« 2027 » ou « Q4 2027 » n'en est
-#    pas un). Steam écrit parfois la veille de la date officielle, l'heure étant
-#    celle de la côte ouest : à la première apparition, vérifier puis écrire `date`.
+#  - *Veronica* attend sa date chez Steam, voir `STEAM_ATTENDUS`.
 #  - *Fragments* vient de TMDB, voir `source_residentevil`.
 RE_ANNONCES = [
     {"title": "Resident Evil Requiem: Echoes of Spencer", "date": "2027-03-19", "kind": "DLC",
@@ -1479,47 +1476,19 @@ RE_ANNONCES = [
                "retrouver Ozwell E. Spencer, le fondateur d'Umbrella que l'on croyait mort, et "
                "coincé seul dans les ruines de Raccoon City. L'Anniversary Edition, qui sort le même "
                "jour, ajoute les trois premiers épisodes de la série animée Resident Evil Fragments."},
-    # Automne 2027, sans jour : annoncé le 10 décembre 2026.
-    {"title": "Resident Evil Veronica", "date": "", "steam": 4824610, "kind": "Jeu vidéo",
-     "syn": "The remake of Resident Evil – Code: Veronica. Claire Redfield, held on Rockfort "
-            "Island by the Ashford family, looks for a way out and for her brother Chris.",
-     "syn_fr": "Le remake de Resident Evil – Code: Veronica. Claire Redfield, retenue sur l'île de "
-               "Rockfort par la famille Ashford, cherche une issue et son frère Chris."},
 ]
 # TMDB date la série du 19 mars 2027 : ce jour-là, trois épisodes sur neuf sortent
 # avec l'Anniversary Edition de Requiem. La vraie sortie est « 2027 », sans jour.
 RE_FRAGMENTS = 345416
 RE_FRAGMENTS_AVANT = "2027-03-19"
-
-
-def steam_date(appid):
-    """La date d'une fiche Steam, en ISO, ou "" tant qu'elle n'est pas au jour."""
-    r = requests.get("https://store.steampowered.com/api/appdetails", timeout=30,
-                     headers=UA, params={"appids": appid, "cc": "US", "l": "english"})
-    r.raise_for_status()
-    fiche = (r.json() or {}).get(str(appid)) or {}
-    txt = ((fiche.get("data") or {}).get("release_date") or {}).get("date") or ""
-    for forme in ("%b %d, %Y", "%d %b, %Y", "%B %d, %Y"):
-        try:
-            return datetime.datetime.strptime(txt.strip(), forme).date().isoformat()
-        except ValueError:
-            pass
-    return ""
+# Le radar de la veille, relu par `main()` : voir `reprend_veille`.
+VEILLE = []
 
 
 def source_residentevil():
     n, attente = 0, []
     for a in RE_ANNONCES:
-        jour = a["date"]
-        if not jour and a.get("steam"):
-            try:
-                jour = steam_date(a["steam"])
-            except Exception as e:
-                log(f"Resident Evil : Steam illisible pour {a['title']} — {str(e)[:80]}")
-        ds, dt, prec = loose_date(jour)
-        if prec != "day":
-            attente.append(a["title"])
-            continue
+        ds, dt, prec = loose_date(a["date"])
         if ds < TODAY.isoformat() or ds > HORIZON.isoformat():
             continue
         add("residentevil", a["title"], ds, dt, a["kind"], "Capcom", prec,
@@ -1561,6 +1530,252 @@ def re_fragments(attente):
     return 1
 
 
+# ═══ STEAM ══════════════════════════════════════════════════════════
+# Les jeux annoncés sans jour, univers par univers. La fiche Steam est relue
+# chaque nuit, et le jeu entre au radar le jour où l'éditeur y pose une date
+# exacte : « 2027 » ou « Q4 2027 » n'en est pas une. Posé le 12 décembre 2026.
+#
+#  - `app` : la fiche existe. Sans elle, `cherche` interroge la boutique et
+#    `motif` reconnaît le titre : Hexe ou Eclipse n'ont pas encore de fiche.
+#  - `motif` sert aussi de garde-fou : si un wiki a déjà rapporté l'œuvre, la
+#    carte de Steam ne s'ajoute pas.
+#  - Steam écrit parfois la veille de la date officielle, l'heure étant celle de
+#    la côte ouest : à la première apparition, vérifier chez l'éditeur.
+#  - Seuls les jeux que le guide suivrait y sont. Le remake de Knights of the Old
+#    Republic est Legends, donc écarté ; God of War Laufey ne sort que sur PS5.
+STEAM_ATTENDUS = [
+    {"uni": "witcher", "app": 5660540, "title": "The Witcher 4", "kind": "Jeu vidéo",
+     "motif": r"witcher (4|iv)\b",
+     "syn": "The start of a new saga, with Ciri as the witcher on the Path.",
+     "syn_fr": "Le début d'une nouvelle saga, où c'est Ciri la sorceleuse."},
+    {"uni": "witcher", "app": 5006530, "title": "The Witcher 3: Wild Hunt — Songs of the Past",
+     "kind": "DLC", "motif": r"songs of the past",
+     "syn": "The third expansion of The Witcher 3: Wild Hunt, with Geralt back on the Path.",
+     "syn_fr": "La troisième extension de The Witcher 3: Wild Hunt, où l'on retrouve Geralt."},
+    {"uni": "witcher", "cherche": "the witcher remake", "motif": r"^the witcher:? remake",
+     "kind": "Jeu vidéo"},
+    {"uni": "residentevil", "app": 4824610, "title": "Resident Evil Veronica", "kind": "Jeu vidéo",
+     "motif": r"resident evil:? veronica",
+     "syn": "The remake of Resident Evil – Code: Veronica. Claire Redfield, held on Rockfort "
+            "Island by the Ashford family, looks for a way out and for her brother Chris.",
+     "syn_fr": "Le remake de Resident Evil – Code: Veronica. Claire Redfield, retenue sur l'île de "
+               "Rockfort par la famille Ashford, cherche une issue et son frère Chris."},
+    {"uni": "assassinscreed", "cherche": "assassin's creed hexe", "motif": r"\bhexe\b",
+     "kind": "Jeu vidéo"},
+    {"uni": "assassinscreed", "cherche": "assassin's creed invictus", "motif": r"\binvictus\b",
+     "kind": "Jeu vidéo"},
+    {"uni": "starwars", "cherche": "star wars eclipse", "motif": r"star wars:? eclipse",
+     "kind": "Jeu vidéo"},
+    {"uni": "starwars", "cherche": "star wars jedi",
+     "motif": r"^star wars jedi: (?!survivor|fallen order)", "kind": "Jeu vidéo"},
+    {"uni": "borderlands", "cherche": "borderlands 4 story pack",
+     "motif": r"borderlands ?4.*story pack [3-9]", "kind": "DLC"},
+]
+# Ce que la boutique vend autour d'un jeu, et qui n'en est pas un.
+STEAM_HORS = re.compile(r"soundtrack|artbook|art book|upgrade|demo|costume|bonus|deluxe|season pass|bundle", re.I)
+
+
+def _steam(url, **params):
+    r = requests.get(url, timeout=30, headers=UA, params={"cc": "US", "l": "english", **params})
+    r.raise_for_status()
+    return r.json() or {}
+
+
+def _steam_titre(nom):
+    """« STAR WARS Eclipse™ » -> « Star Wars Eclipse »."""
+    nom = re.sub(r"[™®©]", " ", nom or "").replace("STAR WARS", "Star Wars")
+    return re.sub(r"\s+([:,])|\s+", lambda m: m.group(1) or " ", nom).strip()
+
+
+def steam_date(appid):
+    """La date d'une fiche Steam, en ISO, ou "" tant qu'elle n'est pas au jour."""
+    fiche = _steam("https://store.steampowered.com/api/appdetails", appids=appid).get(str(appid)) or {}
+    return date_editeur(((fiche.get("data") or {}).get("release_date") or {}).get("date"))
+
+
+def source_steam():
+    n, attente, absents = 0, [], []
+    for a in STEAM_ATTENDUS:
+        motif = re.compile(a["motif"], re.I)
+        if any(e["universe"] == a["uni"] and motif.search(e["title"]) for e in results):
+            continue
+        try:
+            trouves = [(a["app"], a["title"])] if a.get("app") else [
+                (i["id"], _steam_titre(i["name"]))
+                for i in _steam("https://store.steampowered.com/api/storesearch/",
+                                term=a["cherche"]).get("items", [])
+                if motif.search(_steam_titre(i["name"])) and not STEAM_HORS.search(i["name"])]
+            if not trouves:
+                absents.append(a["cherche"])
+            for appid, titre in trouves:
+                jour = steam_date(appid)
+                if not jour:
+                    attente.append(titre)
+                    continue
+                if not TODAY.isoformat() <= jour <= HORIZON.isoformat():
+                    continue
+                ds, dt, prec = loose_date(jour)
+                add(a["uni"], titre, ds, dt, a["kind"], "Steam", prec,
+                    syn=a.get("syn", ""), syn_fr=a.get("syn_fr", ""))
+                n += 1
+        except Exception as e:
+            log(f"Steam     : {a.get('title') or a['cherche']} illisible — {str(e)[:80]}")
+    log(f"Steam     : {n} jeu(x) daté(s)"
+        + (f" · sans date : {', '.join(attente)}" if attente else "")
+        + (f" · pas encore de fiche : {', '.join(absents)}" if absents else ""))
+
+
+# ═══ LES ÉDITEURS DE COMICS ═════════════════════════════════════════
+# Un wiki n'écrit une sortie que le jour où quelqu'un y pense, et n'y revient pas
+# quand elle est repoussée. L'éditeur, lui, vend le livre : sa date est la bonne.
+# Posé le 12 décembre 2026, sur une remarque de Niko. Le premier passage a trouvé
+# un album Witcher que le wiki ignorait, et trois dates périmées.
+#
+# Les deux passent **après** les wikis et l'emportent : même titre, même univers,
+# la carte du wiki est remplacée. Star Wars et Avatar n'y sont pas : Wookieepedia
+# et l'Avatar Almanac sont tenus à jour, et suivent aussi les romans.
+DH_SITE = "https://www.darkhorse.com"
+DH_UNIVERS = {"witcher": ("witcher", r"\bwitcher\b"),
+              "godofwar": ("god of war", r"\bgod of war\b"),
+              "assassinscreed": ("assassin's creed", r"\bassassin.?s creed\b"),
+              "borderlands": ("borderlands", r"\bborderlands\b")}
+TITAN_SITE = "https://titan-comics.com"
+TITAN_UNIVERS = {"bladerunner": ("blade runner", r"\bblade runner\b"),
+                 "assassinscreed": ("assassin's creed", r"\bassassin.?s creed\b")}
+# Une réédition n'est pas une sortie, un livre d'art n'est pas une histoire.
+EDITEUR_HORS = re.compile(r"\b(edition|omnibus|library|variant|coloring|art of|encyclopedia|treasury|"
+                          r"collection|boxed|retrospective|compact|volume \d+|vol\. ?\d+)\b", re.I)
+# Nos synopsis, écrits ici : rien n'est recopié de l'éditeur. Clé : `cle_editeur`.
+EDITEUR_SYN = {
+    "the witcher eternal flame": (
+        "Geralt and Dandelion meet a halfling merchant, then a second one, his exact double: a "
+        "doppler has taken his face and his business. The first of a series adapting Andrzej "
+        "Sapkowski's Sword of Destiny.",
+        "Geralt et Jaskier croisent un marchand halfelin, puis un second, son double exact : un "
+        "doppler lui a pris son visage et ses affaires. Le premier d'une série qui adapte L'Épée "
+        "de la providence, d'Andrzej Sapkowski."),
+    "the witcher the last wish the complete collection": (
+        "The six comic adaptations of The Last Wish in one volume, with a seventh never published "
+        "before, The Voice of Reason.",
+        "Les six adaptations en comics du Dernier Vœu en un volume, avec une septième inédite, "
+        "La Voix de la raison."),
+}
+
+
+def date_editeur(txt):
+    """« Dec. 22, 2026 », « 19 May 2027 », « Sep 24, 2027 » -> ISO, sinon ""."""
+    m = re.fullmatch(r"\s*([A-Za-z]{3,9})\.? (\d{1,2}), (\d{4})\s*", txt or "")
+    n = re.fullmatch(r"\s*(\d{1,2}) ([A-Za-z]{3,9})\.?,? (\d{4})\s*", txt or "")
+    mois, jour, an = m.groups() if m else (n.group(2), n.group(1), n.group(3)) if n else ("", "", "")
+    num = {k[:3]: v for k, v in MONTHS.items()}.get(mois[:3].lower())
+    try:
+        return datetime.date(int(an), num, int(jour)).isoformat() if num else ""
+    except ValueError:
+        return ""
+
+
+def titre_editeur(txt):
+    t = html.unescape(re.sub(r"<[^>]+>", " ", txt or ""))
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+(HC|TPB)$", "", t).replace("--", " — ")
+    return re.sub(r"^Andrzej Sapkowski.s ", "", t)
+
+
+def cle_editeur(titre):
+    return normalize(titre_editeur((titre or "").replace("’", "'")))
+
+
+def pose_editeur(uni, titre, jour, kind, source, neuf):
+    """Corrige la carte du wiki, ou ajoute la sienne si `neuf`. Rend 1 si posée."""
+    if not TODAY.isoformat() <= jour <= HORIZON.isoformat():
+        return 0
+    cle = cle_editeur(titre)
+    ds, dt, prec = loose_date(jour)
+    syn, syn_fr = EDITEUR_SYN.get(cle, ("", ""))
+    for e in results:
+        if e["universe"] == uni and cle_editeur(e["title"]) == cle:
+            if e["date_sort"] != ds:
+                log(f"{source} : {titre} — {e['date_txt']} corrigé en {dt}")
+            e.update(title=titre, date_sort=ds, date_txt=dt, precision=prec, source=source)
+            if syn:
+                e.update(syn=syn, syn_fr=syn_fr)
+            return 1
+    if not neuf:
+        return 0
+    add(uni, titre, ds, dt, kind, source, prec, syn=syn, syn_fr=syn_fr)
+    return 1
+
+
+def _page(url, **params):
+    time.sleep(1)                           # « Crawl-delay: 1 » chez Titan
+    r = requests.get(url, timeout=40, headers=UA, params=params)
+    r.raise_for_status()
+    return r.text
+
+
+def reprend_veille(source, uni):
+    """L'éditeur ne répond pas : ses cartes de la veille reprennent leur place."""
+    for e in VEILLE:
+        if e.get("source") == source and e["universe"] == uni and e["date_sort"] >= TODAY.isoformat():
+            pose_editeur(uni, e["title"], e["date_sort"], e["kind"], source, True)
+
+
+def source_darkhorse():
+    n = lues = 0
+    for uni, (q, motif) in DH_UNIVERS.items():
+        try:
+            # La recherche rend les plus récents d'abord.
+            liste = _page(f"{DH_SITE}/search/browse/{requests.utils.quote(q)}/")
+            liens = {}
+            for u, t in re.findall(r'(?s)<a[^>]*href="(/(?:books|comics)/\d[^"]+)"[^>]*>(.*?)</a>', liste):
+                liens[u] = titre_editeur(t) or liens.get(u, "")
+            for u, titre in list(liens.items())[:14]:
+                if not re.search(motif, titre, re.I) or re.search(r"variant", titre, re.I):
+                    continue
+                page = _page(DH_SITE + u)
+                lues += 1
+                m = re.search(r"Publication date:\s*</strong>\s*([^<]+)", page)
+                jour = date_editeur(m.group(1)) if m else ""
+                if not jour:
+                    continue
+                if jour < TODAY.isoformat():
+                    break
+                d = page.find('class="product-description"')
+                desc = re.sub(r"<[^>]+>", " ", page[d:d + 4000]).split("Creators")[0] if d > 0 else ""
+                # Un numéro, ou un album inédit : jamais la reprise de numéros parus.
+                neuf = not EDITEUR_HORS.search(titre) and not re.search(r"\bcollect(s|ing)\b", desc, re.I) \
+                    and bool(re.search(r"#\d+$", titre) or re.search(r"graphic novel", desc, re.I))
+                n += pose_editeur(uni, titre, jour, "Comic", "Dark Horse", neuf)
+        except Exception as e:
+            log(f"Dark Horse : {uni} illisible — {str(e)[:80]}")
+            reprend_veille("Dark Horse", uni)
+    log(f"Dark Horse : {n} sortie(s) datée(s) — {lues} fiche(s) lue(s)")
+
+
+def source_titan():
+    n = vus = 0
+    for uni, (q, motif) in TITAN_UNIVERS.items():
+        try:
+            page = _page(f"{TITAN_SITE}/comics/search/", q=q, o="-release_date")
+            blocs = re.split(r'<li style="\s*--issue', page)[1:]
+            if not blocs:
+                raise ValueError("aucune fiche dans la page")
+            for b in blocs:
+                t = re.search(r'(?s)class="banner-link"[^>]*>(.*?)</a>', b)
+                f = re.search(r"(?s)<dt>Format</dt>\s*<dd[^>]*>\s*([^<]*?)\s*</dd>", b)
+                d = re.search(r"(?s)<dt>Release Date</dt>\s*<dd[^>]*>\s*([^<]*?)\s*</dd>", b)
+                titre = titre_editeur(t.group(1)) if t else ""
+                if not d or not re.search(motif, titre, re.I):
+                    continue
+                vus += 1
+                neuf = bool(re.search(r"#\d+$", titre)) and (f.group(1) if f else "") == "Comic"
+                n += pose_editeur(uni, titre, date_editeur(d.group(1)), "Comic", "Titan Comics", neuf)
+        except Exception as e:
+            log(f"Titan     : {uni} illisible — {str(e)[:80]}")
+            reprend_veille("Titan Comics", uni)
+    log(f"Titan     : {n} sortie(s) datée(s) — {vus} titre(s) lu(s)")
+
+
 def source_bladerunner():
     try:
         r = requests.get(BR_WIKI, timeout=30, headers=UA_BROWSER, params={
@@ -1598,8 +1813,6 @@ def source_bladerunner():
                 continue
             nom = re.sub(r"\s+", " ", cellules[0])
             ds, dt, prec = loose_date(cellules[1])
-            if prec != "day" and nom in BR_ANNONCES:
-                ds, dt, prec = loose_date(BR_ANNONCES[nom])
             if prec != "day":
                 sans_date += 1
                 continue
@@ -2169,12 +2382,14 @@ def main():
             veille = json.load(f)
     except Exception:
         veille = []
+    VEILLE.extend(veille)
     WIKIS = {source_avatar_almanac: "Avatar Almanac", source_wookieepedia: "Wookieepedia",
              source_assassinscreed: "Assassin's Creed Wiki", source_witcher: "Witcher Wiki",
              source_bladerunner: "Blade Runner Wiki"}
     for fn in (source_tmdb, source_avatar_almanac, source_wookieepedia,
                source_startrek, source_assassinscreed, source_witcher, source_bladerunner,
-               source_godofwar, source_residentevil):
+               source_godofwar, source_residentevil,
+               source_darkhorse, source_titan, source_steam):
         avant = len(results)
         try:
             fn()

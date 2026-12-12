@@ -224,10 +224,8 @@ que le radar suit.
 `source_wookieepedia` la timeline des médias canon Star Wars, et
 `source_witcher` les jeux, livres et comics de The Witcher — voir plus bas.
 `source_bladerunner`, posée le 5 novembre 2026, lit les comics de Titan sur
-bladerunner.fandom.com : un tableau par série, un lien « … #2 » et sa date. Le wiki
-écrit souvent « TBA » alors que Titan a déjà annoncé le numéro : `BR_ANNONCES` porte
-ces dates, relevées dans les annonces de Titan chez Bleeding Cool, et le wiki
-l'emporte dès qu'il en a une.
+bladerunner.fandom.com : un tableau par série, un lien « … #2 » et sa date. Titan
+l'emporte sur lui depuis le 12 décembre 2026 (`source_titan`).
 
 **La période dans l'univers, posée le 6 décembre 2026** (demandé par Niko) : la
 carte du radar affiche `era` en « Période », comme Wookieepedia le fait depuis
@@ -253,15 +251,39 @@ sources existantes.
 
 **Resident Evil est au radar depuis le 12 décembre 2026**, par `source_residentevil` :
 *Echoes of Spencer*, l'extension de *Requiem* (19 mars 2027), est dans `RE_ANNONCES`,
-tenue à la main. ***Resident Evil Veronica*** (automne 2027, sans jour) y attend sa
-date : la fiche Steam (`4824610`) est relue chaque nuit, et le jeu entre seul le jour
-où Capcom y pose un jour exact — à vérifier alors, Steam écrivant parfois la veille.
+tenue à la main. *Resident Evil Veronica* (automne 2027, sans jour) attend sa date
+chez Steam, voir ci-dessous.
 ***Resident Evil Fragments*** (TMDB `tv/345416`, « 2027 ») entre au premier épisode daté
 d'un autre jour que le 19 mars, qui n'est que l'avant-première de trois épisodes dans
 l'Anniversary Edition de *Requiem*. Le journal du radar dit ceux qui attendent.
 
+**Steam et les éditeurs, posés le 12 décembre 2026** (demandés par Niko). Trois sources
+qui passent après les wikis :
+
+- **`source_steam`** lit chaque nuit les jeux de `STEAM_ATTENDUS` : *The Witcher 4*,
+  *Songs of the Past*, *Resident Evil Veronica* par leur fiche ; *Hexe*, *Invictus*,
+  *Eclipse*, le prochain *Jedi*, le remake de *The Witcher* et un éventuel Story Pack 3 de
+  Borderlands 4 par une recherche, faute de fiche. Un jeu entre le jour où la fiche
+  porte une date au jour, jamais sur « 2027 » — **à vérifier alors chez l'éditeur**,
+  Steam écrivant parfois la veille. Un jeu annoncé de plus = une ligne dans la table.
+- **`source_darkhorse` et `source_titan`** lisent le catalogue des éditeurs de comics
+  (Witcher, God of War, Assassin's Creed, Borderlands ; Blade Runner, Assassin's Creed).
+  **Leur date l'emporte sur celle du wiki** : au premier passage, trois étaient périmées
+  et l'album *The Witcher: Eternal Flame* (15 juin 2027) manquait. Seuls un numéro ou un
+  album inédit entrent : les recueils, éditions et livres d'art sont écartés
+  (`EDITEUR_HORS`). Aucun texte d'éditeur n'est repris : le synopsis s'écrit dans
+  `EDITEUR_SYN`. Un site muet reprend ses cartes de la veille. Ils remplacent
+  `BR_ANNONCES`. **Une date de Titan qui bouge se reporte dans `sorties/numeros.mjs`**,
+  puis la chaîne Blade Runner.
+- **Ce qui reste aux wikis** : les romans, les comics Star Wars (Wookieepedia) et Avatar
+  (l'Almanac), tous deux bien tenus. **Legendary ne date pas ses comics** : un comic
+  Monsterverse s'ajoute à la main. La recherche de prhcomics.com refuse les scripts et
+  celle de penguinrandomhouse.com est interdite par son `robots.txt`.
+- `borderlands` et `zelda` sont entrés dans `UNIVERSES` ce jour-là, sans sortie :
+  « À venir » proposait leur agenda, et le fichier n'existait pas.
+
 **The Witcher : *The Last Wish – The Complete Collection* reste au radar** (Dark
-Horse, 15 décembre 2026), tranché par Niko le 6 décembre 2026. C'est un recueil
+Horse, 22 décembre 2026 d'après l'éditeur), tranché par Niko le 6 décembre 2026. C'est un recueil
 des six adaptations des nouvelles déjà au guide (`wc-grain`, `wc-lesser`,
 `wc-edge`, `wc-lastwish`, `wc-price`, `wc-witcher`), plus une seule histoire
 inédite, l'adaptation de *The Voice of Reason*. **À sa sortie, seule cette
@@ -831,7 +853,7 @@ Pas de table `RT` : la timeline mêle comics, livre et vidéos.
 - **Au radar depuis le 6 décembre 2026**, pour *God of War Laufey* (20 mai 2027, PS5,
   repoussé du 16 février le 4 novembre 2026). Ni TMDB ni RAWG ne datent juste un jeu :
   `source_godofwar` de `radar.py` lit la table `GOW_ANNONCES`, tenue à la main (titre,
-  date, synopsis EN/FR sans spoil), comme `BR_ANNONCES`. **Un report se corrige là.**
+  date, synopsis EN/FR sans spoil). **Un report se corrige là.**
   Le site était déjà câblé (`RADAR`, `UNIS`, « À venir ») : seul `radar.py` manquait.
 
 ## L'espagnol, troisième langue, posé le 14 novembre 2026
@@ -1458,7 +1480,7 @@ Dix choses à savoir :
   morceau de comic s'écrit `#5-8`, qui se lit pareil dans les deux langues. **Une
   série en cours reste ouverte** : *Tokyo Nexus* a trois volumes, nommés par `v`
   (« Die With Honor #1-3 »), et un numéro annoncé y entre le jour où il a une date,
-  dans `numeros.mjs`, avec son `BR_ANNONCES` côté radar. L'avoir arrêtée au premier
+  dans `numeros.mjs` (le radar la lit chez Titan). L'avoir arrêtée au premier
   volume, le 4 novembre, faisait dire au site que la série s'était finie en 2024.
   **Tous les comics ont été revérifiés le 5 novembre 2026**, un par un contre les
   wikis. Un comic sans ligne dans `numeros.mjs` est un seul numéro ou un seul livre ;

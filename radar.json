@@ -1,22 +1,5 @@
 [
  {
-  "universe": "witcher",
-  "title": "Andrzej Sapkowski's The Witcher: The Last Wish–The Complete Collection",
-  "date_sort": "2026-12-15",
-  "date_txt": "15/12/2026",
-  "kind": "Comic",
-  "source": "Witcher Wiki",
-  "precision": "day",
-  "era": "",
-  "syn": "Andrzej Sapkowski's The Witcher: The Last Wish–The Complete Collection is a book published by Dark Horse Comics that features the comic adaptations of the short stories from and one never before published adaptation of The Voice of Reason. It will be released on December 15, 2026.",
-  "wiki": "",
-  "syn_fr": "",
-  "kindKey": "comic",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": ""
- },
- {
   "universe": "marvel",
   "title": "Avengers: Doomsday",
   "date_sort": "2026-12-18",
@@ -35,6 +18,23 @@
   "poster": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
   "tmdb": 1003596,
   "media": "movie"
+ },
+ {
+  "universe": "witcher",
+  "title": "The Witcher: The Last Wish — The Complete Collection",
+  "date_sort": "2026-12-22",
+  "date_txt": "22/12/2026",
+  "kind": "Comic",
+  "source": "Dark Horse",
+  "precision": "day",
+  "era": "",
+  "syn": "The six comic adaptations of The Last Wish in one volume, with a seventh never published before, The Voice of Reason.",
+  "wiki": "",
+  "syn_fr": "Les six adaptations en comics du Dernier Vœu en un volume, avec une septième inédite, La Voix de la raison.",
+  "kindKey": "comic",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
  },
  {
   "universe": "marvel",
@@ -60,23 +60,6 @@
   "poster": "/kjcsNeqF52YUQ2rUBGLMHwLkxvR.jpg",
   "tmdb": 138503,
   "media": "tv"
- },
- {
-  "universe": "bladerunner",
-  "title": "Blade Runner: Tokyo Nexus: Die With Honor #3",
-  "date_sort": "2027-01-13",
-  "date_txt": "13/01/2027",
-  "kind": "Comic",
-  "source": "Blade Runner Wiki",
-  "precision": "day",
-  "era": "",
-  "syn": "Blade Runner: Tokyo Nexus is a comic book series by Titan Comics.",
-  "wiki": "",
-  "syn_fr": "",
-  "kindKey": "comic",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": ""
  },
  {
   "universe": "starwars",
@@ -114,6 +97,23 @@
   "era": "c. 9 ABY",
   "syn": "Ahsoka — Escape from Thrawn 1 is the first issue of the five-issue miniseries Star Wars: Ahsoka — Escape from Thrawn, which will tell the story of Ezra Bridger's escape from the Chimaera during the events of the finale of the first season of the television series Star Wars: Ahsoka. It will be written by Rodney Barnes using a story by Dave Filoni, drawn by Andrea Di Vito, and will be published by M…",
   "wiki": "Ahsoka — Escape from Thrawn 1",
+  "syn_fr": "",
+  "kindKey": "comic",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
+ },
+ {
+  "universe": "bladerunner",
+  "title": "Blade Runner: Tokyo Nexus: Die With Honor #2",
+  "date_sort": "2027-02-17",
+  "date_txt": "17/02/2027",
+  "kind": "Comic",
+  "source": "Titan Comics",
+  "precision": "day",
+  "era": "",
+  "syn": "",
+  "wiki": "",
   "syn_fr": "",
   "kindKey": "comic",
   "title_fr": "",
@@ -268,6 +268,23 @@
   "date_txt_fr": ""
  },
  {
+  "universe": "bladerunner",
+  "title": "Blade Runner: Tokyo Nexus: Die With Honor #3",
+  "date_sort": "2027-05-19",
+  "date_txt": "19/05/2027",
+  "kind": "Comic",
+  "source": "Titan Comics",
+  "precision": "day",
+  "era": "",
+  "syn": "",
+  "wiki": "",
+  "syn_fr": "",
+  "kindKey": "comic",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
+ },
+ {
   "universe": "godofwar",
   "title": "God of War Laufey",
   "date_sort": "2027-05-20",
@@ -407,6 +424,23 @@
   "poster": "/u62d0BPqsdv2TUDifcMmoePbHPL.jpg",
   "tmdb": 284833,
   "media": "tv"
+ },
+ {
+  "universe": "witcher",
+  "title": "The Witcher: Eternal Flame",
+  "date_sort": "2027-06-15",
+  "date_txt": "15/06/2027",
+  "kind": "Comic",
+  "source": "Dark Horse",
+  "precision": "day",
+  "era": "",
+  "syn": "Geralt and Dandelion meet a halfling merchant, then a second one, his exact double: a doppler has taken his face and his business. The first of a series adapting Andrzej Sapkowski's Sword of Destiny.",
+  "wiki": "",
+  "syn_fr": "Geralt et Jaskier croisent un marchand halfelin, puis un second, son double exact : un doppler lui a pris son visage et ses affaires. Le premier d'une série qui adapte L'Épée de la providence, d'Andrzej Sapkowski.",
+  "kindKey": "comic",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
  },
  {
   "universe": "dc",
