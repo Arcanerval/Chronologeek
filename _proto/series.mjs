@@ -103,7 +103,7 @@ export async function series({ racine }) {
   }
   const sortis = eps => eps.filter(x => x[1] && x[1] <= auj);
 
-  const noms = {}, parTmdb = new Map();
+  const noms = {}, parTmdb = new Map(), eps = {};
   let blocs = 0, vides = 0;
   for (const u of Object.keys(SOURCES)) {
     const U = UNIVERS[ALIAS[u] || u] || {};
@@ -125,7 +125,7 @@ export async function series({ racine }) {
     for (const e of tv) {
       const t = String(+e.tmdb);
       let pl = plagesDe(e, U);
-      const out = [];
+      const out = [], guide = {};
       if (!pl.length && freres[e.tmdb].some(f => plagesDe(f, U).length)) {
         // l'orphelin : le dernier épisode sorti de la dernière saison nommée
         const s = Math.max(...freres[e.tmdb].flatMap(f => plagesDe(f, U).map(p => p.s)));
@@ -140,6 +140,7 @@ export async function series({ racine }) {
           const eps = await saison(t, num);
           if (!eps) continue;
           const dbl = doubles(U, t, s), ns = [];
+          guide[num] = [s, dbl];
           for (const [n0] of sortis(eps)) {
             const n = numGuide(n0, dbl), z = n + (dbl.includes(n0) ? 1 : 0);
             if (ps.some(p => p.a == null || (z >= p.a && n <= p.b))) ns.push(n0);
@@ -148,6 +149,11 @@ export async function series({ racine }) {
         }
       }
       if (!out.length) { vides++; if (process.env.DBG) console.log('vide', u, e.id, t, JSON.stringify(pl)); continue; }
+      // pour les fiches d'œuvres : [saison TMDB, de, à, saison du guide, épisodes doubles]
+      eps[e.id] = out.map(([n, a, b]) => {
+        const [s, dbl] = guide[n] || [n, []];
+        return dbl.length ? [n, a, b, s, dbl] : s !== n ? [n, a, b, s] : [n, a, b];
+      });
       if (!parTmdb.has(t)) parTmdb.set(t, { fr: titresFr[e.id] || decode(e.title), en: decode(e.title), b: [] });
       parTmdb.get(t).b.push([u, e.id, out, sousFr[e.id] || '', sous(e)]);
       blocs++;
@@ -156,7 +162,7 @@ export async function series({ racine }) {
   if (nouveaux) writeFileSync(fichierCache, JSON.stringify(cache, null, 1) + '\n');
 
   const lignes = [...parTmdb].map(([t, x]) => [+t, x.fr, x.en, x.b]).sort((a, b) => a[0] - b[0]);
-  return { json: JSON.stringify({ v: 1, u: noms, s: lignes }), n: lignes.length, blocs, vides, nouveaux, echecs };
+  return { json: JSON.stringify({ v: 1, u: noms, s: lignes }), n: lignes.length, eps, blocs, vides, nouveaux, echecs };
 }
 
 // node _proto/series.mjs — remplit le cache et dit ce qui manque, sans rien publier

@@ -274,10 +274,7 @@ export default {
   /* les valeurs techniques recopiées de la branche anglaise */
   '/search-en.json': '/search-pt.json',
   'en-US': 'pt-BR',
-  'Data: RAWG': 'Dados: RAWG',
   'Where to play': 'Onde jogar',
-  'Data: TMDB': 'Dados: TMDB',
-  'Data: JustWatch': 'Dados: JustWatch',
   'rent or buy': 'aluguel ou compra',
   'Where to watch': 'Onde assistir',
   'Where to read': 'Onde ler',

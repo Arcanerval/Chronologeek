@@ -6322,9 +6322,9 @@ function cgBillet(){
      qui aligne quatorze boutiques de location ne dit plus où l'œuvre est
      incluse. Rien n'est affiché si TMDB n'a rien : une ligne vide se
      lirait comme « nulle part ».
-   - **JustWatch est cité, et c'est une condition.** TMDB tient ces données
-     de JustWatch et demande de le dire ; le lien mène à la page TMDB de
-     l'œuvre, qui renvoie chez chaque plateforme.
+   - **JustWatch et RAWG sont cités au pied de page**, et c'est une
+     condition de leurs données (`publier.mjs`, 7 ter) : la mention vivait
+     sous chaque ligne, Niko l'a fait retirer le 12 décembre 2026.
    - **Les logos restent chez TMDB**, comme les affiches : `w92` pour un
      rendu de 28 px, le palier au-dessus du ×3.
 
@@ -6344,10 +6344,10 @@ function cgBillet(){
   var MES_CS = {};
   (MES.cs || []).forEach(function(k){ MES_CS[k] = 1; });
   var L = EN
-    ? { titre: 'Where to watch', location: 'rent or buy', source: 'Data: JustWatch', tmdb: 'Data: TMDB',
-        jouer: 'Where to play', rawg: 'Data: RAWG' }
-    : { titre: 'Où regarder', location: 'location ou achat', source: 'Données : JustWatch', tmdb: 'Données : TMDB',
-        jouer: 'Où jouer', rawg: 'Données : RAWG' };
+    ? { titre: 'Where to watch', location: 'rent or buy',
+        jouer: 'Where to play' }
+    : { titre: 'Où regarder', location: 'location ou achat',
+        jouer: 'Où jouer' };
   var ECRAN = { film: 1, filmanim: 1, serie: 1, anime: 1, short: 1, special: 1, web: 1 };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA',
               'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR'];
@@ -6362,8 +6362,6 @@ function cgBillet(){
     '.wt-p{display:inline-grid;place-items:center;min-height:28px;padding:0 9px;border:1px solid rgba(255,253,247,.34);',
     '  border-radius:3px;background:rgba(255,255,255,.08);color:var(--paper);font-weight:700;font-size:11.5px;white-space:nowrap}',
     '.wt-l .wt-p img{width:auto;height:18px;max-width:66px;object-fit:contain;border-radius:0;background:none;filter:brightness(0) invert(1)}',
-    '.wt a.wt-s{color:rgba(255,253,247,.55);font-size:10.5px;text-decoration:none}',
-    '.wt a.wt-s:hover{color:var(--paper);text-decoration:underline}',
     '.wt-l img.on{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--hot)}',
     '.wt-p.on{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}',
     '.wt-m{display:inline-flex;gap:3px;align-items:center;margin-left:2px;vertical-align:middle}',
@@ -6427,8 +6425,7 @@ function cgBillet(){
      AUCUN pays : une vieille série absente d'un seul pays ne doit pas
      annoncer sa chaîne d'origine. Et le diffuseur doit être une plateforme
      du pays de la page, retrouvée par sa marque dans le catalogue TMDB du
-     pays — on en tire son logo carré, celui des autres lignes. La source
-     citée devient TMDB : ce n'est plus une donnée JustWatch. */
+     pays — on en tire son logo carré, celui des autres lignes. */
   function cleMarque(nom){ return marqueDe(nom).replace(/^amazon /, ''); }
 
   var catalogueP = null;
@@ -6544,9 +6541,7 @@ function cgBillet(){
         return '<img' + (MIENNES[marqueDe(x.provider_name)] ? ' class="on"' : '') + ' src="https://image.tmdb.org/t/p/w92' + esc(x.logo_path) + '" alt="' +
           esc(x.provider_name) + '" title="' + esc(x.provider_name) + '" loading="lazy">';
       }).join('') + '</span>' +
-      (c.location ? '<span class="wt-k">' + L.location + '</span>' : '') +
-      (p.link ? '<a class="wt-s" href="' + esc(p.link) + '" target="_blank" rel="noopener">' +
-        (p.reseau ? L.tmdb : L.source) + '</a>' : '<span class="wt-s">' + L.source + '</span>');
+      (c.location ? '<span class="wt-k">' + L.location + '</span>' : '');
     return ligne;
   }
 
@@ -6609,7 +6604,7 @@ function cgBillet(){
   /* Les fiches d'œuvres (`/works/fiche.js`, posé le 24 novembre 2026) n'ont ni
      timeline ni données chargées : elles demandent leur ligne par ici. */
   window.CG_WT.regarder = function(media, id, cle){ return plateformes(media, id, cle).then(ligneDe); };
-  window.CG_WT.consoles = function(noms, slug){ return ligneConsoles(noms, slug); };
+  window.CG_WT.consoles = function(noms){ return ligneConsoles(noms); };
   window.CG_WT.fixes = CONSOLES_FIXES; window.CG_WT.courts = COURTS;
   window.CG_WT.meme = function(a, b){ return meme(a, b); };
   window.CG_WT.css = CSS;
@@ -6664,7 +6659,7 @@ function cgBillet(){
     });
   }
 
-  function ligneConsoles(noms, slug){
+  function ligneConsoles(noms){
     var vus = {}, liste = noms.filter(function(n){
       if (vus[n] || n === 'Web') return false;
       return (vus[n] = true);
@@ -6679,8 +6674,7 @@ function cgBillet(){
         return '<span class="wt-p' + (MES_CS[n] ? ' on' : '') + '">' + (LOGOS[n]
           ? '<img src="/images/consoles/' + LOGOS[n] + '.svg" alt="' + esc(n) + '" title="' + esc(n) + '" loading="lazy">'
           : esc(n)) + '</span>';
-      }).join('') + '</span>' +
-      (slug ? '<a class="wt-s" href="https://rawg.io/games/' + esc(slug) + '" target="_blank" rel="noopener">' + L.rawg + '</a>' : '');
+      }).join('') + '</span>';
     return ligne;
   }
 
@@ -6697,7 +6691,7 @@ function cgBillet(){
       if (!g || !g.platforms) return;
       pose(ligneConsoles(g.platforms.map(function(p){
         return COURTS[p.platform.name] || p.platform.name;
-      }), g.slug));
+      })));
     });
   }
 
@@ -7238,6 +7232,12 @@ function cgBillet(){
     'border:2px solid var(--hot,#f0c97c);color:var(--hot,#f0c97c)}',
     '.iti-fiche:hover{background:var(--hot,#f0c97c);color:var(--ink,#0d0b12)}',
     '.expand-trailer-link+.iti-fiche{margin-left:8px}',
+    '.cg-fi .bu:not([data-id^="p-"]) .bu-fig{cursor:pointer}',
+    '.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{content:"";position:absolute;right:0;bottom:0;z-index:3;width:26px;height:26px;',
+    'background:var(--hot,#f0c97c) url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23131215\' stroke-width=\'3\'%3E%3Cpath d=\'M7 17 17 7M8 7h9v9\'/%3E%3C/svg%3E") center/16px no-repeat;',
+    'opacity:0;transition:opacity .12s}',
+    '.cg-fi .bu-fig:hover::after{opacity:1!important}',
+    '@media(hover:none){.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{opacity:1;width:20px;height:20px;background-size:13px}}',
     'dialog.iti{margin:auto;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;',
     'background:#101019;color:#fffdf7;border:2px solid var(--uni,#f5c842);border-radius:3px;padding:20px;',
     'font:15px/1.5 \'Chivo\',sans-serif}dialog.iti::backdrop{background:rgba(4,4,10,.78)}',
@@ -7308,6 +7308,15 @@ function cgBillet(){
       .catch(function(){ return {}; });
     return table;
   }
+  /* Une œuvre en plusieurs blocs n'a qu'une fiche : le bloc d'où l'on vient
+     voyage dans l'ancre, et la fiche s'ouvre sur lui. */
+  function versFiche(t, id){
+    var i = info[id], cle = t[id] ? id : i && i.src, s = t[cle];
+    if (!s) return '';
+    var n = 0;
+    for (var k in t) if (t[k] === s) n++;
+    return BASE + s + (n > 1 ? '#' + cle : '');
+  }
   function poseFiche(zone){
     zone.setAttribute('data-fi', '');
     var art = zone.closest('[data-id]');
@@ -7319,7 +7328,7 @@ function cgBillet(){
       if (!s) return;
       var a = document.createElement('a');
       a.className = 'iti-fiche';
-      a.href = BASE + s;
+      a.href = versFiche(t, id);
       a.textContent = FR ? 'Fiche complète' : 'Full page';
       zone.appendChild(a);
     });
@@ -7341,6 +7350,43 @@ function cgBillet(){
       });
     });
   }).observe(tl, { childList:true, subtree:true });
+
+  /* ── L'image d'une carte mène à la page de l'œuvre ────────────────────
+     Demandé par Niko le 12 décembre 2026. L'image vit dans le bouton qui
+     déplie la carte, où un lien n'a pas le droit d'être : le clic est donc
+     pris au passage, sur l'image seule. Le reste de la carte déplie comme
+     avant, et au clavier le chemin reste « Fiche complète ». Rien ne change
+     tant que la table des fiches n'est pas là (hors ligne, ajout `p-`). */
+  if (tl && !/^e(n)?-/.test(ROUTE)) (function(){
+    var TAB = null;
+    function cible(ev){
+      var f = TAB && ev.target.closest && ev.target.closest('.bu-fig');
+      var art = f && f.closest('[data-id]');
+      return art ? versFiche(TAB, art.getAttribute('data-id')) : '';
+    }
+    function ouvre(ev){
+      var u = cible(ev);
+      if (!u || (ev.type === 'auxclick' && ev.button !== 1)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (ev.type === 'auxclick' || ev.ctrlKey || ev.metaKey || ev.shiftKey) window.open(u, '_blank', 'noopener');
+      else location.href = u;
+    }
+    tl.addEventListener('click', ouvre, true);
+    tl.addEventListener('auxclick', ouvre, true);
+    // sans quoi le clic du milieu lance le défilement automatique
+    tl.addEventListener('mousedown', function(ev){ if (ev.button === 1 && cible(ev)) ev.preventDefault(); });
+    tl.addEventListener('pointerover', function(ev){
+      var f = ev.target.closest && ev.target.closest('.bu-fig');
+      if (f && !f.title && cible(ev)) f.title = FR ? 'Fiche complète' : 'Full page';
+    });
+    function charge(){
+      chargeTable().then(function(t){
+        for (var k in t) { TAB = t; break; }
+        if (TAB) document.documentElement.classList.add('cg-fi');
+      });
+    }
+    if (document.readyState === 'complete') charge(); else window.addEventListener('load', charge);
+  })();
 
   /* ── L'itinéraire ─────────────────────────────────────────────────────── */
   var T = FR ? {

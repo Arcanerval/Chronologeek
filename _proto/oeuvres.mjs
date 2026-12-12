@@ -53,7 +53,7 @@ const T = {
     tag:'Où placer', fin:(u,c)=>c?`dans ${u} ?`:'?',
     q:(t,u,c)=>c?`Où placer ${t} dans ${u} ?`:`Où placer ${t} ?`,
     d:(t,u,pos,av,ap,date)=>`${t} sur la ligne ${u} : ${pos}${av?`, après ${av}`:''}${ap?`, avant ${ap}`:''}.${date?` Date : ${date}.`:''} Ordre chronologique sans spoil.`,
-    pos1:'premier arrêt', posN:'terminus', posK:(n,N)=>`arrêt ${n} sur ${N}`, posB:n=>`${n} places`, menu:['Ouvrir le menu','Fermer le menu'], bref:'En bref', filtrer:'Filtrer la ligne', infos:'Plus d’infos' },
+    pos1:'premier arrêt', posN:'terminus', posK:(n,N)=>`arrêt ${n} sur ${N}`, posB:n=>`${n} places`, menu:['Ouvrir le menu','Fermer le menu'], bref:'En bref', eps:'Résumé des épisodes', filtrer:'Filtrer la ligne', infos:'Plus d’infos' },
   en: { base:'/works', accueil:'Home', sur:'On the line', premier:'Start of the line', dernier:'End of the line',
     ici:'You are here', voir:'See it on the line', billet:'Your stop', calcul:'Plan my route',
     essentiels:'The essentials before this stop', aucun:'None: the line can start here.',
@@ -71,7 +71,7 @@ const T = {
     d:(t,u,pos,av,ap,date)=>{
       const ou=[date&&/\d/.test(date)&&!/^[+-]|^during/i.test(date)?`in ${date}`:'',av?`after ${av}`:'',ap?`before ${ap}`:''].filter(Boolean).join(', ');
       return `${ou?`${t} takes place ${ou}.`:`${t}.`} Spoiler-free ${u} timeline: ${pos}.`.replace(/([?!.…])\.(?= |$)/g, '$1'); },
-    pos1:'first stop', posN:'last stop', posK:(n,N)=>`stop ${n} of ${N}`, posB:n=>`${n} places`, menu:['Open menu','Close menu'], bref:'At a glance', filtrer:'Filter the line', infos:'More info' },
+    pos1:'first stop', posN:'last stop', posK:(n,N)=>`stop ${n} of ${N}`, posB:n=>`${n} places`, menu:['Open menu','Close menu'], bref:'At a glance', eps:'Episode summaries', filtrer:'Filter the line', infos:'More info' },
   // Espagnol neutre, tutoiement ; posé le 14 novembre 2026.
   es: { base:'/es/obras', accueil:'Inicio', sur:'En la línea', premier:'Salida de la línea', dernier:'Terminal de la línea',
     ici:'Estás aquí', voir:'Ver en la línea', billet:'Tu parada', calcul:'Calcular mi itinerario',
@@ -85,7 +85,7 @@ const T = {
     tag:'Dónde va', fin:(u,c)=>c?`en ${u}?`:'?',
     q:(t,u,c)=>c?`¿Dónde va ${t} en ${u}?`:`¿Dónde va ${t}?`,
     d:(t,u,pos,av,ap,date)=>`${t} en la línea ${u}: ${pos}${av?`, después de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Fecha: ${date}.`:''} Orden cronológico sin spoilers.`,
-    pos1:'primera parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir el menú','Cerrar el menú'], bref:'De un vistazo', filtrer:'Filtrar la línea', infos:'Más información' },
+    pos1:'primera parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir el menú','Cerrar el menú'], bref:'De un vistazo', eps:'Resumen de los episodios', filtrer:'Filtrar la línea', infos:'Más información' },
   // Portugais du Brésil, « você » ; posé le 15 novembre 2026.
   pt: { base:'/pt/obras', accueil:'Início', sur:'Na linha', premier:'Partida da linha', dernier:'Terminal da linha',
     ici:'Você está aqui', voir:'Ver na linha', billet:'Sua parada', calcul:'Calcular meu itinerário',
@@ -99,7 +99,7 @@ const T = {
     tag:'Onde fica', fin:(u,c)=>c?`em ${u}?`:'?',
     q:(t,u,c)=>c?`Onde fica ${t} em ${u}?`:`Onde fica ${t}?`,
     d:(t,u,pos,av,ap,date)=>`${t} na linha ${u}: ${pos}${av?`, depois de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Data: ${date}.`:''} Ordem cronológica sem spoilers.`,
-    pos1:'primeira parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir o menu','Fechar o menu'], bref:'Em resumo', filtrer:'Filtrar a linha', infos:'Mais informações' },
+    pos1:'primeira parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir o menu','Fechar o menu'], bref:'Em resumo', eps:'Resumo dos episódios', filtrer:'Filtrar a linha', infos:'Mais informações' },
 };
 const LOC = { fr: 'fr_FR', en: 'en_US', es: 'es_ES', pt: 'pt_BR' };
 
@@ -203,14 +203,37 @@ const CSS_FICHE2 = `
 .f-act{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px}
 .f-act:empty{display:none}
 .f-act .wt{margin-top:0;font-size:12.5px;justify-content:center}
-.f-srcs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
-.f-srcs .wt-s,.f-srcs .f-src{font-size:11.5px;color:rgba(255,253,247,.55);text-decoration:none}
-.f-srcs a:hover{color:var(--paper);text-decoration:underline}
 .f-tr{display:inline-flex;align-items:center;gap:8px;font-family:'Big Shoulders Display';font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--hot);padding:10px 18px;border-radius:3px}
 .f-tr::before{content:'';width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
 .f-tr:hover{filter:brightness(1.1)}
-.f-src{font-size:11.5px;color:rgba(255,253,247,.55);text-decoration:none}
-.f-src:hover{color:var(--paper);text-decoration:underline}
+/* le bloc choisi et les résumés d'épisodes, posés le 12 décembre 2026 */
+.f-bloc{display:flex;gap:8px;min-height:46px;margin-bottom:18px}
+.f-bloc button,.f-bloc select{font-family:'Big Shoulders Display';font-weight:800;font-size:18px;letter-spacing:.03em;color:var(--paper);background:var(--plaque);border:2px solid var(--line);border-radius:3px;height:46px;cursor:pointer}
+.f-bloc select{flex:1;min-width:0;padding:0 12px;text-overflow:ellipsis}
+.f-bloc button{flex:0 0 46px;font-size:26px;line-height:1}
+.f-bloc button:hover,.f-bloc select:hover{border-color:var(--hot)}
+.f-bloc button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+.f-bloc+.f-sec{margin-top:0}
+.f-eps[hidden]{display:none}
+.f-epc{margin-top:18px;min-height:120px}
+.f-epg{border:2px solid var(--line);border-radius:3px;background:var(--plaque);margin-top:8px}
+.f-epg>summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 16px;cursor:pointer;list-style:none}
+.f-epg>summary::-webkit-details-marker{display:none}
+.f-epg>summary:hover b{color:var(--hot)}
+.f-epg>summary b{font-family:'Big Shoulders Display';font-weight:800;font-size:19px;line-height:1.1;min-width:0}
+.f-epg>summary small{flex:0 0 auto;font-size:12.5px;color:rgba(255,253,247,.72)}
+.f-epg[open]>summary{border-bottom:2px solid var(--line)}
+.f-epg .f-epz{padding:0 16px 14px}
+.f-epl{list-style:none}
+.f-epl li{padding:14px 0;border-bottom:1px solid var(--line)}
+.f-epl li:last-child{border-bottom:0}
+.f-epl h3{font-family:'Big Shoulders Display';font-weight:800;font-size:20px;line-height:1.1}
+.f-epl h3 span{color:var(--hot);margin-right:10px}
+.f-epl p{margin-top:5px;font-size:15px;line-height:1.55;color:rgba(255,253,247,.86)}
+.f-epl p.v{font-style:italic;color:rgba(255,253,247,.6)}
+.f-epl .f-en{display:inline-block;margin-right:7px;padding:0 5px;border:1px solid rgba(255,253,247,.4);border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.08em;vertical-align:2px;color:rgba(255,253,247,.72)}
+.f-epb{font:inherit;font-weight:700;color:var(--hot);background:none;border:0;padding:8px 0;cursor:pointer}
+.f-epb:hover{text-decoration:underline}
 /* les filtres : la barre repliée des timelines (.sieve, .filt), sans le collage */
 .sieve.f-sieve{position:relative;top:auto;z-index:auto;margin-top:18px;padding:0 12px;
   --t-film:#64b5f6;--t-filmanim:#90caf9;--t-serie:#81c784;--t-anime:#ce93d8;--t-jeu:#ffb74d;--t-dlc:#ffcc80;
@@ -352,7 +375,7 @@ export function habillage(html, urlSw) {
   return { css: repli + '\n' + principal, header: propre(m1[0]), footer: propre(m2[0]) };
 }
 
-function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAccueil, urlsL, labelsRepli, ch, lignesU, te }) {
+function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAccueil, urlsL, labelsRepli, ch, lignesU, te, eps }) {
   const t = T[langue];
   const encre = ENCRES[cle];
   const lignes = ids.map(i => m.parId[i]).filter(Boolean);
@@ -391,23 +414,24 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
       `<span class="f-tx"><b>${txt(l.e.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></a></li>`);
   };
   let derSq = null, derI = -1;
-  for (const pl of places) {
-    const av = pl.sq[pl.deb - 1], ap = pl.sq[pl.fin + 1];
-    if (pl.sq !== derSq) {
-      if (av) carte(av); else rail.push(`<li class="f-bout">${t.premier}</li>`);
-    } else if (pl.deb - 1 > derI) {
-      const n = pl.deb - 1 - derI - 1;
-      if (n > 0) rail.push(`<li class="f-saut">${t.saut(n)}</li>`);
-      carte(av);
-    }
+  // deux arrêts avant, deux après (demandé par Niko le 12 décembre 2026)
+  const VOISINS = 2;
+  for (const [k, pl] of places.entries()) {
+    const suite = pl.sq === derSq;
+    let de = Math.max(suite ? derI + 1 : 0, pl.deb - VOISINS), n = suite ? de - derI - 1 : 0;
+    if (n === 1) { de--; n = 0; }
+    if (n > 0) rail.push(`<li class="f-saut">${t.saut(n)}</li>`);
+    if (!suite && de === 0) rail.push(`<li class="f-bout">${t.premier}</li>`);
+    for (let i = de; i < pl.deb; i++) carte(pl.sq[i]);
     station(pl.items[0]);
     const subs = pl.items.flatMap(l => l.e.subitems || []).map(x => `<li>${txt(x)}</li>`).join('');
     // la vignette du morceau (saison 2 de Jessica Jones), celle de l'œuvre à défaut
     rail.push(`<li class="f-a f-ici"><div class="f-card"><span class="f-hor">${p.date ? txt(pl.items[0].e.date || p.date) : '—'}</span>${vignette(pl.items[0].e.img ? pl.items[0].e : p)}` +
       `<div class="f-tx"><span class="f-k">${t.ici} · ${t.arretDe(pl.deb + 1, pl.sq.length)}</span><b>${esc(titre)}</b>${subs ? `<ul>${subs}</ul>` : ''}</div></div></li>`);
-    if (ap) { carte(ap); derI = pl.fin + 1; }
-    else { rail.push(`<li class="f-bout">${t.dernier}</li>`); derI = pl.fin; }
-    derSq = pl.sq;
+    const sv = places[k + 1], lim = Math.min(pl.fin + VOISINS, pl.sq.length - 1, sv && sv.sq === pl.sq ? sv.deb - 1 : Infinity);
+    for (let i = pl.fin + 1; i <= lim; i++) carte(pl.sq[i]);
+    if (lim === pl.sq.length - 1) rail.push(`<li class="f-bout">${t.dernier}</li>`);
+    derI = lim; derSq = pl.sq;
   }
 
   // Les essentiels : ce que le guide classe au sommet avant le premier arrêt.
@@ -500,9 +524,32 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
     `<h2 class="f-h2">${t.bref}</h2><p class="f-syn" id="f-syn">${synServeur ? txt(synServeur) : ''}</p>` +
     `<details class="filt f-inf"><summary>${t.infos}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>` +
     `<dl class="f-me" id="f-me"></dl></details><div class="f-act" id="f-act"></div></div></section>` : '';
+  // Les blocs d'une série : leur libellé, et les épisodes que chacun tient
+  // (`series.mjs`), dont la fiche va chercher les résumés chez TMDB.
+  const ep = {};
+  if (ecran && p.media === 'tv') for (const i of ids) if (eps && eps[i]) ep[i] = eps[i];
+  const aEp = Object.keys(ep).length > 0;
+  let libelles = null;
+  if (ids.length > 1) {
+    libelles = lignes.map(l => (l.e.subitems || []).map(decode).join(' · ') || (l.e.date ? decode(l.e.date) : ''));
+    // deux blocs au même libellé : leur type (la nouvelle et son comic), leur
+    // note (« Until… »), leur station, puis leur rang
+    const note = l => { const n = [l.e.note, ...(l.e.notes || [])].map(x => typeof x === 'string' ? decode(x) : '').filter(Boolean)[0] || ''; return n.length > 60 ? n.slice(0, 57).trim() + '…' : n; };
+    for (const plus of [l => typeDe(l.e), note, l => decode(l.era.title || ''), (l, k) => String(k + 1)]) {
+      const n = {};
+      for (const x of libelles) n[x] = (n[x] || 0) + 1;
+      const prec = libelles.slice(), ajout = lignes.map(plus);
+      libelles = prec.map((x, k) => {
+        const pareils = prec.map((y, j) => y === x ? ajout[j] : null).filter(y => y !== null);
+        return n[x] > 1 && ajout[k] && new Set(pareils).size > 1 ? (x ? x + ' · ' : '') + ajout[k] : x;
+      });
+    }
+  }
+  const blocBl = libelles ? '<div class="f-bloc" id="f-bloc"></div>' : '';
+  const blocEp = aEp ? `<section class="f-sec f-eps" id="f-eps"><h2 class="f-h2">${t.eps}</h2><div class="f-epc"></div></section>` : '';
   const donnees = JSON.stringify({ r: route, l: langue, base: t.base, s, ids, b: lignes.map(l => l.era.branch || ''),
     tm: tmdbOk ? String(p.tmdb) : '', md: p.media || '', ty: p.type || '', ec: ecran ? 1 : 0, jeu: jeu ? 1 : 0,
-    te: decode(te || p.title), syn: synServeur ? 1 : 0 }).replace(/</g, '\\u003c');
+    te: decode(te || p.title), syn: synServeur ? 1 : 0, ...(libelles ? { lb: libelles } : {}), ...(aEp ? { ep } : {}) }).replace(/</g, '\\u003c');
 
   // Le référencement.
   const contient = compact(titre).includes(compact(m.nom));
@@ -605,7 +652,8 @@ ${header}
   </a>
 </div>
 <main class="wrap f-corps">
-${bref}
+${blocBl}${bref}
+${blocEp}
 <section class="f-sec" id="ligne"><h2 class="f-h2">${t.sur}</h2>${places.length > 1 ? `<p class="f-dek">${t.blocs(places.length)}</p>` : ''}<div class="sieve f-sieve"><details class="filt" id="f-fl"><summary>${t.filtrer}<span class="fcount" id="f-cpt"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="filt-body f-flc"></div></details></div><p class="f-vue" id="f-vue" hidden></p><ol class="f-rail" id="f-rail">${rail.join('')}</ol></section>
 ${blocEss}
 ${blocTx}
@@ -652,7 +700,7 @@ export function oeuvres({ racine, site, urls, lignes }) {
       const url = l => `${T[l].base}/${route}/${o.s}`;
       const urlsL = { fr: url('fr'), en: url('en'), es: url('es'), pt: url('pt') };
       for (const langue of ['fr', 'en', 'es', 'pt']) {
-        taches.push(ch => page({ cle, route, langue, m: mo[langue], ids: o.ids, s: o.s, homonyme: o.homonyme, site, ch: ch[langue],
+        taches.push((ch, eps) => page({ eps, cle, route, langue, m: mo[langue], ids: o.ids, s: o.s, homonyme: o.homonyme, site, ch: ch[langue],
           urlDe: id => `${T[langue].base}/${route}/${chemin[id]}`,
           urlU: urls[langue][cle], sAccueil: urls[langue].accueil, urlsL,
           lignesU: lignes && lignes[langue] && lignes[langue][cle],
@@ -665,7 +713,7 @@ export function oeuvres({ racine, site, urls, lignes }) {
   }
   if (taches.length < 1500) throw new Error(`oeuvres : ${taches.length} pages seulement`);
   return { tables, plan, fichiers,
-    rendre: ch => ({ pages: taches.map(f => f(ch)), css: ch.en.css + CSS_FICHE + CSS_FICHE2 }) };
+    rendre: (ch, eps) => ({ pages: taches.map(f => f(ch, eps)), css: ch.en.css + CSS_FICHE + CSS_FICHE2 }) };
 }
 
 /** L'adresse d'une œuvre, pour le pré-rendu. */

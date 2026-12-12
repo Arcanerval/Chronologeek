@@ -2361,6 +2361,21 @@ données, à l'identique. Rien à écrire à l'ajout d'une œuvre : elle a sa pa
   « terminés », qui dépend du visiteur. Des ✕ par arrêt ont été essayés et retirés par Niko :
   ne pas les reproposer.
 
+- **Le bloc regardé, posé le 12 décembre 2026** (demandé par Niko). Une œuvre en plusieurs
+  blocs a un sélecteur en tête de fiche (`#f-bloc`), et l'ancre le porte
+  (`/works/marvel/agents-of-shield#mcu-aos-s2a`) : résumés, rail et billet s'y tiennent ;
+  sans ancre, toutes les places sont montrées. **Le rail donne deux arrêts avant et deux
+  après** (`VOISINS`, écrit à l'identique dans `oeuvres.mjs` et `e-fiche.js`).
+- **« Résumé des épisodes »** : `series()` rend `eps`, les épisodes TMDB de chaque bloc
+  (`[saison, de, à]`, plus la saison du guide et les doubles), posés dans `f-data` ; la page
+  lit les résumés chez TMDB à l'ouverture, en anglais à défaut. Cinq au plus, le reste sur
+  un bouton ; fermé quand l'anti-spoil est coché. Les cinq blocs sans épisodes chez TMDB
+  n'ont pas la section.
+- **L'image d'une carte de timeline mène à la fiche** (`e-app.js`, bloc de l'itinéraire,
+  `versFiche()`), sur son bloc ; le reste de la carte déplie. Le clic est capté, l'image
+  étant dans un `<button>`. `adresse()` existe déjà dans ce bloc, pour l'itinéraire : un
+  second `adresse` l'avait remplacé sans un mot.
+
 **Le référencement des fiches, revu le 15 novembre 2026** (audit SEO complet, 2 603 pages
 relues hors navigateur, CWV mesurés au navigateur : CLS 0 à 0,014, LCP local 0,3 à 2,1 s) :
 
@@ -3742,8 +3757,10 @@ Cinq choses à savoir :
 - **Une marque, une fois** (`marqueDe()`). TMDB sépare les offres d'une même
   plateforme, et la série Avatar alignait Netflix et quatre Paramount+ —
   Premium, Essential, chaînes Apple, Amazon et Roku. Six logos au plus.
-- **JustWatch est cité**, condition de TMDB pour ces données ; le lien mène à
-  la page TMDB de l'œuvre, qui renvoie vers chaque plateforme.
+- **JustWatch et RAWG sont cités au pied de page** (`publier.mjs`, 7 ter) et dans
+  la confidentialité, condition de leurs données. Les « Données : … » sous chaque
+  ligne ont été retirées le 12 décembre 2026 à la demande de Niko : ne pas les
+  remettre, et ne pas retirer celles du pied de page.
 - **Une marque, l'offre directe** : à rang égal de marque, l'offre en
   propre passe devant la chaîne revendue — TMDB classe « HBO Max Amazon
   Channel » devant HBO Max aux États-Unis.
@@ -3765,7 +3782,7 @@ Cinq choses à savoir :
   ne doit pas annoncer sa chaîne d'origine —, et le diffuseur doit être une
   plateforme du pays de la page, retrouvée par sa marque dans
   `/watch/providers/tv?watch_region=` : on en tire le logo carré des autres
-  lignes. La source citée devient « Données : TMDB ». Il vaut aussi sur
+  lignes. Il vaut aussi sur
   « À venir » : une série annoncée y montre désormais son diffuseur.
   **À chaque média ajouté, ouvrir sa fiche et vérifier que la ligne y est.**
 
@@ -3794,7 +3811,7 @@ absente de `LOGOS` garde son nom écrit. Quatre choses à savoir :
   mobile d'*Arkham Origins*. **À chaque jeu ajouté, ouvrir sa fiche et relire la
   ligne** : RAWG est souvent incomplet sur les portages récents, et rien ne le
   signale.
-- **RAWG demande d'être cité avec un lien** : « Data: RAWG » mène à la page du jeu.
+- **RAWG demande d'être cité avec un lien** : il est au pied de page.
 
 **RAWG laisse parfois du HTML dans `description_raw`** : *Resident Evil HD Remaster*
 affichait ses `<br/>` et ses `<ul>` en toutes lettres, seule fiche sur les soixante-huit

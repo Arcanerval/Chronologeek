@@ -13,7 +13,7 @@
 
 import { TETE_REGLAGES } from './reglages.mjs';
 
-const MAJ = { fr: '29 novembre 2026', en: 'November 29, 2026', es: '29 de noviembre de 2026', pt: '29 de novembro de 2026' };
+const MAJ = { fr: '12 décembre 2026', en: 'December 12, 2026', es: '12 de diciembre de 2026', pt: '12 de dezembro de 2026' };
 
 const TEXTE = {
   fr: {
@@ -40,7 +40,7 @@ const TEXTE = {
       ]],
       ['Les services que votre navigateur appelle', [
         'Pour afficher les fiches, votre navigateur interroge directement des services publics, qui reçoivent donc votre adresse IP et votre type de navigateur, comme pour n’importe quelle image chargée sur le web. Aucune donnée vous concernant ne leur est transmise par moi.',
-        '<b>TMDB</b> (The Movie Database) : affiches, résumés, bandes-annonces et plateformes de streaming, que TMDB tient de JustWatch. <b>RAWG</b> : fiches et plateformes des jeux vidéo. <b>Open Library</b> : fiches des livres. Les bandes-annonces sont des liens vers YouTube : rien n’est chargé chez YouTube tant que vous ne cliquez pas.',
+        '<b><a href="https://www.themoviedb.org/" rel="noopener">TMDB</a></b> (The Movie Database) : affiches, résumés, bandes-annonces et plateformes de streaming, que TMDB tient de <a href="https://www.justwatch.com/" rel="noopener">JustWatch</a>. <b><a href="https://rawg.io/" rel="noopener">RAWG</a></b> : fiches et plateformes des jeux vidéo. <b><a href="https://openlibrary.org/" rel="noopener">Open Library</a></b> : fiches des livres. Les bandes-annonces sont des liens vers YouTube : rien n’est chargé chez YouTube tant que vous ne cliquez pas.',
         'Les liens « Où lire », « Où regarder », Ko-fi, l’abonnement à l’agenda et les sources citées mènent vers d’autres sites, qui ont leurs propres règles. Aucun lien affilié n’est utilisé pour l’instant ; s’il y en a un jour, la ligne concernée le dira.'
       ]],
       ['La synchro Google Drive', [
@@ -78,7 +78,7 @@ const TEXTE = {
       ]],
       ['Services your browser calls', [
         'To show details about each work, your browser queries public services directly, so they receive your IP address and browser type, as with any image loaded on the web. I send them no data about you.',
-        '<b>TMDB</b> (The Movie Database): posters, synopses, trailers and streaming platforms, which TMDB gets from JustWatch. <b>RAWG</b>: video game details and platforms. <b>Open Library</b>: book details. Trailers are links to YouTube: nothing loads from YouTube until you click.',
+        '<b><a href="https://www.themoviedb.org/" rel="noopener">TMDB</a></b> (The Movie Database): posters, synopses, trailers and streaming platforms, which TMDB gets from <a href="https://www.justwatch.com/" rel="noopener">JustWatch</a>. <b><a href="https://rawg.io/" rel="noopener">RAWG</a></b>: video game details and platforms. <b><a href="https://openlibrary.org/" rel="noopener">Open Library</a></b>: book details. Trailers are links to YouTube: nothing loads from YouTube until you click.',
         'The “Where to read”, “Where to watch”, Ko-fi, calendar subscription and source links lead to other sites, which have their own rules. No affiliate links are used for now; if that changes, the line concerned will say so.'
       ]],
       ['Google Drive sync', [
@@ -116,7 +116,7 @@ const TEXTE = {
       ]],
       ['Servicios a los que llama tu navegador', [
         'Para mostrar los detalles de cada obra, tu navegador consulta directamente servicios públicos, que reciben así tu dirección IP y el tipo de navegador, como con cualquier imagen cargada en la web. No les envío ningún dato sobre ti.',
-        '<b>TMDB</b> (The Movie Database): pósteres, sinopsis, tráileres y plataformas de streaming; estas últimas vienen de JustWatch, a través de TMDB. <b>RAWG</b>: datos y plataformas de los videojuegos. <b>Open Library</b>: datos de los libros. Los tráileres son enlaces a YouTube: no se carga nada de YouTube hasta que haces clic.',
+        '<b><a href="https://www.themoviedb.org/" rel="noopener">TMDB</a></b> (The Movie Database): pósteres, sinopsis, tráileres y plataformas de streaming; estas últimas vienen de <a href="https://www.justwatch.com/" rel="noopener">JustWatch</a>, a través de TMDB. <b><a href="https://rawg.io/" rel="noopener">RAWG</a></b>: datos y plataformas de los videojuegos. <b><a href="https://openlibrary.org/" rel="noopener">Open Library</a></b>: datos de los libros. Los tráileres son enlaces a YouTube: no se carga nada de YouTube hasta que haces clic.',
         'Los enlaces «Dónde leer», «Dónde ver», Ko-fi, suscripción al calendario y fuentes llevan a otros sitios, que tienen sus propias normas. De momento no se usa ningún enlace de afiliado; si eso cambia, la línea correspondiente lo dirá.'
       ]],
       ['Sincronización con Google Drive', [
@@ -154,7 +154,7 @@ const TEXTE = {
       ]],
       ['Serviços que seu navegador chama', [
         'Para mostrar os detalhes de cada obra, seu navegador consulta diretamente serviços públicos, que recebem assim seu endereço IP e o tipo de navegador, como em qualquer imagem carregada na web. Não envio nenhum dado sobre você a eles.',
-        '<b>TMDB</b> (The Movie Database): pôsteres, sinopses, trailers e plataformas de streaming; estas últimas vêm do JustWatch, por meio do TMDB. <b>RAWG</b>: dados e plataformas dos videogames. <b>Open Library</b>: dados dos livros. Os trailers são links para o YouTube: nada do YouTube é carregado até você clicar.',
+        '<b><a href="https://www.themoviedb.org/" rel="noopener">TMDB</a></b> (The Movie Database): pôsteres, sinopses, trailers e plataformas de streaming; estas últimas vêm do <a href="https://www.justwatch.com/" rel="noopener">JustWatch</a>, por meio do TMDB. <b><a href="https://rawg.io/" rel="noopener">RAWG</a></b>: dados e plataformas dos videogames. <b><a href="https://openlibrary.org/" rel="noopener">Open Library</a></b>: dados dos livros. Os trailers são links para o YouTube: nada do YouTube é carregado até você clicar.',
         'Os links “Onde ler”, “Onde assistir”, Ko-fi, assinatura da agenda e fontes levam a outros sites, que têm suas próprias regras. Por enquanto nenhum link de afiliado é usado; se isso mudar, a linha correspondente vai dizer.'
       ]],
       ['Sincronização com o Google Drive', [

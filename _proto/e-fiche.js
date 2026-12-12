@@ -37,7 +37,10 @@
       annee: 'Année', creation: 'Création', realisation: 'Réalisation', genres: 'Genres', note: 'Note',
       saisons: function(s, e){ return s + ' saison' + (s > 1 ? 's' : '') + (e ? ' · ' + e + ' épisodes' : ''); }, format: 'Format',
       duree: 'Durée', chaine: 'Diffusion', avec: 'Avec', sortie: 'Sortie', dev: 'Développement', editeur: 'Édition',
-      metacritic: 'Metacritic', trailer: 'Bande-annonce', trailerJeu: 'Bande-annonce', tmdb: 'Données : TMDB', rawg: 'Données : RAWG',
+      metacritic: 'Metacritic', trailer: 'Bande-annonce', trailerJeu: 'Bande-annonce',
+      toutes: function(n){ return 'Toutes les places (' + n + ')'; }, bloc: 'Bloc', avant: 'Bloc précédent', apres: 'Bloc suivant',
+      eps: 'Résumé des épisodes', ep1: 'Résumé de l’épisode', saison: 'Saison', sansResume: 'Pas encore de résumé.',
+      plusEps: function(n){ return 'Afficher les ' + n + ' autres épisodes'; }, nEps: function(n){ return n + ' épisode' + (n > 1 ? 's' : ''); },
       enVo: 'EN', niveau: 'Niveau',
       copier: 'Copier le lien de cette vue', copie: 'Lien copié', reafficher: 'Tout réafficher',
       vue: 'Ligne filtrée :', sans: 'sans', masques: 'types masqués :', vus: 'terminés masqués', niveauxMasques: 'niveaux masqués :',
@@ -48,7 +51,10 @@
       annee: 'Year', creation: 'Created by', realisation: 'Directed by', genres: 'Genres', note: 'Rating',
       saisons: function(s, e){ return s + ' season' + (s > 1 ? 's' : '') + (e ? ' · ' + e + ' episodes' : ''); }, format: 'Format',
       duree: 'Runtime', chaine: 'Network', avec: 'Starring', sortie: 'Released', dev: 'Developer', editeur: 'Publisher',
-      metacritic: 'Metacritic', trailer: 'Trailer', trailerJeu: 'Trailer', tmdb: 'Data: TMDB', rawg: 'Data: RAWG',
+      metacritic: 'Metacritic', trailer: 'Trailer', trailerJeu: 'Trailer',
+      toutes: function(n){ return 'All places (' + n + ')'; }, bloc: 'Block', avant: 'Previous block', apres: 'Next block',
+      eps: 'Episode summaries', ep1: 'Episode summary', saison: 'Season', sansResume: 'No summary yet.',
+      plusEps: function(n){ return 'Show the other ' + n + ' episodes'; }, nEps: function(n){ return n + ' episode' + (n > 1 ? 's' : ''); },
       enVo: 'EN', niveau: 'Level',
       copier: 'Copy the link to this view', copie: 'Link copied', reafficher: 'Show everything again',
       vue: 'Filtered line:', sans: 'without', masques: 'hidden types:', vus: 'completed hidden', niveauxMasques: 'hidden levels:',
@@ -59,7 +65,10 @@
       annee: 'Año', creation: 'Creación', realisation: 'Dirección', genres: 'Géneros', note: 'Nota',
       saisons: function(s, e){ return s + ' temporada' + (s > 1 ? 's' : '') + (e ? ' · ' + e + ' episodios' : ''); }, format: 'Formato',
       duree: 'Duración', chaine: 'Emisión', avec: 'Con', sortie: 'Lanzamiento', dev: 'Desarrollo', editeur: 'Edición',
-      metacritic: 'Metacritic', trailer: 'Tráiler', trailerJeu: 'Tráiler', tmdb: 'Datos: TMDB', rawg: 'Datos: RAWG',
+      metacritic: 'Metacritic', trailer: 'Tráiler', trailerJeu: 'Tráiler',
+      toutes: function(n){ return 'Todos los lugares (' + n + ')'; }, bloc: 'Bloque', avant: 'Bloque anterior', apres: 'Bloque siguiente',
+      eps: 'Resumen de los episodios', ep1: 'Resumen del episodio', saison: 'Temporada', sansResume: 'Aún no hay resumen.',
+      plusEps: function(n){ return 'Mostrar los otros ' + n + ' episodios'; }, nEps: function(n){ return n + ' episodio' + (n > 1 ? 's' : ''); },
       enVo: 'EN', niveau: 'Nivel',
       copier: 'Copiar el enlace de esta vista', copie: 'Enlace copiado', reafficher: 'Mostrar todo otra vez',
       vue: 'Línea filtrada:', sans: 'sin', masques: 'tipos ocultos:', vus: 'terminado oculto', niveauxMasques: 'niveles ocultos:',
@@ -70,7 +79,10 @@
       annee: 'Ano', creation: 'Criação', realisation: 'Direção', genres: 'Gêneros', note: 'Nota',
       saisons: function(s, e){ return s + ' temporada' + (s > 1 ? 's' : '') + (e ? ' · ' + e + ' episódios' : ''); }, format: 'Formato',
       duree: 'Duração', chaine: 'Exibição', avec: 'Com', sortie: 'Lançamento', dev: 'Desenvolvimento', editeur: 'Publicação',
-      metacritic: 'Metacritic', trailer: 'Trailer', trailerJeu: 'Trailer', tmdb: 'Dados: TMDB', rawg: 'Dados: RAWG',
+      metacritic: 'Metacritic', trailer: 'Trailer', trailerJeu: 'Trailer',
+      toutes: function(n){ return 'Todos os lugares (' + n + ')'; }, bloc: 'Bloco', avant: 'Bloco anterior', apres: 'Próximo bloco',
+      eps: 'Resumo dos episódios', ep1: 'Resumo do episódio', saison: 'Temporada', sansResume: 'Ainda sem resumo.',
+      plusEps: function(n){ return 'Mostrar os outros ' + n + ' episódios'; }, nEps: function(n){ return n + ' episódio' + (n > 1 ? 's' : ''); },
       enVo: 'EN', niveau: 'Nível',
       copier: 'Copiar o link desta visualização', copie: 'Link copiado', reafficher: 'Mostrar tudo de novo',
       vue: 'Linha filtrada:', sans: 'sem', masques: 'tipos ocultos:', vus: 'concluído oculto', niveauxMasques: 'níveis ocultos:',
@@ -99,23 +111,9 @@
     p.innerHTML = (en ? '<span class="f-en" title="English">' + S.enVo + '</span>' : '') + esc(t);
   }
   function action(html){ var a = $('f-act'); if (a) a.insertAdjacentHTML('beforeend', html); }
-  /* Une ligne par élément, centrée : la bande-annonce, puis « Où regarder »,
-     puis les sources (JustWatch, TMDB, RAWG) réunies dessous. */
-  function sources(){
-    var a = $('f-act'), r = $('f-srcs');
-    if (!a) return null;
-    if (!r) { r = document.createElement('div'); r.className = 'f-srcs'; r.id = 'f-srcs'; }
-    a.appendChild(r);
-    return r;
-  }
-  function source(html){ var r = sources(); if (r) r.insertAdjacentHTML('beforeend', html); }
-  function noeud(el){
-    var a = $('f-act');
-    if (!a || !el) return;
-    a.appendChild(el);
-    var s = el.querySelector('.wt-s');
-    if (s) { var r = sources(); if (r) r.insertBefore(s, r.firstChild); }
-  }
+  /* Une ligne par élément, centrée : la bande-annonce, puis « Où regarder ».
+     Les sources (JustWatch, TMDB, RAWG) sont citées au pied de page. */
+  function noeud(el){ var a = $('f-act'); if (a && el) a.appendChild(el); }
   function annee(d){ return d ? String(d).slice(0, 4) : ''; }
   function hm(m){ var h = Math.floor(m / 60), r = m % 60; return h ? h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r : '') : r + ' min'; }
   function noms(l, n){ return (l || []).slice(0, n).map(function(x){ return x.name; }).join(', '); }
@@ -142,9 +140,7 @@
           || v.filter(function(x){ return x.type === 'Opening Credits'; })[0];
         if (tr) action('<a class="f-tr" href="https://www.youtube.com/watch?v=' + encodeURIComponent(tr.key) + '" target="_blank" rel="noopener">' + S.trailer + '</a>');
         cssWt();
-        var lien = '<a class="f-src" href="https://www.themoviedb.org/' + type + '/' + esc(D.tm) + '" target="_blank" rel="noopener">' + S.tmdb + '</a>';
-        if (window.CG_WT && CG_WT.regarder) CG_WT.regarder(type, D.tm, TMDB).then(function(l){ noeud(l); source(lien); });
-        else source(lien);
+        if (window.CG_WT && CG_WT.regarder) CG_WT.regarder(type, D.tm, TMDB).then(noeud);
       });
       var crew = (d.credits && d.credits.crew) || [], cast = (d.credits && d.credits.cast) || [];
       if (type === 'tv') {
@@ -203,16 +199,12 @@
       action('<a class="f-tr" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((D.te || g.name) + ' trailer') +
         '" target="_blank" rel="noopener">' + S.trailerJeu + '</a>');
       cssWt();
-      // la ligne « Où jouer » porte déjà le lien vers RAWG ; sinon on le pose seul
-      var ligne = null;
       if (window.CG_WT && CG_WT.consoles) {
         var fixe = null;
         D.ids.forEach(function(i){ if (!fixe && CG_WT.fixes && CG_WT.fixes[i]) fixe = CG_WT.fixes[i]; });
-        ligne = CG_WT.consoles(fixe || (g.platforms || []).map(function(p){
-          return (CG_WT.courts && CG_WT.courts[p.platform.name]) || p.platform.name; }), g.slug);
-        noeud(ligne);
+        noeud(CG_WT.consoles(fixe || (g.platforms || []).map(function(p){
+          return (CG_WT.courts && CG_WT.courts[p.platform.name]) || p.platform.name; })));
       }
-      if (!ligne) source('<a class="f-src" href="https://rawg.io/games/' + esc(g.slug) + '" target="_blank" rel="noopener">' + S.rawg + '</a>');
     });
   }
 
@@ -220,12 +212,151 @@
   if (D.ec) ecran();
   else if (D.jeu) jeu();
 
+  /* ══ Le bloc regardé ═══════════════════════════════════════════════════
+     Posé le 12 décembre 2026. « Les Agents du S.H.I.E.L.D. » a treize blocs et
+     une seule fiche : on choisit le sien, et la fiche s'y tient — résumés des
+     épisodes, rail, lien vers la ligne. L'ancre le porte (`#mcu-aos-5`), c'est
+     elle que pose l'image d'une carte de timeline. Sans ancre, tout est montré. */
+  var BLOC = null, BARRE = $('f-bloc');
+  function ancre(){
+    var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+    return D.ids.length > 1 && D.ids.indexOf(h) !== -1 ? h : null;
+  }
+  function barre(){
+    if (!BARRE || D.ids.length < 2) return;
+    var i = BLOC ? D.ids.indexOf(BLOC) : -1;
+    BARRE.innerHTML = '<button type="button" data-pas="-1" aria-label="' + S.avant + '"' + (i < 0 ? ' disabled' : '') + '>‹</button>' +
+      '<select aria-label="' + S.bloc + '"><option value="">' + S.toutes(D.ids.length) + '</option>' + D.ids.map(function(id, k){
+        return '<option value="' + esc(id) + '"' + (k === i ? ' selected' : '') + '>' + esc((D.lb && D.lb[k]) || S.bloc + ' ' + (k + 1)) + '</option>';
+      }).join('') + '</select>' +
+      '<button type="button" data-pas="1" aria-label="' + S.apres + '"' + (i === D.ids.length - 1 ? ' disabled' : '') + '>›</button>';
+  }
+  function choisir(id){
+    BLOC = id || null;
+    var t = document.querySelector('.ticket-row .ticket');
+    if (t) t.href = t.getAttribute('href').split('#')[0] + '#' + (BLOC || D.ids[0]);
+    barre(); episodes();
+    if (L) rendre();
+  }
+  if (BARRE) {
+    BARRE.addEventListener('change', function(ev){
+      history.replaceState(null, '', location.pathname + location.search + (ev.target.value ? '#' + ev.target.value : ''));
+      choisir(ev.target.value);
+      BARRE.querySelector('select').focus();
+    });
+    BARRE.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-pas]'); if (!b) return;
+      var pas = b.getAttribute('data-pas'), k = (BLOC ? D.ids.indexOf(BLOC) : -1) + (+pas), id = k < 0 ? '' : D.ids[k];
+      history.replaceState(null, '', location.pathname + location.search + (id ? '#' + id : ''));
+      choisir(id);
+      var n = BARRE.querySelector('[data-pas="' + pas + '"]'); if (n) n.focus();
+    });
+    window.addEventListener('hashchange', function(){ var a = ancre(); if (a !== BLOC) choisir(a); });
+  }
+
+  /* ══ Le résumé des épisodes ════════════════════════════════════════════
+     `D.ep` : les épisodes TMDB de chaque bloc, `[saison, de, à]`, plus la saison
+     du guide et les épisodes doubles quand ils diffèrent (`series.mjs`). Une
+     saison n'est demandée qu'au moment de la montrer, en anglais à défaut. */
+  var EPS = $('f-eps'), SAISONS = {}, MAX = 5;
+  function saison(n){
+    if (SAISONS[n]) return SAISONS[n];
+    var u = 'https://api.themoviedb.org/3/tv/' + D.tm + '/season/' + n + '?api_key=' + TMDB + '&language=';
+    function table(d){
+      var m = {};
+      ((d && d.episodes) || []).forEach(function(e){ m[e.episode_number] = { t: e.name || '', o: e.overview || '' }; });
+      return m;
+    }
+    function vide(t){ return !t || /^(Épisode|Episodio|Episódio|Episode) \d+$/i.test(t); }
+    return (SAISONS[n] = json(u + LOC).then(function(d){
+      var m = table(d), ks = Object.keys(m);
+      if (LANGUE === 'en' || (ks.length && !ks.some(function(k){ return !m[k].o || vide(m[k].t); }))) return m;
+      return json(u + 'en-US').then(function(e){
+        var x = table(e);
+        Object.keys(x).forEach(function(k){
+          var y = m[k] = m[k] || { t: '', o: '' };
+          if (vide(y.t) && x[k].t) y.t = x[k].t;
+          if (!y.o && x[k].o) { y.o = x[k].o; y.en = 1; }
+        });
+        return m;
+      });
+    }));
+  }
+  function deux(n){ return (n < 10 ? '0' : '') + n; }
+  // les épisodes d'une liste de plages : [saison TMDB, numéro TMDB, « S1E03 »]
+  function liste(pl){
+    var out = [];
+    pl.forEach(function(p){
+      var dbl = p[4] || [], s = p.length > 3 ? p[3] : p[0];
+      for (var n = p[1]; n <= p[2]; n++) {
+        var g = n + dbl.filter(function(x){ return x < n; }).length;
+        out.push([p[0], n, 'S' + s + 'E' + deux(g) + (dbl.indexOf(n) !== -1 ? '-' + deux(g + 1) : '')]);
+      }
+    });
+    return out;
+  }
+  function remplir(zone, pl){
+    if (zone.hasAttribute('data-ok')) return;
+    zone.setAttribute('data-ok', '');
+    var l = liste(pl), ns = {};
+    l.forEach(function(x){ ns[x[0]] = 1; });
+    var cles = Object.keys(ns);
+    Promise.all(cles.map(saison)).then(function(v){
+      var par = {};
+      cles.forEach(function(k, i){ par[k] = v[i]; });
+      var lis = l.map(function(x){
+        var e = (par[x[0]] || {})[x[1]] || { t: '', o: '' };
+        return '<li><h3><span>' + x[2] + '</span>' + esc(e.t) + '</h3><p' + (e.o ? '' : ' class="v"') + '>' +
+          (e.en ? '<span class="f-en" title="English">' + S.enVo + '</span>' : '') + esc(e.o || S.sansResume) + '</p></li>';
+      });
+      var coupe = lis.length > MAX + 2;
+      zone.innerHTML = '<ol class="f-epl">' + (coupe ? lis.slice(0, MAX) : lis).join('') + '</ol>' +
+        (coupe ? '<button type="button" class="f-epb">' + S.plusEps(lis.length - MAX) + '</button>' : '');
+      if (coupe) zone.querySelector('.f-epb').addEventListener('click', function(){
+        this.previousSibling.insertAdjacentHTML('beforeend', lis.slice(MAX).join(''));
+        this.remove();
+      });
+    });
+  }
+  function episodes(){
+    if (!EPS || !D.ep) return;
+    var ids = (BLOC ? [BLOC] : D.ids).filter(function(i){ return D.ep[i]; });
+    EPS.hidden = !ids.length;
+    if (!ids.length) return;
+    var g = [];
+    if (ids.length > 1) ids.forEach(function(i){ g.push([(D.lb && D.lb[D.ids.indexOf(i)]) || '', D.ep[i]]); });
+    else {
+      var par = {};
+      D.ep[ids[0]].forEach(function(p){
+        var s = p.length > 3 ? p[3] : p[0];
+        if (!par[s]) { par[s] = [S.saison + ' ' + s, []]; g.push(par[s]); }
+        par[s][1].push(p);
+      });
+    }
+    var n = g.reduce(function(a, x){ return a + liste(x[1]).length; }, 0);
+    EPS.querySelector('.f-h2').textContent = n > 1 ? S.eps : S.ep1;
+    // « Anti-spoil » : rien ne s'ouvre tout seul
+    var cache = !!(window.CG_OPT && CG_OPT.o && CG_OPT.o.sp), c = EPS.querySelector('.f-epc');
+    if (g.length === 1 && !cache) { c.innerHTML = '<div class="f-epz"></div>'; remplir(c.firstChild, g[0][1]); return; }
+    c.innerHTML = g.map(function(x, i){
+      return '<details class="f-epg"' + (!i && !cache && ids.length === 1 ? ' open' : '') + '><summary><b>' + esc(x[0]) + '</b><small>' +
+        S.nEps(liste(x[1]).length) + '</small></summary><div class="f-epz"></div></details>';
+    }).join('');
+    [].forEach.call(c.children, function(d, i){
+      function va(){ if (d.open) remplir(d.lastChild, g[i][1]); }
+      d.addEventListener('toggle', va); va();
+    });
+  }
+  var L = null;
+  choisir(ancre());
+
   /* ══ Les filtres de la ligne ══════════════════════════════════════════ */
+  var VOISINS = 2;
   var RAIL = $('f-rail'), FL = $('f-fl'), VUE = $('f-vue');
   if (!RAIL || !FL) return;
   var CUR = {};
   D.ids.forEach(function(i){ CUR[i] = 1; });
-  var L = null, E = [], parId = {}, REP = {}, OPT = {}, PROG = {};
+  var E = [], parId = {}, SEUL = {}, REP = {}, OPT = {}, PROG = {};
   var etat = lire();
 
   function lire(){
@@ -268,6 +399,7 @@
         var x = { i: 0, id: a[0], s: a[1], ti: a[2], su: a[3], da: a[4], im: a[5], ty: a[6], lv: a[7], er: j.er[a[8]] || '' };
         parId[x.id] = x;
         var k = compact(x.ti); REP[k] = (REP[k] || 0) + 1;
+        SEUL[x.s] = (SEUL[x.s] || 0) + 1;
         return x;
       });
       E.forEach(function(x, i){ x.i = i; });
@@ -285,7 +417,8 @@
 
   /* Le rail, à l'identique de celui d'`oeuvres.mjs` : les entrées de l'œuvre
      qui se suivent sur la ligne filtrée font une seule place, chacune entre
-     l'arrêt d'avant et celui d'après. */
+     les deux arrêts d'avant et les deux d'après (`VOISINS`). Un bloc choisi
+     ne garde que la sienne. */
   function rendre(){
     var seqs = {};
     function seq(b){
@@ -301,6 +434,8 @@
       else places.push({ sq: sq, deb: i, fin: i, items: [x] });
     });
     if (!places.length) return;
+    if (BLOC) places = places.filter(function(pl){ return pl.items.some(function(x){ return x.id === BLOC; }); });
+    if (!places.length) return;
     var out = [], eraEnCours = null, p = parId[D.ids[0]];
     function station(x){
       if (x.er && x.er !== eraEnCours) out.push('<li class="f-stn">' + esc(x.er) + '</li>');
@@ -309,19 +444,16 @@
     function carte(x){
       station(x);
       var sub = REP[compact(x.ti)] > 1 && x.su[0] ? x.su[0] : typeDe(x);
-      out.push('<li class="f-a"><a class="f-card" href="' + esc(url(x.s)) + '"><span class="f-hor">' + (x.da ? esc(x.da) : '—') + '</span>' +
+      out.push('<li class="f-a"><a class="f-card" href="' + esc(url(x.s) + (SEUL[x.s] > 1 ? '#' + x.id : '')) + '"><span class="f-hor">' + (x.da ? esc(x.da) : '—') + '</span>' +
         vignette(x) + '<span class="f-tx"><b>' + esc(x.ti) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></a></li>');
     }
     var derSq = null, derI = -1;
-    places.forEach(function(pl){
-      var av = pl.sq[pl.deb - 1], ap = pl.sq[pl.fin + 1];
-      if (pl.sq !== derSq) {
-        if (av) carte(av); else out.push('<li class="f-bout">' + S.premier + '</li>');
-      } else if (pl.deb - 1 > derI) {
-        var n = pl.deb - 1 - derI - 1;
-        if (n > 0) out.push('<li class="f-saut">' + S.saut(n) + '</li>');
-        carte(av);
-      }
+    places.forEach(function(pl, k){
+      var suite = pl.sq === derSq, de = Math.max(suite ? derI + 1 : 0, pl.deb - VOISINS), n = suite ? de - derI - 1 : 0, i;
+      if (n === 1) { de--; n = 0; }
+      if (n > 0) out.push('<li class="f-saut">' + S.saut(n) + '</li>');
+      if (!suite && de === 0) out.push('<li class="f-bout">' + S.premier + '</li>');
+      for (i = de; i < pl.deb; i++) carte(pl.sq[i]);
       station(pl.items[0]);
       var subs = [];
       pl.items.forEach(function(x){ x.su.forEach(function(s){ subs.push('<li>' + esc(s) + '</li>'); }); });
@@ -329,9 +461,10 @@
       out.push('<li class="f-a f-ici"><div class="f-card"><span class="f-hor">' + (p.da ? esc(x0.da || p.da) : '—') + '</span>' +
         vignette(x0.im ? x0 : p, p.ti) + '<div class="f-tx"><span class="f-k">' + S.ici + ' · ' + S.arretDe(pl.deb + 1, pl.sq.length) +
         '</span><b>' + esc(p.ti) + '</b>' + (subs.length ? '<ul>' + subs.join('') + '</ul>' : '') + '</div></div></li>');
-      if (ap) { carte(ap); derI = pl.fin + 1; }
-      else { out.push('<li class="f-bout">' + S.dernier + '</li>'); derI = pl.fin; }
-      derSq = pl.sq;
+      var sv = places[k + 1], lim = Math.min(pl.fin + VOISINS, pl.sq.length - 1, sv && sv.sq === pl.sq ? sv.deb - 1 : Infinity);
+      for (i = pl.fin + 1; i <= lim; i++) carte(pl.sq[i]);
+      if (lim === pl.sq.length - 1) out.push('<li class="f-bout">' + S.dernier + '</li>');
+      derI = lim; derSq = pl.sq;
     });
     RAIL.innerHTML = out.join('');
     var cpt = $('f-cpt'), tot = (L.q[D.b[0] || ''] || L.q[''] || []).length;

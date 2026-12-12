@@ -1241,6 +1241,18 @@ ${RES_ITI}` : '') +
     if (h === avantLien) problemes.push(`${c.sortie} : lien « Confidentialité » non posé (pas de « Contact » au pied de page)`);
   }
 
+  // 7 ter. JustWatch et RAWG demandent d'être cités : c'est au pied de page, à
+  // côté de TMDB et d'Open Library, et non plus sous chaque ligne « Où regarder »
+  // (demandé par Niko le 12 décembre 2026 : « c'est moche »).
+  {
+    const [flux, jeux] = { fr: ['Plateformes de streaming : ', 'Jeux : '], en: ['Streaming platforms: ', 'Games: '],
+      es: ['Plataformas de streaming: ', 'Juegos: '], pt: ['Plataformas de streaming: ', 'Jogos: '] }[langue];
+    const avantSrc = h;
+    h = h.replace(/(<a href="https:\/\/openlibrary\.org\/" rel="noopener">Open Library<\/a>\.)/,
+      `$1 ${flux}<a href="https://www.justwatch.com/" rel="noopener">JustWatch</a>. ${jeux}<a href="https://rawg.io/" rel="noopener">RAWG</a>.`);
+    if (h === avantSrc) problemes.push(`${c.sortie} : JustWatch et RAWG non cités au pied de page`);
+  }
+
   // 8. service worker et mesure d'audience
   h = h.replace(/(\r?\n)<\/body>/, `$1${PIED}$1</body>`);
   if (!h.includes('/pwa.js')) problemes.push(`${c.sortie} : pied de page non injecté`);
@@ -1390,9 +1402,12 @@ try {
 } catch (e) { problemes.push(`films.json : ${e.message}`); }
 
 // L'index des séries de l'import Trakt (`series.mjs`) : les épisodes TMDB de
-// chaque bloc de série, gardés en cache dans `_proto/series-cache.json`.
+// chaque bloc de série, gardés en cache dans `_proto/series-cache.json`. Les
+// fiches d'œuvres en tirent les résumés d'épisodes de chaque bloc (`EPISODES`).
+let EPISODES = {};
 try {
   const r = await series({ racine: RACINE });
+  EPISODES = r.eps;
   if (!CHECK) writeFileSync(join(RACINE, 'series.json'), r.json);
   autres.push({ dest: '/series.json', octets: r.json.length,
     note: `${r.n} séries, ${r.blocs} blocs` + (r.nouveaux ? `, ${r.nouveaux} saisons demandées à TMDB` : '') +
@@ -1429,7 +1444,7 @@ const AVANT_PLAN = [];
     const r = ROUTES.find(x => x.cle === 'sw')[langue];
     ch[langue] = habillage(readFileSync(join(RACINE, r.sortie), 'utf8'), r.url);
   }
-  const rendu = OEUVRES.rendre(ch);
+  const rendu = OEUVRES.rendre(ch, EPISODES);
   // Le sélecteur de langue des fiches : son CSS n'est pas dans l'habillage
   // (il est posé dans le <head> des pages), et sans lui la liste n'a ni fond
   // ni position — « Português » sortait de l'écran.
