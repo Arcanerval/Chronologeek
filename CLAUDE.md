@@ -2371,6 +2371,14 @@ données, à l'identique. Rien à écrire à l'ajout d'une œuvre : elle a sa pa
   lit les résumés chez TMDB à l'ouverture, en anglais à défaut. Cinq au plus, le reste sur
   un bouton ; fermé quand l'anti-spoil est coché. Les cinq blocs sans épisodes chez TMDB
   n'ont pas la section.
+- **« Les volumes », posé le même jour** : la couverture des volumes d'un comic sur sa
+  fiche, en grand au clic. `_proto/couvertures.json` (à la main) donne l'ISBN de chaque
+  volume et les numéros qu'il contient, `py _proto/couvertures.py` télécharge ce qui manque
+  dans `images/couvertures/` depuis Penguin Random House (Titan, Dark Horse, Legendary).
+  **Regarder chaque couverture neuve** : un ISBN faux rend un autre livre. L'année vient de
+  `sorties/numeros.mjs`. Fandom et la Grand Comics Database refusent leurs images aux
+  scripts. Un comic sans ligne n'a pas la section ; *Escape from Skull Island*, sans volume
+  relié, montre ses quatre numéros.
 - **L'image d'une carte de timeline mène à la fiche** (`e-app.js`, bloc de l'itinéraire,
   `versFiche()`), sur son bloc ; le reste de la carte déplie. Le clic est capté, l'image
   étant dans un `<button>`. `adresse()` existe déjà dans ce bloc, pour l'itinéraire : un

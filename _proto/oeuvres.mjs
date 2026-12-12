@@ -36,6 +36,7 @@ import { join } from 'node:path';
 import { charge, SOURCES, decode, typeSchema } from './jsonld.mjs';
 import { TETE_REGLAGES } from './reglages.mjs';
 import { ENCRES } from './recherche.mjs';
+import { NUMEROS } from './sorties/numeros.mjs';
 
 const CODES = { sw:'SW', mcu:'MCU', dc:'DC', avatar:'AV', startrek:'ST', twd:'TWD', dragonage:'DA',
   assassinscreed:'AC', dcanimation:'DCA', jurassic:'JW', witcher:'TW', residentevil:'RE', bladerunner:'BR', monsterverse:'MV', borderlands:'BL', zelda:'ZL', godofwar:'GOW' };
@@ -53,7 +54,7 @@ const T = {
     tag:'Où placer', fin:(u,c)=>c?`dans ${u} ?`:'?',
     q:(t,u,c)=>c?`Où placer ${t} dans ${u} ?`:`Où placer ${t} ?`,
     d:(t,u,pos,av,ap,date)=>`${t} sur la ligne ${u} : ${pos}${av?`, après ${av}`:''}${ap?`, avant ${ap}`:''}.${date?` Date : ${date}.`:''} Ordre chronologique sans spoil.`,
-    pos1:'premier arrêt', posN:'terminus', posK:(n,N)=>`arrêt ${n} sur ${N}`, posB:n=>`${n} places`, menu:['Ouvrir le menu','Fermer le menu'], bref:'En bref', eps:'Résumé des épisodes', filtrer:'Filtrer la ligne', infos:'Plus d’infos' },
+    pos1:'premier arrêt', posN:'terminus', posK:(n,N)=>`arrêt ${n} sur ${N}`, posB:n=>`${n} places`, menu:['Ouvrir le menu','Fermer le menu'], bref:'En bref', eps:'Résumé des épisodes', vols:'Les volumes', vol1:'Le volume', vol:'Volume', paru:'Paru dans', orig:['Couverture de l’édition originale','Couvertures de l’édition originale'], nums:'Les numéros', filtrer:'Filtrer la ligne', infos:'Plus d’infos' },
   en: { base:'/works', accueil:'Home', sur:'On the line', premier:'Start of the line', dernier:'End of the line',
     ici:'You are here', voir:'See it on the line', billet:'Your stop', calcul:'Plan my route',
     essentiels:'The essentials before this stop', aucun:'None: the line can start here.',
@@ -71,7 +72,7 @@ const T = {
     d:(t,u,pos,av,ap,date)=>{
       const ou=[date&&/\d/.test(date)&&!/^[+-]|^during/i.test(date)?`in ${date}`:'',av?`after ${av}`:'',ap?`before ${ap}`:''].filter(Boolean).join(', ');
       return `${ou?`${t} takes place ${ou}.`:`${t}.`} Spoiler-free ${u} timeline: ${pos}.`.replace(/([?!.…])\.(?= |$)/g, '$1'); },
-    pos1:'first stop', posN:'last stop', posK:(n,N)=>`stop ${n} of ${N}`, posB:n=>`${n} places`, menu:['Open menu','Close menu'], bref:'At a glance', eps:'Episode summaries', filtrer:'Filter the line', infos:'More info' },
+    pos1:'first stop', posN:'last stop', posK:(n,N)=>`stop ${n} of ${N}`, posB:n=>`${n} places`, menu:['Open menu','Close menu'], bref:'At a glance', eps:'Episode summaries', vols:'The volumes', vol1:'The volume', vol:'Volume', paru:'Published in', orig:'', nums:'The issues', filtrer:'Filter the line', infos:'More info' },
   // Espagnol neutre, tutoiement ; posé le 14 novembre 2026.
   es: { base:'/es/obras', accueil:'Inicio', sur:'En la línea', premier:'Salida de la línea', dernier:'Terminal de la línea',
     ici:'Estás aquí', voir:'Ver en la línea', billet:'Tu parada', calcul:'Calcular mi itinerario',
@@ -85,7 +86,7 @@ const T = {
     tag:'Dónde va', fin:(u,c)=>c?`en ${u}?`:'?',
     q:(t,u,c)=>c?`¿Dónde va ${t} en ${u}?`:`¿Dónde va ${t}?`,
     d:(t,u,pos,av,ap,date)=>`${t} en la línea ${u}: ${pos}${av?`, después de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Fecha: ${date}.`:''} Orden cronológico sin spoilers.`,
-    pos1:'primera parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir el menú','Cerrar el menú'], bref:'De un vistazo', eps:'Resumen de los episodios', filtrer:'Filtrar la línea', infos:'Más información' },
+    pos1:'primera parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir el menú','Cerrar el menú'], bref:'De un vistazo', eps:'Resumen de los episodios', vols:'Los volúmenes', vol1:'El volumen', vol:'Volumen', paru:'Publicado en', orig:['Portada de la edición original','Portadas de la edición original'], nums:'Los números', filtrer:'Filtrar la línea', infos:'Más información' },
   // Portugais du Brésil, « você » ; posé le 15 novembre 2026.
   pt: { base:'/pt/obras', accueil:'Início', sur:'Na linha', premier:'Partida da linha', dernier:'Terminal da linha',
     ici:'Você está aqui', voir:'Ver na linha', billet:'Sua parada', calcul:'Calcular meu itinerário',
@@ -99,7 +100,7 @@ const T = {
     tag:'Onde fica', fin:(u,c)=>c?`em ${u}?`:'?',
     q:(t,u,c)=>c?`Onde fica ${t} em ${u}?`:`Onde fica ${t}?`,
     d:(t,u,pos,av,ap,date)=>`${t} na linha ${u}: ${pos}${av?`, depois de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Data: ${date}.`:''} Ordem cronológica sem spoilers.`,
-    pos1:'primeira parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir o menu','Fechar o menu'], bref:'Em resumo', eps:'Resumo dos episódios', filtrer:'Filtrar a linha', infos:'Mais informações' },
+    pos1:'primeira parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir o menu','Fechar o menu'], bref:'Em resumo', eps:'Resumo dos episódios', vols:'Os volumes', vol1:'O volume', vol:'Volume', paru:'Publicado em', orig:['Capa da edição original','Capas da edição original'], nums:'As edições', filtrer:'Filtrar a linha', infos:'Mais informações' },
 };
 const LOC = { fr: 'fr_FR', en: 'en_US', es: 'es_ES', pt: 'pt_BR' };
 
@@ -214,7 +215,18 @@ const CSS_FICHE2 = `
 .f-bloc button:hover,.f-bloc select:hover{border-color:var(--hot)}
 .f-bloc button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
 .f-bloc+.f-sec{margin-top:0}
-.f-eps[hidden]{display:none}
+.f-eps[hidden],.f-vols[hidden],.f-vols li[hidden]{display:none}
+.f-vols ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px;margin-top:18px}
+.f-vols li{max-width:220px}
+.f-vols a{display:block;border:2px solid var(--line);border-radius:3px;overflow:hidden;cursor:zoom-in}
+.f-vols a:hover{border-color:var(--hot)}
+.f-vols img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.f-vols p{margin-top:7px;font-size:14px;color:rgba(255,253,247,.72)}
+.f-vols p b{font-family:'Big Shoulders Display';font-weight:800;font-size:18px;line-height:1.2;color:var(--paper);display:block}
+.f-zoom{margin:auto;padding:0;border:2px solid var(--paper);border-radius:3px;background:var(--ink);max-width:94vw;max-height:94vh;overflow:hidden;cursor:zoom-out}
+.f-zoom::backdrop{background:rgba(19,18,21,.88)}
+.f-zoom img{display:block;width:auto;height:auto;max-width:min(480px,92vw);max-height:92vh}
+@media(max-width:560px){.f-vols ul{grid-template-columns:repeat(2,1fr)}}
 .f-epc{margin-top:18px;min-height:120px}
 .f-epg{border:2px solid var(--line);border-radius:3px;background:var(--plaque);margin-top:8px}
 .f-epg>summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 16px;cursor:pointer;list-style:none}
@@ -653,7 +665,7 @@ ${header}
 </div>
 <main class="wrap f-corps">
 ${blocBl}${bref}
-${blocEp}
+${blocEp}${volumes(ids, titre, t)}
 <section class="f-sec" id="ligne"><h2 class="f-h2">${t.sur}</h2>${places.length > 1 ? `<p class="f-dek">${t.blocs(places.length)}</p>` : ''}<div class="sieve f-sieve"><details class="filt" id="f-fl"><summary>${t.filtrer}<span class="fcount" id="f-cpt"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="filt-body f-flc"></div></details></div><p class="f-vue" id="f-vue" hidden></p><ol class="f-rail" id="f-rail">${rail.join('')}</ol></section>
 ${blocEss}
 ${blocTx}
@@ -669,6 +681,34 @@ ${footer}
 </html>
 `;
   return { sortie: `${moi.slice(1)}.html`, url: moi, html };
+}
+
+/* Les volumes d'un comic et leur couverture (`couvertures.json`, téléchargées
+   par `couvertures.py`). L'année vient de `numeros.mjs` quand il la connaît. */
+const COUVERTURES = JSON.parse(readFileSync(new URL('./couvertures.json', import.meta.url), 'utf8'));
+const PARUTIONS = {};
+for (const [k, l] of Object.entries(NUMEROS)) for (const x of l) (PARUTIONS[x.c || k] ??= {})[x.n] = x.d.slice(0, 4);
+function volumes(ids, titre, t) {
+  const out = [];
+  let recueil = '', relie = false;
+  for (const id of ids) {
+    const c = COUVERTURES[id];
+    if (!c) continue;
+    recueil = c.r || recueil;
+    for (const v of c.v) {
+      const src = `/images/couvertures/${v.i || v.f}.webp`;
+      if (v.i) relie = true;
+      const [a, b] = v.n ? v.n.split('-') : v.l ? [v.l.replace(/\D/g, '')] : [];
+      const ans = [...new Set([a, b || a].map(n => (PARUTIONS[id] || {})[n]).filter(Boolean))].join('–');
+      const nom = v.l ? v.l.replace('Volume', t.vol) : '', num = v.n ? '#' + v.n : '';
+      const leg = [nom, num, c.r ? '' : ans].filter(Boolean);
+      out.push(`<li data-b="${esc(id)}"><a href="${src}"><img src="${src}" alt="${esc([c.r || titre, nom || num].filter(Boolean).join(' — '))}" loading="lazy"/></a>` +
+        (leg.length ? `<p><b>${esc(leg[0])}</b>${leg.length > 1 ? ' ' + esc(leg.slice(1).join(' · ')) : ''}</p>` : '') + '</li>');
+    }
+  }
+  if (!out.length) return '';
+  return `<section class="f-sec f-vols" id="f-vols"><h2 class="f-h2">${recueil ? `${t.paru} ${esc(recueil)}` : out.length < 2 ? t.vol1 : relie ? t.vols : t.nums}</h2>` +
+    `${t.orig ? `<p class="f-dek">${t.orig[out.length > 1 ? 1 : 0]}</p>` : ''}<ul>${out.join('')}</ul></section>`;
 }
 
 /**

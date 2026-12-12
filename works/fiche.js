@@ -231,11 +231,34 @@
       }).join('') + '</select>' +
       '<button type="button" data-pas="1" aria-label="' + S.apres + '"' + (i === D.ids.length - 1 ? ' disabled' : '') + '>›</button>';
   }
+  // Les volumes d'un comic : ceux du bloc choisi, et la couverture en grand au clic
+  var VOLS = $('f-vols');
+  function tomes(){
+    if (!VOLS) return;
+    var n = 0;
+    [].forEach.call(VOLS.querySelectorAll('[data-b]'), function(li){
+      li.hidden = !!BLOC && li.getAttribute('data-b') !== BLOC;
+      if (!li.hidden) n++;
+    });
+    VOLS.hidden = !n;
+  }
+  if (VOLS && window.HTMLDialogElement) VOLS.addEventListener('click', function(ev){
+    var a = ev.target.closest('a');
+    if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    var d = document.createElement('dialog'), alt = a.querySelector('img').alt;
+    d.className = 'f-zoom';
+    d.setAttribute('aria-label', alt);
+    d.innerHTML = '<img src="' + esc(a.getAttribute('href')) + '" alt="' + esc(alt) + '"/>';
+    d.addEventListener('click', function(){ d.close(); });
+    d.addEventListener('close', function(){ d.remove(); });
+    document.body.appendChild(d); d.showModal();
+  });
   function choisir(id){
     BLOC = id || null;
     var t = document.querySelector('.ticket-row .ticket');
     if (t) t.href = t.getAttribute('href').split('#')[0] + '#' + (BLOC || D.ids[0]);
-    barre(); episodes();
+    barre(); episodes(); tomes();
     if (L) rendre();
   }
   if (BARRE) {
