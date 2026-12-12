@@ -119,5 +119,8 @@
 "wc-bloodstone": {"v": [{"i": "9781506727066", "n": "1-4"}]},
 "wc-killing": {"r": "The Witcher Library Edition", "v": [{"i": "9781506706825"}]},
 "wc-woods": {"r": "The Witcher Library Edition Volume 2", "v": [{"i": "9781506726915"}]},
-"wc-frog": {"r": "The Witcher Library Edition Volume 3", "v": [{"i": "9781506726939"}]}
+"wc-frog": {"r": "The Witcher Library Edition Volume 3", "v": [{"i": "9781506726939"}]},
+"wc-kiddo": {"v": [{"f": "wc-kiddo"}]},
+"wc-reasons": {"v": [{"f": "wc-reasons"}]},
+"wc-conscience": {"v": [{"f": "wc-conscience"}]}
 }

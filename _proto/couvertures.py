@@ -9,7 +9,7 @@ recueil quand l'histoire n'est qu'une partie du livre. Les images viennent de
 Penguin Random House, qui distribue Titan, Dark Horse et Legendary et sert ses
 couvertures par ISBN. Un numéro gratuit (Free Comic Book Day) n'a pas d'ISBN : sans
 recueil qui le reprenne, `f` nomme le fichier et `u` donne l'adresse de son visuel
-de presse (Dark Horse, Downthetubes, Sci-Fi Bulletin…).
+de presse (Dark Horse, Downthetubes, Sci-Fi Bulletin…). `f` seul est une image fournie par Niko : rien à télécharger.
 Fandom et la Grand Comics Database refusent leurs images aux scripts (403).
 
 Un ISBN inconnu rend une image de remplacement de 297 x 449 sans rien signaler :
@@ -45,7 +45,7 @@ def main():
         for v in c['v']:
             nom = v.get('i') or v['f']
             cible = SORTIE / f'{nom}.webp'
-            if nom in vus or (cible.exists() and not tout):
+            if nom in vus or (cible.exists() and (not tout or not ('i' in v or 'u' in v))):
                 continue
             vus.add(nom)
             try:
