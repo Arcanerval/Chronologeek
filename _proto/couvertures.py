@@ -7,7 +7,9 @@
 volumes `v` : l'ISBN `i`, les numéros contenus `n`, le libellé `l`. `r` nomme le
 recueil quand l'histoire n'est qu'une partie du livre. Les images viennent de
 Penguin Random House, qui distribue Titan, Dark Horse et Legendary et sert ses
-couvertures par ISBN ; `w` est un fichier de Wikizilla, faute de volume relié.
+couvertures par ISBN. Un numéro gratuit (Free Comic Book Day) n'a pas d'ISBN : sans
+recueil qui le reprenne, `f` nomme le fichier et `u` donne l'adresse de son visuel
+de presse (Dark Horse, Downthetubes, Sci-Fi Bulletin…).
 Fandom et la Grand Comics Database refusent leurs images aux scripts (403).
 
 Un ISBN inconnu rend une image de remplacement de 297 x 449 sans rien signaler :
@@ -16,7 +18,7 @@ d'un chiffre rend le livre d'à côté.
 
 Sortie : `images/couvertures/<isbn>.webp`, 480 px de large au plus.
 """
-import io, json, sys, time, urllib.parse, urllib.request
+import io, json, sys, time, urllib.request
 from pathlib import Path
 from PIL import Image
 
@@ -32,10 +34,7 @@ def lit(u):
 def source(v):
     if 'i' in v:
         return f"https://images.penguinrandomhouse.com/cover/700jpg/{v['i']}"
-    q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'titles': 'File:' + v['w'],
-                                'prop': 'imageinfo', 'iiprop': 'url'})
-    p = next(iter(json.loads(lit('https://wikizilla.org/w/api.php?' + q))['query']['pages'].values()))
-    return p['imageinfo'][0]['url']
+    return v['u']
 
 
 def main():

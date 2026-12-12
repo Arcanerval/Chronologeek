@@ -2377,8 +2377,10 @@ données, à l'identique. Rien à écrire à l'ajout d'une œuvre : elle a sa pa
   dans `images/couvertures/` depuis Penguin Random House (Titan, Dark Horse, Legendary).
   **Regarder chaque couverture neuve** : un ISBN faux rend un autre livre. L'année vient de
   `sorties/numeros.mjs`. Fandom et la Grand Comics Database refusent leurs images aux
-  scripts. Un comic sans ligne n'a pas la section ; *Escape from Skull Island*, sans volume
-  relié, montre ses quatre numéros.
+  scripts. **Un Free Comic Book Day n'a
+  pas d'ISBN** : on cherche le recueil qui le reprend (`r`), sinon son visuel de presse
+  (`f` le fichier, `u` l'adresse). Trois comics Witcher n'ont rien (*Kiddo*, *Reasons of
+  State*, *Matters of Conscience*) : un comic sans ligne n'a pas la section.
 - **L'image d'une carte de timeline mène à la fiche** (`e-app.js`, bloc de l'itinéraire,
   `versFiche()`), sur son bloc ; le reste de la carte déplie. Le clic est capté, l'image
   étant dans un `<button>`. `adresse()` existe déjà dans ce bloc, pour l'itinéraire : un
