@@ -4323,7 +4323,8 @@ function cgBillet(){
     monsterverse:   { u: 'monsterverse' },
     borderlands:    { u: 'borderlands' },
     zelda:          { u: 'zelda' },
-    godofwar:       { u: 'godofwar' }
+    godofwar:       { u: 'godofwar' },
+    residentevil:   { u: 'residentevil' }
   };
 
   var T = FR ? {
@@ -4586,7 +4587,8 @@ function cgBillet(){
     ['monsterverse',   'Monsterverse'],
     ['borderlands',    'Borderlands'],
     ['zelda',          'The Legend of Zelda'],
-    ['godofwar',       'God of War']
+    ['godofwar',       'God of War'],
+    ['residentevil',   'Resident Evil']
   ];
 
   var T = FR ? {

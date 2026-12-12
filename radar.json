@@ -197,6 +197,23 @@
   "date_txt_fr": ""
  },
  {
+  "universe": "residentevil",
+  "title": "Resident Evil Requiem: Echoes of Spencer",
+  "date_sort": "2027-03-19",
+  "date_txt": "19/03/2027",
+  "kind": "DLC",
+  "source": "Capcom",
+  "precision": "day",
+  "era": "2021",
+  "syn": "The story expansion to Resident Evil Requiem, set in the winter of 2021, before the main game. You play Canine, a young member of Chris Redfield's Hound Wolf Squad, sent to find Umbrella founder Ozwell E. Spencer, long thought dead, and stranded alone in the ruins of Raccoon City. The Anniversary Edition, out the same day, adds the first three episodes of the animated series Resident Evil Fragments.",
+  "wiki": "",
+  "syn_fr": "L'extension scénarisée de Resident Evil Requiem, qui se passe à l'hiver 2021, avant le jeu. On y joue Canine, jeune membre du Hound Wolf Squad de Chris Redfield, envoyé retrouver Ozwell E. Spencer, le fondateur d'Umbrella que l'on croyait mort, et coincé seul dans les ruines de Raccoon City. L'Anniversary Edition, qui sort le même jour, ajoute les trois premiers épisodes de la série animée Resident Evil Fragments.",
+  "kindKey": "game",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
+ },
+ {
   "universe": "monsterverse",
   "title": "Godzilla x Kong: Supernova",
   "date_sort": "2027-03-26",

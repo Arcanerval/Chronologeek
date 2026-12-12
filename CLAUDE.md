@@ -242,8 +242,7 @@ depuis le même jour, et son type s'arrête au champ suivant : la carte d'*Enter
 the Blue Spirit* affichait « Graphic Novel Chronology: XX AG Release Date… ».
 
 **Le relevé du 6 décembre 2026, univers par univers** : rien de daté au jour pour
-Dragon Age, DC Animation, Borderlands (story pack 2 sorti le 10/09/2026), Resident
-Evil (DLC de *Requiem* sans date), Assassin's Creed (*Hexe* en juin 2027 n'est
+Dragon Age, DC Animation, Borderlands (story pack 2 sorti le 10/09/2026), Assassin's Creed (*Hexe* en juin 2027 n'est
 qu'une fuite), Jurassic World (9 juin 2028 est une rumeur), Star Trek (*Starfleet
 Academy* S2 en mars 2027, *Strange New Worlds* S5 à l'été, sans jour), ni pour
 Marvel au-delà du radar (*Daredevil: Born Again* S3 en mars 2027, sans jour).
@@ -251,6 +250,15 @@ Marvel au-delà du radar (*Daredevil: Born Again* S3 en mars 2027, sans jour).
 un Hyrule Warriors, que le guide écarte, et le film (30/04/2027) n'est pas un jeu.
 Le film n'est pas canon, tranché par Niko le même jour : ne pas le reproposer. Les quatorze autres sont relevés par les
 sources existantes.
+
+**Resident Evil est au radar depuis le 12 décembre 2026**, par `source_residentevil` :
+*Echoes of Spencer*, l'extension de *Requiem* (19 mars 2027), est dans `RE_ANNONCES`,
+tenue à la main. ***Resident Evil Veronica*** (automne 2027, sans jour) y attend sa
+date : la fiche Steam (`4824610`) est relue chaque nuit, et le jeu entre seul le jour
+où Capcom y pose un jour exact — à vérifier alors, Steam écrivant parfois la veille.
+***Resident Evil Fragments*** (TMDB `tv/345416`, « 2027 ») entre au premier épisode daté
+d'un autre jour que le 19 mars, qui n'est que l'avant-première de trois épisodes dans
+l'Anniversary Edition de *Requiem*. Le journal du radar dit ceux qui attendent.
 
 **The Witcher : *The Last Wish – The Complete Collection* reste au radar** (Dark
 Horse, 15 décembre 2026), tranché par Niko le 6 décembre 2026. C'est un recueil

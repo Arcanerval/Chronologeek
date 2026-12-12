@@ -135,6 +135,22 @@ URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:dc4e6afc71b4aeee611a-fr@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Resident Evil · Resident Evil Requiem: Echoes of Spencer
+DESCRIPTION:DLC\n\nL'extension scénarisée de Resident Evil Requiem\, qui 
+ se passe à l'hiver 2021\, avant le jeu. On y joue Canine\, jeune membre d
+ u Hound Wolf Squad de Chris Redfield\, envoyé retrouver Ozwell E. Spencer
+ \, le fondateur d'Umbrella que l'on croyait mort\, et coincé seul dans le
+ s ruines de Raccoon City. L'Anniversary Edition\, qui sort le même jour\,
+  ajoute les trois premiers épisodes de la série animée Resident Evil Fr
+ agments.\n\nhttps://chronologeek.app/fr/a-venir
+URL:https://chronologeek.app/fr/a-venir
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:03bc79392a58cad3a6fb-fr@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270326

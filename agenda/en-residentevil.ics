@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chronologeek//Radar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chronologeek — releases · Resident Evil
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:dc4e6afc71b4aeee611a-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Resident Evil Requiem: Echoes of Spencer
+DESCRIPTION:The story expansion to Resident Evil Requiem\, set in the winte
+ r of 2021\, before the main game. You play Canine\, a young member of Chri
+ s Redfield's Hound Wolf Squad\, sent to find Umbrella founder Ozwell E. Sp
+ encer\, long thought dead\, and stranded alone in the ruins of Raccoon Cit
+ y. The Anniversary Edition\, out the same day\, adds the first three episo
+ des of the animated series Resident Evil Fragments.\n\nhttps://chronologee
+ k.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

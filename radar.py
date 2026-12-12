@@ -47,6 +47,7 @@ UNIVERSES = {
     "witcher":  {"label": "The Witcher", "color": "#b0bec5", "file": "witcher.html"},
     "bladerunner": {"label": "Blade Runner", "color": "#ff5f1f", "file": "bladerunner.html"},
     "monsterverse": {"label": "Monsterverse", "color": "#d946ef", "file": "monsterverse.html"},
+    "residentevil": {"label": "Resident Evil", "color": "#dc0000", "file": "residentevil.html"},
     "godofwar": {"label": "God of War", "color": "#ff9a1f", "file": "godofwar.html"},
 }
 
@@ -1457,6 +1458,109 @@ def source_godofwar():
     log(f"God of War: {n} sortie(s) annoncée(s)")
 
 
+# Resident Evil : des jeux et une anthologie animée. Trois cas, posés le
+# 12 décembre 2026, après les Game Awards.
+#  - `date` au jour : elle fait foi, relevée chez Capcom, et un report se corrige
+#    ici à la main.
+#  - `steam` sans date : la fiche Steam est relue chaque nuit, et le jeu entre au
+#    radar le jour où Capcom y pose un jour exact (« 2027 » ou « Q4 2027 » n'en est
+#    pas un). Steam écrit parfois la veille de la date officielle, l'heure étant
+#    celle de la côte ouest : à la première apparition, vérifier puis écrire `date`.
+#  - *Fragments* vient de TMDB, voir `source_residentevil`.
+RE_ANNONCES = [
+    {"title": "Resident Evil Requiem: Echoes of Spencer", "date": "2027-03-19", "kind": "DLC",
+     "syn": "The story expansion to Resident Evil Requiem, set in the winter of 2021, before the "
+            "main game. You play Canine, a young member of Chris Redfield's Hound Wolf Squad, sent "
+            "to find Umbrella founder Ozwell E. Spencer, long thought dead, and stranded alone in "
+            "the ruins of Raccoon City. The Anniversary Edition, out the same day, adds the first "
+            "three episodes of the animated series Resident Evil Fragments.",
+     "syn_fr": "L'extension scénarisée de Resident Evil Requiem, qui se passe à l'hiver 2021, avant "
+               "le jeu. On y joue Canine, jeune membre du Hound Wolf Squad de Chris Redfield, envoyé "
+               "retrouver Ozwell E. Spencer, le fondateur d'Umbrella que l'on croyait mort, et "
+               "coincé seul dans les ruines de Raccoon City. L'Anniversary Edition, qui sort le même "
+               "jour, ajoute les trois premiers épisodes de la série animée Resident Evil Fragments."},
+    # Automne 2027, sans jour : annoncé le 10 décembre 2026.
+    {"title": "Resident Evil Veronica", "date": "", "steam": 4824610, "kind": "Jeu vidéo",
+     "syn": "The remake of Resident Evil – Code: Veronica. Claire Redfield, held on Rockfort "
+            "Island by the Ashford family, looks for a way out and for her brother Chris.",
+     "syn_fr": "Le remake de Resident Evil – Code: Veronica. Claire Redfield, retenue sur l'île de "
+               "Rockfort par la famille Ashford, cherche une issue et son frère Chris."},
+]
+# TMDB date la série du 19 mars 2027 : ce jour-là, trois épisodes sur neuf sortent
+# avec l'Anniversary Edition de Requiem. La vraie sortie est « 2027 », sans jour.
+RE_FRAGMENTS = 345416
+RE_FRAGMENTS_AVANT = "2027-03-19"
+
+
+def steam_date(appid):
+    """La date d'une fiche Steam, en ISO, ou "" tant qu'elle n'est pas au jour."""
+    r = requests.get("https://store.steampowered.com/api/appdetails", timeout=30,
+                     headers=UA, params={"appids": appid, "cc": "US", "l": "english"})
+    r.raise_for_status()
+    fiche = (r.json() or {}).get(str(appid)) or {}
+    txt = ((fiche.get("data") or {}).get("release_date") or {}).get("date") or ""
+    for forme in ("%b %d, %Y", "%d %b, %Y", "%B %d, %Y"):
+        try:
+            return datetime.datetime.strptime(txt.strip(), forme).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def source_residentevil():
+    n, attente = 0, []
+    for a in RE_ANNONCES:
+        jour = a["date"]
+        if not jour and a.get("steam"):
+            try:
+                jour = steam_date(a["steam"])
+            except Exception as e:
+                log(f"Resident Evil : Steam illisible pour {a['title']} — {str(e)[:80]}")
+        ds, dt, prec = loose_date(jour)
+        if prec != "day":
+            attente.append(a["title"])
+            continue
+        if ds < TODAY.isoformat() or ds > HORIZON.isoformat():
+            continue
+        add("residentevil", a["title"], ds, dt, a["kind"], "Capcom", prec,
+            syn=a["syn"], syn_fr=a["syn_fr"])
+        n += 1
+    try:
+        n += re_fragments(attente)
+    except Exception as e:
+        log(f"Resident Evil : fiche TMDB de Fragments illisible — {str(e)[:80]}")
+    log(f"Resident Evil : {n} sortie(s) datée(s)"
+        + (f" · sans date : {', '.join(attente)}" if attente else ""))
+
+
+def re_fragments(attente):
+    """La série entre au radar au premier épisode daté d'après l'avant-première."""
+    if not TMDB_KEY:
+        return 0
+    base = "https://api.themoviedb.org/3"
+    r = requests.get(f"{base}/tv/{RE_FRAGMENTS}", timeout=25, headers=UA,
+                     params={"api_key": TMDB_KEY, "language": "en-US"})
+    r.raise_for_status()
+    fiche = r.json()
+    episodes, _ = tmdb_saison(base, RE_FRAGMENTS, 1)
+    jours = sorted({d for d in [fiche.get("first_air_date")] + [e.get("air_date") for e in episodes]
+                    if d and d != RE_FRAGMENTS_AVANT})
+    if not jours:
+        attente.append("Resident Evil Fragments")
+        return 0
+    jours = [d for d in jours if TODAY.isoformat() <= d <= HORIZON.isoformat()]
+    if not jours:
+        return 0
+    ds, dt, prec = loose_date(jours[0])
+    add("residentevil", "Resident Evil Fragments", ds, dt, "Série", "TMDB", prec,
+        syn="Nine animated shorts, each by a different studio, telling untold stories from the "
+            "world of the games, from Resident Evil 0 to Resident Evil Village.",
+        syn_fr="Neuf courts animés, chacun confié à un studio différent, qui racontent des "
+               "histoires inédites dans le monde des jeux, de Resident Evil 0 à Resident Evil Village.",
+        poster=fiche.get("poster_path") or "", tmdb=RE_FRAGMENTS, media="tv")
+    return 1
+
+
 def source_bladerunner():
     try:
         r = requests.get(BR_WIKI, timeout=30, headers=UA_BROWSER, params={
@@ -2037,6 +2141,8 @@ ERAS = {
     ("starwars", "star wars starfighter"): "c. 40 ABY",
     # Santa Monica : l'Everywhen, pendant God of War (2018) et Ragnarök.
     ("godofwar", "god of war laufey"): "Year 152+",
+    # Synopsis officiel de Capcom : « In the winter of 2021… ».
+    ("residentevil", "resident evil requiem echoes of spencer"): "2021",
     # Avatar Almanac, « Chronology: 399 AG » sur la saison 2 (Book 2: Discovery).
     # TMDB porte les épisodes, l'Almanac la date : elle vaut pour toute la
     # saison 2. À revoir quand la saison 3 sera datée.
@@ -2068,7 +2174,7 @@ def main():
              source_bladerunner: "Blade Runner Wiki"}
     for fn in (source_tmdb, source_avatar_almanac, source_wookieepedia,
                source_startrek, source_assassinscreed, source_witcher, source_bladerunner,
-               source_godofwar):
+               source_godofwar, source_residentevil):
         avant = len(results)
         try:
             fn()
