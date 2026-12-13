@@ -277,7 +277,11 @@ qui passent après les wikis :
   puis la chaîne Blade Runner.
 - **Ce qui reste aux wikis** : les romans, les comics Star Wars (Wookieepedia) et Avatar
   (l'Almanac), tous deux bien tenus. **Legendary ne date pas ses comics** : un comic
-  Monsterverse s'ajoute à la main. La recherche de prhcomics.com refuse les scripts et
+  Monsterverse s'ajoute à la main, dans `MV_ANNONCES` de `radar.py` (posée le
+  13 décembre 2026, relevée sur Wikizilla et le wiki Godzilla) : *Monarch: The Lost
+  Adventures* au 21 septembre 2027, *Godzilla x Kong: Supernova – Day One* qui attend
+  son jour (« printemps 2027 »). *Justice League vs. Godzilla vs. Kong* n'y entre pas,
+  le guide n'a pas les crossovers DC. La recherche de prhcomics.com refuse les scripts et
   celle de penguinrandomhouse.com est interdite par son `robots.txt`.
 - `borderlands` et `zelda` sont entrés dans `UNIVERSES` ce jour-là, sans sortie :
   « À venir » proposait leur agenda, et le fichier n'existait pas.
