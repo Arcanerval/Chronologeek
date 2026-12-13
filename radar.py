@@ -48,6 +48,9 @@ UNIVERSES = {
     "bladerunner": {"label": "Blade Runner", "color": "#ff5f1f", "file": "bladerunner.html"},
     "monsterverse": {"label": "Monsterverse", "color": "#d946ef", "file": "monsterverse.html"},
     "residentevil": {"label": "Resident Evil", "color": "#dc0000", "file": "residentevil.html"},
+    # Branché le 13 décembre 2026 (demandé par Niko) : la suite de Rebirth est
+    # annoncée sans date (TMDB 1714034). La carte entre le jour où elle en aura une.
+    "jurassic": {"label": "Jurassic World", "color": "#45c46b", "file": "jurassicworld.html"},
     # Rien de daté aujourd'hui : Steam et Dark Horse les surveillent, et leur
     # agenda doit exister, la page « À venir » proposant de s'y abonner.
     "borderlands": {"label": "Borderlands", "color": "#ffe600", "file": "borderlands.html"},
@@ -78,6 +81,10 @@ TMDB_COMPANY_NAMES = {
     # Supernova (movie/1288438, mars 2027) est la raison de cette ligne. Il
     # produit aussi Dune, Pacific Rim et le reste : garde-fou de titre ci-dessous.
     "monsterverse": ["Legendary Pictures", "Legendary Television"],
+    # Universal et Amblin portent les films, DreamWorks Animation les séries
+    # (Camp Cretaceous, Chaos Theory). Tous trois produisent bien plus que la
+    # franchise : garde-fou de titre ci-dessous.
+    "jurassic": ["Universal Pictures", "Amblin Entertainment", "DreamWorks Animation"],
 }
 
 # Quand la société couvre plus large que l'univers, le titre doit encore
@@ -110,6 +117,9 @@ UNIVERS_TITRE = {
     # Legendary produit Dune et Pacific Rim : seul ce qui nomme un Titan, Monarch
     # ou Skull Island entre au radar du Monsterverse.
     "monsterverse": re.compile(r"\b(godzilla|kong|monarch|monsterverse|skull island)\b", re.I),
+    # Universal, Amblin et DreamWorks produisent tout leur catalogue : seul ce
+    # qui s'appelle « Jurassic » entre au radar de la franchise.
+    "jurassic": re.compile(r"\bjurassic\b", re.I),
 }
 
 

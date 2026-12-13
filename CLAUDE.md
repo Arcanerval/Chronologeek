@@ -311,14 +311,13 @@ aujourd'hui appartient au DCU, pas à ces trois-là. La page publie donc sa
 timeline sans entrer au radar, comme Dragon Age, et l'accroche de « À venir »
 continue de n'énumérer que les six univers que le radar suit.
 
-**Jurassic World n'est pas encore au radar, publié le 11 septembre 2026.**
-Ce n'est pas une décision, c'est un chantier qui reste : la franchise a bien
-une suite annoncée — « Untitled Jurassic World Rebirth Sequel », TMDB
-`1714034`, sans date. Universal et Amblin produisent tout leur catalogue :
-interroger par société demanderait un garde-fou de titre dans
-`UNIVERS_TITRE`, `\bjurassic\b`, exactement comme Avatar, The Walking Dead et
-Assassin's Creed. À poser le jour où une date tombe, avec l'accroche de
-« À venir », les deux `ogTitle` et les deux `desc`.
+**Jurassic World est au radar depuis le 13 décembre 2026** (demandé par Niko), par
+`source_tmdb` : Universal Pictures, Amblin Entertainment et DreamWorks Animation
+(les séries) dans `TMDB_COMPANY_NAMES`, avec le garde-fou `UNIVERS_TITRE`
+`\bjurassic\b` — les trois produisent tout leur catalogue. Clé de radar `jurassic`,
+comme sur « À venir » ; route `jurassicworld` dans `RADAR` d'`e-app.js`, et `UNIS` de
+l'agenda. La suite de *Rebirth* (TMDB `1714034`) n'a pas de date : le premier
+passage rend 0 sortie, et la carte paraîtra le jour où TMDB la datera.
 
 **The Witcher est au radar depuis le 20 septembre 2026, et sa source est un
 wiki.** C'est le seul univers dont les sorties sont des jeux, et ni TMDB ni
