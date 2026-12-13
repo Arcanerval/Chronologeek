@@ -22,4 +22,18 @@ DESCRIPTION:Film\n\nWhen crystalline meteors crash to Earth\, rookie Monarc
 URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:ab17a304c247d08fdcac-fr@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:Monarch: The Lost Adventures
+DESCRIPTION:Comic\n\nUne anthologie en bande dessinée autour de la premiè
+ re saison de Monarch: Legacy of Monsters : cinq histoires inédites\, de l
+ 'épreuve de Billy Randa à bord de l'USS Lawton à la fondation de la bas
+ e de Monarch sur Skull Island et à la survie de Keiko dans l'Axis Mundi.\
+ n\nhttps://chronologeek.app/fr/a-venir
+URL:https://chronologeek.app/fr/a-venir
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

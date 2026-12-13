@@ -1458,6 +1458,44 @@ def source_godofwar():
     log(f"God of War: {n} sortie(s) annoncée(s)")
 
 
+# Monsterverse : Legendary ne date pas ses comics, et ni TMDB ni un éditeur lu
+# par script ne les tient. Relevé le 13 décembre 2026 sur Wikizilla et le wiki
+# Godzilla (Fandom) : deux albums annoncés. La date de Lost Adventures vient de
+# sa fiche Amazon (citée par les deux wikis) ; Day One n'a que « printemps 2027 »
+# et attend son jour, à poser ici. Justice League vs. Godzilla vs. Kong 3 n'y
+# est pas : le guide n'a pas les crossovers DC. Synopsis écrits ici, rien de
+# l'éditeur.
+MV_ANNONCES = [
+    {"title": "Monarch: The Lost Adventures", "date": "2027-09-21", "kind": "Comic",
+     "syn": "A graphic anthology set around the first season of Monarch: Legacy of Monsters: "
+            "five new stories, from Billy Randa's ordeal aboard the USS Lawton to the founding "
+            "of Monarch's base on Skull Island and Keiko's survival in Axis Mundi.",
+     "syn_fr": "Une anthologie en bande dessinée autour de la première saison de Monarch: "
+               "Legacy of Monsters : cinq histoires inédites, de l'épreuve de Billy Randa à "
+               "bord de l'USS Lawton à la fondation de la base de Monarch sur Skull Island et "
+               "à la survie de Keiko dans l'Axis Mundi."},
+    {"title": "Godzilla x Kong: Supernova – Day One", "date": "", "kind": "Comic",
+     "syn": "The graphic novel prequel to Godzilla x Kong: Supernova.",
+     "syn_fr": "Le roman graphique qui ouvre Godzilla x Kong: Supernova."},
+]
+
+
+def source_monsterverse():
+    n, attente = 0, []
+    for a in MV_ANNONCES:
+        ds, dt, prec = loose_date(a["date"]) if a["date"] else ("", "", "")
+        if prec != "day":
+            attente.append(a["title"])
+            continue
+        if ds < TODAY.isoformat() or ds > HORIZON.isoformat():
+            continue
+        add("monsterverse", a["title"], ds, dt, a["kind"], "Legendary Comics", prec,
+            syn=a["syn"], syn_fr=a["syn_fr"])
+        n += 1
+    log(f"Monsterverse : {n} comic(s) daté(s)"
+        + (f" · sans date : {', '.join(attente)}" if attente else ""))
+
+
 # Resident Evil : des jeux et une anthologie animée. Trois cas, posés le
 # 12 décembre 2026, après les Game Awards.
 #  - `date` au jour : elle fait foi, relevée chez Capcom, et un report se corrige
@@ -2388,7 +2426,7 @@ def main():
              source_bladerunner: "Blade Runner Wiki"}
     for fn in (source_tmdb, source_avatar_almanac, source_wookieepedia,
                source_startrek, source_assassinscreed, source_witcher, source_bladerunner,
-               source_godofwar, source_residentevil,
+               source_godofwar, source_residentevil, source_monsterverse,
                source_darkhorse, source_titan, source_steam):
         avant = len(results)
         try:

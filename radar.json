@@ -497,6 +497,23 @@
   "date_txt_fr": ""
  },
  {
+  "universe": "monsterverse",
+  "title": "Monarch: The Lost Adventures",
+  "date_sort": "2027-09-21",
+  "date_txt": "21/09/2027",
+  "kind": "Comic",
+  "source": "Legendary Comics",
+  "precision": "day",
+  "era": "",
+  "syn": "A graphic anthology set around the first season of Monarch: Legacy of Monsters: five new stories, from Billy Randa's ordeal aboard the USS Lawton to the founding of Monarch's base on Skull Island and Keiko's survival in Axis Mundi.",
+  "wiki": "",
+  "syn_fr": "Une anthologie en bande dessinée autour de la première saison de Monarch: Legacy of Monsters : cinq histoires inédites, de l'épreuve de Billy Randa à bord de l'USS Lawton à la fondation de la base de Monarch sur Skull Island et à la survie de Keiko dans l'Axis Mundi.",
+  "kindKey": "comic",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
+ },
+ {
   "universe": "marvel",
   "title": "Avengers: Secret Wars",
   "date_sort": "2027-12-17",

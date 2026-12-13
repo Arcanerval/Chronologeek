@@ -22,4 +22,17 @@ DESCRIPTION:When crystalline meteors crash to Earth\, rookie Monarch employ
 URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:ab17a304c247d08fdcac-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:Monarch: The Lost Adventures
+DESCRIPTION:A graphic anthology set around the first season of Monarch: Leg
+ acy of Monsters: five new stories\, from Billy Randa's ordeal aboard the U
+ SS Lawton to the founding of Monarch's base on Skull Island and Keiko's su
+ rvival in Axis Mundi.\n\nhttps://chronologeek.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
