@@ -62,6 +62,7 @@ const BASE = {
   borderlands: { page: 'en-borderlands.html', sortie: 'borderlands.html', donnees: [['data-borderlands-en.js', 'data-borderlands-{L}.js']] },
   zelda: { page: 'en-zelda.html', sortie: 'zelda.html', donnees: [['data-zelda-en.js', 'data-zelda-{L}.js']] },
   godofwar: { page: 'en-godofwar.html', sortie: 'godofwar.html', donnees: [['data-godofwar-en.js', 'data-godofwar-{L}.js']] },
+  avp: { page: 'en-avp.html', sortie: 'avp.html', donnees: [['data-avp-en.js', 'data-avp-{L}.js']] },
   avenir: { page: 'en-a-venir.html', sortie: 'a-venir.html' },
   nouveautes: { page: 'en-nouveautes.html', sortie: 'nouveautes.html', donnees: [['data-news-en.js', 'data-news-{L}.js']] },
   dossiers: { page: 'en-dossiers.html', sortie: 'dossiers.html' },
@@ -82,6 +83,8 @@ const TECHNIQUES = new Set([
   'otherFlag', 'otherHref', 'flag', 'art', 'banner', 'tmdb_banner', 'softcanon', 'open',
   'cols', 'groups', 'special', 'ref', 'covers', 'drop', 'rt', 'branch', 'ol',
   'tmdbLang', 'tmdbKey', 'rawgKey', 'rawg', 'isbn', 'season', 'ep', 'icon', 'emoji', 'defenders', 'universe_key',
+  /* la franchise d'une œuvre d'Alien / Predator (A, P, X) et le rang d'encre d'une ère */
+  'fr', 'rg',
 ]);
 /* Une date de timeline ne se traduit jamais (« BBY » reste « BBY »). */
 const IDENTIQUES_PAR_CHAMP = new Set(['date', 'rel', 'present']);

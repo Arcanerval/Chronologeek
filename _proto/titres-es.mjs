@@ -59,6 +59,9 @@ const SANS_DOUBLAGE = new Set([
   'jw-babr', 'br-blackout2022', 'br-nexusdawn', 'br-nowheretorun',
   'bl-punching', 'bl-vex', 'bl-rafa', 'bl-amon', 'bl-harlowe', 'bl-c4sh', 'bl-loveless',
   'gow-rise', 'gow-call',
+  'avp-ted', 'avp-happybday', 'avp-quieteye', 'avp-mission', 'avp-transmission', 'avp-crossing', 'avp-meetwalter', 'avp-phobos',
+  'avp-crewmsg', 'avp-lastsupper', 'avp-advent', 'avp-davidslab', 'avp-harvest', 'avp-ore', 'avp-containment', 'avp-specimen',
+  'avp-alone', 'avp-nightshift',
 ]);
 /* Ce que la BNE ignore ou confond : `{ id: { es: 'titre' } }` ou `{ id: { vo: false } }`. */
 const CORRECTIONS = {
@@ -71,7 +74,7 @@ const CORRECTIONS = {
 const attends = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => decode(String(s || '')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
-const FRANCHISES = /^(star wars|marvel|dc|avatar the last airbender|avatar|the legend of korra|star trek|the walking dead|dragon age|assassin s creed|assassins creed|jurassic world|jurassic park|the witcher|resident evil|biohazard|blade runner|godzilla|kong)\s+/;
+const FRANCHISES = /^(star wars|marvel|dc|avatar the last airbender|avatar|the legend of korra|star trek|the walking dead|dragon age|assassin s creed|assassins creed|jurassic world|jurassic park|the witcher|resident evil|biohazard|blade runner|godzilla|kong|aliens? vs predators?|aliens?|predators?|prometheus)\s+/;
 const coeur = s => norm(s).replace(/\b(the|a|an)\b /, m => m).replace(FRANCHISES, '').replace(/\b(\d+\s*)+$/, '').trim();
 const MOTS_VIDES = new Set(['the', 'a', 'an', 'of', 'and', 'in', 'to', 'on', 'for', 'vol', 'volume', 'part', 'book']);
 
@@ -174,6 +177,7 @@ const FRANCHISE = {
   startrek: /star trek/, twd: /walking dead/, dragonage: /dragon age/, assassinscreed: /assassin/,
   dcanimation: /\b(dc|batman|superman)\b/, jurassic: /jurassic/, witcher: /witcher|brujo|sapkowski/,
   residentevil: /resident evil|biohazard/, bladerunner: /blade runner/, monsterverse: /godzilla|kong|monsterverse/, borderlands: /borderlands/, zelda: /zelda/, godofwar: /god of war|kratos/,
+  avp: /\b(alien|aliens|predator|predators|prometheus|xenomorfo)\b/,
 };
 async function ecrit(e, nature, univers) {
   const brut = decode(e.title);

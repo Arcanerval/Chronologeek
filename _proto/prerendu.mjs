@@ -47,7 +47,7 @@ import { avecBref } from './bref.mjs';
 import { baseOeuvres } from './oeuvres.mjs';
 
 // Le segment d'URL d'un univers, quand il n'est pas sa clé.
-const ROUTE = { sw:'starwars', mcu:'marvel', twd:'walkingdead', jurassic:'jurassicworld' };
+const ROUTE = { sw:'starwars', mcu:'marvel', twd:'walkingdead', jurassic:'jurassicworld', avp:'alienpredator' };
 const routeDe = cle => ROUTE[cle] || cle;
 
 /* ── Ce qui n'est pas du texte de lecture ───────────────────────────────── */

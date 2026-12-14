@@ -8,10 +8,17 @@
   <updated>2026-12-01T12:00:00Z</updated>
   <author><name>Chronologeek</name></author>
   <entry>
+    <title>Nouvelle timeline : Alien / Predator</title>
+    <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/alienpredator"/>
+    <id>tag:chronologeek.app,2026-12:nouvelle-timeline-alien-predator</id>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <summary>Les films, la série, les jeux, les romans et les comics dans l'ordre chronologique — 119 œuvres, trois timelines : Alien, Predator et Alien vs. Predator.</summary>
+  </entry>
+  <entry>
     <title>Nouvelle timeline : God of War</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/godofwar"/>
     <id>tag:chronologeek.app,2026-12:nouvelle-timeline-god-of-war</id>
-    <updated>2026-12-01T12:00:00Z</updated>
+    <updated>2026-12-01T11:59:00Z</updated>
     <summary>Les jeux, le DLC, les comics, le livre et les vidéos dans l'ordre chronologique — 17 œuvres, de Sparte à Midgard.</summary>
   </entry>
   <entry>
@@ -209,12 +216,5 @@
     <id>tag:chronologeek.app,2026-08:the-fall-of-kylo-ren-1-5</id>
     <updated>2026-08-01T11:53:00Z</updated>
     <summary>Ajouté au Dossier Star Wars — le comic, en 34 ABY, juste après L'Héritage de Vador.</summary>
-  </entry>
-  <entry>
-    <title>Nouvelle timeline : Star Trek</title>
-    <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/startrek"/>
-    <id>tag:chronologeek.app,2026-08:nouvelle-timeline-star-trek</id>
-    <updated>2026-08-01T11:52:00Z</updated>
-    <summary>248 entrées, du 21e au 43e siècle — séries, films, animés et Short Treks dans un seul fil.</summary>
   </entry>
 </feed>

@@ -518,6 +518,11 @@ const TRADUCTIONS = [
   ['Ajouté au Dossier Star Wars — le comic, en 1 BBY, juste après Rogue One : Cassian Andor et juste avant le film.',
    'Added to the Star Wars Deep Dive — the comic, in 1 BBY, just after Rogue One: Cassian Andor and just before the movie.'],
 
+  /* ── la carte Alien / Predator du 13 décembre 2026 ────────────── */
+  ['Nouvelle timeline : Alien / Predator', 'New timeline: Alien / Predator'],
+  ["Les films, la série, les jeux, les romans et les comics dans l'ordre chronologique — 119 œuvres, trois timelines : Alien, Predator et Alien vs. Predator.",
+   "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator."],
+
   /* ── la carte God of War du 6 décembre 2026 ───────────────────── */
   ['Décembre 2026', 'December 2026'],
   ['Nouvelle timeline : God of War', 'New timeline: God of War'],

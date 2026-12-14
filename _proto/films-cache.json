@@ -33,6 +33,17 @@
    "Blade Runner 2019"
   ]
  },
+ "106": {
+  "y": 1987,
+  "t": [
+   "Predator",
+   "Predator",
+   "Primevil",
+   "Alien Hunter",
+   "Hunter",
+   "Predator 3D"
+  ]
+ },
  "152": {
   "y": 1979,
   "t": [
@@ -82,6 +93,14 @@
    "Star Trek 4",
    "Star Trek 4: The Voyage Home",
    "Star Trek IV - The Voyage Home"
+  ]
+ },
+ "169": {
+  "y": 1990,
+  "t": [
+   "Predator 2",
+   "Predator 2",
+   "Predator II"
   ]
  },
  "172": {
@@ -205,6 +224,17 @@
    "Jurassic Park 3"
   ]
  },
+ "348": {
+  "y": 1979,
+  "t": [
+   "Alien",
+   "Alien",
+   "Alien: The Director's Cut",
+   "Alien 1",
+   "Star Beast",
+   "Alien I Directors Cut"
+  ]
+ },
  "364": {
   "y": 1992,
   "t": [
@@ -212,6 +242,30 @@
    "Batman Returns",
    "Batman 2",
    "Batman 2: Batman Returns"
+  ]
+ },
+ "395": {
+  "y": 2004,
+  "t": [
+   "AVP: Alien vs. Predator",
+   "AVP: Alien vs. Predator",
+   "AVP 1։ Alien vs. Predator",
+   "Alien vs Predator"
+  ]
+ },
+ "440": {
+  "y": 2007,
+  "t": [
+   "Aliens vs Predator: Requiem",
+   "Aliens vs Predator: Requiem",
+   "AVPR",
+   "Aliens vs Predator - Requiem",
+   "AVP: Aliens vs. Predator - Requiem",
+   "AVPR: Aliens vs. Predator - Requiem",
+   "AVP 2: Aliens vs Predator - Requiem",
+   "Alien vs Predator-Requiem",
+   "Alien vs. Predator: Survival of the Fittest",
+   "Aliens vs Predator Requiem"
   ]
  },
  "557": {
@@ -245,6 +299,18 @@
    "Spider-Man 3",
    "Spider-Man 3: The IMAX Experience",
    "Spider Man III"
+  ]
+ },
+ "679": {
+  "y": 1986,
+  "t": [
+   "Aliens",
+   "Aliens",
+   "Alien 2",
+   "Alien 2: Aliens",
+   "Alien II",
+   "Aliens: Director's Cut",
+   "Aliens: Special Edition"
   ]
  },
  "1452": {
@@ -381,6 +447,33 @@
    "X-Men Origins: Wolverine"
   ]
  },
+ "8077": {
+  "y": 1992,
+  "t": [
+   "Alien³",
+   "Alien³",
+   "Alien³: Special 'Assembly Cut' Edition",
+   "Alien 3",
+   "Ali3n",
+   "Alien³ Directors Cut",
+   "Alien ³ - The Legacy Cut",
+   "Alien 3: The Assembly Cut"
+  ]
+ },
+ "8078": {
+  "y": 1997,
+  "t": [
+   "Alien Resurrection",
+   "Alien Resurrection",
+   "Alien 4",
+   "Alien Resurrection: Special Edition",
+   "Alien 4: Resurrection",
+   "Alien: Resurrection",
+   "Alien: Resurrection",
+   "Alien։ Resurrection",
+   "Alien 4: Resurrection"
+  ]
+ },
  "10138": {
   "y": 2010,
   "t": [
@@ -471,6 +564,16 @@
    "Marvel's Avengers Assemble",
    "Marvel's The Avengers",
    "Avengers"
+  ]
+ },
+ "34851": {
+  "y": 2010,
+  "t": [
+   "Predators",
+   "Predators",
+   "Predators",
+   "Predator III",
+   "Predator 3: Predators"
   ]
  },
  "36657": {
@@ -565,6 +668,17 @@
    "Iron Man Three",
    "Iron Man III",
    "Marvel Studios' Iron Man 3"
+  ]
+ },
+ "70981": {
+  "y": 2012,
+  "t": [
+   "Prometheus",
+   "Prometheus",
+   "Prometheus 3D",
+   "Alien: Prometheus",
+   "Paradise",
+   "Tomb of the Gods"
   ]
  },
  "76170": {
@@ -670,6 +784,15 @@
    "Godzilla",
    "Nautilus",
    "G2014"
+  ]
+ },
+ "126889": {
+  "y": 2017,
+  "t": [
+   "Alien: Covenant",
+   "Alien: Covenant",
+   "Alien: Paradise Lost",
+   "Prometheus 2"
   ]
  },
  "127585": {
@@ -1007,6 +1130,16 @@
    "Blade Runner 2049",
    "Blade Runner 2",
    "Blade Runner 2049 3D"
+  ]
+ },
+ "346910": {
+  "y": 2018,
+  "t": [
+   "The Predator",
+   "The Predator",
+   "Pred4tor",
+   "Predator 4: The Predator",
+   "Predator IV"
   ]
  },
  "348350": {
@@ -1385,6 +1518,42 @@
    "Venom Let There Be Carnage"
   ]
  },
+ "588204": {
+  "y": 2019,
+  "t": [
+   "Alien: Alone",
+   "Alien: Alone"
+  ]
+ },
+ "588207": {
+  "y": 2019,
+  "t": [
+   "Alien: Containment",
+   "Alien: Containment",
+   "Alien Anthology – Alien: Containment"
+  ]
+ },
+ "588209": {
+  "y": 2019,
+  "t": [
+   "Alien: Harvest",
+   "Alien: Harvest"
+  ]
+ },
+ "588210": {
+  "y": 2019,
+  "t": [
+   "Alien: Night Shift",
+   "Alien: Night Shift"
+  ]
+ },
+ "588216": {
+  "y": 2019,
+  "t": [
+   "Alien: Specimen",
+   "Alien: Specimen"
+  ]
+ },
  "594767": {
   "y": 2023,
   "t": [
@@ -1503,6 +1672,16 @@
    "Batman - The Long Halloween (Part 2)"
   ]
  },
+ "766507": {
+  "y": 2022,
+  "t": [
+   "Prey",
+   "Prey",
+   "Skulls",
+   "Ku̵htaamia",
+   "Predator 5"
+  ]
+ },
  "774752": {
   "y": 2022,
   "t": [
@@ -1610,6 +1789,15 @@
    "Venom: The Last Dance",
    "Venom: The Last Dance",
    "Venom 3"
+  ]
+ },
+ "945961": {
+  "y": 2024,
+  "t": [
+   "Alien: Romulus",
+   "Alien: Romulus",
+   "Alien Renaissance",
+   "Alien 7"
   ]
  },
  "969681": {
@@ -1736,6 +1924,22 @@
    "Jurassic City",
    "Jurassic World: Rebirth",
    "Jurassic World Rebirth"
+  ]
+ },
+ "1242898": {
+  "y": 2025,
+  "t": [
+   "Predator: Badlands",
+   "Predator: Badlands",
+   "Predator - Badlands"
+  ]
+ },
+ "1376434": {
+  "y": 2025,
+  "t": [
+   "Predator: Killer of Killers",
+   "Predator: Killer of Killers",
+   "Predator - Killer of Killers"
   ]
  },
  "1400940": {

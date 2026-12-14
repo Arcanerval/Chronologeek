@@ -39,6 +39,8 @@ export default {
 
   "Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.":
     "Añadidas al final de la cronología Marvel: la escena precréditos y las dos escenas poscréditos del reestreno, antes de Avengers: Doomsday.",
+  "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator.":
+    "Las películas, la serie, los juegos, las novelas y los cómics en orden cronológico: 119 obras, tres cronologías: Alien, Predator y Alien vs. Predator.",
   "The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.":
     "Los juegos, el DLC, los cómics, el libro y los vídeos en orden cronológico: 17 obras, de Esparta a Midgard.",
   "Every story game in chronological order — 22 games, one timeline that splits in three and comes back together.":

@@ -56,6 +56,9 @@ UNIVERSES = {
     "borderlands": {"label": "Borderlands", "color": "#ffe600", "file": "borderlands.html"},
     "zelda": {"label": "The Legend of Zelda", "color": "#43b02a", "file": "zelda.html"},
     "godofwar": {"label": "God of War", "color": "#ff9a1f", "file": "godofwar.html"},
+    # Branché le 13 décembre 2026, à sa publication : 20th Century Studios et FX
+    # (TMDB), Marvel Comics (le calendrier de marvel.com), Steam.
+    "avp": {"label": "Alien / Predator", "color": "#a8f20c", "file": "alienpredator.html"},
 }
 
 # Sociétés recherchées par nom sur TMDB (les IDs sont résolus automatiquement)
@@ -85,6 +88,9 @@ TMDB_COMPANY_NAMES = {
     # (Camp Cretaceous, Chaos Theory). Tous trois produisent bien plus que la
     # franchise : garde-fou de titre ci-dessous.
     "jurassic": ["Universal Pictures", "Amblin Entertainment", "DreamWorks Animation"],
+    # 20th Century Studios porte les films (Romulus, Badlands), FX la série Alien:
+    # Earth et sa saison 2. Les deux produisent bien plus : garde-fou ci-dessous.
+    "avp": ["20th Century Studios", "FX Productions"],
 }
 
 # Quand la société couvre plus large que l'univers, le titre doit encore
@@ -120,6 +126,9 @@ UNIVERS_TITRE = {
     # Universal, Amblin et DreamWorks produisent tout leur catalogue : seul ce
     # qui s'appelle « Jurassic » entre au radar de la franchise.
     "jurassic": re.compile(r"\bjurassic\b", re.I),
+    # 20th Century et FX produisent tout leur catalogue (Avatar, The Bear, Shōgun…) :
+    # seul ce qui nomme la franchise entre au radar d'Alien / Predator.
+    "avp": re.compile(r"\b(alien|aliens|predator|predators|prometheus)\b", re.I),
 }
 
 
@@ -1616,6 +1625,9 @@ STEAM_ATTENDUS = [
      "kind": "Jeu vidéo"},
     {"uni": "starwars", "cherche": "star wars jedi",
      "motif": r"^star wars jedi: (?!survivor|fallen order)", "kind": "Jeu vidéo"},
+    # La suite d'Alien: Isolation, annoncée par Creative Assembly sans date ni titre.
+    {"uni": "avp", "cherche": "alien isolation", "motif": r"^alien:? isolation (2|ii)\b",
+     "kind": "Jeu vidéo"},
     {"uni": "borderlands", "cherche": "borderlands 4 story pack",
      "motif": r"borderlands ?4.*story pack [3-9]", "kind": "DLC"},
 ]
@@ -1822,6 +1834,60 @@ def source_titan():
             log(f"Titan     : {uni} illisible — {str(e)[:80]}")
             reprend_veille("Titan Comics", uni)
     log(f"Titan     : {n} sortie(s) datée(s) — {vus} titre(s) lu(s)")
+
+
+# Marvel publie Alien et Predator depuis 2021. Posé le 13 décembre 2026 avec
+# l'univers. **Ni marvel.com ni Penguin Random House ne se lisent par un script** :
+# le calendrier de marvel.com répond 403 à un robot qui se nomme, et le
+# `robots.txt` de penguinrandomhouse.com interdit sa recherche. Ne pas contourner.
+# La source est donc Xenopedia (avp.fandom.com), par l'API MediaWiki standard
+# (celle de Fandom, `/api/v1`, répond 403) : les pages qui portent l'infobox
+# « Comic Book » et l'éditeur Marvel Comics, une trentaine, lues en cinq
+# requêtes. Le champ `released` donne une date par numéro (« June 10, 2026
+# <small>(#3)</small> »), séparées par des `<br/>`. Seul un numéro ou un album
+# de la franchise entre, jamais un crossover (« Predator Vs. Punisher »,
+# « Alien, Predator & Planet of the Apes ») : le guide les écarte (« Crossovers
+# with other sagas »). Un recueil ou un omnibus n'entre pas (`EDITEUR_HORS`).
+XENO_API = "https://avp.fandom.com/api.php"
+MARVEL_TITRE = re.compile(r"^(aliens?|predators?|prometheus)\b", re.I)
+MARVEL_CROSSOVER = re.compile(r"\b(vs\.?|versus|kills|meets)\b|&|\bplanet of the apes\b", re.I)
+MARVEL_AVP = re.compile(r"^aliens? vs\.? predators?\b", re.I)
+
+
+def source_marvel():
+    n = lus = 0
+    try:
+        liste = requests.get(XENO_API, timeout=30, headers=UA, params={
+            "action": "query", "list": "embeddedin", "eititle": "Template:Infobox_Comic_Book",
+            "eilimit": 500, "einamespace": 0, "format": "json"}).json()["query"]["embeddedin"]
+        titres = [x["title"] for x in liste]
+        for i in range(0, len(titres), 50):
+            pages = requests.get(XENO_API, timeout=40, headers=UA, params={
+                "action": "query", "titles": "|".join(titres[i:i + 50]), "prop": "revisions",
+                "rvprop": "content", "rvslots": "main", "format": "json", "formatversion": 2,
+            }).json()["query"]["pages"]
+            for p in pages:
+                t = ((p.get("revisions") or [{}])[0].get("slots") or {}).get("main", {}).get("content", "")
+                ed = re.search(r"\|\s*publisher\s*=([^\n|]*)", t)
+                if not ed or "Marvel Comics" not in ed.group(1):
+                    continue
+                titre = p["title"]
+                if not MARVEL_TITRE.search(titre) or EDITEUR_HORS.search(titre) or \
+                        (MARVEL_CROSSOVER.search(titre) and not MARVEL_AVP.search(titre)):
+                    continue
+                lus += 1
+                sortie = re.search(r"\|\s*released\s*=([^\n|]*)", t)
+                for ligne in re.split(r"<br\s*/?>", sortie.group(1) if sortie else ""):
+                    num = re.search(r"\(#(\d+)\)", ligne)
+                    brut = re.sub(r"<[^>]+>.*", "", ligne).replace("[[", "").replace("]]", "")
+                    jour = date_editeur(re.sub(r"\(#\d+\)", "", brut))
+                    if jour:
+                        nom = f"{titre} #{num.group(1)}" if num else titre
+                        n += pose_editeur("avp", nom, jour, "Comic", "Marvel Comics", True)
+    except Exception as e:
+        log(f"Marvel    : Xenopedia illisible — {str(e)[:80]}")
+        reprend_veille("Marvel Comics", "avp")
+    log(f"Marvel    : {n} sortie(s) datée(s) — {lus} série(s) Alien / Predator lue(s) sur Xenopedia")
 
 
 def source_bladerunner():
@@ -2437,7 +2503,7 @@ def main():
     for fn in (source_tmdb, source_avatar_almanac, source_wookieepedia,
                source_startrek, source_assassinscreed, source_witcher, source_bladerunner,
                source_godofwar, source_residentevil, source_monsterverse,
-               source_darkhorse, source_titan, source_steam):
+               source_darkhorse, source_titan, source_marvel, source_steam):
         avant = len(results)
         try:
             fn()

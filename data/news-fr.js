@@ -19,7 +19,7 @@
          "site"  une timeline, un Dossier, une fonctionnalité
    uni   sw | mcu | dc | avatar | startrek | twd | dragonage |
          assassinscreed | dcanimation | jurassic | witcher |
-         residentevil | bladerunner | monsterverse | borderlands | zelda | godofwar, ou "" si le changement ne vise pas un univers
+         residentevil | bladerunner | monsterverse | borderlands | zelda | godofwar | avp, ou "" si le changement ne vise pas un univers
    kind  la clé de type, pour le badge et son encre (voir KIND dans la page)
    meta  la date in-universe, telle qu'elle s'affiche dans la timeline
    img   la vignette, au format 16/9 comme les visuels d'entrée des
@@ -37,6 +37,12 @@ window.CG_NEWS = {
     /* Le plus récent en haut : un journal se lit par le début, et la
        vedette du premier écran reprend simplement cette première ligne. */
     { key:"2026-12", label:"Décembre 2026", items:[
+      { nat:"site", uni:"avp", kind:"timeline",
+        title:"Nouvelle timeline : Alien / Predator",
+        txt:"Les films, la série, les jeux, les romans et les comics dans "+
+            "l'ordre chronologique — 119 œuvres, trois timelines : Alien, Predator et Alien vs. Predator.",
+        img:"/images/alienpredatortimeline.webp",
+        href:"/fr/alienpredator", cta:"Ouvrir la timeline" },
       { nat:"site", uni:"godofwar", kind:"timeline",
         title:"Nouvelle timeline : God of War",
         txt:"Les jeux, le DLC, les comics, le livre et les vidéos dans "+

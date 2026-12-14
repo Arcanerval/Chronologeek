@@ -8,10 +8,17 @@
   <updated>2026-12-01T12:00:00Z</updated>
   <author><name>Chronologeek</name></author>
   <entry>
+    <title>New timeline: Alien / Predator</title>
+    <link rel="alternate" type="text/html" href="https://chronologeek.app/alienpredator"/>
+    <id>tag:chronologeek.app,2026-12:new-timeline-alien-predator</id>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <summary>The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator.</summary>
+  </entry>
+  <entry>
     <title>New timeline: God of War</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/godofwar"/>
     <id>tag:chronologeek.app,2026-12:new-timeline-god-of-war</id>
-    <updated>2026-12-01T12:00:00Z</updated>
+    <updated>2026-12-01T11:59:00Z</updated>
     <summary>The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.</summary>
   </entry>
   <entry>
@@ -209,12 +216,5 @@
     <id>tag:chronologeek.app,2026-08:the-fall-of-kylo-ren-1-5</id>
     <updated>2026-08-01T11:53:00Z</updated>
     <summary>Added to the Star Wars Deep Dive — the comic, in 34 ABY, just after Legacy of Vader.</summary>
-  </entry>
-  <entry>
-    <title>New timeline: Star Trek</title>
-    <link rel="alternate" type="text/html" href="https://chronologeek.app/startrek"/>
-    <id>tag:chronologeek.app,2026-08:new-timeline-star-trek</id>
-    <updated>2026-08-01T11:52:00Z</updated>
-    <summary>248 entries, from the 21st to the 43rd century — series, movies, animation and Short Treks in a single thread.</summary>
   </entry>
 </feed>

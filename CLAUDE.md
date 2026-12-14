@@ -96,6 +96,11 @@ sont la source (écrite par `construire-godofwar.mjs`), `node _proto/traduire-go
 écrit `e-godofwar.html` et `data-godofwar.js`. Publié le 6 décembre 2026 sous
 `/godofwar`, `/fr/godofwar`, `/es/godofwar` et `/pt/godofwar` : dix-sept univers.
 Voir « God of War, le dix-septième univers » plus bas.
+**Alien / Predator est le quatorzième** — `en-avp.html` + `data-avp-en.js` sont
+la source (écrite par `construire-avp.mjs`), `node _proto/traduire-avp.mjs` écrit
+`e-avp.html` et `data-avp.js`. Publié le 13 décembre 2026 sous `/alienpredator`,
+`/fr/alienpredator`, `/es/alienpredator` et `/pt/alienpredator` : dix-huit univers.
+Voir « Alien / Predator, le dix-huitième univers » plus bas.
 
 `py sync.py check` vérifie ensuite la parité des deux langues.
 
@@ -113,7 +118,8 @@ The Witcher `#b0bec5` (colonnes Sapkowski `#d4a857`, CD Projekt RED `#e5484d`),
 Resident Evil `#dc0000`, Blade Runner `#ff5f1f`, Monsterverse `#d946ef`,
 Borderlands `#ffe600`, The Legend of Zelda `#43b02a` (branches Fallen Hero
 `#e5484d`, Child `#f5a524`, Adult `#38bdf8`), God of War `#ff9a1f` (ères
-`#7a3d12` bronze, `#1f4a6b` glacier).
+`#7a3d12` bronze, `#1f4a6b` glacier), Alien / Predator `#a8f20c` (vert fluo,
+les trois parcours).
 Chaque page pose `data-universe` sur `<body>` (`sw`, `mcu`, `dc`, `avatar`) et `--tl-color`.
 
 **Assassin's Creed est passé du rouge à l'or le 24 septembre 2026**, sur
@@ -858,6 +864,60 @@ Pas de table `RT` : la timeline mêle comics, livre et vidéos.
   `source_godofwar` de `radar.py` lit la table `GOW_ANNONCES`, tenue à la main (titre,
   date, synopsis EN/FR sans spoil). **Un report se corrige là.**
   Le site était déjà câblé (`RADAR`, `UNIS`, « À venir ») : seul `radar.py` manquait.
+
+## Alien / Predator, le dix-huitième univers
+
+Publié le 13 décembre 2026, bâti sur la page God of War : **trois timelines** —
+Alien, Alien vs. Predator, Predator — et l'ordre de sortie, quatre parcours.
+Clé `avp`, **route `alienpredator`** (choix de Niko), d'où `alienpredator: 'avp'`
+dans `PROTO` de `SOURCES` (`e-app.js`) et `alienpredator: { u: 'avp' }` dans `RADAR`.
+
+- **Les quatre parcours, dans l'ordre de la bascule** : Alien (base, sans hash,
+  `erasAlien`, 71 entrées, code ALN), `#avp` (`eras`, 119, AVP — **la seule liste
+  qui porte les entrées**, les autres ne sont que des `{ref}`), `#predator`
+  (`erasPredator`, 24, PRD), `#release` (`erasRelease`, 111 cartes). Six ères
+  nommées et illustrées par Niko ; en Predator seul, deux (`ERE_FORCEE`).
+- **Les données sortent d'un script** : `node _proto/construire-avp.mjs` écrit
+  `data-avp-en.js` depuis le document de Niko (`Desktop/AVP.txt`), cache des
+  fiches dans `avp-cache.json`. C'est lui qu'on corrige ; `en-avp.html` s'édite à
+  la main. Niveaux validés par Niko : films et *Alien: Earth* essentiels, *Killer of
+  Killers* et *Alien: Isolation* importants, le reste optionnel.
+- **L'ordre de sortie est écrit dans `SORTIE` du script**, pas dans
+  `sorties/avp.json` : cinq ères de production posées par moi, à valider à l'écran
+  (films originaux, années crossover, années Prometheus, 40e anniversaire, années
+  Marvel). Dates relevées sur Xenopedia (`avp.fandom.com`, API MediaWiki) ; une
+  série Marvel est datée de son #1, une série Dark Horse par sa période. Les trois
+  anthologies (*If It Bleeds*, *Ultimate Prey*, *Eyes of the Dragon*) sont une
+  carte chacune. *Kingmaker* (Comics Giveaway Day 2026) est daté « 2026-05 », jour
+  introuvable. Le script refuse une clé absente ou une date hors ordre.
+- **Les titres français sont ceux de l'édition** : films par TMDB fr-FR (*Aliens
+  vs. Predator : Requiem*, pas « Alien vs. Predator 2 »), écrit par la BnF — Vestron
+  (*Résistance*, *Cendres* = *Dust to Dust*, *Perdition* = *Dead Orbit*, *Defiance*,
+  *Fire and Stone*, *Life and Death*…), Panini (*Les Liens du sang*, *Renouveau*,
+  *Dégel*, *Icare*, *Descendance*, *Le Jour du chasseur*, *La Réserve*, *La Dernière
+  Chasse*…), Huginn & Muninn (les trois romans de Tim Lebbon et James A. Moore).
+  `AVEC_VF` de `construire-avp.mjs` liste l'écrit qui a une édition française ;
+  tout le reste de l'écrit et toutes les vidéos portent `lang:'vo'` (66 œuvres).
+  Le bouton de parcours « Alien » ne se traduit pas (`ou==='page'` dans
+  `traduire-avp.mjs`), sans quoi il devenait le titre du film.
+- **`fr` et `rg` sont techniques** dans `traduire-avp.mjs` et `traduire-langue.mjs` :
+  la franchise d'une œuvre (A, P, X) et le rang d'encre d'une ère.
+- **Badge VO ES/PT** : les dix-huit vidéos et courts sont dans `SANS_DOUBLAGE` de
+  `titres-es.mjs` / `titres-pt.mjs`.
+- **Au radar** : 20th Century Studios et FX Productions par TMDB, garde-fou
+  `UNIVERS_TITRE` `\b(alien|aliens|predator|predators|prometheus)\b` ; la suite
+  d'*Alien: Isolation* dans `STEAM_ATTENDUS` ; et **`source_marvel`** pour les
+  comics. **Ni marvel.com ni Penguin Random House ne se lisent par un script** —
+  le calendrier de marvel.com rend 403 à un robot qui se nomme, et le `robots.txt`
+  de PRH interdit sa recherche : ne pas contourner. `source_marvel` lit donc
+  Xenopedia, les pages à infobox « Comic Book » dont l'éditeur est Marvel Comics,
+  une date par numéro. Les crossovers (*Predator Vs. Punisher*, *Alien, Predator &
+  Planet of the Apes*, *… Kills the Marvel Universe*) n'entrent pas, le guide les
+  écarte. Zéro sortie au premier passage : rien n'est daté après *Fireteam Alpha 2*.
+- **Le vert fluo `#a8f20c`** vaut pour les trois timelines (Niko a refusé l'orange
+  pour Predator). Bannière `alienpredatortimeline.webp`, bouton « remonter »
+  `avptop1/2.webp`. Pas de table `RT` : la timeline mêle romans et comics.
+- **Alien / Predator a quitté le vote** (`CANDIDATS`) à sa publication.
 
 ## L'espagnol, troisième langue, posé le 14 novembre 2026
 
@@ -4319,11 +4379,11 @@ titres viennent de `/search-<langue>.json`. Les ajouts `p-` n'y sont pas.
 ### Le vote pour la prochaine ligne, posé le 13 novembre 2026
 
 Bouton « Voter pour la prochaine ligne » à côté de « Suggérer une timeline », sur la
-case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Onze
-candidats choisis par Niko, dans `CANDIDATS` : Alien / Predator,
+case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Dix
+candidats choisis par Niko, dans `CANDIDATS` :
 Stargate, Gears of War, Mass Effect, Donjons & Dragons,
 Terminator, Avatar (les films de Cameron), Pokémon, Dragons, Runeterra (League of Legends), Indiana Jones (les deux derniers le 6 décembre 2026). Borderlands en est
-sorti à sa publication, le 16 novembre 2026, Zelda le 24 et God of War le 6 décembre : **un univers publié
+sorti à sa publication, le 16 novembre 2026, Zelda le 24, God of War le 6 décembre et Alien / Predator le 13 : **un univers publié
 quitte le vote**.
 **La clé d'un
 candidat ne bouge plus une fois des votes reçus** : c'est l'événement GoatCounter

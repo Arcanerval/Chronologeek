@@ -39,7 +39,7 @@ import { ENCRES } from './recherche.mjs';
 import { NUMEROS } from './sorties/numeros.mjs';
 
 const CODES = { sw:'SW', mcu:'MCU', dc:'DC', avatar:'AV', startrek:'ST', twd:'TWD', dragonage:'DA',
-  assassinscreed:'AC', dcanimation:'DCA', jurassic:'JW', witcher:'TW', residentevil:'RE', bladerunner:'BR', monsterverse:'MV', borderlands:'BL', zelda:'ZL', godofwar:'GOW' };
+  assassinscreed:'AC', dcanimation:'DCA', jurassic:'JW', witcher:'TW', residentevil:'RE', bladerunner:'BR', monsterverse:'MV', borderlands:'BL', zelda:'ZL', godofwar:'GOW', avp:'AVP' };
 
 const T = {
   fr: { base:'/fr/oeuvres', accueil:'Accueil', sur:'Sur la ligne', premier:'Départ de la ligne', dernier:'Terminus de la ligne',

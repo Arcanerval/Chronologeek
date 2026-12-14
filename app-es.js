@@ -1833,6 +1833,7 @@ function cgBillet(){
     { u:'borderlands',    prog:'cg-proto-borderlands',    perso:'cg-perso-borderlands',    alt:'cg-proto-borderlands-alt' },
     { u:'zelda',          prog:'cg-proto-zelda',          perso:'cg-perso-zelda',          alt:'cg-proto-zelda-alt' },
     { u:'godofwar',       prog:'cg-proto-godofwar',       perso:'cg-perso-godofwar',       alt:'cg-proto-godofwar-alt' },
+    { u:'avp',            prog:'cg-proto-avp',            perso:'cg-perso-avp',            alt:'cg-proto-avp-alt' },
     { u:'dossier-sw',     prog:'cg-proto-dossier-sw',     perso:null }
   ];
 
@@ -2915,7 +2916,7 @@ function cgBillet(){
     assassinscreed: 'cg-proto-assassinscreed', dcanimation: 'cg-proto-dcanim', jurassic: 'cg-proto-jurassic',
     witcher: 'cg-proto-witcher', residentevil: 'cg-proto-re', bladerunner: 'cg-proto-bladerunner',
     monsterverse: 'cg-proto-monsterverse', borderlands: 'cg-proto-borderlands', zelda: 'cg-proto-zelda',
-    godofwar: 'cg-proto-godofwar' };
+    godofwar: 'cg-proto-godofwar', avp: 'cg-proto-avp' };
   var T = FR ? {
     bouton: 'Importar Letterboxd',
     titre: 'Importar desde Letterboxd',
@@ -3383,7 +3384,6 @@ function cgBillet(){
   var FR = document.documentElement.lang !== 'en';
   var GC = 'https://arcanerval.goatcounter.com';
   var CANDIDATS = [
-    ['alien-predator', 'Alien / Predator'],
     ['stargate', 'Stargate'], ['gears-of-war', 'Gears of War'],
     ['mass-effect', 'Mass Effect'], ['dnd', FR ? 'Dungeons & Dragons' : 'Dungeons & Dragons'],
     ['terminator', 'Terminator'], ['avatar-cameron', FR ? 'Avatar (las películas de James Cameron)' : 'Avatar (James Cameron’s films)'],
@@ -4006,6 +4006,9 @@ function cgBillet(){
             ['Fandom', 'https://zelda.fandom.com/wiki/The_Legend_of_Zelda_timeline'],
             ['Hyrule Historia']],
     godofwar: [['Fandom', 'https://godofwar.fandom.com/wiki/God_of_War_(series)'], ['Reddit'], [WIKI]],
+    alienpredator: [['Rogue Reviewer', 'https://roguereviewer.wordpress.com/2020/10/12/defining-canon-in-an-alien-world/'],
+          ['Fandom', 'https://alienanthology.fandom.com/wiki/Alien_Universe_Timeline'],
+          ['Xenomorph Timeline', 'https://xenomorphtimeline.com/'], ['Reddit'], [WIKI]],
     witcher: [['Fandom', 'https://witcher.fandom.com/wiki/Timeline'],
               ['Mina86', 'https://mina86.com/2022/witcher-chronological-order/'], ['Reddit'], [WIKI],
               ['BVG', BVG + 'the-witcher-timeline-everything-in-chronological-order/']],
@@ -4023,7 +4026,7 @@ function cgBillet(){
                 ['Steam', 'https://store.steampowered.com/']]
   };
   SOURCES.upcoming = SOURCES['a-venir'];
-  var PROTO = { twd: 'walkingdead', jurassic: 'jurassicworld', 'dossier-star-wars': 'star-wars' };
+  var PROTO = { twd: 'walkingdead', jurassic: 'jurassicworld', 'dossier-star-wars': 'star-wars', avp: 'alienpredator' };
 
   function pose(){
     var route = ((window.CG_CHEMIN || location.pathname).replace(/\/+$/, '').split('/').pop() || '')
@@ -4325,6 +4328,7 @@ function cgBillet(){
     borderlands:    { u: 'borderlands' },
     zelda:          { u: 'zelda' },
     godofwar:       { u: 'godofwar' },
+    alienpredator:  { u: 'avp' },
     residentevil:   { u: 'residentevil' }
   };
 
@@ -4590,6 +4594,7 @@ function cgBillet(){
     ['borderlands',    'Borderlands'],
     ['zelda',          'The Legend of Zelda'],
     ['godofwar',       'God of War'],
+    ['avp',            'Alien / Predator'],
     ['residentevil',   'Resident Evil']
   ];
 
@@ -6354,7 +6359,7 @@ function cgBillet(){
         jouer: 'Dónde jugar' };
   var ECRAN = { film: 1, filmanim: 1, serie: 1, anime: 1, short: 1, special: 1, web: 1 };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA',
-              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR'];
+              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP'];
 
   var CSS = [
     '.wt{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:10px;',
@@ -6805,9 +6810,9 @@ function cgBillet(){
     avatar: 'Avatar', witcher: EN ? 'Witcher' : 'Witcher', assassinscreed: 'Assassin’s Creed',
     dragonage: 'Dragon Age', jurassic: 'Jurassic', jurassicworld: 'Jurassic', bladerunner: 'Blade Runner',
     residentevil: 'Resident Evil', monsterverse: 'Godzilla', borderlands: 'Borderlands', zelda: 'Zelda',
-    godofwar: 'God of War' };
+    godofwar: 'God of War', avp: 'Alien', alienpredator: 'Alien' };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA', 'ASSASSINSCREED', 'DCANIM',
-              'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR'];
+              'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP'];
 
   var route = ((window.CG_CHEMIN || location.pathname).split('/').filter(Boolean).pop() || '')
     .replace(/\.html$/, '').replace(/^en?-/, '');

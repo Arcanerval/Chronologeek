@@ -177,6 +177,13 @@ const ROUTES = [
     fr: { proto: 'e-godofwar.html',           sortie: 'fr/godofwar.html',         url: '/fr/godofwar' },
     en: { proto: 'en-godofwar.html',          sortie: 'godofwar.html',            url: '/godofwar' },
     es: { proto: 'es-godofwar.html', sortie: 'es/godofwar.html', url: '/es/godofwar' } },
+  // Alien / Predator, le dix-huitième univers (13 décembre 2026) : `en-avp.html`
+  // est la source, `e-avp.html` en descend par traduire-avp.mjs. La clé reste
+  // `avp`, la route est `alienpredator` (choix de Niko).
+  { cle: 'avp',
+    fr: { proto: 'e-avp.html',                sortie: 'fr/alienpredator.html',    url: '/fr/alienpredator' },
+    en: { proto: 'en-avp.html',               sortie: 'alienpredator.html',       url: '/alienpredator' },
+    es: { proto: 'es-avp.html', sortie: 'es/alienpredator.html', url: '/es/alienpredator' } },
   { cle: 'dossiers',
     fr: { proto: 'e-dossiers.html',           sortie: 'fr/dossiers/index.html',   url: '/fr/dossiers/' },
     en: { proto: 'en-dossiers.html',          sortie: 'deep-dives/index.html',    url: '/deep-dives/' },
@@ -300,6 +307,8 @@ const ASSETS = {
   'data-zelda-en.js':          '/data/zelda-en.js',
   'data-godofwar.js':          '/data/godofwar-fr.js',
   'data-godofwar-en.js':       '/data/godofwar-en.js',
+  'data-avp.js':               '/data/alienpredator-fr.js',
+  'data-avp-en.js':            '/data/alienpredator-en.js',
   'data-dossier-sw.js':    '/data/dossier-star-wars-fr.js',
   'data-dossier-sw-en.js': '/data/dossier-star-wars-en.js',
   'data-news.js':          '/data/news-fr.js',
@@ -323,6 +332,7 @@ const ASSETS = {
   'data-borderlands-es.js': '/data/borderlands-es.js',
   'data-zelda-es.js': '/data/zelda-es.js',
   'data-godofwar-es.js': '/data/godofwar-es.js',
+  'data-avp-es.js': '/data/alienpredator-es.js',
   'data-news-es.js': '/data/news-es.js',
   'data-dossier-sw-es.js': '/data/dossier-star-wars-es.js',
   'e-app-es.js':           '/app-es.js',
@@ -344,6 +354,7 @@ const ASSETS = {
   'data-borderlands-pt.js': '/data/borderlands-pt.js',
   'data-zelda-pt.js': '/data/zelda-pt.js',
   'data-godofwar-pt.js': '/data/godofwar-pt.js',
+  'data-avp-pt.js': '/data/alienpredator-pt.js',
   'data-news-pt.js': '/data/news-pt.js',
   'data-dossier-sw-pt.js': '/data/dossier-star-wars-pt.js',
   'e-app-pt.js':           '/app-pt.js',
@@ -626,7 +637,7 @@ const BOOT_PLANCHE = '/images/boot-univers.webp';
 // L'ordre est celui du site : les trois en clair, puis « Plus d'univers ».
 const BOOT_ENCRES = ['#4d9fff', '#e23636', '#f5c842', '#7dd3fc', '#b48cf2',
                      '#a8bf4f', '#e07b39', '#d4a02c', '#2dd4bf', '#45c46b',
-                     '#b0bec5', '#dc0000', '#ff5f1f', '#d946ef', '#ffe600', '#43b02a', '#ff9a1f'];
+                     '#b0bec5', '#dc0000', '#ff5f1f', '#d946ef', '#ffe600', '#43b02a', '#ff9a1f', '#a8f20c'];
 
 const BOOT =
   /* **Pas de `<link rel="preload">`**, et c'est voulu : il est inconditionnel,
@@ -875,7 +886,8 @@ const BOOT_PHRASES = {
 // Quinze depuis Borderlands, le 16 novembre 2026 : 14 × 0,162 = 2,268 s.
 // Seize depuis Zelda, le 24 novembre 2026 : 15 × 0,151 = 2,265 s.
 // Dix-sept depuis God of War, le 6 décembre 2026 : 16 × 0,1415 = 2,264 s.
-const BOOT_PAS = 0.1415;
+// Dix-huit depuis Alien / Predator, le 13 décembre 2026 : 17 × 0,1332 = 2,264 s.
+const BOOT_PAS = 0.1332;
 // L'intitulé du panneau de quai, au-dessus de la phrase.
 const BOOT_DEPART = { fr: 'Prochain départ', en: 'Now departing', es: 'Próxima salida', pt: 'Próxima partida' };
 const BOOT_CORPS = langue =>

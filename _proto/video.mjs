@@ -64,6 +64,7 @@ const UNIVERS = {
   borderlands:    { code: 'BL',  page: 'en-borderlands',    data: 'data-borderlands',    encre: '#ffe600', cover: 'borderlands' },
   zelda:          { code: 'ZL',  page: 'en-zelda',          data: 'data-zelda',          encre: '#43b02a', cover: 'zelda' },
   godofwar:       { code: 'GOW', page: 'en-godofwar',       data: 'data-godofwar',       encre: '#ff9a1f', cover: 'gowtimeline' },
+  avp:            { code: 'AVP', page: 'en-avp',            data: 'data-avp',            encre: '#a8f20c', cover: 'alienpredatortimeline' },
 };
 
 const TYPES = {
@@ -341,7 +342,7 @@ function echelle(st, total) {
 /* Le vehicule de l'univers sur le petit plan, a la place du train (9/12/2026) :
    la table VEHICULES de e-app.js, relue plutot que recopiee — un vehicule ajoute
    au site arrive seul dans les videos. Cle de la video -> route du site. */
-const ROUTE_VEH = { sw: 'starwars', mcu: 'marvel', twd: 'walkingdead', jurassic: 'jurassicworld' };
+const ROUTE_VEH = { sw: 'starwars', mcu: 'marvel', twd: 'walkingdead', jurassic: 'jurassicworld', avp: 'alienpredator' };
 function vehicule(cle) {
   const src = fs.readFileSync(path.join(RACINE, '_proto', 'e-app.js'), 'utf8');
   const route = ROUTE_VEH[cle] || cle;

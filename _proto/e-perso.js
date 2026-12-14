@@ -231,7 +231,7 @@ window.CG_REL = function (rel, mot) {
      s'arrête au premier qui porte des ères : une page n'en charge
      jamais deux. */
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA',
-              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'CGD'];
+              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP', 'CGD'];
 
   var D = null, nom = '';
   for (var i = 0; i < NOMS.length; i++) {

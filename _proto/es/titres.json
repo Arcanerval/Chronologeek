@@ -1765,12 +1765,12 @@
   "es": "Jurassic World: El reino caído",
   "mx": "Jurassic World 2: El Reino Caído"
  },
- "jw-maisie1": {
-  "vo": true
- },
  "jw-babr": {
   "vo": true,
   "es": "La batalla de Big Rock"
+ },
+ "jw-maisie1": {
+  "vo": true
  },
  "jw-maisie2": {
   "vo": true
@@ -1967,6 +1967,277 @@
   "vo": true
  },
  "gow-lore": {
+  "vo": true
+ },
+ "avp-prey": {
+  "es": "Predator: La presa",
+  "mx": "Depredador: La presa"
+ },
+ "avp-predator": {
+  "es": "Depredador"
+ },
+ "avp-eotd-aftermath": {
+  "vo": true
+ },
+ "avp-predator2": {
+  "es": "Depredador 2"
+ },
+ "avp-iib-drugwar": {
+  "vo": true
+ },
+ "avp-stalking": {
+  "vo": true
+ },
+ "avp-avp": {
+  "mx": "Alien vs. Depredador"
+ },
+ "avp-avpr": {
+  "es": "Aliens vs. Predator 2",
+  "mx": "Alien vs. Depredador 2"
+ },
+ "avp-turnabout": {
+  "vo": true
+ },
+ "avp-predators": {
+  "mx": "Depredadores"
+ },
+ "avp-preserve-game": {
+  "vo": true
+ },
+ "avp-up-kyodai": {
+  "vo": true
+ },
+ "avp-iib-tin": {
+  "vo": true
+ },
+ "avp-iib-rematch": {
+  "vo": true
+ },
+ "avp-hunters": {
+  "vo": true
+ },
+ "avp-thepredator": {
+  "es": "Predator",
+  "mx": "El Depredador"
+ },
+ "avp-ted": {
+  "vo": true
+ },
+ "avp-bloodshed": {
+  "vo": true
+ },
+ "avp-dayhunter": {
+  "es": "El día de la cazadora"
+ },
+ "avp-thepreserve": {
+  "es": "Coto de caza"
+ },
+ "avp-lasthunt": {
+  "es": "La última cacería"
+ },
+ "avp-happybday": {
+  "vo": true
+ },
+ "avp-quieteye": {
+  "vo": true
+ },
+ "avp-mission": {
+  "vo": true
+ },
+ "avp-transmission": {
+  "vo": true
+ },
+ "avp-prometheus": {
+  "mx": "Prometeo"
+ },
+ "avp-crossing": {
+  "vo": true
+ },
+ "avp-covorigins": {
+  "vo": true
+ },
+ "avp-meetwalter": {
+  "vo": true
+ },
+ "avp-phobos": {
+  "vo": true
+ },
+ "avp-crewmsg": {
+  "vo": true
+ },
+ "avp-lastsupper": {
+  "vo": true
+ },
+ "avp-advent": {
+  "vo": true
+ },
+ "avp-davidslab": {
+  "vo": true
+ },
+ "avp-harvest": {
+  "vo": true
+ },
+ "avp-earth": {
+  "es": "Alien: Planeta Tierra"
+ },
+ "avp-alien": {
+  "es": "Alien: El octavo pasajero",
+  "mx": "Alien: El Octavo Pasajero"
+ },
+ "avp-ore": {
+  "vo": true
+ },
+ "avp-containment": {
+  "vo": true
+ },
+ "avp-specimen": {
+  "vo": true
+ },
+ "avp-alone": {
+  "vo": true
+ },
+ "avp-isocomic": {
+  "vo": true
+ },
+ "avp-extravehicular": {
+  "vo": true
+ },
+ "avp-prototype": {
+  "vo": true
+ },
+ "avp-romuluscomic": {
+  "vo": true
+ },
+ "avp-annual2023": {
+  "vo": true
+ },
+ "avp-echo": {
+  "vo": true
+ },
+ "avp-aliens": {
+  "es": "Aliens: El regreso",
+  "mx": "Aliens: El Regreso"
+ },
+ "avp-nightshift": {
+  "vo": true
+ },
+ "avp-coldforge": {
+  "vo": true
+ },
+ "avp-alien3": {
+  "es": "Alien III"
+ },
+ "avp-bishop": {
+  "vo": true
+ },
+ "avp-charybdis": {
+  "vo": true
+ },
+ "avp-dusttodust": {
+  "es": "Aliens, polvo al polvo"
+ },
+ "avp-cult": {
+  "vo": true
+ },
+ "avp-colonywar": {
+  "vo": true
+ },
+ "avp-infernosfall": {
+  "vo": true
+ },
+ "avp-enemy": {
+  "vo": true
+ },
+ "avp-seventhcircle": {
+  "vo": true
+ },
+ "avp-riftwar": {
+  "vo": true
+ },
+ "avp-annual2022": {
+  "vo": true
+ },
+ "avp-thaw": {
+  "es": "Deshielo"
+ },
+ "avp-perfectorg": {
+  "vo": true
+ },
+ "avp-bloodlines": {
+  "es": "Linajes"
+ },
+ "avp-vasquez": {
+  "vo": true
+ },
+ "avp-infiltrator": {
+  "vo": true
+ },
+ "avp-aftermath": {
+  "vo": true
+ },
+ "avp-kingmaker": {
+  "vo": true
+ },
+ "avp-kingkiller": {
+  "vo": true
+ },
+ "avp-fieldreport": {
+  "vo": true
+ },
+ "avp-fs-omega": {
+  "vo": true
+ },
+ "avp-deadorbit": {
+  "es": "Órbita muerta"
+ },
+ "avp-resurrection": {
+  "es": "Alien: Resurrección",
+  "mx": "Alien: La resurrección"
+ },
+ "avp-uncivilwar": {
+  "vo": true
+ },
+ "avp-badlandscomic": {
+  "vo": true
+ },
+ "avp-badlands": {
+  "mx": "Depredador: Tierras salvajes"
+ },
+ "avp-killerofkillers": {
+  "es": "Predator: Asesino de asesinos",
+  "mx": "Depredador: Cazador de asesinos"
+ },
+ "avp-pbwb": {
+  "vo": true
+ },
+ "avp-phalanx": {
+  "vo": true
+ },
+ "avp-up-anothermother": {
+  "vo": true
+ },
+ "avp-iib-devildogs": {
+  "vo": true
+ },
+ "avp-eotd-titans": {
+  "vo": true
+ },
+ "avp-incursion": {
+  "vo": true
+ },
+ "avp-invasion": {
+  "vo": true
+ },
+ "avp-armageddon": {
+  "vo": true
+ },
+ "avp-iib": {
+  "vo": true
+ },
+ "avp-eotd": {
+  "vo": true
+ },
+ "avp-ultimateprey": {
   "vo": true
  },
  "362-bby-the-high-republic-adventures-pathfinders-1-6": {

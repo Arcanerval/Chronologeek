@@ -37,6 +37,7 @@ const UNIVERS = {
   borderlands:    { encre:'#ffe600', nom:'Borderlands',      img:'borderlands' },
   zelda:          { encre:'#43b02a', nom:'The Legend of Zelda', img:'zelda' },
   godofwar:       { encre:'#ff9a1f', nom:'God of War', img:'gowtimeline' },
+  avp:            { encre:'#a8f20c', nom:'Alien / Predator', img:'alienpredatortimeline' },
 };
 
 /* radar.json reste francais dans les deux langues — c'est le meme fichier qui

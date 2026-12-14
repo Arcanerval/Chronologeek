@@ -95,6 +95,7 @@ export const SOURCES = {
   borderlands: { fr: ['data-borderlands.js', 'BORDERLANDS'], en: ['data-borderlands-en.js', 'BORDERLANDS'] },
   zelda: { fr: ['data-zelda.js', 'ZELDA'], en: ['data-zelda-en.js', 'ZELDA'] },
   godofwar: { fr: ['data-godofwar.js', 'GODOFWAR'], en: ['data-godofwar-en.js', 'GODOFWAR'] },
+  avp: { fr: ['data-avp.js', 'AVP'], en: ['data-avp-en.js', 'AVP'] },
 };
 
 /* L'espagnol, posé le 14 novembre 2026, univers par univers : un univers
@@ -373,7 +374,7 @@ export function jsonLd({ racine, site, cle, langue, moi, urls, imagesUnivers, li
   if (cle === 'accueil') {
     blocs.push(blocSite(site, t, moi));
     // Les dix univers : la liste que l'accueil montre, et la seule de la page.
-    const huit = ['sw', 'mcu', 'dc', 'avatar', 'startrek', 'twd', 'dragonage', 'assassinscreed', 'dcanimation', 'jurassic', 'witcher', 'residentevil', 'bladerunner', 'monsterverse', 'borderlands', 'zelda', 'godofwar'].map(k => ({
+    const huit = ['sw', 'mcu', 'dc', 'avatar', 'startrek', 'twd', 'dragonage', 'assassinscreed', 'dcanimation', 'jurassic', 'witcher', 'residentevil', 'bladerunner', 'monsterverse', 'borderlands', 'zelda', 'godofwar', 'avp'].map(k => ({
       t: 'CollectionPage',
       nom: nomUnivers(k),
       url: site + urls[k],
@@ -398,7 +399,13 @@ export function jsonLd({ racine, site, cle, langue, moi, urls, imagesUnivers, li
     const w = charge(racine, fichier, global);
     const u0 = w[global];
     // Une ligne seule ne liste que ses bandes, comme sa page.
-    const u = ligne ? { ...u0, eras: u0.eras.filter(e => e.branch === ligne) } : u0;
+    const u1 = ligne ? { ...u0, eras: u0.eras.filter(e => e.branch === ligne) } : u0;
+    // Alien / Predator s'ouvre sur la timeline Alien (`erasAlien`, que des `{ref}`),
+    // pas sur `eras` : l'ItemList décrit ce que la page montre sans hash, sans quoi
+    // 48 ancres sur 119 manquaient au DOM (13 décembre 2026).
+    const parId = new Map((u1.eras || []).flatMap(e => e.entries || []).map(x => [x.id, x]));
+    const u = u1.erasAlien ? { ...u1, eras: u1.erasAlien.map(e => ({ ...e, entries: (e.entries || [])
+      .map(x => x.ref ? parId.get(x.ref) : x).filter(Boolean) })) } : u1;
     blocs.push(blocListe(ligne ? nomLigne : decode(u.title), t.locale, elementsTimeline(u, site, moi)));
     const qr = elementsFaq(u, (w.CG || {}).faqCats, site, moi);
     if (qr.length) blocs.push(blocFaq(t.locale, qr));

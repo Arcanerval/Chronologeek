@@ -61,6 +61,9 @@ const SANS_DOUBLAGE = new Set([
   'jw-babr', 'br-blackout2022', 'br-nexusdawn', 'br-nowheretorun',
   'bl-punching', 'bl-vex', 'bl-rafa', 'bl-amon', 'bl-harlowe', 'bl-c4sh', 'bl-loveless',
   'gow-rise', 'gow-call',
+  'avp-ted', 'avp-happybday', 'avp-quieteye', 'avp-mission', 'avp-transmission', 'avp-crossing', 'avp-meetwalter', 'avp-phobos',
+  'avp-crewmsg', 'avp-lastsupper', 'avp-advent', 'avp-davidslab', 'avp-harvest', 'avp-ore', 'avp-containment', 'avp-specimen',
+  'avp-alone', 'avp-nightshift',
   'br-blacklotus',
 ]);
 /* Ce qu'Open Library ignore ou confond : `{ id: { br: 'titre' } }` ou `{ id: { vo: false } }`. */
@@ -70,7 +73,7 @@ const CORRECTIONS = {};
 const attends = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => decode(String(s || '')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
-const FRANCHISES = /^(star wars|marvel|dc|avatar the last airbender|avatar|the legend of korra|star trek|the walking dead|dragon age|assassin s creed|assassins creed|jurassic world|jurassic park|the witcher|resident evil|biohazard|blade runner|godzilla|kong)\s+/;
+const FRANCHISES = /^(star wars|marvel|dc|avatar the last airbender|avatar|the legend of korra|star trek|the walking dead|dragon age|assassin s creed|assassins creed|jurassic world|jurassic park|the witcher|resident evil|biohazard|blade runner|godzilla|kong|aliens? vs predators?|aliens?|predators?|prometheus)\s+/;
 const coeur = s => norm(s).replace(FRANCHISES, '').replace(/\b(\d+\s*)+$/, '').trim();
 
 /* ── TMDB ───────────────────────────────────────────────────────────── */

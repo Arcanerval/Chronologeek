@@ -726,5 +726,31 @@
       "desc": "God of War em ordem cronológica ou de lançamento: 17 obras, jogos, quadrinhos, um livro e vídeos, de Esparta a Midgard.",
       "image": "https://chronologeek.app/images/gowtimeline.webp"
     }
+  },
+  "avp": {
+    "fr": {
+      "title": "Alien et Predator dans l’ordre chronologique | Chronologeek",
+      "ogTitle": "Timeline Alien / Predator — Chronologeek",
+      "desc": "Les timelines Alien, Predator et Alien vs. Predator dans l’ordre chronologique ou de sortie — 119 œuvres, films, série, jeux, romans et comics.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "en": {
+      "title": "Alien & Predator Timeline in Order | Chronologeek",
+      "ogTitle": "Alien / Predator Timeline — Chronologeek",
+      "desc": "The Alien, Predator and Alien vs. Predator timelines in chronological or release order — 119 works, movies, a TV show, games, novels and comics.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "es": {
+      "title": "Alien y Predator en orden cronológico | Chronologeek",
+      "ogTitle": "Alien / Predator en orden — Chronologeek",
+      "desc": "Alien, Predator y Alien vs. Predator en orden cronológico o de lanzamiento: 119 obras, películas, una serie, juegos, novelas y cómics.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "pt": {
+      "title": "Alien e Predator em ordem cronológica | Chronologeek",
+      "ogTitle": "Alien / Predator em ordem — Chronologeek",
+      "desc": "Alien, Predator e Alien vs. Predator em ordem cronológica ou de lançamento: 119 obras, filmes, uma série, jogos, romances e quadrinhos.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    }
   }
 }
