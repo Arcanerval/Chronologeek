@@ -309,6 +309,18 @@ const TRADUCTIONS = [
   ['STAR WARS RESISTANCE — S2E2-10 · LA MALÉDICTION DE KAZ', 'STAR WARS RESISTANCE — S2E2-10 · KAZ\x27S CURSE'],
   ['STAR WARS RESISTANCE — S2E11-17 · RECONSTRUIRE LA RÉSISTANCE', 'STAR WARS RESISTANCE — S2E11-17 · REBUILDING THE RESISTANCE'],
   ['STAR WARS RESISTANCE — S2E18-19 · L&#x27;ÉVASION', 'STAR WARS RESISTANCE — S2E18-19 · THE ESCAPE'],
+  /* ── Young Jedi Adventures au Dossier, le 14 décembre 2026 : six repères
+     écran calés par Niko autour de Light of the Jedi et de The Rising Storm.
+     Titres d'épisodes de TMDB (fr-FR / en-US), le dernier segment du
+     dernier épisode du bloc. */
+  ['STAR WARS : LES AVENTURES DES PETITS JEDI — S1E1-24 · LIVRAISON EXPRESS', 'STAR WARS: YOUNG JEDI ADVENTURES — S1E1-24 · NASH\x27S SUPER BUSY DAY'],
+  ['STAR WARS : LES AVENTURES DES PETITS JEDI — S1E25 · LE PRINCE ET LE PIRATE', 'STAR WARS: YOUNG JEDI ADVENTURES — S1E25 · THE PRINCE AND THE PIRATE'],
+  ['STAR WARS : LES AVENTURES DES PETITS JEDI — S2E1-20 · MISSION ET CONFUSION', 'STAR WARS: YOUNG JEDI ADVENTURES — S2E1-20 · THE MISSION MIXUP'],
+  ['STAR WARS : LES AVENTURES DES PETITS JEDI — S2E21-23 · LA BATAILLE DE TENOO', 'STAR WARS: YOUNG JEDI ADVENTURES — S2E21-23 · THE BATTLE OF TENOO'],
+  ['STAR WARS : LES AVENTURES DES PETITS JEDI — S3E1-4 · L&#x27;ENVOÛTANTE MÉLODIE', 'STAR WARS: YOUNG JEDI ADVENTURES — S3E1-4 · BELL AND THE BAND'],
+  ['STAR WARS : LES AVENTURES DES PETITS JEDI — S3E5-7 · POUR L&#x27;AMITIÉ', 'STAR WARS: YOUNG JEDI ADVENTURES — S3E5-7 · MAKING FRIENDS'],
+  ['Pendant La Lumière des Jedi', 'During Light of the Jedi'],
+  ['Épilogue après La Chute de l&#x27;Étoile', 'Epilogue after The Fallen Star'],
   ['Le court-métrage se déroule entre les épisodes 9 et 10 de la saison 3 de The Clone Wars',
    'The short takes place between episodes 9 and 10 of The Clone Wars season 3'],
   ['Le court-métrage se déroule entre la saison 1 et la saison 2 de Rebels',
@@ -956,6 +968,10 @@ const REECRITS = [
      ne renvoie plus aux cases à décocher */
   { ou: 'DC', neuf: 'vous pouvez choisir votre ligne en arrivant sur la page, ou plus haut, sous le plan du réseau.',
     ancien: 'vous pouvez choisir de le faire plus bas en décochant ce que vous ne voulez pas voir.' },
+  /* Young Jedi Adventures entre au Dossier le 14 décembre 2026 : « Ce qui
+     est écarté » ne la met plus à part */
+  { ou: 'Dossier', neuf: 'c\'est le seul média cinématographique se déroulant pendant la Haute République.',
+    ancien: 'c\'est le seul média cinématographique (hors <strong>Star Wars : Young Jedi Adventures</strong>) se déroulant pendant la Haute République.' },
 ];
 function commeEnProd(s, ou) {
   if (typeof s !== 'string') return s;
@@ -970,7 +986,9 @@ RETOUCHES.push(
     de: 'marks the start of the DCEU on Earth-1.', a: 'marks the start of the DCEU on Earth-TUD13.' },
   { quoi: 'DC · on choisit sa ligne à l’arrivée, plus en décochant', ou: 'DC',
     de: "you can pick below by unchecking what you don't want to see.",
-    a: 'you can pick your line when you arrive on the page, or higher up, under the network map.' });
+    a: 'you can pick your line when you arrive on the page, or higher up, under the network map.' },
+  { quoi: 'Dossier · Young Jedi Adventures quitte « Ce qui est écarté »', ou: 'Dossier',
+    de: ' (besides <strong>Star Wars: Young Jedi Adventures</strong>)', a: '' });
 const retouchesFaites = new Map();
 
 /* ── un lien interne pointe la page de sa langue ────────────────────
@@ -1725,7 +1743,13 @@ for (const T of TIMELINES) {
       if (k < refT.length && refT[k] === t) { pairesEcran.push(k++); return; }
       const plusLoin = refT.indexOf(t, k);
       if (plusLoin >= 0) { k = plusLoin; pairesEcran.push(k++); return; }
-      const suivant = ecransP[n + 1] ? titreEcran(ecransP[n + 1].title) : null;
+      /* le premier repère connu qui suit : plusieurs repères neufs peuvent
+         se suivre (Young Jedi Adventures, le 14 décembre 2026) */
+      let suivant = null;
+      for (let q = n + 1; q < ecransP.length; q++) {
+        const tq = titreEcran(ecransP[q].title);
+        if (refT.indexOf(tq, k) >= 0) { suivant = tq; break; }
+      }
       if (k >= refT.length || (suivant !== null && refT.indexOf(suivant, k) === k)) {
         pairesEcran.push(-1); return;
       }

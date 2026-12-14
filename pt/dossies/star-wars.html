@@ -1504,7 +1504,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
    Le Dossier passe au plan de la ligne Star Wars : une ère est une
    station, une lecture est un arrêt. Ses 536 lignes se parcourent d'un
    œil — pas de vignette ni de fiche, l'horaire et le titre suffisent —,
-   et les 69 repères écran sont des correspondances avec la timeline :
+   et les 75 repères écran sont des correspondances avec la timeline :
    la voie passe à côté sans s'y arrêter. */
 :root{--uni:var(--sw);--era1:#3c6b1f;--era2:#0f6d63;--era3:#a8331b;--era4:#2b2f6b;
   --era5:#8a6a12;--era6:#134a72;--era7:#5c2060}
@@ -1556,7 +1556,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 .scr-k svg{width:11px;height:11px;fill:currentColor}
 .scr-d{font-family:'Big Shoulders Display','BSD repli';font-weight:900;font-size:17px;color:var(--hot)}
 .scr-t{font-family:'Big Shoulders Display','BSD repli';font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.02em}
-.scr-y{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,247,.55)}
+.scr-y{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,247,.55)}.scr-n{font-size:12.5px;font-style:italic;color:rgba(255,253,247,.75)}
 .stn-cx .scx{border-style:dashed}
 /* la légende des repères, dans le dépliant des filtres */
 .sieve .sc{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,253,247,.78);
@@ -1664,7 +1664,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
 <!-- ══ LE PREMIER ÉCRAN : le titre, puis le plan de la ligne ══════════
      Le Dossier est une ligne de correspondance : il prolonge la ligne
-     Star Wars dans l'écrit. Sept stations, 536 arrêts, et les 69 repères
+     Star Wars dans l'écrit. Sept stations, 536 arrêts, et les 75 repères
      écran sont les correspondances avec la timeline. -->
 <section class="ln-hero" id="top">
   <div class="ln-bg" aria-hidden="true"></div>
@@ -1704,7 +1704,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
 <main id="body">
 
-  <div class="wrap nx-hote"><div class="intro" id="intro"><p class="intro-lead">Se você quer mergulhar nos romances e quadrinhos de Star Wars, está no lugar certo.</p><div class="intro-tags"><span class="itag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Imagino que, se você está aqui, já concluiu <a href="/starwars">as obras animadas e live-action</a>.</span></div><details class="cuts"><summary>O que ficou de fora, e por quê<span class="n">2 obras</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cuts-body"><p class="cuts-prose" style="margin:0 0 .6rem">As obras omitidas são as mesmas da <a href="/starwars">cronologia principal</a>, exceto <strong>The Acolyte</strong>, que pode valer a pena se você ler os quadrinhos: é a única produção de tela (além de <strong>Star Wars: Young Jedi Adventures</strong>) ambientada na Alta República.</p><p class="cuts-prose" style="margin:0 0 .6rem">Os quadrinhos omitidos são edições únicas dispensáveis, quadrinhos para crianças pequenas ou adaptações de produções de tela.</p></div></details></div></div>
+  <div class="wrap nx-hote"><div class="intro" id="intro"><p class="intro-lead">Se você quer mergulhar nos romances e quadrinhos de Star Wars, está no lugar certo.</p><div class="intro-tags"><span class="itag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Imagino que, se você está aqui, já concluiu <a href="/starwars">as obras animadas e live-action</a>.</span></div><details class="cuts"><summary>O que ficou de fora, e por quê<span class="n">2 obras</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cuts-body"><p class="cuts-prose" style="margin:0 0 .6rem">As obras omitidas são as mesmas da <a href="/starwars">cronologia principal</a>, exceto <strong>The Acolyte</strong>, que pode valer a pena se você ler os quadrinhos: é a única produção de tela ambientada na Alta República.</p><p class="cuts-prose" style="margin:0 0 .6rem">Os quadrinhos omitidos são edições únicas dispensáveis, quadrinhos para crianças pequenas ou adaptações de produções de tela.</p></div></details></div></div>
 
   <div class="sieve"><div class="wrap" id="sieve">
     <details class="filt">
@@ -1829,7 +1829,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   };
 
   /* ── mise à plat : seules les entrées `it` comptent ────────────────
-     Les 69 `screen` sont des repères. Les compter dans la progression
+     Les 75 `screen` sont des repères. Les compter dans la progression
      ferait passer un titre de film pour une lecture. */
   /* ── les réglages : le Dossier ne charge pas e-perso.js ──────────────
      Même règle que les timelines (`CG_OPT.voit`, posé dans le <head>) :
@@ -1931,7 +1931,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
         '<span class="scr-k">'+ICO.play+'Na tela</span>'+
         '<span class="scr-d">'+att(x.date)+'</span>'+
         '<span class="scr-t">'+x.title+'</span>'+
-        '<span class="scr-y">'+att(x.type==='On screen'?'Na tela':x.type)+'</span>'+
+        '<span class="scr-y">'+att(x.type==='On screen'?'Na tela':x.type)+'</span>'+(x.note?'<span class="scr-n">'+x.note+'</span>':'')+
       '</span>'+
     '</div>';
   }

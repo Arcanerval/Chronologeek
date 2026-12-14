@@ -4231,7 +4231,18 @@ carte aux Nouveautés : la série n'est pas une sortie.
 *Black Spire* et *Attack on Starkiller Base*, S2E2-10 entre *Path of the Lightsaber* et
 *Poe Dameron 26-31*, S2E11-17 entre *Renaissance* et *Allégeance*, S2E18-19 juste avant
 l'Épisode IX. Titres d'épisodes de TMDB, anglais dans `TRADUCTIONS` de `traduire.mjs`.
-**69 repères écran** depuis, écrits à la main dans `e-dossiers.html` (trois fois) et
+**Young Jedi Adventures y entre le 14 décembre 2026**, six repères, places de Niko :
+S1E1-24 juste avant *La Lumière des Jedi* (233-232 BBY), S1E25 juste après (« Pendant La
+Lumière des Jedi »), S2E1-20 juste derrière, S2E21-23 après *Les Aventures 3-5*, S3E1-4
+juste avant *L'Orage Gronde* (232-231 BBY), S3E5-7 juste après (231-230 BBY, « Épilogue
+après La Chute de l'Étoile »). **Niko avait écrit « S2E21 »** : TMDB compte 23 épisodes en
+saison 2, et Wookieepedia place les trois derniers (*Yoda Rescue* à *The Battle of Tenoo*)
+après *HRA* 3 — d'où « S2E21-23 ». Le titre d'un repère est le dernier segment de son
+dernier épisode (TMDB double ses épisodes, « A / B »). Un repère écran peut porter une
+`note` (`.scr-n`, posée ce jour-là dans `screenRow()`), et `pairesEcran` sait que
+plusieurs repères neufs peuvent se suivre. « Ce qui est écarté » ne met plus la série à
+part (`REECRITS` + `RETOUCHES`, et `es/`, `pt/dossier.mjs`).
+**75 repères écran** depuis, écrits à la main dans `e-dossiers.html` (trois fois) et
 `traduire-pages.mjs`. **Les repères s'apparient à la référence par leur titre**, plus par
 leur rang (`pairesEcran` de `traduire.mjs`) : un repère neuf décalait l'anglais de tous
 ceux qui le suivent.
@@ -4379,10 +4390,11 @@ titres viennent de `/search-<langue>.json`. Les ajouts `p-` n'y sont pas.
 ### Le vote pour la prochaine ligne, posé le 13 novembre 2026
 
 Bouton « Voter pour la prochaine ligne » à côté de « Suggérer une timeline », sur la
-case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Dix
+case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Onze
 candidats choisis par Niko, dans `CANDIDATS` :
 Stargate, Gears of War, Mass Effect, Donjons & Dragons,
-Terminator, Avatar (les films de Cameron), Pokémon, Dragons, Runeterra (League of Legends), Indiana Jones (les deux derniers le 6 décembre 2026). Borderlands en est
+Terminator, Avatar (les films de Cameron), Pokémon, Dragons, Runeterra (League of Legends), Indiana Jones (les deux le 6 décembre 2026), Pixar Theory
+(clé `pixar`, le 14 décembre 2026, même libellé dans les quatre langues). Borderlands en est
 sorti à sa publication, le 16 novembre 2026, Zelda le 24, God of War le 6 décembre et Alien / Predator le 13 : **un univers publié
 quitte le vote**.
 **La clé d'un

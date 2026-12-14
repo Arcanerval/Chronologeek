@@ -3388,7 +3388,8 @@ function cgBillet(){
     ['mass-effect', 'Mass Effect'], ['dnd', FR ? 'Dungeons & Dragons' : 'Dungeons & Dragons'],
     ['terminator', 'Terminator'], ['avatar-cameron', FR ? 'Avatar (las películas de James Cameron)' : 'Avatar (James Cameron’s films)'],
     ['pokemon', 'Pokémon'], ['dragons', FR ? 'How to Train Your Dragon' : 'How to Train Your Dragon'],
-    ['runeterra', 'Runeterra (League of Legends)'], ['indiana-jones', 'Indiana Jones']
+    ['runeterra', 'Runeterra (League of Legends)'], ['indiana-jones', 'Indiana Jones'],
+    ['pixar', 'Pixar Theory']
   ];
   var T = FR ? {
     bouton: 'Vota por la próxima línea', titre: 'La próxima línea',

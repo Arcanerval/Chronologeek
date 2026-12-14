@@ -27,9 +27,7 @@ export default {
   "the main timeline": "la cronología principal",
   ", except": ", salvo",
   "The Acolyte": "The Acolyte",
-  ", which may be worth watching if you read the comics: it's the only screen production (besides": ", que puede merecer la pena si lees los cómics: es la única producción en pantalla (además de",
-  "Star Wars: Young Jedi Adventures": "Star Wars: Young Jedi Adventures",
-  ") set during the High Republic.": ") ambientada en la Alta República.",
+  ", which may be worth watching if you read the comics: it's the only screen production set during the High Republic.": ", que puede merecer la pena si lees los cómics: es la única producción en pantalla ambientada en la Alta República.",
   "The omitted comics are throwaway one-shots, comics aimed at young children, or adaptations of screen productions.":
     "Los cómics omitidos son números sueltos prescindibles, cómics para niños pequeños o adaptaciones de producciones de pantalla.",
 
@@ -37,6 +35,8 @@ export default {
   "before and during The High Republic: Light of the Jedi": "antes y durante The High Republic: Light of the Jedi",
   "Manga": "Manga",
   "during The High Republic: Light of the Jedi": "durante The High Republic: Light of the Jedi",
+  "During Light of the Jedi": "Durante Light of the Jedi",
+  "Epilogue after The Fallen Star": "Epílogo después de The Fallen Star",
   "during The High Republic: The Rising Storm": "durante The High Republic: The Rising Storm",
   "prologue during The High Republic: Temptation of the Force": "prólogo durante The High Republic: Temptation of the Force",
   "during The High Republic: Tears of the Nameless": "durante The High Republic: Tears of the Nameless",

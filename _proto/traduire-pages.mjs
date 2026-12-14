@@ -541,7 +541,7 @@ const TRADUCTIONS = [
   ['Fictions audio', 'Audio dramas'],
   ['Repères écran', 'On-screen markers'],
   ['entrées lues', 'entries read'],
-  ['1 dossier ouvert · 69 repères écran', '1 Deep Dive open · 69 on-screen markers'],
+  ['1 dossier ouvert · 75 repères écran', '1 Deep Dive open · 75 on-screen markers'],
   ['Romans &amp; Comics', 'Novels &amp; Comics'],
   // CG.t.onScreen, sans le ▶ que le proto pose à part, et vouvoyé
   ['À l\'écran — où se placent les films et séries. Non comptés dans votre progression.',
