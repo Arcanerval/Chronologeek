@@ -883,13 +883,13 @@ dans `PROTO` de `SOURCES` (`e-app.js`) et `alienpredator: { u: 'avp' }` dans `RA
   la main. Niveaux validés par Niko : films et *Alien: Earth* essentiels, *Killer of
   Killers* et *Alien: Isolation* importants, le reste optionnel.
 - **L'ordre de sortie est écrit dans `SORTIE` du script**, pas dans
-  `sorties/avp.json` : cinq ères de production posées par moi, à valider à l'écran
-  (films originaux, années crossover, années Prometheus, 40e anniversaire, années
+  `sorties/avp.json` : cinq ères de production posées par moi, validées par Niko le
+  15 décembre 2026 (films originaux, années crossover, années Prometheus, 40e anniversaire, années
   Marvel). Dates relevées sur Xenopedia (`avp.fandom.com`, API MediaWiki) ; une
   série Marvel est datée de son #1, une série Dark Horse par sa période. Les trois
   anthologies (*If It Bleeds*, *Ultimate Prey*, *Eyes of the Dragon*) sont une
-  carte chacune. *Kingmaker* (Comics Giveaway Day 2026) est daté « 2026-05 », jour
-  introuvable. Le script refuse une clé absente ou une date hors ordre.
+  carte chacune. *Kingmaker* (Comics Giveaway Day 2026) est daté du 5 mai 2026 et
+  *Extravehicular* du FCBD 2016 (Niko). Le script refuse une clé absente ou une date hors ordre.
 - **Les titres français sont ceux de l'édition** : films par TMDB fr-FR (*Aliens
   vs. Predator : Requiem*, pas « Alien vs. Predator 2 »), écrit par la BnF — Vestron
   (*Résistance*, *Cendres* = *Dust to Dust*, *Perdition* = *Dead Orbit*, *Defiance*,
@@ -900,6 +900,16 @@ dans `PROTO` de `SOURCES` (`e-app.js`) et `alienpredator: { u: 'avp' }` dans `RA
   tout le reste de l'écrit et toutes les vidéos portent `lang:'vo'` (66 œuvres).
   Le bouton de parcours « Alien » ne se traduit pas (`ou==='page'` dans
   `traduire-avp.mjs`), sans quoi il devenait le titre du film.
+- **Chaque écrit, vidéo et court a son synopsis**, dans `_proto/avp-desc.mjs`
+  (`DESC`, `[en, fr, es, pt]`, demandé par Niko le 15 décembre 2026) : écrits par
+  moi d'après Xenopedia, sans spoil, rien de recopié. `construire-avp.mjs` pose
+  l'anglais et refuse un écrit ou une vidéo sans synopsis ; `traductions-avp.mjs`,
+  `es/avp.mjs` et `pt/avp.mjs` lisent le reste. Les courts à fiche TMDB gardent le
+  résumé TMDB, le nôtre sert de repli (`d.overview||e.desc`). `LIENS` porte les
+  adresses YouTube de Niko. Cinq vidéos virales retirées par Niko (« ça raconte
+  rien ») : *Quiet Eye*, *Project Prometheus: Mission*, *Prometheus Transmission*,
+  *Phobos*, *Crew Messages* — ne pas les remettre. Une œuvre ajoutée reçoit sa ligne
+  dans `DESC`.
 - **`fr` et `rg` sont techniques** dans `traduire-avp.mjs` et `traduire-langue.mjs` :
   la franchise d'une œuvre (A, P, X) et le rang d'encre d'une ère.
 - **Badge VO ES/PT** : les dix-huit vidéos et courts sont dans `SANS_DOUBLAGE` de

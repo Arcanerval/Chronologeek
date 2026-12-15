@@ -300,6 +300,34 @@ export const DESC = {
     'Un cómic corto que sigue a los marines coloniales mientras bajan a la estación de procesamiento de Hadley’s Hope, a través de Hicks.',
     'Um quadrinho curto que acompanha os fuzileiros coloniais descendo à estação de processamento de Hadley’s Hope, pelo olhar de Hicks.'],
 
+  /* Les courts du 40e anniversaire qui ont une fiche TMDB : leur resume
+     TMDB passe d'abord, celui-ci sert quand TMDB n'en a pas dans la langue
+     de la page (Harvest et Alone n'en ont pas en francais). */
+  harvest: [
+    'The survivors of a damaged harvester ship have only a motion tracker to find their way out, while something hunts them in the dark. One of the 40th anniversary shorts.',
+    'Les survivants d’un vaisseau-moissonneuse endommagé n’ont qu’un détecteur de mouvement pour trouver la sortie, pendant que quelque chose les traque dans le noir. L’un des courts métrages du 40e anniversaire.',
+    'Los supervivientes de una nave cosechadora dañada solo tienen un detector de movimiento para encontrar la salida, mientras algo los acecha en la oscuridad. Uno de los cortos del 40.º aniversario.',
+    'Os sobreviventes de uma nave colheitadeira danificada só têm um detector de movimento para encontrar a saída, enquanto algo os caça no escuro. Um dos curtas do 40º aniversário.'],
+  containment: [
+    'Four survivors in a small escape pod try to understand what destroyed their ship. One of the 40th anniversary shorts.',
+    'Quatre survivants à bord d’une petite capsule de sauvetage tentent de comprendre ce qui a détruit leur vaisseau. L’un des courts métrages du 40e anniversaire.',
+    'Cuatro supervivientes en una pequeña cápsula de escape intentan entender qué destruyó su nave. Uno de los cortos del 40.º aniversario.',
+    'Quatro sobreviventes numa pequena cápsula de fuga tentam entender o que destruiu a nave deles. Um dos curtas do 40º aniversário.'],
+  specimen: [
+    'On the night shift in a colony greenhouse, a botanist tries to contain soil samples that her lab dog does not like at all. One of the 40th anniversary shorts.',
+    'Pendant le service de nuit dans la serre d’une colonie, une botaniste tente de confiner des échantillons de sol qui ne plaisent pas du tout à son chien de laboratoire. L’un des courts métrages du 40e anniversaire.',
+    'En el turno de noche del invernadero de una colonia, una botánica intenta contener unas muestras de tierra que no le gustan nada a su perro de laboratorio. Uno de los cortos del 40.º aniversario.',
+    'No turno da noite da estufa de uma colônia, uma botânica tenta conter amostras de solo de que seu cachorro de laboratório não gosta nada. Um dos curtas do 40º aniversário.'],
+  alone: [
+    'Left behind on a derelict chemical hauler, a crew member keeps herself and her ship alive, until she finds a hidden cargo. One of the 40th anniversary shorts.',
+    'Abandonnée à bord d’un cargo chimique à la dérive, une membre d’équipage maintient son vaisseau et elle-même en vie, jusqu’à ce qu’elle trouve une cargaison cachée. L’un des courts métrages du 40e anniversaire.',
+    'Abandonada a bordo de un carguero químico a la deriva, una tripulante mantiene con vida su nave y a sí misma, hasta que encuentra un cargamento oculto. Uno de los cortos del 40.º aniversario.',
+    'Abandonada a bordo de um cargueiro químico à deriva, uma tripulante mantém a si mesma e a nave vivas, até encontrar uma carga escondida. Um dos curtas do 40º aniversário.'],
+  nightshift: [
+    'A missing space trucker turns up confused and sick, and the young worker of a colony supply depot ends up alone to deal with it. One of the 40th anniversary shorts.',
+    'Un routier de l’espace disparu réapparaît confus et malade, et la jeune employée d’un dépôt de ravitaillement de la colonie se retrouve seule à devoir s’en occuper. L’un des courts métrages du 40e anniversaire.',
+    'Un camionero espacial desaparecido reaparece confuso y enfermo, y la joven empleada de un depósito de suministros de la colonia acaba sola para encargarse de ello. Uno de los cortos del 40.º aniversario.',
+    'Um caminhoneiro espacial desaparecido reaparece confuso e doente, e a jovem funcionária de um depósito de suprimentos da colônia acaba sozinha para lidar com isso. Um dos curtas do 40º aniversário.'],
   ore: [
     'On a mining colony, Lorraine Hawkes is days away from retirement when the miners break into something that was waiting in the rock. One of the 40th anniversary shorts.',
     'Dans une colonie minière, Lorraine Hawkes est à quelques jours de la retraite quand les mineurs percent quelque chose qui attendait dans la roche. L’un des courts métrages du 40e anniversaire.',
