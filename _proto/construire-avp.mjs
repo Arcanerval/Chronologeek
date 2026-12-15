@@ -37,6 +37,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DESC, LIENS } from './avp-desc.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 
@@ -78,20 +79,15 @@ bloodshed|comic|~2030|Predator: Bloodshed|bonus|P
 dayhunter|comic|2056|Predator: Day of the Hunter|bonus|P
 thepreserve|comic|2062|Predator: The Preserve|bonus|P
 lasthunt|comic|2068|Predator: The Last Hunt|bonus|P
-happybday|video|2079|Happy Birthday, David|bonus|A
-quieteye|video|2089|Quiet Eye: Elizabeth Shaw|bonus|A
-mission|video|2091|Project Prometheus: Mission|bonus|A
-transmission|video|2091|Prometheus Transmission|bonus|A
+happybday|video|2078|Happy Birthday, David|bonus|A
 prometheus|film|2093|Prometheus|must|A
 crossing|video|2094|The Crossing|bonus|A
-covorigins|roman|2103|Alien: Covenant – Origins|bonus|A
 meetwalter|video|2103|Meet Walter|bonus|A
-phobos|video|~2103|Phobos|bonus|A
-crewmsg|video|2104|Crew Messages|bonus|A
+covorigins|roman|2103|Alien: Covenant – Origins|bonus|A
 lastsupper|video|2104|The Last Supper|bonus|A
 covenant|film|2104|Alien: Covenant|must|A
-advent|video|2104|Advent|bonus|A
-davidslab|video|~2117|David’s Lab: Last Signs of Life|bonus|A
+advent|short|2104|Advent|bonus|A
+davidslab|short|~2117|David’s Lab: Last Signs of Life|bonus|A
 harvest|short|~2119|Alien: Harvest|bonus|A
 earth|serie|2120|Alien: Earth|must|A||Season 1
 alien|film|2122|Alien|must|A
@@ -103,7 +99,7 @@ isocomic|comic|2137|Alien: Isolation|bonus|A
 isolation|jeu|2137|Alien: Isolation|important|A||You can watch Alien: Isolation – The Digital Series if you prefer
 blackout|jeu|2137|Alien: Blackout|bonus|A
 defiance|comic|2137|Aliens: Defiance|bonus|A
-extravehicular|comic|2138|FCBD 2018 Aliens: Defiance – Extravehicular|bonus|A
+extravehicular|comic|2138|FCBD 2016 Aliens: Defiance – Extravehicular|bonus|A
 prototype|roman|~2139|Alien: Prototype|bonus|A
 resistance|comic|2140|Aliens: Resistance|bonus|A
 rescue|comic|~2140|Aliens: Rescue|bonus|A
@@ -193,6 +189,21 @@ for (const l of LIGNES) {
   ORDRE.push(k);
 }
 
+/* ── Les synopsis et les liens YouTube (avp-desc.mjs), demandes par Niko
+   le 15 decembre 2026 : tout l'ecrit et toutes les videos en ont un. */
+for (const [k, [en]] of Object.entries(DESC)) {
+  if (!E[k]) throw new Error('synopsis sans entree : ' + k);
+  E[k].desc = en;
+}
+for (const [k, href] of Object.entries(LIENS)) {
+  if (!E[k]) throw new Error('lien sans entree : ' + k);
+  E[k].link = { href, label: 'Watch on YouTube' };
+}
+{
+  const sans = ORDRE.filter(k => (['roman', 'comic', 'video'].includes(E[k].type) || E[k].tmdb === '0') && !E[k].desc);
+  if (sans.length) throw new Error('ecrit ou video sans synopsis : ' + sans.join(', '));
+}
+
 /* ── Le badge VO (francais seulement) ─────────────────────────────────
    L'ecrit sans edition francaise a la BnF (releve le 13 decembre 2026 :
    Vestron pour Dark Horse, Panini pour Marvel, Huginn & Muninn pour trois
@@ -233,8 +244,8 @@ const ERE_DE = {};
 /* ── Alien seul et Predator seul : les listes du document, dans leur ordre.
    L'ere d'une entree est la sienne dans la liste AVP, sauf ce que
    `ERE_FORCEE` deplace. */
-const ALIEN = `ted happybday quieteye mission transmission prometheus crossing covorigins
-  meetwalter phobos crewmsg lastsupper covenant advent davidslab harvest earth alien ore
+const ALIEN = `ted happybday prometheus crossing meetwalter covorigins
+  lastsupper covenant advent davidslab harvest earth alien ore
   containment specimen alone isocomic isolation blackout defiance extravehicular prototype
   resistance rescue romuluscomic romulus rogueinc paradiso annual2023 outofshadows echo
   riverofpain aliens nightshift coldforge alien3 bishop charybdis dusttodust cult colonywar
@@ -316,9 +327,8 @@ const IMG = {
   hunters: 'huntersandhunted', thepredator: 'thepredator', ted: 'ted2023',
   huntinggrounds: 'huntinggrounds', bloodshed: 'predatorbloodshed', dayhunter: 'predatordayofthehunter',
   thepreserve: 'predatorthepreserve', lasthunt: 'predatorthelasthunt', happybday: 'happybirthdaydavid',
-  quieteye: 'quieteyeelizabethshaw', mission: 'projectprometheusmission', transmission: 'promtheustransmission',
   prometheus: 'prometheus', crossing: 'covenantthecrossing', covorigins: 'aliencovenantorigins',
-  meetwalter: 'covenantmeetwalter', phobos: 'covenantphobos', crewmsg: 'covenantcrewmessages',
+  meetwalter: 'covenantmeetwalter',
   lastsupper: 'covenantlastsupper', covenant: 'aliencovenant', advent: 'covenantadvent',
   davidslab: 'covenantdavidslab', harvest: 'alienharvest', earth: 'alienearth', alien: 'alienmovie',
   ore: 'alienore', containment: 'aliencontainment', specimen: 'alienspecimen', alone: 'alienalone',
@@ -480,8 +490,7 @@ const SORTIE = [
     ['avp', '2004-08-13'], ['avpr', '2007-12-25'], ['turnabout', '2008-03-11'],
     ['avpgame', '2010-02-16'], ['predators', '2010-07-09'], ['preserve-game', '2010-07']] },
   { title: 'THE PROMETHEUS YEARS · 2012-2018', phase: 'ERA 3', rg: 1, art: ART('weylandera'), ids: [
-    ['ted', '2012-02-28'], ['happybday', '2012-04-17'], ['quieteye', '2012-05-16'],
-    ['mission', '2012-05-30'], ['prometheus', '2012-06-08'], ['transmission', '2012-10-08'],
+    ['ted', '2012-02-28'], ['happybday', '2012-04-17'], ['prometheus', '2012-06-08'],
     ['outofshadows', '2014-01-28'], ['isocomic', '2014-07'], ['seaofsorrows', '2014-07-25'],
     ['fieldreport', '2014-09'], ['fs-aliens', '2014-09/2014-12'], ['fs-prometheus', '2014-09/2014-12'],
     ['isolation', '2014-10-07'], ['fs-avp', '2014-10/2015-01'], ['fs-predator', '2014-10/2015-01'],
@@ -490,8 +499,8 @@ const SORTIE = [
     ['extravehicular', '2016-05'], ['ld-prometheus', '2016-06/2016-09'], ['ld-aliens', '2016-09/2016-12'],
     ['armageddon', '2016-09-28'], ['ld-avp', '2016-12/2017-03'], ['lastsupper', '2017-02-22'],
     ['crossing', '2017-02-22'], ['meetwalter', '2017-03-10'], ['deadorbit', '2017-04/2017-12'],
-    ['crewmsg', '2017-04-17'], ['ld-final', '2017-04-26'], ['covenant', '2017-05-19'],
-    ['advent', '2017-08-15'], ['phobos', '2017-08-15'], ['covorigins', '2017-09-26'],
+    ['ld-final', '2017-04-26'], ['covenant', '2017-05-19'],
+    ['advent', '2017-08-15'], ['covorigins', '2017-09-26'],
     ['iib', '2017-10-17', ['iib-drugwar', 'iib-tin', 'iib-rematch', 'iib-devildogs']],
     ['dusttodust', '2018-04/2019-01'], ['coldforge', '2018-04-24'], ['hunters', '2018-07-31'],
     ['thepredator', '2018-09-14']] },
@@ -517,7 +526,7 @@ const SORTIE = [
     ['killerofkillers', '2025-06-06'], ['pbwb', '2025-07-09'], ['earth', '2025-08-12'],
     ['perfectorg', '2025-10-28'], ['badlands', '2025-11-07'], ['badlandscomic', '2025-11-12'],
     ['cult', '2025-11-25'], ['bloodshed', '2026-02-25'], ['kingkiller', '2026-04-01/2026-08-19'],
-    ['kingmaker', '2026-05'], ['fireteam2', '2026-08-25']] }
+    ['kingmaker', '2026-05-05'], ['fireteam2', '2026-08-25']] }
 ];
 /* Dans l'ordre de sortie, le flashback et le parallele tombent (ils disent
    ou placer une oeuvre dans le monde), et avec eux la note qui les detaille ;

@@ -2038,15 +2038,6 @@
  "avp-happybday": {
   "vo": true
  },
- "avp-quieteye": {
-  "vo": true
- },
- "avp-mission": {
-  "vo": true
- },
- "avp-transmission": {
-  "vo": true
- },
  "avp-prometheus": {
   "mx": "Prometeo"
  },
@@ -2057,12 +2048,6 @@
   "vo": true
  },
  "avp-meetwalter": {
-  "vo": true
- },
- "avp-phobos": {
-  "vo": true
- },
- "avp-crewmsg": {
   "vo": true
  },
  "avp-lastsupper": {

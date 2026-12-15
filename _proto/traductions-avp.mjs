@@ -10,6 +10,7 @@
    ponctuation française du deux-points est posée par `typo-fr.mjs` à la
    sortie. Vouvoiement, « je » pour l'auteur, comme tout le site. Les dates
    ne se traduisent pas. */
+import { DESC } from './avp-desc.mjs';
 
 const MOIS = { January: 'janvier', February: 'février', March: 'mars', April: 'avril',
   May: 'mai', June: 'juin', July: 'juillet', August: 'août', September: 'septembre',
@@ -34,8 +35,7 @@ export const AV_IDENTIQUES = [
   'Alien: Earth', 'Alien: Harvest', 'Alien: Ore', 'Alien: Containment', 'Alien: Specimen', 'Alien: Alone',
   'Alien: Night Shift',
   /* les vidéos */
-  'TED Conference, 2023', 'Happy Birthday, David', 'Quiet Eye: Elizabeth Shaw', 'Project Prometheus: Mission',
-  'Prometheus Transmission', 'The Crossing', 'Meet Walter', 'Phobos', 'Crew Messages', 'The Last Supper',
+  'TED Conference, 2023', 'Happy Birthday, David', 'The Crossing', 'Meet Walter', 'The Last Supper',
   'Advent', 'David’s Lab: Last Signs of Life',
   /* l'écrit sans édition française, ou paru en France sous son titre d'origine */
   "Predator: Eyes of the Demon – Aftermath",
@@ -50,7 +50,7 @@ export const AV_IDENTIQUES = [
   "Predator: Bloodshed",
   "Alien: Covenant – Origins",
   "Aliens: Defiance",
-  "FCBD 2018 Aliens: Defiance – Extravehicular",
+  "FCBD 2016 Aliens: Defiance – Extravehicular",
   "Alien: Prototype",
   "Aliens: Rescue",
   "Alien: Paradiso",
@@ -104,6 +104,9 @@ export const AV_IDENTIQUES = [
 ];
 
 export const AV_TRADUCTIONS = [
+  /* les synopsis de l'ecrit et des videos (avp-desc.mjs) */
+  ...Object.values(DESC).map(([en, fr]) => [en, fr]),
+  ['Watch on YouTube', 'Regarder sur YouTube'],
   /* l'interface */
   ['Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator are trademarks of their respective owners; Chronologeek is an independent fan project.',
    'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War et Alien / Predator sont des marques de leurs propriétaires respectifs ; Chronologeek est un projet de fan indépendant.'],

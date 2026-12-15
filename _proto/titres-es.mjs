@@ -59,8 +59,8 @@ const SANS_DOUBLAGE = new Set([
   'jw-babr', 'br-blackout2022', 'br-nexusdawn', 'br-nowheretorun',
   'bl-punching', 'bl-vex', 'bl-rafa', 'bl-amon', 'bl-harlowe', 'bl-c4sh', 'bl-loveless',
   'gow-rise', 'gow-call',
-  'avp-ted', 'avp-happybday', 'avp-quieteye', 'avp-mission', 'avp-transmission', 'avp-crossing', 'avp-meetwalter', 'avp-phobos',
-  'avp-crewmsg', 'avp-lastsupper', 'avp-advent', 'avp-davidslab', 'avp-harvest', 'avp-ore', 'avp-containment', 'avp-specimen',
+  'avp-ted', 'avp-happybday', 'avp-crossing', 'avp-meetwalter',
+  'avp-lastsupper', 'avp-advent', 'avp-davidslab', 'avp-harvest', 'avp-ore', 'avp-containment', 'avp-specimen',
   'avp-alone', 'avp-nightshift',
 ]);
 /* Ce que la BNE ignore ou confond : `{ id: { es: 'titre' } }` ou `{ id: { vo: false } }`. */
