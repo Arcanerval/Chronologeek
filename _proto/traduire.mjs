@@ -969,9 +969,9 @@ const REECRITS = [
   { ou: 'DC', neuf: 'vous pouvez choisir votre ligne en arrivant sur la page, ou plus haut, sous le plan du réseau.',
     ancien: 'vous pouvez choisir de le faire plus bas en décochant ce que vous ne voulez pas voir.' },
   /* Young Jedi Adventures entre au Dossier le 14 décembre 2026 : « Ce qui
-     est écarté » ne la met plus à part */
-  { ou: 'Dossier', neuf: 'c\'est le seul média cinématographique se déroulant pendant la Haute République.',
-    ancien: 'c\'est le seul média cinématographique (hors <strong>Star Wars : Young Jedi Adventures</strong>) se déroulant pendant la Haute République.' },
+     est écarté » la nomme à côté de The Acolyte (Niko, le 15) */
+  { ou: 'Dossier', neuf: '<strong>The Acolyte</strong> et <strong>Star Wars : Young Jedi Adventures</strong>, qui sont peut-être intéressants à voir si vous lisez les comics : ce sont les seuls médias cinématographiques se déroulant pendant la Haute République.',
+    ancien: '<strong>The Acolyte</strong>, qui est peut-être intéressant à voir si vous lisez les comics : c\'est le seul média cinématographique (hors <strong>Star Wars : Young Jedi Adventures</strong>) se déroulant pendant la Haute République.' },
 ];
 function commeEnProd(s, ou) {
   if (typeof s !== 'string') return s;
@@ -987,8 +987,9 @@ RETOUCHES.push(
   { quoi: 'DC · on choisit sa ligne à l’arrivée, plus en décochant', ou: 'DC',
     de: "you can pick below by unchecking what you don't want to see.",
     a: 'you can pick your line when you arrive on the page, or higher up, under the network map.' },
-  { quoi: 'Dossier · Young Jedi Adventures quitte « Ce qui est écarté »', ou: 'Dossier',
-    de: ' (besides <strong>Star Wars: Young Jedi Adventures</strong>)', a: '' });
+  { quoi: 'Dossier · « Ce qui est écarté » nomme The Acolyte et Young Jedi Adventures', ou: 'Dossier',
+    de: '<strong>The Acolyte</strong>, which may be worth watching if you read the comics: it\'s the only screen production (besides <strong>Star Wars: Young Jedi Adventures</strong>) set during the High Republic.',
+    a: '<strong>The Acolyte</strong> and <strong>Star Wars: Young Jedi Adventures</strong>, which may be worth watching if you read the comics: they\'re the only screen productions set during the High Republic.' });
 const retouchesFaites = new Map();
 
 /* ── un lien interne pointe la page de sa langue ────────────────────

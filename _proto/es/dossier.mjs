@@ -27,7 +27,8 @@ export default {
   "the main timeline": "la cronología principal",
   ", except": ", salvo",
   "The Acolyte": "The Acolyte",
-  ", which may be worth watching if you read the comics: it's the only screen production set during the High Republic.": ", que puede merecer la pena si lees los cómics: es la única producción en pantalla ambientada en la Alta República.",
+  "Star Wars: Young Jedi Adventures": "Star Wars: Young Jedi Adventures",
+  ", which may be worth watching if you read the comics: they're the only screen productions set during the High Republic.": ", que pueden merecer la pena si lees los cómics: son las únicas producciones en pantalla ambientadas en la Alta República.",
   "The omitted comics are throwaway one-shots, comics aimed at young children, or adaptations of screen productions.":
     "Los cómics omitidos son números sueltos prescindibles, cómics para niños pequeños o adaptaciones de producciones de pantalla.",
 

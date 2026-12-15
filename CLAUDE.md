@@ -4240,8 +4240,10 @@ saison 2, et Wookieepedia place les trois derniers (*Yoda Rescue* à *The Battle
 après *HRA* 3 — d'où « S2E21-23 ». Le titre d'un repère est le dernier segment de son
 dernier épisode (TMDB double ses épisodes, « A / B »). Un repère écran peut porter une
 `note` (`.scr-n`, posée ce jour-là dans `screenRow()`), et `pairesEcran` sait que
-plusieurs repères neufs peuvent se suivre. « Ce qui est écarté » ne met plus la série à
-part (`REECRITS` + `RETOUCHES`, et `es/`, `pt/dossier.mjs`).
+plusieurs repères neufs peuvent se suivre. « Ce qui est écarté » la nomme à
+côté de *The Acolyte*, « les seuls médias cinématographiques » de la Haute République
+(reformulé à la demande de Niko le 15 décembre 2026 ; `REECRITS` + `RETOUCHES`, et `es/`,
+`pt/dossier.mjs`).
 **75 repères écran** depuis, écrits à la main dans `e-dossiers.html` (trois fois) et
 `traduire-pages.mjs`. **Les repères s'apparient à la référence par leur titre**, plus par
 leur rang (`pairesEcran` de `traduire.mjs`) : un repère neuf décalait l'anglais de tous
