@@ -2159,7 +2159,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<div class="stn-plate">'+
         '<span class="stn-img" aria-hidden="true"'+(art?' style="background-image:url('+art+')"':'')+'></span>'+
         '<div class="stn-txt">'+
-          '<span class="stn-k"><span class="code">'+CODE+'</span>'+esc(era.phase||('Estação '+(i+1)))+' / '+ERAS.length+'</span>'+
+          '<span class="stn-k"><span class="code">'+CODE+'</span>'+esc(era.phase?era.phase.replace(/\d+$/,i+1):('Estação '+(i+1)))+' / '+ERAS.length+'</span>'+
           '<h2 class="stn-nm disp">'+esc(era.title)+'</h2>'+
           '<p class="stn-meta"><span><b data-done="'+i+'">0</b> / '+era.entries.length+' concluídas</span>'+
             (m?'<span>'+hm(m)+' de trajeto</span>':'')+'</p>'+

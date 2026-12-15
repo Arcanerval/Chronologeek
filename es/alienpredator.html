@@ -18,11 +18,11 @@
 <style>.ln-go:not(:has(.iti-b))::after{content:'';display:block;height:27px}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Alien y Predator en orden cronológico | Chronologeek</title>
-<meta name="description" content="Alien, Predator y Alien vs. Predator en orden cronológico o de lanzamiento: 119 obras, películas, una serie, juegos, novelas y cómics."/>
+<meta name="description" content="Alien, Predator y Alien vs. Predator en orden cronológico o de lanzamiento: 114 obras, películas, una serie, juegos, novelas y cómics."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Chronologeek"/>
 <meta property="og:title" content="Alien / Predator en orden — Chronologeek"/>
-<meta property="og:description" content="Alien, Predator y Alien vs. Predator en orden cronológico o de lanzamiento: 119 obras, películas, una serie, juegos, novelas y cómics."/>
+<meta property="og:description" content="Alien, Predator y Alien vs. Predator en orden cronológico o de lanzamiento: 114 obras, películas, una serie, juegos, novelas y cómics."/>
 <meta property="og:image" content="https://chronologeek.app/images/alienpredatortimeline.webp"/>
 <meta property="og:url" content="https://chronologeek.app/es/alienpredator"/>
 <meta property="og:locale" content="es_ES"/>
@@ -2191,7 +2191,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<div class="stn-plate">'+
         '<span class="stn-img" aria-hidden="true"'+(art?' style="background-image:url('+art+')"':'')+'></span>'+
         '<div class="stn-txt">'+
-          '<span class="stn-k"><span class="code">'+CODE+'</span>'+esc(era.phase||('Estación '+(i+1)))+' / '+ERAS.length+'</span>'+
+          '<span class="stn-k"><span class="code">'+CODE+'</span>'+esc(era.phase?era.phase.replace(/\d+$/,i+1):('Estación '+(i+1)))+' / '+ERAS.length+'</span>'+
           '<h2 class="stn-nm disp">'+esc(era.title)+'</h2>'+
           '<p class="stn-meta"><span><b data-done="'+i+'">0</b> / '+era.entries.length+' terminadas</span>'+
             (m?'<span>'+hm(m)+' de trayecto</span>':'')+'</p>'+

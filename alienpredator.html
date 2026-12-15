@@ -18,11 +18,11 @@
 <style>.ln-go:not(:has(.iti-b))::after{content:'';display:block;height:27px}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Alien & Predator Timeline in Order | Chronologeek</title>
-<meta name="description" content="The Alien, Predator and Alien vs. Predator timelines in chronological or release order — 119 works, movies, a TV show, games, novels and comics."/>
+<meta name="description" content="The Alien, Predator and Alien vs. Predator timelines in chronological or release order — 114 works, movies, a TV show, games, novels and comics."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Chronologeek"/>
 <meta property="og:title" content="Alien / Predator Timeline — Chronologeek"/>
-<meta property="og:description" content="The Alien, Predator and Alien vs. Predator timelines in chronological or release order — 119 works, movies, a TV show, games, novels and comics."/>
+<meta property="og:description" content="The Alien, Predator and Alien vs. Predator timelines in chronological or release order — 114 works, movies, a TV show, games, novels and comics."/>
 <meta property="og:image" content="https://chronologeek.app/images/alienpredatortimeline.webp"/>
 <meta property="og:url" content="https://chronologeek.app/alienpredator"/>
 <meta property="og:locale" content="en_US"/>
@@ -2191,7 +2191,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<div class="stn-plate">'+
         '<span class="stn-img" aria-hidden="true"'+(art?' style="background-image:url('+art+')"':'')+'></span>'+
         '<div class="stn-txt">'+
-          '<span class="stn-k"><span class="code">'+CODE+'</span>'+esc(era.phase||('Station '+(i+1)))+' / '+ERAS.length+'</span>'+
+          '<span class="stn-k"><span class="code">'+CODE+'</span>'+esc(era.phase?era.phase.replace(/\d+$/,i+1):('Station '+(i+1)))+' / '+ERAS.length+'</span>'+
           '<h2 class="stn-nm disp">'+esc(era.title)+'</h2>'+
           '<p class="stn-meta"><span><b data-done="'+i+'">0</b> / '+era.entries.length+' completed</span>'+
             (m?'<span>'+hm(m)+' of travel</span>':'')+'</p>'+
