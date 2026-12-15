@@ -30,7 +30,9 @@ le dialogue « Mes ajouts » ne s'ouvrait pas sur la page.
   l'univers ne suffit pas à le trouver à la BnF — sans entrée, c'est ce nom
   qui sert ; la publication lance d'elle-même le contrôle des badges VO.
 - **L'écran d'arrivée** : `BOOT_ENCRES`, `BOOT_PAS` et la vignette de plus dans
-  `images/boot-univers.webp`.
+  `images/boot-univers.webp`. Et la phrase « Tri de dix-huit univers » de
+  `BOOT_CORPS` dans les quatre langues : le nombre y est écrit en lettres
+  (resté à dix-sept une journée après Alien / Predator).
 - **`e-app.js`** : la table `UNIVERS` de l'export global, et `RADAR` pour
   l'encart « prochaine sortie » si le radar suit l'univers, et `SOURCES`
   pour la ligne « Sources » du dépliant des filtres, radar et Dossier compris (posée le 21 septembre
