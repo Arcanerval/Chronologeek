@@ -1,0 +1,57 @@
+## Un univers de plus : les points de câblage
+
+**`node _proto/cablage.mjs` vérifie la liste ci-dessous, et `publier.mjs`
+l'appelle avant d'écrire** : un univers à moitié câblé ne part pas en ligne.
+Le script lit `ROUTES` comme source de vérité et ne connaît aucun univers par
+son nom — un douzième est contrôlé le jour où il y entre, sans qu'on touche au
+fichier. 264 points sur onze univers, et il sort en erreur avec la liste de ce
+qui manque.
+
+Trois pièges d'écriture rencontrés en l'écrivant, qui valent pour tout outil
+qui relit le dépôt : le nom du fichier de données **ne se déduit pas** de celui
+du proto (Star Wars s'appelle `data.js`, c'est `ASSETS` qui apparie) ; un
+fichier de données expose **plusieurs noms** — `var DATA_DA` et
+`window.DRAGONAGE` —, et il suffit qu'une table en connaisse un ; et
+`stories.mjs` part des clés de `radar.json` (« starwars »), pas de celles du
+dépôt (« sw »).
+
+
+Relevé à la publication de The Witcher, le 20 septembre 2026, parce que
+**deux points ont été trouvés après la mise en ligne, et qu'aucun des deux ne
+lève d'erreur** — la barre de reprise de l'accueil affichait « undefined », et
+le dialogue « Mes ajouts » ne s'ouvrait pas sur la page.
+
+- **La chaîne** : `en-<u>.html` + `data-<u>-en.js` (ou les `e-*` si la source
+  est française), `traduire-<u>.mjs`, `traductions-<u>.mjs`.
+- **La publication** : `ROUTES` et `ASSETS` de `publier.mjs`, `seo.json`,
+  `SOURCES` et la liste d'univers de `jsonld.mjs`, `PAGES` de `sync.py` avec
+  `langue_source`, `PRECACHE` de `sw.js`, la couleur dans `recherche.mjs` et
+  dans `erreur404.mjs`. Et `FRANCHISE` de `verifier-vf.mjs` si le nom de
+  l'univers ne suffit pas à le trouver à la BnF — sans entrée, c'est ce nom
+  qui sert ; la publication lance d'elle-même le contrôle des badges VO.
+- **L'écran d'arrivée** : `BOOT_ENCRES`, `BOOT_PAS` et la vignette de plus dans
+  `images/boot-univers.webp`.
+- **`e-app.js`** : la table `UNIVERS` de l'export global, et `RADAR` pour
+  l'encart « prochaine sortie » si le radar suit l'univers, et `SOURCES`
+  pour la ligne « Sources » du dépliant des filtres, radar et Dossier compris (posée le 21 septembre
+  2026 : une table par route, les noms propres ne se traduisent pas).
+- **L'accueil** : la case, la variable CSS, le sous-titre, le HUD (total et
+  « N univers »), le numéro de la case verrouillée — et **`NAMES`**, la table
+  que lit la barre de reprise. C'est l'oubli du 20 septembre : la barre
+  trouvait bien `cg_last`, elle n'avait pas de nom à mettre en face.
+- **`e-perso.js`** : le nom du global dans `NOMS`. Sans lui, `D` reste `null`
+  et « Mes ajouts » ne s'ouvre pas — l'autre oubli du même jour.
+- **Les autres pages** : `UNI` et variable CSS dans `e-nouveautes.html` et
+  `e-a-venir.html`, la nav des seize protos source (déroulant, tiroir, pied de
+  page, mention légale), une carte dans `data-news.js` et sa traduction dans
+  `traduire.mjs`.
+- **L'ordre de sortie**, s'il l'a : `_proto/sorties/<u>.json`, l'entrée de
+  `UNIVERS` dans `ordre-sortie.mjs`, puis `detailler-sortie.mjs <u>`.
+- **Le radar**, s'il le suit : `UNIVERSES`, la source, `EXCLUDE` et
+  `UNIVERS_TITRE` au besoin, puis l'accroche de « À venir » et le `seo.json` de
+  la page — ces derniers seulement quand une sortie est datée. Et `UNIS` du
+  bloc « Les sorties dans votre agenda » de `e-app.js`, sans quoi son agenda
+  est écrit chaque nuit et personne ne peut s'y abonner.
+- **La promo** : `video.mjs`, `carrousel.mjs` (deux tables), `stories.mjs`.
+- **Les images** : bannière 1920, vignettes ×4, la paire du bouton « remonter
+  en haut » sur une seule toile, la vignette de la planche d'arrivée.
