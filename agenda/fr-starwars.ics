@@ -101,8 +101,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:f22ca36cb85489e44af7-fr@chronologeek.app
 DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20270810
-DTEND;VALUE=DATE:20270811
+DTSTART;VALUE=DATE:20280222
+DTEND;VALUE=DATE:20280223
 SUMMARY:Reign of the Empire: From the Ashes
 DESCRIPTION:Roman\n\nReign of the Empire: From the Ashes est un roman écri
  t par Fran Wilde. Il est le troisième roman de la trilogie Star Wars : Le

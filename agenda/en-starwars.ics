@@ -109,13 +109,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:f22ca36cb85489e44af7-en@chronologeek.app
 DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20270810
-DTEND;VALUE=DATE:20270811
+DTSTART;VALUE=DATE:20280222
+DTEND;VALUE=DATE:20280223
 SUMMARY:Reign of the Empire: From the Ashes
 DESCRIPTION:Reign of the Empire: From the Ashes is an upcoming novel and th
  e final entry in the Star Wars: Reign of the Empire trilogy written by Fra
- n Wilde and set to be published by Random House Worlds on August 10\, 2027
- .\n\nhttps://chronologeek.app/upcoming
+ n Wilde and set to be published by Random House Worlds on February 22\, 20
+ 28.\n\nhttps://chronologeek.app/upcoming
 URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
