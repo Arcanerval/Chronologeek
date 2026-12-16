@@ -734,10 +734,12 @@ arrivée et **les filtres de la page** (copies de ses boutons, qui cliquent les 
 fermes et t'as perdu ton truc ») : « Voir mon itinéraire » ouvre
 `?de=<id>&a=<id>&f=<boutons éteints>` (+ `#rewatch`/`#replay`/`#release`). `trajet()` de
 `e-perso.js` ne garde, avant le rendu, que le départ (vu, en pointillés) et tout jusqu'à
-l'arrivée, sur la branche de l'arrivée (et sans les autres réalités de Marvel, **sauf
-leurs essentiels** : Loki « hors du temps », Deadpool & Wolverine et Les 4 Fantastiques
-manquaient au trajet d'Endgame à Doomsday, relevé par Niko le 16 décembre 2026 ; même
-règle pour « les essentiels avant elle » des fiches d'œuvres) : plan,
+l'arrivée, sur la branche de l'arrivée (**les autres réalités de Marvel ne sont plus
+écartées d'office** depuis le 16 décembre 2026 : Loki « hors du temps », Deadpool &
+Wolverine et Les 4 Fantastiques manquaient au trajet d'Endgame à Doomsday. Tranché par
+Niko : ce sont les filtres qui décident — Spider-Verse et Fox / X-Men cochés, ils sont
+dans le trajet ; décochés, ils n'y sont pas. Même chose pour « les essentiels avant
+elle » des fiches d'œuvres) : plan,
 billet, compteurs et rail suivent seuls, rien ne quitte le stockage. Un bandeau en tête du
 premier écran dit le trajet, ses arrêts et son temps, avec Partager, Modifier et Toute la
 timeline. **Partager prend le parcours et la ligne que la page affiche**

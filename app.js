@@ -7495,17 +7495,17 @@ function cgBillet(){
     return baseIti() + '?' + p.toString() + modeIti();
   }
 
-  /* Le trajet compté sur ce qui est à l'écran : branche de l'arrivée, et chez
-     Marvel les autres réalités seulement si l'arrivée en est une — sauf les
-     essentiels (Loki, Deadpool & Wolverine, Les 4 Fantastiques), corrigé le
-     16 décembre 2026 : Loki manquait au trajet d'Endgame à Doomsday. */
+  /* Le trajet compté sur ce qui est à l'écran, sur la branche de l'arrivée.
+     Les autres réalités de Marvel ne sont plus écartées d'office depuis le
+     16 décembre 2026 (Loki manquait au trajet d'Endgame à Doomsday) : ce
+     sont les filtres de la page qui décident, Spider-Verse et Fox / X-Men
+     compris. */
   function compte(rs, i, j){
     var c = info[rs[i].getAttribute('data-id')], n = 0, min = 0, trou = false;
     rs.slice(j + 1, i + 1).forEach(function(a, k, l){
       var f = info[a.getAttribute('data-id')];
       if (k < l.length - 1) {
         if (f.br && c.br && f.br !== c.br) return;
-        if (f.e.dim && !c.e.dim && f.lv !== 'must') return;
         if (!visible(a)) return;
       }
       n++;

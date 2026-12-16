@@ -454,7 +454,6 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
   let manque = false, minutes = 0;
   if (m.a) for (const l of seq.slice(0, iPrem)) {
     if (l.e.level !== m.a || memes.has(l.e.id)) continue;
-    if (cle === 'mcu' && l.e.dim && !p.dim && l.e.level !== 'must') continue;
     if (l.rt) minutes += l.rt; else manque = true;
     const k = compact(l.e.title);
     if (!deja[k]) { deja[k] = 1; liste.push(l); }
