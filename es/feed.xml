@@ -8,17 +8,24 @@
   <updated>2026-12-01T12:00:00Z</updated>
   <author><name>Chronologeek</name></author>
   <entry>
+    <title>Avengers: Doomsday</title>
+    <link rel="alternate" type="text/html" href="https://chronologeek.app/marvel#mcu-doom"/>
+    <id>tag:chronologeek.app,2026-12:avengers-doomsday</id>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <summary>Añadida al final de la cronología Marvel, a finales de 2028, justo después de las escenas poscréditos de Avengers: Endgame Encore.</summary>
+  </entry>
+  <entry>
     <title>New timeline: Alien / Predator</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/alienpredator"/>
     <id>tag:chronologeek.app,2026-12:new-timeline-alien-predator</id>
-    <updated>2026-12-01T12:00:00Z</updated>
+    <updated>2026-12-01T11:59:00Z</updated>
     <summary>Las películas, la serie, los juegos, las novelas y los cómics en orden cronológico: 119 obras, tres cronologías: Alien, Predator y Alien vs. Predator.</summary>
   </entry>
   <entry>
     <title>New timeline: God of War</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/godofwar"/>
     <id>tag:chronologeek.app,2026-12:new-timeline-god-of-war</id>
-    <updated>2026-12-01T11:59:00Z</updated>
+    <updated>2026-12-01T11:58:00Z</updated>
     <summary>Los juegos, el DLC, los cómics, el libro y los vídeos en orden cronológico: 17 obras, de Esparta a Midgard.</summary>
   </entry>
   <entry>
@@ -209,12 +216,5 @@
     <id>tag:chronologeek.app,2026-08:new-timeline-the-walking-dead</id>
     <updated>2026-08-01T11:54:00Z</updated>
     <summary>45 obras, del brote de Los Ángeles a Nueva York: las siete series y las ocho webseries en un solo hilo.</summary>
-  </entry>
-  <entry>
-    <title>The Fall of Kylo Ren 1-5</title>
-    <link rel="alternate" type="text/html" href="https://chronologeek.app/deep-dives/star-wars#34-aby-the-fall-of-kylo-ren-1-5"/>
-    <id>tag:chronologeek.app,2026-08:the-fall-of-kylo-ren-1-5</id>
-    <updated>2026-08-01T11:53:00Z</updated>
-    <summary>Añadido al Expediente Star Wars: el cómic, en 34 ABY, justo después de Legacy of Vader.</summary>
   </entry>
 </feed>

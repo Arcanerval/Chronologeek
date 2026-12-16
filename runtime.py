@@ -80,7 +80,7 @@ ONESHOT_MINUTES = {
 ZERO_MINUTES = {
     "sw-rebels-ep",     # epilogue du final de Rebels
     "mcu-thor3pc", "mcu-antman2pc", "mcu-cmpc",
-    "mcu-bwpc", "mcu-marvelspc", "mcu-tb-pc2",
+    "mcu-bwpc", "mcu-marvelspc",
 }
 
 # Si TMDB n'a pas la donnee, mets-la ici : {"id-entree": minutes}

@@ -37,6 +37,13 @@ window.CG_NEWS = {
     /* Le plus récent en haut : un journal se lit par le début, et la
        vedette du premier écran reprend simplement cette première ligne. */
     { key:"2026-12", label:"Décembre 2026", items:[
+      { nat:"media", uni:"mcu", kind:"film",
+        title:"Avengers : Doomsday", meta:"2028",
+        txt:"Ajouté à la toute fin de la timeline Marvel, fin 2028, juste "+
+            "après les scènes post-crédits d'Avengers : Endgame Encore.",
+        img:"/images/avengersdoomsday.webp",
+        href:"/fr/marvel#mcu-doom", cta:"Voir dans la timeline" },
+
       { nat:"site", uni:"avp", kind:"timeline",
         title:"Nouvelle timeline : Alien / Predator",
         txt:"Les films, la série, les jeux, les romans et les comics dans "+

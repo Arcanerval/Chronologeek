@@ -24,6 +24,7 @@ export const SUFFIXES = new Map([
   ['First Post-Credits Scene', 'Primera escena poscréditos'],
   ['Second Post-Credits Scene', 'Segunda escena poscréditos'],
   ['Post-Credits Scene', 'Escena poscréditos'],
+  ['Both Post-Credits Scenes', 'Las dos escenas poscréditos'],
   ['Pre-Credits Scene (Peggy & Steve) + Both Post-Credits Scenes', 'Escena precréditos (Peggy y Steve) + las dos escenas poscréditos'],
   ['SERIES FINALE', 'FINAL DE LA SERIE'],
   ['THE MOVIE', 'LA PELÍCULA'],

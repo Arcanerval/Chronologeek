@@ -6355,9 +6355,9 @@ function cgBillet(){
   (MES.cs || []).forEach(function(k){ MES_CS[k] = 1; });
   var L = EN
     ? { titre: 'Where to watch', location: 'rent or buy',
-        jouer: 'Where to play' }
+        jouer: 'Where to play', salles: 'In theaters' }
     : { titre: 'Onde assistir', location: 'aluguel ou compra',
-        jouer: 'Onde jogar' };
+        jouer: 'Onde jogar', salles: 'Nos cinemas' };
   var ECRAN = { film: 1, filmanim: 1, serie: 1, anime: 1, short: 1, special: 1, web: 1 };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA',
               'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP'];
@@ -6420,6 +6420,7 @@ function cgBillet(){
         if (res && res[PAYS]) return res[PAYS];
         // aucun pays du tout : JustWatch ne connaît pas encore l'œuvre
         if (media === 'tv' && res && !Object.keys(res).length) return diffuseur(id, cle);
+        if (media === 'movie') return salles(id, cle);
         return null;
       })
       .catch(function(){ return null; }));
@@ -6471,6 +6472,34 @@ function cgBillet(){
         ? { flatrate: liste, link: 'https://www.themoviedb.org/tv/' + id, reseau: true }
         : null;
     }).catch(function(){ return null; });
+  }
+
+  /* Le repli sur la salle, posé le 16 décembre 2026 avec *Avengers:
+     Doomsday*. Un film qui vient de sortir n'est sur aucune plateforme du
+     pays : sa fiche restait sans ligne pendant tout son temps en salles.
+     TMDB connaît sa sortie salle dans le pays (`release_dates`, type 3, ou
+     2 limitée) : sortie depuis moins de 120 jours, et aucune sortie
+     numérique, physique ou télé (types 4 à 6) déjà passée, la ligne dit
+     « Au cinéma ». Pas avant le jour de la sortie : la ligne dit où le voir
+     aujourd'hui. */
+  function salles(id, cle){
+    return fetch('https://api.themoviedb.org/3/movie/' + id + '/release_dates?api_key=' + cle)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        var pays = ((d && d.results) || []).filter(function(x){ return x.iso_3166_1 === PAYS; })[0];
+        if (!pays) return null;
+        var auj = new Date().toISOString().slice(0, 10), salle = null, chez = false;
+        pays.release_dates.forEach(function(x){
+          var j = String(x.release_date || '').slice(0, 10);
+          if (!j || j > auj) return;
+          if (x.type === 2 || x.type === 3) { if (!salle || j < salle) salle = j; }
+          else if (x.type >= 4) chez = true;
+        });
+        if (!salle || chez) return null;
+        if (Date.parse(auj) - Date.parse(salle) > 120 * 864e5) return null;
+        return { salles: true };
+      })
+      .catch(function(){ return null; });
   }
 
   /* Une marque, une fois. TMDB sépare les offres d'une même plateforme —
@@ -6542,6 +6571,12 @@ function cgBillet(){
   }
 
   function ligneDe(p){
+    if (p && p.salles) {
+      var s = document.createElement('div');
+      s.className = 'wt';
+      s.innerHTML = '<strong>' + L.titre + '</strong><span class="wt-p">' + L.salles + '</span>';
+      return s;
+    }
     var c = p && choisir(p);
     if (!c) return null;
     var ligne = document.createElement('div');

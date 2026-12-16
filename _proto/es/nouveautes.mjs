@@ -37,6 +37,8 @@ export default {
   "1 BBY": "1 BBY", "~202X": "~202X", "9 ABY": "9 ABY", "399 AG": "399 AG", "5-10 ABY": "5-10 ABY", "6 BBY": "6 BBY",
   "~95 AG": "~95 AG", "~0-4 ABY": "~0-4 ABY", "19-18 BBY": "19-18 BBY", "290 BG": "290 BG", "34 ABY": "34 ABY",
 
+  "Added at the very end of the Marvel timeline, at the end of 2028, right after the post-credits scenes of Avengers: Endgame Encore.":
+    "Añadida al final de la cronología Marvel, a finales de 2028, justo después de las escenas poscréditos de Avengers: Endgame Encore.",
   "Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.":
     "Añadidas al final de la cronología Marvel: la escena precréditos y las dos escenas poscréditos del reestreno, antes de Avengers: Doomsday.",
   "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator.":

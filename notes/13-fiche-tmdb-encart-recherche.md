@@ -52,6 +52,16 @@ Cinq choses à savoir :
   « À venir » : une série annoncée y montre désormais son diffuseur.
   **À chaque média ajouté, ouvrir sa fiche et vérifier que la ligne y est.**
 
+- **Le repli sur la salle**, posé le 16 décembre 2026 avec *Avengers :
+  Doomsday*. Un film en salles n'est sur aucune plateforme : sa fiche restait
+  sans ligne tout le temps de son exploitation. `salles()` lit
+  `release_dates` du pays de la page : sortie salle (type 2 ou 3) déjà
+  passée, depuis moins de 120 jours, et aucune sortie numérique, physique
+  ou télé (types 4 à 6) passée → « Au cinéma » / « In theaters » / « En
+  cines » / « Nos cinemas ». Pas avant le jour de la sortie dans le pays :
+  le 16 décembre, la page française et la brésilienne l'affichent,
+  l'américaine attend le 18 et l'espagnole le 17.
+
 Les logos restent chez TMDB (`w92` pour 28 px), comme les affiches.
 
 **Les jeux ont leur ligne depuis le 1er novembre 2026, « Où jouer » / « Where to

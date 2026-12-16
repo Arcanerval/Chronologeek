@@ -135,4 +135,15 @@ export default {
   "During Avengers: Infinity War": "Durante Avengers: Infinity War",
   "Because the episodes mention the events of Captain America: Civil War, and watching them earlier would be a spoiler":
     "Porque os episódios mencionam os acontecimentos de Captain America: Civil War, e assisti-los antes seria spoiler",
+  // Avengers: Doomsday e as FAQ reescritas por Niko (16 de dezembro de 2026)
+  "The first scene is important, the second is a scene of Doomsday so you can avoid it if you don't want any spoils":
+    "A primeira cena é importante, a segunda é uma cena de Doomsday, então você pode evitá-la se não quiser spoilers",
+  "The post-credits scene of the original release is probably a teaser for Beyond the Spider-Verse we don't know yet, the 2 new ones of the re-release are very important for what's next":
+    "A cena pós-créditos do lançamento original provavelmente é um teaser de Beyond the Spider-Verse, ainda não sabemos; as 2 novas do relançamento são muito importantes para o que vem por aí",
+  "The 2 post-credits scenes take place after Spider-Man: Brand New Day": "As 2 cenas pós-créditos se passam depois de Spider-Man: Brand New Day",
+  "The movie takes place at the end of 2028 on Earth-616 and probably also on Earth-10005 and after 1969 on Earth-828.":
+    "O filme se passa no fim de 2028 na Terra-616 e provavelmente também na Terra-10005, e depois de 1969 na Terra-828.",
+  "The movie takes place partly in the main universe": "O filme se passa em parte no universo principal",
+  "The first one is a tribute to Patrick Stewart (RIP), the second one is a cool teaser about Secret Wars":
+    "A primeira é uma homenagem a Patrick Stewart (RIP), a segunda é um teaser legal de Secret Wars",
 };

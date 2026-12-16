@@ -823,43 +823,43 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
   .m-foot{justify-content:center}
   .m-leg{justify-content:center;text-align:center}
 }
-/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
-   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
-   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
-   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
-:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
-.ln-bg{filter:none;opacity:1;transform:none;inset:0}
-.ln-hero::before{background:rgba(19,18,21,.8)}
-.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
-.ln-board .s{border-right:2px solid var(--ink)}
-.ln-board .s:last-child{border-right:0}
-.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
-.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
-.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
-.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
-.rows>.ici::before{animation:none}
-.sieve{background:var(--ink)}
-/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
-.stn-plate{box-shadow:none}
-.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
-.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
-  border-left:3px solid var(--paper)}
-.stn-img::before{display:none}
-.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
-.stn-meta b{color:var(--paper)}
-.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
-/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
-.bu-card{border-color:transparent;background:var(--plaque)}
-.bu.done .bu-card,.bu-card:hover{border-color:transparent}
-.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
-.bu-time{background:var(--plaque2);border-right:0}
-.bu-fig{border:0;box-shadow:none}
-.bu-panel{border-top:2px solid var(--ink)}
-@media(max-width:720px){
-  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
-  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
-  .stn-txt{grid-row:2}
-}
+/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
+   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
+   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
+   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
+:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
+.ln-bg{filter:none;opacity:1;transform:none;inset:0}
+.ln-hero::before{background:rgba(19,18,21,.8)}
+.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
+.ln-board .s{border-right:2px solid var(--ink)}
+.ln-board .s:last-child{border-right:0}
+.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
+.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
+.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
+.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
+.rows>.ici::before{animation:none}
+.sieve{background:var(--ink)}
+/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
+.stn-plate{box-shadow:none}
+.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
+.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
+  border-left:3px solid var(--paper)}
+.stn-img::before{display:none}
+.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
+.stn-meta b{color:var(--paper)}
+.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
+/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
+.bu-card{border-color:transparent;background:var(--plaque)}
+.bu.done .bu-card,.bu-card:hover{border-color:transparent}
+.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
+.bu-time{background:var(--plaque2);border-right:0}
+.bu-fig{border:0;box-shadow:none}
+.bu-panel{border-top:2px solid var(--ink)}
+@media(max-width:720px){
+  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
+  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
+  .stn-txt{grid-row:2}
+}
 /* ══ fin des aplats ══ */
 /* ══ l'accueil, piste A — validée par Niko le 12 novembre 2026 ══════
    Le premier écran garde ses images qui défilent ; la pastille du titre
@@ -993,7 +993,7 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
       <span class="tl-img"><img src="/images/mcu.webp" alt="" loading="lazy" decoding="async" width="640" height="360"/></span>
         <span class="tl-hd"><span class="tl-code w">MCU</span><span class="tl-nm">Marvel</span></span>
       <span class="tl-d">Películas · Series · Animación · Otras realidades · Cronología completa</span>
-      <span class="tl-meta"><span><b class="d-n">0</b> / 124 · 10 estaciones</span><span>noviembre de 2026</span></span>
+      <span class="tl-meta"><span><b class="d-n">0</b> / 124 · 10 estaciones</span><span>diciembre de 2026</span></span>
       <span class="tl-line"></span><span class="tl-ends"></span>
     </a>
     <a class="slot" href="es-dc.html" style="--c:var(--dc)" data-u="dc" data-total="148">

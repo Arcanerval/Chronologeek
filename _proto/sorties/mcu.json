@@ -834,8 +834,7 @@
    {
     "id": "mcu-rl-tb",
     "covers": [
-     "mcu-tb",
-     "mcu-tb-pc2"
+     "mcu-tb"
     ],
     "rel": "2025",
     "rt": 127,
@@ -916,6 +915,13 @@
    },
    {
     "ref": "mcu-vq",
+    "rel": "2026",
+    "drop": [
+     "faq.pourquoi"
+    ]
+   },
+   {
+    "ref": "mcu-doom",
     "rel": "2026",
     "drop": [
      "faq.pourquoi"

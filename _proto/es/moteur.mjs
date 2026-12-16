@@ -275,6 +275,7 @@ export default {
   'en-US': 'es-ES',
   'Where to play': 'Dónde jugar',
   'rent or buy': 'alquiler o compra',
+  'In theaters': 'En cines',
   'Where to watch': 'Dónde verlo',
   'Where to read': 'Dónde leerlo',
   'affiliate links': 'enlaces de afiliado',

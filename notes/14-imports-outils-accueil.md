@@ -89,6 +89,11 @@ jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publ
   propose quatre parcours **sans en dérouler un seul** (aucun titre à l'écran), demandée par
   Niko le 30 novembre 2026 ; ses chiffres viennent de `trajets()` d'`avant.mjs`. X-Men, X2, Deadpool et Logan sont dans la saga et dans tous les essentiels (`plus` de `SORTIES`) ; la case « voie X-Men » a été retirée le 30 novembre 2026, à la demande de Niko. Le
   rythme (1 à 5 h par jour) dit si l'on finit à temps.
+- **Le film lui-même n'entre jamais dans ses parcours** : `film_id` de `SORTIES`
+  (`mcu-doom`), écarté par `parcours()`. Sans lui, Doomsday entré à la timeline
+  le 16 décembre 2026 se serait compté dans « que regarder avant Doomsday ». Le
+  même jour, `mcu-tb-pc2` a quitté la timeline et la spéciale Chronologeek
+  (33 titres) : `parcours()` refuse d'écrire si un identifiant manque.
 - **Le parcours officiel est rendu dans le HTML**, avec un `ItemList` : les autres sont
   dans le JSON `AV` de la page.
 - Ce module ne connaît que Marvel (`DONNEES`, `saga`, `voie.special`) : un autre univers

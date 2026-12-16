@@ -25,7 +25,9 @@ const DONNEES = { en: 'data-mcu-en.js', fr: 'data-mcu.js', es: 'data-mcu-es.js',
 
 export const SORTIES = [
   {
-    cle: 'doomsday', univers: 'mcu', route: 'marvel', encre: '#e23636', apres: 30,
+    cle: 'doomsday', univers: 'mcu', route: 'marvel',
+    // le film lui-même, entré à la timeline le 16/12/2026 : jamais dans ses propres parcours
+    film_id: 'mcu-doom', encre: '#e23636', apres: 30,
     tmdb: 1003596, affiche: 'https://image.tmdb.org/t/p/w342/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg',
     // dates de sortie relevées chez TMDB (release_dates, type 3) le 28/11/2026
     date: { en: '2026-12-18', fr: '2026-12-16', es: '2026-12-16', pt: '2026-12-16' },
@@ -37,7 +39,8 @@ export const SORTIES = [
                'mcu-mom','mcu-bp2','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff'],
     // la spéciale Chronologeek, choisie par Niko le 30/11/2026 (ordre indifférent : la page
     // suit celui du guide). Il avait écrit Spider-Man: Homecoming deux fois.
-    chronologeek: ['mcu-cap1','mcu-im1','mcu-thor1','mcu-av1','mcu-aou','mcu-antman1','mcu-cw','mcu-bw','mcu-sm1','mcu-ds1','mcu-thor3','mcu-antman2','mcu-thor3pc','mcu-iw','mcu-antman2pc','mcu-eg','mcu-loki1','mcu-wv','mcu-sc','mcu-fatws','mcu-nwh','mcu-mom','mcu-bp2','mcu-loki2','mcu-xm1','mcu-xm2','mcu-dp1','mcu-logan','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff','mcu-tb-pc2','mcu-egenc'],
+    chronologeek: ['mcu-cap1','mcu-im1','mcu-thor1','mcu-av1','mcu-aou','mcu-antman1','mcu-cw','mcu-bw','mcu-sm1','mcu-ds1','mcu-thor3','mcu-antman2','mcu-thor3pc','mcu-iw','mcu-antman2pc','mcu-eg','mcu-loki1','mcu-wv','mcu-sc','mcu-fatws','mcu-nwh','mcu-mom','mcu-bp2','mcu-loki2','mcu-xm1','mcu-xm2','mcu-dp1','mcu-logan','mcu-dpw','mcu-cabf','mcu-tb','mcu-ff','mcu-egenc'],
+    // 'mcu-tb-pc2' retiré le 16/12/2026 : la scène a quitté la timeline, à la demande de Niko.
     // à partir de quelle ère la « saga » commence (titre en anglais, données anglaises)
     saga: /PHASE IV/,
     // ajoutés à la saga et à tous les essentiels (Niko, 30/11/2026)
@@ -155,7 +158,7 @@ function parcours(racine, s, langue) {
   EN.eras.forEach((e, i) => {
     if (s.saga.test(e.title || '')) saga = true;
     for (const x of (e.entries || [])) {
-      if (!x.id || x.type === 'separator' || x.type === 'note') continue;
+      if (!x.id || x.type === 'separator' || x.type === 'note' || x.id === s.film_id) continue;
       const loc = parId[x.id] || { x, ere: e };
       tous.push({ id: x.id, niv: x.level || x.imp || '', type: x.type, saga, voie: e.special === s.voie.special,
         ere: i, nomEre: dec(loc.ere.title || '').replace(/ [—–-] .*$/, ''), titre: dec(loc.x.title), img: x.img || '',

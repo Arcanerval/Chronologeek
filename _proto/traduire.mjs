@@ -215,9 +215,10 @@ const TRADUCTIONS = [
   // marvel.html · « Because this is where it falls chronologically »
   ['Parce que le film se situe ici chronologiquement',
    'Because this is where the movie falls chronologically'],
-  // marvel.html · « The post-credits scene matters. » est la formule
-  // employée pour les scènes qu'il ne faut pas manquer.
-  ['La scène post-crédits est importante.', 'The post-credits scene matters.'],
+  // Brand New Day, FAQ 4 réécrite par Niko le 16 décembre 2026, mot pour mot
+  // (« if probably » corrigé en « is probably »).
+  ["La scène post-crédits de la sortie originale est probablement un teaser pour Beyond the Spider-Verse, on ne sait pas encore, les 2 nouvelles de la ressortie sont très importantes pour la suite",
+   "The post-credits scene of the original release is probably a teaser for Beyond the Spider-Verse we don't know yet, the 2 new ones of the re-release are very important for what's next"],
 
   /* ── les fiches corrigées après la dernière mise à jour de la prod ──
      Ces quatre réponses ont été réécrites dans le proto français ; la
@@ -231,8 +232,10 @@ const TRADUCTIONS = [
    'The first scene is a clip from Thor: Ragnarok that you can skip; the second still has no resolution to this day, but you can watch it'],
   // Thunderbolts* — la fiche portait la FAQ de sa scène post-générique
   ['Le film se déroule en 2027', 'The movie takes place in 2027'],
-  ['La première scène est importante, la deuxième est très importante et placée plus loin dans la timeline',
-   'The first scene is important; the second is very important, and placed later in the timeline'],
+  /* Réécrite par Niko le 16 décembre 2026, mot pour mot : la deuxième scène a
+     quitté la timeline, c'est une scène de Doomsday. */
+  ["La première scène est importante, la deuxième est une scène de Doomsday, vous pouvez donc l'éviter si vous ne voulez pas de spoils",
+   "The first scene is important, the second is a scene of Doomsday so you can avoid it if you don't want any spoils"],
   /* ── la question des jeux, posée le 10 septembre 2026 ──
      `faqCats` ne connaissait qu'un verbe, et les dix jeux Star Wars
      s'annonçaient donc « Why watch ». La troisième catégorie est calquée
@@ -482,16 +485,34 @@ const TRADUCTIONS = [
      Les trois scènes de la réédition, à la toute fin de la timeline. La
      FAQ est celle de Niko, en anglais, mot pour mot — « spoils » accordé. */
   /* Écrit comme les scènes de Thunderbolts* : un titre de scène, pas de film. */
+  /* La scène pré-générique retirée le 16 décembre 2026, à la demande de
+     Niko : sa FAQ perd la moitié qui en parlait, le reste est inchangé. */
+  // L'ancien titre reste : le journal des Nouveautés garde ce qu'il disait ce jour-là.
   ['Scène pré-générique (Peggy & Steve) et scènes post-crédits Avengers : Endgame Encore',
    'Avengers: Endgame Encore — Pre-Credits Scene (Peggy & Steve) + Both Post-Credits Scenes'],
-  ["La scène pré-générique se déroule après la scène d'origine d'Avengers : Endgame, les deux scènes post-crédits se déroulent après Spider-Man : Brand New Day",
-   'The pre-credits scene takes place after the original scene in Endgame, the 2 post-credits scenes take place after Spider-Man: Brand New Day'],
+  ['Scènes post-crédits Avengers : Endgame Encore',
+   'Avengers: Endgame Encore — Both Post-Credits Scenes'],
+  ['Les deux scènes post-crédits se déroulent après Spider-Man : Brand New Day',
+   'The 2 post-credits scenes take place after Spider-Man: Brand New Day'],
   ['Les scènes se passent dans la timeline principale',
    'The scenes take place in the main timeline'],
   ['Les scènes spoilent des projets sortis après Endgame et teasent Avengers : Doomsday, il faut donc les regarder avant',
    'The scenes spoil projects after Endgame and tease Doomsday so they should be watched before it'],
   ['Ajouté à la toute fin de la timeline Marvel : la scène pré-générique et les deux scènes post-crédits de la réédition, avant Avengers : Doomsday.',
    'Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.'],
+
+  /* ── Avengers : Doomsday, ajouté le 16 décembre 2026 ──
+     À la toute fin de la timeline, fin 2028. La FAQ est celle de Niko, en
+     anglais, mot pour mot. */
+  ['Avengers : Doomsday', 'Avengers: Doomsday'],
+  ['Le film se déroule fin 2028 sur la Terre-616 et probablement aussi sur la Terre-10005, et après 1969 sur la Terre-828.',
+   'The movie takes place at the end of 2028 on Earth-616 and probably also on Earth-10005 and after 1969 on Earth-828.'],
+  ["Le film se passe en partie dans l'univers principal",
+   'The movie takes place partly in the main universe'],
+  ['La première est un hommage à Patrick Stewart (RIP), la deuxième est un teaser cool de Secret Wars',
+   'The first one is a tribute to Patrick Stewart (RIP), the second one is a cool teaser about Secret Wars'],
+  ["Ajouté à la toute fin de la timeline Marvel, fin 2028, juste après les scènes post-crédits d'Avengers : Endgame Encore.",
+   'Added at the very end of the Marvel timeline, at the end of 2028, right after the post-credits scenes of Avengers: Endgame Encore.'],
 
   /* ── le film Clayface, ajouté au DCU le 24 octobre 2026 ── */
   ['Ajouté à la timeline DC, dans le DCU, juste avant Creature Commandos.',
