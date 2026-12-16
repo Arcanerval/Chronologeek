@@ -734,10 +734,18 @@ arrivée et **les filtres de la page** (copies de ses boutons, qui cliquent les 
 fermes et t'as perdu ton truc ») : « Voir mon itinéraire » ouvre
 `?de=<id>&a=<id>&f=<boutons éteints>` (+ `#rewatch`/`#replay`/`#release`). `trajet()` de
 `e-perso.js` ne garde, avant le rendu, que le départ (vu, en pointillés) et tout jusqu'à
-l'arrivée, sur la branche de l'arrivée (et sans les autres réalités de Marvel) : plan,
+l'arrivée, sur la branche de l'arrivée (et sans les autres réalités de Marvel, **sauf
+leurs essentiels** : Loki « hors du temps », Deadpool & Wolverine et Les 4 Fantastiques
+manquaient au trajet d'Endgame à Doomsday, relevé par Niko le 16 décembre 2026 ; même
+règle pour « les essentiels avant elle » des fiches d'œuvres) : plan,
 billet, compteurs et rail suivent seuls, rien ne quitte le stockage. Un bandeau en tête du
 premier écran dit le trajet, ses arrêts et son temps, avec Partager, Modifier et Toute la
-timeline. Les filtres de l'URL ne s'écrivent pas dans ceux que le visiteur a retenus. Ce
+timeline. **Partager prend le parcours et la ligne que la page affiche**
+(`modeIti()`, `baseIti()`), pas seulement le hash : un parcours retenu d'une visite à
+l'autre n'est pas dans l'adresse, et le lien s'ouvrait en découverte chez qui le
+recevait (corrigé le 16 décembre 2026). Ne pas nommer une fonction `BASE` dans ce
+bloc : la variable `BASE` des fiches la masque, et le clic tombe en erreur sans que
+`verifier.mjs` le voie. Les filtres de l'URL ne s'écrivent pas dans ceux que le visiteur a retenus. Ce
 qui est coché n'est plus retiré d'office (« Masquer les terminés » est l'un des filtres).
 **Le Dossier n'en a pas**, faute de niveaux (Star Trek l'a depuis le 13 novembre 2026). Le niveau dit ce que le guide
 juge essentiel, pas ce dont l'intrigue dépend : jamais « requis » dans les libellés.

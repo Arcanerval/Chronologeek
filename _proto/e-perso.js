@@ -123,7 +123,9 @@ window.CG_REL = function (rel, mot) {
       if (n !== id && n !== ia) {
         var b = eras[p.i].branch || '';
         if (b && br && b !== br) return;
-        if (p.e.dim && !A.e.dim) return;
+        /* les autres réalités de Marvel, sauf les essentiels : Loki (hors du
+           temps), Deadpool & Wolverine, Les 4 Fantastiques (16/12/2026) */
+        if (p.e.dim && !A.e.dim && p.e.level !== 'must') return;
       }
       garde[n] = 1;
     });

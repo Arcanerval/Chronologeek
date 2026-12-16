@@ -7459,7 +7459,20 @@ function cgBillet(){
   }
   function titreDe(a){ var t = a.querySelector('.bu-title'); return t ? t.textContent.trim() : dec(info[a.getAttribute('data-id')].e.title); }
   function visible(a){ return !a.closest('[hidden]'); }
-  var MODE = /^#(rewatch|replay|release)$/.test(location.hash) ? location.hash : '';
+  /* Le parcours et la ligne de l'adresse partagée : ceux que la page
+     affiche, pas seulement ceux du hash. Un parcours retenu d'une visite
+     à l'autre n'est pas dans l'adresse, et le lien partagé s'ouvrait en
+     découverte chez qui le recevait (16 décembre 2026). Chez DC, la ligne
+     retenue a sa propre adresse (`CG_LIGNES`). */
+  function modeIti(){
+    if (/^#(rewatch|replay|release)$/.test(location.hash)) return location.hash;
+    var p = document.body.dataset.parcours || '';
+    return /^(rewatch|replay|release)$/.test(p) ? '#' + p : '';
+  }
+  function baseIti(){
+    var L = window.CG_LIGNES, l = document.body.dataset.ligne;
+    return (L && l && L[l]) || location.pathname;
+  }
 
   /* Les boutons de filtres, nommés comme le bloc « Les filtres se retiennent ». */
   var sieve = document.getElementById('sieve');
@@ -7479,18 +7492,20 @@ function cgBillet(){
     p.set('a', a);
     var f = eteints();
     if (f.length) p.set('f', f.join('|'));
-    return location.pathname + '?' + p.toString() + MODE;
+    return baseIti() + '?' + p.toString() + modeIti();
   }
 
   /* Le trajet compté sur ce qui est à l'écran : branche de l'arrivée, et chez
-     Marvel les autres réalités seulement si l'arrivée en est une. */
+     Marvel les autres réalités seulement si l'arrivée en est une — sauf les
+     essentiels (Loki, Deadpool & Wolverine, Les 4 Fantastiques), corrigé le
+     16 décembre 2026 : Loki manquait au trajet d'Endgame à Doomsday. */
   function compte(rs, i, j){
     var c = info[rs[i].getAttribute('data-id')], n = 0, min = 0, trou = false;
     rs.slice(j + 1, i + 1).forEach(function(a, k, l){
       var f = info[a.getAttribute('data-id')];
       if (k < l.length - 1) {
         if (f.br && c.br && f.br !== c.br) return;
-        if (f.e.dim && !c.e.dim) return;
+        if (f.e.dim && !c.e.dim && f.lv !== 'must') return;
         if (!visible(a)) return;
       }
       n++;
@@ -7616,7 +7631,7 @@ function cgBillet(){
     var p = new URLSearchParams();
     p.set('vers', IT.a);
     if (IT.de) p.set('de', IT.de);
-    location.href = location.pathname + '?' + p.toString() + MODE;
+    location.href = baseIti() + '?' + p.toString() + modeIti();
   }
 
   var goBtn = document.querySelector('.ln-go');
@@ -7683,7 +7698,7 @@ function cgBillet(){
       }, montre);
     });
     ban.querySelector('[data-i=m]').addEventListener('click', modifier);
-    ban.querySelector('[data-i=t]').addEventListener('click', function(){ location.href = location.pathname + MODE; });
+    ban.querySelector('[data-i=t]').addEventListener('click', function(){ location.href = baseIti() + modeIti(); });
     /* En tête du premier écran : on arrive sur la page, on voit son trajet. */
     var hero = document.querySelector('.ln-hero .wrap, .attract .wrap');
     if (hero) hero.insertBefore(ban, hero.firstChild);
