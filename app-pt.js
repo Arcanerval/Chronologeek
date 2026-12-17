@@ -3389,7 +3389,8 @@ function cgBillet(){
     ['terminator', 'Terminator'], ['avatar-cameron', FR ? 'Avatar (os filmes de James Cameron)' : 'Avatar (James Cameron’s films)'],
     ['pokemon', 'Pokémon'], ['dragons', FR ? 'How to Train Your Dragon' : 'How to Train Your Dragon'],
     ['runeterra', 'Runeterra (League of Legends)'], ['indiana-jones', 'Indiana Jones'],
-    ['pixar', 'Pixar Theory']
+    ['pixar', 'Pixar Theory'], ['firefly', 'Firefly'],
+    ['middle-earth', FR ? 'Terra-média (os livros e os filmes)' : 'Middle-earth (Books and Movies)']
   ];
   var T = FR ? {
     bouton: 'Vote na próxima linha', titre: 'A próxima linha',

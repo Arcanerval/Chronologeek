@@ -151,11 +151,12 @@ titres viennent de `/search-<langue>.json`. Les ajouts `p-` n'y sont pas.
 ### Le vote pour la prochaine ligne, posé le 13 novembre 2026
 
 Bouton « Voter pour la prochaine ligne » à côté de « Suggérer une timeline », sur la
-case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Onze
+case « Lignes en chantier » de l'accueil (`e-app.js`, bloc « LE VOTE »). Treize
 candidats choisis par Niko, dans `CANDIDATS` :
 Stargate, Gears of War, Mass Effect, Donjons & Dragons,
 Terminator, Avatar (les films de Cameron), Pokémon, Dragons, Runeterra (League of Legends), Indiana Jones (les deux le 6 décembre 2026), Pixar Theory
-(clé `pixar`, le 14 décembre 2026, même libellé dans les quatre langues). Borderlands en est
+(clé `pixar`, le 14 décembre 2026, même libellé dans les quatre langues), Firefly (clé `firefly`) et Terre du Milieu, les livres et les films
+(clé `middle-earth`, libellé espagnol et portugais dans `_proto/<langue>/moteur.mjs`), le 17 décembre 2026. Borderlands en est
 sorti à sa publication, le 16 novembre 2026, Zelda le 24, God of War le 6 décembre et Alien / Predator le 13 : **un univers publié
 quitte le vote**.
 **La clé d'un

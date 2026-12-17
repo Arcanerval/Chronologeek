@@ -192,6 +192,7 @@ export default {
   'Dungeons & Dragons': 'Dungeons & Dragons',
   'Avatar (James Cameron’s films)': 'Avatar (os filmes de James Cameron)',
   'How to Train Your Dragon': 'How to Train Your Dragon',
+  'Middle-earth (Books and Movies)': 'Terra-média (os livros e os filmes)',
   'Your browser blocks the site’s counter: this vote could not be sent.': 'Seu navegador bloqueia o contador do site: não foi possível enviar este voto.',
   'Results will show up here soon.': 'Os resultados vão aparecer aqui em breve.',
   'in total': 'no total',
