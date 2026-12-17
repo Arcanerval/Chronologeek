@@ -42,7 +42,7 @@
 // l'ordre de grandeur du JSON-LD déjà accepté, pour le contenu lui-même plutôt
 // que pour sa description.
 
-import { charge, SOURCES, decode } from './jsonld.mjs';
+import { charge, SOURCES, decode, erasDeLigne } from './jsonld.mjs';
 import { avecBref } from './bref.mjs';
 import { baseOeuvres } from './oeuvres.mjs';
 
@@ -147,11 +147,12 @@ const DOSSIER = { fr: ['data-dossier-sw.js', 'CGD'], en: ['data-dossier-sw-en.js
  */
 export function prerendu({ racine, cle, langue, oeuvres, ligne, lignes, nomsLignes }) {
   fiche = null;
-  let eras = null;
+  let eras = null, D = null;
   const liste = cle === 'dossier-sw';
   if (SOURCES[cle]) {
     const [fichier, global] = SOURCES[cle][langue];
-    eras = charge(racine, fichier, global)[global].eras;
+    D = charge(racine, fichier, global)[global];
+    eras = D.eras;
   } else if (liste) {
     const [fichier, global] = DOSSIER[langue];
     eras = charge(racine, fichier, global)[global].eras;
@@ -159,7 +160,7 @@ export function prerendu({ racine, cle, langue, oeuvres, ligne, lignes, nomsLign
   if (!eras) return '';
   // La page d'une ligne (`/arrowverse`, voir LIGNES dans publier.mjs) ne
   // rend que ses bandes, comme son script le fait au chargement.
-  if (ligne) eras = eras.filter(e => e.branch === ligne);
+  if (ligne) eras = erasDeLigne(D || { eras }, ligne);
   if (oeuvres && SOURCES[cle]) {
     const route = routeDe(cle);
     const t = oeuvres[route] || {};

@@ -1,5 +1,10 @@
 /* The Witcher en espagnol neutre, tutoiement ; titres d'œuvres en anglais. */
 export default {
+  "Both timelines, the books, or the games?": "¿Las 2 cronologías, los libros o los juegos?",
+  "Choose your timeline": "Elige tu cronología",
+  "Both timelines": "Las 2 cronologías",
+  "The books": "Los libros",
+  "The games": "Los juegos",
   "The 2 timelines": "Las 2 cronologías",
   "Chronologeek — The Witcher (proto E)": "Chronologeek — The Witcher (proto E)",
   "Books and games timelines": "Cronologías de libros y juegos",

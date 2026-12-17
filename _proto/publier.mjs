@@ -232,7 +232,17 @@ const LIGNES = [
   { cle: 'dcanimation', ligne: 'dcau',       slug: 'dcau',        nom: 'DCAU' },
   { cle: 'dcanimation', ligne: 'dcamu',      slug: 'dcamu',       nom: 'DCAMU' },
   { cle: 'dcanimation', ligne: 'arkham',     slug: 'arkhamverse', nom: 'Arkhamverse' },
+  /* Alien / Predator (17 décembre 2026) : la ligne est un parcours, pas une
+     branche — `erasAlien`, `erasPredator`, voir `erasDeLigne` de jsonld.mjs. */
+  { cle: 'avp',         ligne: 'alien',      slug: 'alien',       nom: 'Alien' },
+  { cle: 'avp',         ligne: 'predator',   slug: 'predator',    nom: 'Predator' },
+  /* The Witcher (17 décembre 2026) : les livres de Sapkowski seuls, les jeux
+     de CD Projekt RED seuls. Le nom change de langue : `nomDe()`. */
+  { cle: 'witcher',     ligne: 'sapkowski',  slug: 'witcher-books', nom: { fr: 'The Witcher : les livres', en: 'The Witcher: the Books', es: 'The Witcher: los libros', pt: 'The Witcher: os livros' } },
+  { cle: 'witcher',     ligne: 'cdpr',       slug: 'witcher-games', nom: { fr: 'The Witcher : les jeux', en: 'The Witcher: the Games', es: 'The Witcher: los juegos', pt: 'The Witcher: os jogos' } },
 ];
+/* Le nom d'une ligne dans une langue : une chaîne vaut pour les quatre. */
+const nomDe = (L, l) => typeof L === 'string' ? L : (L && typeof L === 'object' ? (L[l] || L.en) : L);
 const LANGUES_L = ['fr', 'en', 'es', 'pt'];
 const ROUTES_LIGNES = LIGNES.map(L => {
   const base = ROUTES.find(r => r.cle === L.cle);
@@ -378,7 +388,7 @@ for (const r of ROUTES) { URLS.fr[r.cle] = r.fr.url; URLS.en[r.cle] = r.en.url; 
 // Une page par œuvre : calculées ici parce que le pré-rendu y fait des liens.
 const OEUVRES = oeuvres({ racine: RACINE, site: SITE, urls: URLS,
   lignes: Object.fromEntries(LANGUES.map(l => [l, Object.fromEntries(Object.keys(CARTE_LIGNES).map(k =>
-    [k, Object.fromEntries(LIGNES.filter(L => L.cle === k).map(L => [L.ligne, { url: CARTE_LIGNES[k][l][L.ligne], nom: L.nom }]))]))])) });
+    [k, Object.fromEntries(LIGNES.filter(L => L.cle === k).map(L => [L.ligne, { url: CARTE_LIGNES[k][l][L.ligne], nom: nomDe(L.nom, l) }]))]))])) });
 
 const IMAGES = Object.fromEntries(LANGUES.map(langue => [langue,
   Object.fromEntries(Object.entries(SEO).map(([k, v]) => [k, (v[langue] || v.en) && (v[langue] || v.en).image]))]));
@@ -1174,7 +1184,7 @@ ${RES_ITI}` : '') +
   try {
     ld = jsonLd({ racine: RACINE, site: SITE, cle: route.cle, langue,
                   moi: c.url, urls: URLS[langue], imagesUnivers: IMAGES[langue],
-                  ligne: route.ligne, nomLigne: route.nomLigne });
+                  ligne: route.ligne, nomLigne: nomDe(route.nomLigne, langue) });
   } catch (e) {
     problemes.push(`${c.sortie} : JSON-LD — ${e.message}`);
   }
@@ -1189,7 +1199,7 @@ ${RES_ITI}` : '') +
   // 5 bis. l'accroche, **avant** le recâblage : elle porte des liens écrits
   //    `e-*.html` dans les données. Voir `accroche()` dans prerendu.mjs.
   try {
-    const acc = accroche({ racine: RACINE, cle: route.cle, langue, ligne: route.ligne, nomLigne: route.nomLigne });
+    const acc = accroche({ racine: RACINE, cle: route.cle, langue, ligne: route.ligne, nomLigne: nomDe(route.nomLigne, langue) });
     if (acc) {
       const avantAcc = h;
       h = h.replace(/<div class="wrap">(<div class="intro" id="intro">)(<\/div>)/,
@@ -1222,7 +1232,7 @@ ${RES_ITI}` : '') +
   try {
     const pr = prerendu({ racine: RACINE, cle: route.cle, langue, oeuvres: OEUVRES.tables,
                           ligne: route.ligne, lignes: route.ligne ? null : (CARTE_LIGNES[route.cle] || {})[langue],
-                          nomsLignes: Object.fromEntries(LIGNES.filter(L => L.cle === route.cle).map(L => [L.ligne, L.nom])) });
+                          nomsLignes: Object.fromEntries(LIGNES.filter(L => L.cle === route.cle).map(L => [L.ligne, nomDe(L.nom, langue)])) });
     if (pr) {
       const avantPr = h;
       h = h.replace(/(<div id="timeline")(\s*)(><\/div>)/, `$1$2>${pr}</div>`);
@@ -1307,7 +1317,7 @@ for (const [src, dest] of Object.entries(ASSETS)) {
   if (GLOBAL_DE[src]) contenu += scriptSynopsis(charge(RACINE, src, GLOBAL_DE[src], true)[GLOBAL_DE[src]], langueDe(src), GLOBAL_DE[src]);
   // « En bref » (bref.mjs) : le même bloc que l'accroche pré-rendue, posé dans `notes`.
   if (CLE_DE[src]) contenu += scriptBref(charge(RACINE, src, GLOBAL_DE[src])[GLOBAL_DE[src]], CLE_DE[src][0], CLE_DE[src][1], GLOBAL_DE[src],
-    LIGNES.filter(L => L.cle === CLE_DE[src][0]).map(L => ({ ligne: L.ligne, nom: L.nom })));
+    LIGNES.filter(L => L.cle === CLE_DE[src][0]).map(L => ({ ligne: L.ligne, nom: nomDe(L.nom, CLE_DE[src][1]) })));
   // Le CSS écrit par `e-app.js` et `e-perso.js` suit la même règle que les pages.
   if (/\.js$/.test(dest) && !/^\/data\//.test(dest)) contenu = repli(contenu).out;
   copies.push({ dest, octets: contenu.length });

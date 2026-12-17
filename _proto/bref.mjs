@@ -26,7 +26,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decode } from './jsonld.mjs';
+import { decode, erasDeLigne } from './jsonld.mjs';
 
 /* DC et DC Animation sont des réseaux : la page entière n'a pas de barre (DC n'a
    pas d'essentiels en multivers, et les trois univers de DC Animation mis bout à
@@ -90,7 +90,7 @@ export function bref(D, cle, langue, ligne, nomLigne) {
   let eras = D.eras;
   let niv = null;
   if (ligne) {
-    eras = eras.filter(er => er.branch === ligne);
+    eras = erasDeLigne(D, ligne);
     const t = cle === 'dc' ? niveauxDc()[ligne] : null;
     if (t) {
       niv = {};
@@ -157,13 +157,17 @@ export function scriptBref(D, cle, langue, global, lignes) {
     for (const L of lignes || []) { const h = bref(D, cle, langue, L.ligne, L.nom); if (h) carte[L.ligne] = h; }
     if (!Object.keys(carte).length) return '';
   } else {
+    /* La page entière sous '', et chaque ligne (`/alien`, `/witcher-books`,
+       17 décembre 2026) sous la sienne. */
+    carte = {};
     const h = bref(D, cle, langue);
-    if (!h) return '';
-    carte = { '': h };
+    if (h) carte[''] = h;
+    for (const L of lignes || []) { const hl = bref(D, cle, langue, L.ligne, L.nom); if (hl) carte[L.ligne] = hl; }
+    if (!Object.keys(carte).length) return '';
   }
   const G = `(typeof ${global}!=='undefined'?${global}:window[${JSON.stringify(global)}])`;
   return `\n/* En bref (_proto/bref.mjs) */\n` +
-    `;(function(D,c){var b=c[${RESEAUX[cle] ? 'window.CG_LIGNE||"-"' : '""'}];if(!b||!D||typeof D.notes!=='string'||D.notes.indexOf('cuts bref')>=0)return;` +
+    `;(function(D,c){var b=c[${RESEAUX[cle] ? 'window.CG_LIGNE||"-"' : 'window.CG_LIGNE||""'}];if(!b||!D||typeof D.notes!=='string'||D.notes.indexOf('cuts bref')>=0)return;` +
     `var i=D.notes.indexOf('<details class="cuts"');if(i<0)return;var j=D.notes.indexOf('</details>',i);if(j<0)return;` +
     `D.notes=D.notes.slice(0,j+10)+b+D.notes.slice(j+10);})(${G},${JSON.stringify(carte)});\n`;
 }

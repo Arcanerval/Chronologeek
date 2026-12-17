@@ -407,7 +407,7 @@ const NOTES =
   '<div class="intro-tags">' +
   '<span class="itag pc-avp">' + ic.check + 'This guide works for first-time watch as well as rewatches. ' +
   'You’re on the Alien VS. Predator Timeline: you can switch to Alien or Predator only higher up.</span>' +
-  '<span class="itag pc-first">' + ic.check + 'This guide works for first-time watch as well as rewatches. ' +
+  '<span class="itag pc-alien">' + ic.check + 'This guide works for first-time watch as well as rewatches. ' +
   'You’re on the Alien Timeline: you can switch to Predator or Alien VS. Predator higher up.</span>' +
   '<span class="itag pc-predator">' + ic.check + 'This guide works for first-time watch as well as rewatches. ' +
   'You’re on the Predator Timeline: you can switch to Alien or Alien VS. Predator higher up.</span>' +

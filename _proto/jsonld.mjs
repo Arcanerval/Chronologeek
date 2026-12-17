@@ -359,6 +359,25 @@ function blocFaq(langue, qr) {
  * Rend les `<script type="application/ld+json">` d'une page, ou '' si elle n'en
  * a pas. `urls` donne l'URL de chaque clé de route dans la langue demandée.
  */
+/* Les bandes de la page d'une ligne (`LIGNES` de publier.mjs) : celles dont
+   `branch` vaut la ligne (DC, DC Animation, The Witcher), ou le parcours qui
+   porte son nom — `erasAlien` pour `/alien`, `erasPredator` pour `/predator`
+   (17 décembre 2026) —, résolu sur `eras` : ses entrées n'y sont que des
+   `{ref}`, comme le fait le script de la page. */
+export function erasDeLigne(D, ligne) {
+  const p = D['eras' + ligne[0].toUpperCase() + ligne.slice(1)];
+  if (!Array.isArray(p)) return (D.eras || []).filter(e => e.branch === ligne);
+  const parId = new Map((D.eras || []).flatMap(e => e.entries || []).map(x => [x.id, x]));
+  return p.map(e => ({ ...e, entries: (e.entries || []).map(x => {
+    const src = parId.get(x.ref || (x.covers || [])[0]);
+    if (!src) return x.ref ? null : x;
+    const o = { ...src, ...x, id: x.ref || x.id };
+    for (const k of x.drop || []) if (!k.includes('.')) delete o[k];
+    delete o.ref; delete o.drop;
+    return o;
+  }).filter(Boolean) }));
+}
+
 export function jsonLd({ racine, site, cle, langue, moi, urls, imagesUnivers, ligne, nomLigne }) {
   const t = charge(racine, CG_DE[langue]).CG.t;
   const blocs = [];
@@ -399,13 +418,9 @@ export function jsonLd({ racine, site, cle, langue, moi, urls, imagesUnivers, li
     const w = charge(racine, fichier, global);
     const u0 = w[global];
     // Une ligne seule ne liste que ses bandes, comme sa page.
-    const u1 = ligne ? { ...u0, eras: u0.eras.filter(e => e.branch === ligne) } : u0;
-    // Alien / Predator s'ouvre sur la timeline Alien (`erasAlien`, que des `{ref}`),
-    // pas sur `eras` : l'ItemList décrit ce que la page montre sans hash, sans quoi
-    // 48 ancres sur 119 manquaient au DOM (13 décembre 2026).
-    const parId = new Map((u1.eras || []).flatMap(e => e.entries || []).map(x => [x.id, x]));
-    const u = u1.erasAlien ? { ...u1, eras: u1.erasAlien.map(e => ({ ...e, entries: (e.entries || [])
-      .map(x => x.ref ? parId.get(x.ref) : x).filter(Boolean) })) } : u1;
+    // Alien / Predator s'ouvre sur la timeline AVP (`eras`) depuis le 17 décembre
+    // 2026 ; `/alien` et `/predator` sont des lignes, résolues par `erasDeLigne`.
+    const u = ligne ? { ...u0, eras: erasDeLigne(u0, ligne) } : u0;
     blocs.push(blocListe(ligne ? nomLigne : decode(u.title), t.locale, elementsTimeline(u, site, moi)));
     const qr = elementsFaq(u, (w.CG || {}).faqCats, site, moi);
     if (qr.length) blocs.push(blocFaq(t.locale, qr));

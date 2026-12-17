@@ -20,7 +20,7 @@ export default {
     "Películas · Serie · Cortos · Vídeos · Juegos · Libros · Cómics: Alien, Predator y Alien VS. Predator en su orden más optimizado.",
   "Alien / Predator line map": "Plano de la línea Alien / Predator",
   "Shorts &amp; videos": "Cortos y vídeos",
-  "Alien, Alien VS. Predator, Predator, or the release order?": "¿Alien, Alien VS. Predator, Predator o el orden de estreno?",
+  "Alien VS. Predator, Alien, Predator, or the release order?": "¿Alien VS. Predator, Alien, Predator o el orden de estreno?",
   "End of the Alien / Predator line ·": "Fin de la línea Alien / Predator ·",
   "Alien / Predator line complete": "Línea Alien / Predator completada",
   "Reset your Alien / Predator progress?": "¿Reiniciar tu progreso de Alien / Predator?",

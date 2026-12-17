@@ -26,7 +26,7 @@ export const AV_GABARITS = [
 /* Ce qui s'écrit pareil des deux côtés : noms, codes, et les titres sans
    édition française. */
 export const AV_IDENTIQUES = [
-  'Alien / Predator', 'ALIEN', 'PREDATOR', 'AVP', 'ALN', 'PRD', 'avp', '#t-code', 'cg-proto-avp',
+  'Alien / Predator', 'ALIEN', 'PREDATOR', 'AVP', 'ALN', 'PRD', 'avp', 'alien', '#t-code', 'cg-proto-avp',
   'chronologeek-avp.json', '/images/alienpredatortimeline.webp', 'Alien VS. Predator',
   'Colonial Marines', 'Mike Tanaka’s X account', 'Aliens Bughunt', 'Blade Runner, Soldier, Firefly...',
   /* l'écran */
@@ -120,7 +120,7 @@ export const AV_TRADUCTIONS = [
   ['Chronologeek — Alien / Predator (proto E)', 'Chronologeek — Alien / Predator (proto E)'],
   ['Alien / Predator line map', 'Plan de la ligne Alien / Predator'],
   ['Shorts &amp; videos', 'Courts &amp; vidéos'],
-  ['Alien, Alien VS. Predator, Predator, or the release order?', 'Alien, Alien VS. Predator, Predator, ou l’ordre de sortie ?'],
+  ['Alien VS. Predator, Alien, Predator, or the release order?', 'Alien VS. Predator, Alien, Predator, ou l’ordre de sortie ?'],
   ['<p><b>Terminus</b><span>End of the Alien / Predator line ·', '<p><b>Terminus</b><span>Fin de la ligne Alien / Predator ·'],
   ['Alien / Predator line complete', 'Ligne Alien / Predator terminée'],
 

@@ -567,3 +567,32 @@ pas. Chaque ligne a maintenant sa page, **à la racine de sa langue** :
 - **Une ligne de plus** : une entrée dans `LIGNES`, une dans `seo.json`, et son
   nom dans `MODES` de la page si c'est une nouvelle branche. `verifier.mjs` lit
   `LIGNES` et ouvre ses quatre pages.
+
+### Alien, Predator et les deux Witcher : des lignes aussi, posées le 17 décembre 2026
+
+Demandé par Niko : `/alienpredator` arrive sur la timeline AVP, Alien et Predator
+ont leur page comme les lignes de DC, et The Witcher se lit en entier, livres seuls
+ou jeux seuls. Huit pages par langue de plus au total (`/alien`, `/predator`,
+`/witcher-books`, `/witcher-games`).
+
+- **Une ligne peut être un parcours, pas une branche.** `erasDeLigne()`
+  (`jsonld.mjs`) prend `eras<Ligne>` s'il existe (`erasAlien`, `erasPredator`,
+  résolus sur `eras`, leurs entrées n'étant que des `{ref}`), sinon les bandes de
+  la branche. Pré-rendu, ItemList et « En bref » passent tous par elle.
+- **Alien / Predator** : AVP est le parcours de base, sans hash ; Alien a quitté
+  `first` pour `alien` (accroche `.pc-alien` dans `construire-avp.mjs`), un choix
+  retenu `first` d'avant vaut Alien. Sur `/alien` et `/predator`, `CG_LIGNE` impose
+  le parcours et la question n'est pas posée ; « AVP » et « Ordre de sortie » y
+  ramènent à `/alienpredator`. `#avp` est retiré, `#alien` et `#predator`
+  renvoient à leur page, une œuvre absente de la page rouvre AVP. Bascule et
+  question dans l'ordre AVP, Alien, Predator, sortie.
+- **The Witcher** : la question d'arrivée porte maintenant sur la ligne (« Les 2
+  timelines, les livres, ou les jeux ? », retenue sous `cg-proto-witcher-ligne`),
+  l'ordre chronologique ou de sortie reste dans la bascule, sous la rangée des
+  lignes. Filtre par `branch` sur `eras` ET `erasRelease`, `rg` posé avant pour
+  garder les codes SAP / CDPR ; la bande se recompte, la bande seule devient sa
+  station (`solo`). Une ligne et un parcours se combinent : `/witcher-games#release`.
+- **Le nom d'une ligne peut changer de langue** : `nom` de `LIGNES` est une chaîne
+  ou `{fr, en, es, pt}`, lu par `nomDe()`. Les chiffres des quatre entrées de
+  `seo.json` (`avp-alien`, `avp-predator`, `witcher-sapkowski`, `witcher-cdpr`)
+  sont à revoir quand une œuvre entre dans la ligne.

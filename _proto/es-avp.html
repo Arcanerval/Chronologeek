@@ -343,8 +343,8 @@ html[lang=en] .ask::before{content:'Choose your track'}html[lang=es] .ask::befor
    console.
    Deux classes pour masquer : `.itag` déclare `display` et peut venir
    plus bas dans la feuille — une classe seule y perdait. */
-.itag.pc-first,.itag.pc-avp,.itag.pc-predator,.itag.pc-release{display:none}
-body[data-parcours="first"] .pc-first,
+.itag.pc-alien,.itag.pc-avp,.itag.pc-predator,.itag.pc-release{display:none}
+body[data-parcours="alien"] .pc-alien,
 body[data-parcours="avp"] .pc-avp,
 body[data-parcours="predator"] .pc-predator,
 body[data-parcours="release"] .pc-release{display:inline-flex}
@@ -1617,8 +1617,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-go">
     <div class="par" id="par">
       <div class="par-b" role="group" aria-label="Elige tu recorrido">
-        <button type="button" data-parcours="first" aria-pressed="true">Alien</button>
-        <button type="button" data-parcours="avp" aria-pressed="false">Alien VS. Predator</button>
+        <button type="button" data-parcours="avp" aria-pressed="true">Alien VS. Predator</button>
+        <button type="button" data-parcours="alien" aria-pressed="false">Alien</button>
         <button type="button" data-parcours="predator" aria-pressed="false">Predator</button>
         <button type="button" data-parcours="release" aria-pressed="false">Orden de estreno</button>
       </div>
@@ -1646,12 +1646,12 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      réponses se valent. L'attribut `autofocus` sur le dialogue ne suffit
      pas — Chrome ne le lit que sur un descendant. -->
 <dialog class="ask" id="ask" aria-labelledby="ask-t" tabindex="-1">
-  <b id="ask-t">¿Alien, Alien VS. Predator, Predator o el orden de estreno?</b>
+  <b id="ask-t">¿Alien VS. Predator, Alien, Predator o el orden de estreno?</b>
   <!-- `.ask-b` et non `.b` : `.b` est déjà le badge de type des entrées,
        fond blanc plein — les deux boutons y disparaissaient. -->
   <div class="ask-b">
-    <button type="button" data-parcours="first">Alien</button>
     <button type="button" data-parcours="avp">Alien VS. Predator</button>
+    <button type="button" data-parcours="alien">Alien</button>
     <button type="button" data-parcours="predator">Predator</button>
     <button type="button" data-parcours="release">Orden de estreno</button>
   </div>
@@ -1821,16 +1821,30 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      question. `MODES` fait foi partout — le hash, le choix retenu, la
      bascule : un mode inconnu retombe sur la découverte plutôt que sur une
      page vide. */
-  var MODES={avp:1,predator:1,release:1};
+  /* Alien VS. Predator est le parcours de base depuis le 17 décembre 2026
+     (Niko) : `/alienpredator` sans hash. Alien et Predator ont chacun leur
+     page, `/alien` et `/predator`, comme les lignes de DC (`LIGNES` de
+     publier.mjs) : `CG_LIGNE` y impose le parcours, avant le hash et le
+     choix retenu, et la question n'y est pas posée. `CG_LIGNES` donne
+     l'adresse de chaque page : la bascule y mène, et un ancien lien
+     `/alienpredator#predator` y est renvoyé. Un choix retenu « first »
+     d'avant le 17 décembre voulait dire Alien. */
+  var MODES={alien:1,predator:1,release:1};
   var MKEY=KEY+'-mode', CHOIX=null;
   try{ CHOIX=localStorage.getItem(MKEY); }catch(_){}
-  var HASHMODE=MODES[location.hash.slice(1)]?location.hash.slice(1):null;
-  var MODE=document.body.dataset.mode||HASHMODE||CHOIX||'first';
-  if(!MODES[MODE]) MODE='first';
+  if(CHOIX==='first') CHOIX='alien';
+  var FIXE={alien:1,predator:1}[window.CG_LIGNE]?window.CG_LIGNE:null, LADR=window.CG_LIGNES||null;
+  var H0=location.hash.slice(1);
+  if(H0==='avp'&&history.replaceState){ history.replaceState(null,'',location.pathname+location.search); H0=''; }
+  if(FIXE&&MODES[H0]&&H0!==FIXE&&LADR&&LADR.all) location.replace(LADR[H0]||LADR.all+'#'+H0);
+  var HASHMODE=FIXE||(MODES[H0]?H0:null);
+  if(!FIXE&&HASHMODE&&LADR&&LADR[HASHMODE]) location.replace(LADR[HASHMODE]);
+  var MODE=HASHMODE||CHOIX||'avp';
+  if(!MODES[MODE]) MODE='avp';
   /* Posé sur `<body>` : c'est ce qui choisit, en CSS, laquelle des
      accroches de l'intro s'affiche. */
   document.body.dataset.parcours=MODE;
-  var CODE={first:'ALN',avp:'AVP',predator:'PRD',release:'AVP'}[MODE];
+  var CODE={alien:'ALN',avp:'AVP',predator:'PRD',release:'AVP'}[MODE];
   var BYID={};
   D.eras.forEach(function(era){ era.entries.forEach(function(e){ BYID[e.id]=e; }); });
   /* Une entrée d'un autre parcours est soit une référence à l'entrée de
@@ -1863,9 +1877,17 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       return o;
     });
   }
-  /* Alien est le parcours de base (Niko, 13/12/2026) ; `eras` reste la liste
-     AVP complete, la seule qui porte toutes les entrees. */
-  var AUTRES={first:resolve(D.erasAlien),avp:D.eras,predator:resolve(D.erasPredator),release:resolve(D.erasRelease)};
+  /* `eras` est la liste AVP complète, la seule qui porte toutes les
+     entrées ; les trois autres parcours n'en sont que des références. */
+  var AUTRES={alien:resolve(D.erasAlien),avp:D.eras,predator:resolve(D.erasPredator),release:resolve(D.erasRelease)};
+  /* Un lien partagé vers une œuvre absente de la page d'une ligne
+     (`/alien#prd-…`) rouvre la page AVP. */
+  if(FIXE&&LADR&&LADR.all&&H0&&!MODES[H0]){
+    var _ici=false, _ail=false;
+    AUTRES[FIXE].forEach(function(era){ era.entries.forEach(function(e){ if(e.id===H0) _ici=true; }); });
+    D.eras.forEach(function(era){ era.entries.forEach(function(e){ if(e.id===H0) _ail=true; }); });
+    if(_ail&&!_ici) location.replace(LADR.all+'#'+H0);
+  }
   var ERAS0=AUTRES[MODE]||D.eras, ERAS=CG_OPT.garde(ERAS0,D), PLEIN=CG_OPT.plein(ERAS0);
   var ALL=[];
   ERAS.forEach(function(era){ era.entries.forEach(function(e){ ALL.push(e); e.n=ALL.length; }); });
@@ -1982,6 +2004,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      le hash au lieu d'en poser un — `location.hash=''` laisserait un `#`
      nu dans la barre d'adresse et ne déclencherait rien. */
   function vaVers(m){
+    if(LADR&&LADR[m]){ location.href=LADR[m]; return; }
+    if(FIXE&&LADR&&LADR.all){ location.href=LADR.all+(MODES[m]?'#'+m:''); return; }
     if(MODES[m]){ location.hash='#'+m; return; }
     if(history.replaceState){
       history.replaceState(null,'',location.pathname+location.search);
@@ -2028,8 +2052,12 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   addEventListener('hashchange',function(){
     if(location.hash==='#choix'){ poseAsk(); return; }
     var h=location.hash.slice(1);
-    var m=MODES[h]?h:(location.hash?null:'first');
-    if(m&&m!==MODE) location.reload();
+    var m=MODES[h]?h:(location.hash?null:(FIXE||'avp'));
+    if(m&&m!==MODE){
+      if(LADR&&LADR[m]) location.href=LADR[m];
+      else if(FIXE&&LADR&&LADR.all) location.href=LADR.all+(MODES[m]?'#'+m:'');
+      else location.reload();
+    }
   });
 
   var offLv={}, offK={}, hideDone=false;

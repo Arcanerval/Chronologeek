@@ -23,6 +23,8 @@
    ═════════════════════════════════════════════════════════════════════ */
 
 export const W_IDENTIQUES = [
+  /* la clé de stockage de la ligne choisie (17 décembre 2026) */
+  '-ligne',
   /* le réseau de métro : codes de ligne et fragment de gabarit */
   'SAP',
   'CDPR',
@@ -225,6 +227,12 @@ export const W_RETROUVES = [
 ];
 
 export const W_TRADUCTIONS = [
+  // La ligne (17 décembre 2026) : les deux timelines, les livres ou les jeux
+  ['Both timelines, the books, or the games?', 'Les 2 timelines, les livres, ou les jeux ?'],
+  ['Choose your timeline', 'Choisissez votre timeline'],
+  ['Both timelines', 'Les 2 timelines'],
+  ['The books', 'Les livres'],
+  ['The games', 'Les jeux'],
   // « Remaining » et « completed » à l'accroche depuis le 21 septembre 2026
   ['Remaining', 'Restant'],
   ['Check off what you\'ve completed — your progress is saved.', 'Cochez ce que vous avez complété, votre progression est sauvegardée.'],

@@ -752,5 +752,109 @@
       "desc": "Alien, Predator e Alien vs. Predator em ordem cronológica ou de lançamento: 114 obras, filmes, uma série, jogos, romances e quadrinhos.",
       "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
     }
+  },
+  "avp-alien": {
+    "fr": {
+      "title": "Alien dans l’ordre chronologique | Chronologeek",
+      "ogTitle": "Timeline Alien — Chronologeek",
+      "desc": "La timeline Alien dans l’ordre chronologique — 66 œuvres : 7 films, une série, 6 jeux, 19 romans, 20 comics et des courts métrages, sans spoil.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "en": {
+      "title": "Alien Timeline in Chronological Order | Chronologeek",
+      "ogTitle": "Alien Timeline — Chronologeek",
+      "desc": "The Alien timeline in chronological order — 66 works: 7 movies, a TV show, 6 games, 19 novels, 20 comics and shorts, spoiler-free.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "es": {
+      "title": "Alien en orden cronológico | Chronologeek",
+      "ogTitle": "Alien en orden — Chronologeek",
+      "desc": "La cronología de Alien en orden: 66 obras, 7 películas, una serie, 6 juegos, 19 novelas, 20 cómics y cortos, sin spoilers.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "pt": {
+      "title": "Alien em ordem cronológica | Chronologeek",
+      "ogTitle": "Alien em ordem — Chronologeek",
+      "desc": "A cronologia de Alien em ordem: 66 obras, 7 filmes, uma série, 6 jogos, 19 romances, 20 quadrinhos e curtas, sem spoilers.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    }
+  },
+  "avp-predator": {
+    "fr": {
+      "title": "Predator dans l’ordre chronologique | Chronologeek",
+      "ogTitle": "Timeline Predator — Chronologeek",
+      "desc": "La timeline Predator dans l’ordre chronologique — 24 œuvres : 7 films, dont Prey et un film d’animation, 9 romans, 7 comics et un jeu, sans spoil.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "en": {
+      "title": "Predator Timeline in Chronological Order | Chronologeek",
+      "ogTitle": "Predator Timeline — Chronologeek",
+      "desc": "The Predator timeline in chronological order — 24 works: 7 movies including Prey and an animated one, 9 novels, 7 comics and a game, spoiler-free.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "es": {
+      "title": "Predator en orden cronológico | Chronologeek",
+      "ogTitle": "Predator en orden — Chronologeek",
+      "desc": "La cronología de Predator en orden: 24 obras, 7 películas con Prey y una de animación, 9 novelas, 7 cómics y un juego, sin spoilers.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    },
+    "pt": {
+      "title": "Predator em ordem cronológica | Chronologeek",
+      "ogTitle": "Predator em ordem — Chronologeek",
+      "desc": "A cronologia de Predator em ordem: 24 obras, 7 filmes com Prey e uma animação, 9 romances, 7 quadrinhos e um jogo, sem spoilers.",
+      "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
+    }
+  },
+  "witcher-sapkowski": {
+    "fr": {
+      "title": "Les livres The Witcher dans l’ordre | Chronologeek",
+      "ogTitle": "The Witcher : les livres — Chronologeek",
+      "desc": "Les livres The Witcher dans l’ordre chronologique — les 21 romans et nouvelles de Sapkowski, de La Route d’où l’on ne revient pas à La Saison des Orages.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    },
+    "en": {
+      "title": "The Witcher Books in Order | Chronologeek",
+      "ogTitle": "The Witcher: the Books — Chronologeek",
+      "desc": "The Witcher books in chronological order — all 21 Sapkowski novels and short stories, from The Road of No Return to Season of Storms, spoiler-free.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    },
+    "es": {
+      "title": "Los libros de The Witcher en orden | Chronologeek",
+      "ogTitle": "The Witcher: los libros — Chronologeek",
+      "desc": "Los libros de The Witcher en orden cronológico: las 21 novelas y relatos de Sapkowski, de The Road of No Return a Season of Storms, sin spoilers.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    },
+    "pt": {
+      "title": "Os livros de The Witcher em ordem | Chronologeek",
+      "ogTitle": "The Witcher: os livros — Chronologeek",
+      "desc": "Os livros de The Witcher em ordem cronológica: os 21 romances e contos de Sapkowski, de The Road of No Return a Season of Storms, sem spoilers.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    }
+  },
+  "witcher-cdpr": {
+    "fr": {
+      "title": "Les jeux The Witcher dans l’ordre | Chronologeek",
+      "ogTitle": "The Witcher : les jeux — Chronologeek",
+      "desc": "Les jeux The Witcher dans l’ordre chronologique — 4 jeux, 4 extensions, 23 comics et 2 vidéos de CD Projekt RED, de Thronebreaker à Blood and Wine, sans spoil.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    },
+    "en": {
+      "title": "The Witcher Games in Order | Chronologeek",
+      "ogTitle": "The Witcher: the Games — Chronologeek",
+      "desc": "The Witcher games in chronological order — 4 games, 4 expansions, 23 comics and 2 videos from CD Projekt RED, from Thronebreaker to Blood and Wine.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    },
+    "es": {
+      "title": "Los juegos de The Witcher en orden | Chronologeek",
+      "ogTitle": "The Witcher: los juegos — Chronologeek",
+      "desc": "Los juegos de The Witcher en orden cronológico: 4 juegos, 4 expansiones, 23 cómics y 2 vídeos de CD Projekt RED, de Thronebreaker a Blood and Wine.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    },
+    "pt": {
+      "title": "Os jogos de The Witcher em ordem | Chronologeek",
+      "ogTitle": "The Witcher: os jogos — Chronologeek",
+      "desc": "Os jogos de The Witcher em ordem cronológica: 4 jogos, 4 expansões, 23 quadrinhos e 2 vídeos da CD Projekt RED, de Thronebreaker a Blood and Wine.",
+      "image": "https://chronologeek.app/images/witcher.webp"
+    }
   }
 }

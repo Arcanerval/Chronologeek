@@ -8,4 +8,4 @@ import B from './parts/witcher-2.mjs';
 export const RETOUCHES = [
   ["' station'+(ZONES.length>1?'s':'')", "(ZONES.length>1?' estações':' estação')"],
 ];
-export default { ...memes(ES), "The 2 timelines": "As 2 cronologias", ...A, ...B };
+export default { ...memes(ES), "The 2 timelines": "As 2 cronologias", "Both timelines, the books, or the games?": "As 2 cronologias, os livros ou os jogos?", "Choose your timeline": "Escolha sua cronologia", "Both timelines": "As 2 cronologias", "The books": "Os livros", "The games": "Os jogos", ...A, ...B };

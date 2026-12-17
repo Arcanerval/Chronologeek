@@ -241,6 +241,10 @@ Alien, Alien vs. Predator, Predator — et l'ordre de sortie, quatre parcours.
 Clé `avp`, **route `alienpredator`** (choix de Niko), d'où `alienpredator: 'avp'`
 dans `PROTO` de `SOURCES` (`e-app.js`) et `alienpredator: { u: 'avp' }` dans `RADAR`.
 
+- **Depuis le 17 décembre 2026, AVP est le parcours de base** (sans hash) et
+  Alien et Predator ont leur page, `/alien` et `/predator` : voir « Alien, Predator
+  et les deux Witcher » dans `notes/07-parcours-ordre-sortie.md`. Ce qui suit
+  décrit l'état du 13 décembre.
 - **Les quatre parcours, dans l'ordre de la bascule** : Alien (base, sans hash,
   `erasAlien`, 71 entrées, code ALN), `#avp` (`eras`, 119, AVP — **la seule liste
   qui porte les entrées**, les autres ne sont que des `{ref}`), `#predator`

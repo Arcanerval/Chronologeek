@@ -1284,7 +1284,9 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
 section.ln-hero>.wrap{padding-bottom:66px}
 @media(max-width:720px){section.ln-hero>.wrap{padding-bottom:56px}}
 
-/* les trois parcours sont trois voies */
+/* les trois parcours sont trois voies ; la rangée des lignes, au-dessus,
+   n'a pas de numéro de voie : ce n'est pas un ordre, c'est un choix. */
+html[lang] .ln-hero .par-l .par-b button::before{content:none}
 .ln-hero .par{margin:0}
 .ln-hero .par-b{counter-reset:voie;gap:10px;border:0}
 .ln-hero .par-b button{counter-increment:voie;display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -2051,43 +2053,80 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 .nt-sub.v{background:var(--k)}
 .vo{font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:1px 5px;
   color:var(--uni);border:1px solid var(--uni);border-radius:3px}
-/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
-   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
-   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
-   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
-:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
-.ln-bg{filter:none;opacity:1;transform:none;inset:0}
-.ln-hero::before{background:rgba(19,18,21,.8)}
-.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
-.ln-board .s{border-right:2px solid var(--ink)}
-.ln-board .s:last-child{border-right:0}
-.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
-.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
-.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
-.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
-.rows>.ici::before{animation:none}
-.sieve{background:var(--ink)}
-/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
-.stn-plate{box-shadow:none}
-.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
-.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
-  border-left:3px solid var(--paper)}
-.stn-img::before{display:none}
-.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
-.stn-meta b{color:var(--paper)}
-.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
-/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
-.bu-card{border-color:transparent;background:var(--plaque)}
-.bu.done .bu-card,.bu-card:hover{border-color:transparent}
-.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
-.bu-time{background:var(--plaque2);border-right:0}
-.bu-fig{border:0;box-shadow:none}
-.bu-panel{border-top:2px solid var(--ink)}
-@media(max-width:720px){
-  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
-  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
-  .stn-txt{grid-row:2}
-}
+/* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
+
+   Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
+
+   ni trame de diodes, ni dégradé. Des aplats, des filets nets, des coins
+
+   à 3 px, et une seule ombre, décalée et dure, au survol d'une carte. */
+
+:root{--ink:#131215;--plaque:#1c1b20;--plaque2:#26252b;--rest:#3b3a41}
+
+.ln-bg{filter:none;opacity:1;transform:none;inset:0}
+
+.ln-hero::before{background:rgba(19,18,21,.8)}
+
+.ln-board{background:var(--plaque);border-radius:3px;box-shadow:none}
+
+.ln-board .s{border-right:2px solid var(--ink)}
+
+.ln-board .s:last-child{border-right:0}
+
+.lm-fill::after,.lm-train .ping,.ln-svg .p{display:none}
+
+.lm-st.cur{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--hot)}
+
+.ln-hero .par-b button{border-radius:3px;background:var(--plaque)}
+
+.ln-hero .par-b button[aria-pressed="true"]{box-shadow:none;background:var(--hot);color:var(--ink)}
+
+.rows>.ici::before{animation:none}
+
+.sieve{background:var(--ink)}
+
+/* la plaque de station : l'aplat de l'ère à gauche, l'image nette à droite */
+
+.stn-plate{box-shadow:none}
+
+.stn-plate:has(>.stn-img){background:var(--era);min-height:188px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:stretch}
+
+.stn-img{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1;filter:none;opacity:1;
+
+  border-left:3px solid var(--paper)}
+
+.stn-img::before{display:none}
+
+.stn-txt{grid-column:1;grid-row:1;justify-content:center;max-width:none}
+
+.stn-meta b{color:var(--paper)}
+
+.bu-chk:hover{box-shadow:0 0 0 3px var(--ink)}
+
+/* la carte d'œuvre : un aplat, la colonne horaire un cran plus claire */
+
+.bu-card{border-color:transparent;background:var(--plaque)}
+
+.bu.done .bu-card,.bu-card:hover{border-color:transparent}
+
+.bu-card:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--uni)}
+
+.bu-time{background:var(--plaque2);border-right:0}
+
+.bu-fig{border:0;box-shadow:none}
+
+.bu-panel{border-top:2px solid var(--ink)}
+
+@media(max-width:720px){
+
+  .stn-plate:has(>.stn-img){grid-template-columns:minmax(0,1fr);min-height:0}
+
+  .stn-img{grid-column:1;grid-row:1;height:92px;border-left:0;border-bottom:3px solid var(--paper)}
+
+  .stn-txt{grid-row:2}
+
+}
+
 /* ══ fin des aplats ══ */
 </style>
 </head>
@@ -2149,13 +2188,20 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-map dc-net" id="ln-map" aria-label="Plan du réseau The Witcher"></div>
 
     <div class="ln-board stats">
-      <div class="s"><b>21</b><span>Livres</span></div>
-      <div class="s"><b>8</b><span>Jeux et DLC</span></div>
-      <div class="s"><b>23</b><span>Comics</span></div>
+      <div class="s"><b id="s-roman">21</b><span>Livres</span></div>
+      <div class="s"><b id="s-jeu">8</b><span>Jeux et DLC</span></div>
+      <div class="s"><b id="s-comic">23</b><span>Comics</span></div>
       <div class="s"><b id="s-tot">54</b><span>Arrêts</span></div>
     </div>
 
     <div class="ln-go">
+      <div class="par par-l" id="par-l">
+        <div class="par-b" role="group" aria-label="Choisissez votre timeline">
+          <button type="button" data-ligne="all" aria-pressed="true">Les 2 timelines</button>
+          <button type="button" data-ligne="sapkowski" aria-pressed="false">Les livres</button>
+          <button type="button" data-ligne="cdpr" aria-pressed="false">Les jeux</button>
+        </div>
+      </div>
       <div class="par" id="par">
         <div class="par-b" role="group" aria-label="Choisir le parcours">
           <button type="button" data-parcours="first" aria-pressed="true">Ordre chronologique</button>
@@ -2183,12 +2229,16 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      pour que le JS puisse poser le focus sur le dialogue lui-même : sans
      ça `showModal()` le donne au premier bouton, et l'anneau or de
      `:focus-visible` le désigne comme s'il était recommandé. -->
+<!-- Depuis le 17 décembre 2026, la question porte sur la ligne, comme sur
+     DC Animation : les deux timelines, les livres seuls ou les jeux seuls.
+     L'ordre chronologique ou de sortie reste dans la bascule du bandeau. -->
 <dialog class="ask" id="ask" aria-labelledby="ask-t" tabindex="-1">
-  <b id="ask-t">Ordre chronologique, ou ordre de sortie ?</b>
+  <b id="ask-t">Les 2 timelines, les livres, ou les jeux ?</b>
   <!-- `.ask-b` et non `.b` : `.b` est déjà le badge de type des entrées. -->
   <div class="ask-b">
-    <button type="button" data-parcours="first">Ordre chronologique</button>
-    <button type="button" data-parcours="release">Ordre de sortie</button>
+    <button type="button" data-ligne="all">Les 2 timelines</button>
+    <button type="button" data-ligne="sapkowski">Les livres</button>
+    <button type="button" data-ligne="cdpr">Les jeux</button>
   </div>
 </dialog>
 
@@ -2385,6 +2435,39 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   /* Posé sur `<body>` : c'est ce qui choisit, en CSS, laquelle des
      accroches de l'intro s'affiche. */
   document.body.dataset.parcours=MODE;
+
+  /* ── la ligne : les deux timelines, ou une seule (17 décembre 2026) ──
+     Comme DC Animation : les livres de Sapkowski seuls (`sapkowski`) ou les
+     jeux et comics de CD Projekt RED seuls (`cdpr`), un sous-ensemble pris
+     par `branch` AVANT que quiconque lise `D.eras` — l'ordre de sortie
+     compris. La progression est la même clé. La page d'une ligne
+     (`/witcher-books`, `/witcher-games`, LIGNES de publier.mjs) impose la
+     sienne par `CG_LIGNE` ; ailleurs, le hash puis le choix retenu. */
+  var LIGNESW={sapkowski:1,cdpr:1};
+  var LKEY=KEY+'-ligne', LCHOIX=null;
+  try{ LCHOIX=localStorage.getItem(LKEY); }catch(_){}
+  var FIXE=LIGNESW[window.CG_LIGNE]?window.CG_LIGNE:null, LADR=window.CG_LIGNES||null;
+  var H0=location.hash.slice(1);
+  var HASHL=FIXE||(LIGNESW[H0]?H0:null);
+  if(!FIXE&&HASHL&&LADR&&LADR[HASHL]) location.replace(LADR[HASHL]);
+  var LIGNE=HASHL||LCHOIX||'all';
+  if(!LIGNESW[LIGNE]) LIGNE='all';
+  /* Un lien partagé vers une œuvre de l'autre timeline rouvre les deux. */
+  (function(){
+    if(LIGNE==='all'||!H0||LIGNESW[H0]||MODES[H0]) return;
+    var ici=false, ailleurs=false;
+    D.eras.forEach(function(era){ era.entries.forEach(function(e){
+      if(e.id===H0){ if(era.branch===LIGNE) ici=true; else ailleurs=true; } }); });
+    if(ailleurs&&!ici){ if(FIXE&&LADR&&LADR.all) location.replace(LADR.all+location.hash); LIGNE='all'; }
+  })();
+  document.body.dataset.ligne=LIGNE;
+  var TOUSW={};
+  D.eras.forEach(function(era,i){ era.rg=i; era.entries.forEach(function(e){ TOUSW[e.id]=1; }); });
+  (D.erasRelease||[]).forEach(function(era,i){ era.rg=i; });
+  if(LIGNE!=='all'){
+    D.eras=D.eras.filter(function(era){ return era.branch===LIGNE; });
+    if(D.erasRelease) D.erasRelease=D.erasRelease.filter(function(era){ return era.branch===LIGNE; });
+  }
   var BYID={};
   D.eras.forEach(function(era){ era.entries.forEach(function(e){ BYID[e.id]=e; }); });
   /* Une entrée d'un autre parcours est soit une référence à l'entrée de
@@ -2536,6 +2619,38 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      numérotant les entrées en les mutant. Revenir à la découverte retire
      le hash au lieu d'en poser un — `location.hash=''` laisserait un `#`
      nu dans la barre d'adresse et ne déclencherait rien. */
+  /* La ligne : le billet prend son code, la bande ses comptes (une case à
+     zéro se masque), et la question n'est posée qu'à qui n'a rien répondu. */
+  if(LIGNE!=='all'){
+    var stubW=document.querySelector('.t-stub span');
+    if(stubW) stubW.textContent={sapkowski:'SAP',cdpr:'CDPR'}[LIGNE];
+    var nk={roman:0,jeu:0,comic:0};
+    ALL.forEach(function(e){ var t=e.type==='dlc'?'jeu':e.type; if(t in nk) nk[t]++; });
+    Object.keys(nk).forEach(function(k){
+      var b=document.getElementById('s-'+k); if(!b) return;
+      b.textContent=nk[k]; b.parentNode.hidden=!nk[k];
+    });
+  }
+  [].forEach.call(document.querySelectorAll('#par-l button[data-ligne]'),function(b){
+    b.setAttribute('aria-pressed',b.dataset.ligne===LIGNE?'true':'false'); });
+  function vaLigne(l){
+    var h=MODE==='first'?'':'#'+MODE;
+    if(LADR&&LADR[l]){ location.href=LADR[l]+h; return; }
+    if(LIGNESW[l]){ location.hash='#'+l; return; }
+    if(history.replaceState){
+      history.replaceState(null,'',location.pathname+location.search+h);
+      location.reload();
+    } else location.hash='';
+  }
+  /* `button[data-ligne]` : `<body>` porte aussi l'attribut. */
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('button[data-ligne]'); if(!b) return;
+    var l=b.dataset.ligne;
+    try{ localStorage.setItem(LKEY,l); }catch(_){}
+    if(l===LIGNE){ if(ask&&ask.open) ask.close(); return; }
+    vaLigne(l);
+  });
+
   function vaVers(m){
     if(MODES[m]){ location.hash='#'+m; return; }
     if(history.replaceState){
@@ -2555,14 +2670,14 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(ask && ask.showModal && !ask.open){ ask.showModal(); ask.focus(); }
   }
   if(location.hash==='#choix') poseAsk();
-  else if(!document.body.dataset.mode && !HASHMODE && !CHOIX) poseAsk();
+  else if(!FIXE && !HASHL && !LCHOIX) poseAsk();
   /* Fermer sans répondre — Échap, ou le clic à côté — c'est garder ce qui
      est déjà à l'écran. On retient donc ce mode-là plutôt que de reposer
      la question à chaque visite : la bascule est sous le bouton. */
   if(ask){
     ask.addEventListener('click',function(ev){ if(ev.target===ask) ask.close(); });
     ask.addEventListener('close',function(){
-      try{ localStorage.setItem(MKEY,MODE); }catch(_){}
+      try{ localStorage.setItem(LKEY,LIGNE); }catch(_){}
       /* Sinon un rechargement reposerait la question. */
       if(location.hash==='#choix' && history.replaceState)
         history.replaceState(null,'',location.pathname+location.search);
@@ -2583,8 +2698,10 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   addEventListener('hashchange',function(){
     if(location.hash==='#choix'){ poseAsk(); return; }
     var h=location.hash.slice(1);
+    if(LIGNESW[h]&&h!==LIGNE){ vaLigne(h); return; }
     var m=MODES[h]?h:(location.hash?null:'first');
     if(m&&m!==MODE) location.reload();
+    else if(!m && TOUSW[h] && !document.getElementById(h)) location.reload();
   });
 
   var offLv={}, offK={}, offOpt={}, hideDone=false;
@@ -2887,7 +3004,9 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   var ZONES=(function(){
     var out=[];
     ERAS.forEach(function(era,i){
-      var solo=!!era.event;
+      /* Une ligne seule n'a plus de correspondance : sa bande est sa
+         station, sous son propre nom, comme sur DC Animation. */
+      var solo=!!era.event || LIGNE!=='all';
       var last=out[out.length-1];
       if(last && !solo && !last.solo && era.zone && last.zone===era.zone){
         last.cols.push({era:era,i:i}); return;
