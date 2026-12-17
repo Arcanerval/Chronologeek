@@ -113,6 +113,11 @@ timelines »), avec un `FAQPage`. Des `<details>` natifs, pas de JS. **Une répo
 décrit le site** (import, synchro, réglages, ordre de sortie) : à relire quand l'une de
 ces fonctions change.
 
+Le 17 décembre 2026, Niko en a donné une de plus, posée juste après « Il manque
+certains médias » : « ce qui est écarté ne me convient pas, comment y remédier ? ».
+La réponse renvoie aux deux boutons du bas de « Ce qui est écarté » (« Ajouter une
+œuvre », « Suggérer une œuvre ») et au lien Contact du pied de page.
+
 ### Intégrer une ligne ailleurs, posé le 28 novembre 2026
 
 Demandé par Niko. Bouton « Intégrer » dans le panneau de la barre du bas des seize
