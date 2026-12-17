@@ -699,6 +699,49 @@ def source_tmdb():
     log(f"TMDB      : {total} entrée(s) au total")
 
 
+# Films suivis par leur fiche TMDB, que les sociétés ne ramènent pas toujours.
+# Le 7 décembre 2026, la fiche de Beyond the Spider-Verse a perdu ses sociétés de
+# production : `/discover` ne la rendait plus, et le film a quitté le radar sans
+# un mot. Un film qui n'a pas de société Marvel à lui (Sony) se pose ici.
+TMDB_ATTENDUS = {"marvel": [911916]}        # Spider-Man: Beyond the Spider-Verse
+
+
+def source_tmdb_attendus():
+    if not TMDB_KEY:
+        return
+    base = "https://api.themoviedb.org/3"
+    deja = {(e["universe"], e.get("tmdb")) for e in results}
+    n = 0
+    for uni, ids in TMDB_ATTENDUS.items():
+        for mid in ids:
+            if (uni, mid) in deja:
+                continue
+            try:
+                fiche = {}
+                for lang in ("en-US", "fr-FR"):
+                    r = requests.get(f"{base}/movie/{mid}", timeout=20, headers=UA,
+                                     params={"api_key": TMDB_KEY, "language": lang})
+                    r.raise_for_status()
+                    fiche[lang] = r.json()
+                en, fr = fiche["en-US"], fiche["fr-FR"]
+                pays = tmdb_country_dates(base, mid)
+                d = pays.get("US") or parse_iso(en.get("release_date") or "")
+                d_fr = pays.get("FR")
+                if not d or d > HORIZON or (d < TODAY and (not d_fr or d_fr < TODAY)):
+                    continue
+                add(uni, en.get("title") or "", d.isoformat(), d.strftime("%d/%m/%Y"), "Film", "TMDB",
+                    syn=(en.get("overview") or "").strip(),
+                    syn_fr=(fr.get("overview") or "").strip(),
+                    title_fr=(fr.get("title") or "").strip(),
+                    date_sort_fr=(d_fr.isoformat() if d_fr and d_fr != d else ""),
+                    date_txt_fr=(d_fr.strftime("%d/%m/%Y") if d_fr and d_fr != d else ""),
+                    poster=en.get("poster_path") or "", tmdb=mid, media="movie")
+                n += 1
+            except Exception as e:
+                log(f"TMDB      : fiche {mid} illisible — {str(e)[:80]}")
+    log(f"TMDB      : {n} film(s) suivi(s) par leur fiche")
+
+
 # ────────────────────────────────────────── SOURCE 2 : Avatar Almanac
 MONTHS = {m: i for i, m in enumerate(
     ["january","february","march","april","may","june","july",
@@ -2502,7 +2545,7 @@ def main():
     WIKIS = {source_avatar_almanac: "Avatar Almanac", source_wookieepedia: "Wookieepedia",
              source_assassinscreed: "Assassin's Creed Wiki", source_witcher: "Witcher Wiki",
              source_bladerunner: "Blade Runner Wiki"}
-    for fn in (source_tmdb, source_avatar_almanac, source_wookieepedia,
+    for fn in (source_tmdb, source_tmdb_attendus, source_avatar_almanac, source_wookieepedia,
                source_startrek, source_assassinscreed, source_witcher, source_bladerunner,
                source_godofwar, source_residentevil, source_monsterverse,
                source_darkhorse, source_titan, source_marvel, source_steam):

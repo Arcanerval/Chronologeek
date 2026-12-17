@@ -159,6 +159,17 @@ aujourd'hui appartient au DCU, pas à ces trois-là. La page publie donc sa
 timeline sans entrer au radar, comme Dragon Age, et l'accroche de « À venir »
 continue de n'énumérer que les six univers que le radar suit.
 
+**Un film peut se suivre par sa fiche TMDB**, depuis le 17 décembre 2026 :
+`TMDB_ATTENDUS` de `radar.py`. Le 7 décembre, la fiche de *Spider-Man: Beyond
+the Spider-Verse* a perdu ses sociétés de production, `/discover` ne la rendait
+plus et le film a quitté le radar sans un mot. Un film Sony (ou tout film que
+les sociétés ne ramènent pas) se pose là, par son identifiant. Le même audit
+(tous les retraits de carte avant leur date, depuis le 15 octobre) n'a rien
+trouvé d'autre : les comics Star Wars de la panne du 20 octobre sont tous sortis
+depuis, *The Hero Awakens* et *Iron Man and His Awesome Friends* sont écartés
+exprès, et les séries *Blue Beetle* et *Mister Terrific* (7 juillet 2027, une
+date de remplissage) ont été supprimées de TMDB.
+
 **Jurassic World est au radar depuis le 13 décembre 2026** (demandé par Niko), par
 `source_tmdb` : Universal Pictures, Amblin Entertainment et DreamWorks Animation
 (les séries) dans `TMDB_COMPANY_NAMES`, avec le garde-fou `UNIVERS_TITRE`
