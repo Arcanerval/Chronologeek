@@ -3390,7 +3390,8 @@ function cgBillet(){
     ['pokemon', 'Pokémon'], ['dragons', FR ? 'How to Train Your Dragon' : 'How to Train Your Dragon'],
     ['runeterra', 'Runeterra (League of Legends)'], ['indiana-jones', 'Indiana Jones'],
     ['pixar', 'Pixar Theory'], ['firefly', 'Firefly'],
-    ['middle-earth', FR ? 'Tierra Media (los libros y las películas)' : 'Middle-earth (Books and Movies)']
+    ['middle-earth', FR ? 'Tierra Media (los libros y las películas)' : 'Middle-earth (Books and Movies)'],
+    ['divinity', 'Divinity'], ['the-expanse', 'The Expanse']
   ];
   var T = FR ? {
     bouton: 'Vota por la próxima línea', titre: 'La próxima línea',
