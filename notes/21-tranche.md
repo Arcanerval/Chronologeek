@@ -154,3 +154,11 @@
   tout Avatar Legends, qui n'avait aucune page anglaise en prod à retrouver. Le
   reste du site n'a jamais été traduit, il a été retrouvé mot pour mot : il n'y
   a rien à relire là. `A-RELIRE-EN.md` n'est plus un document ouvert.
+- **Pas de lignes de personnage.** Écartées par Niko le 17 décembre 2026, après un
+  proto sur Star Wars : une barre « Suivre un personnage » (Ahsoka, Rex, Obi-Wan,
+  Maul) qui ne gardait que les arrêts où il apparaît, épisodes compris, tirés des
+  listes « Appearances » de Wookieepedia. Deux raisons : **ça spoile** (savoir
+  qu'un personnage revient dans telle série, ou n'y revient plus, dit déjà
+  l'histoire), et **le haut des pages est déjà chargé**, une barre de plus n'y a
+  pas sa place. Ne pas le reproposer, ni sous une autre forme (filtre, page par
+  personnage).
