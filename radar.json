@@ -20,6 +20,23 @@
   "media": "movie"
  },
  {
+  "universe": "witcher",
+  "title": "The Witcher: The Last Wish — The Complete Collection",
+  "date_sort": "2026-12-22",
+  "date_txt": "22/12/2026",
+  "kind": "Comic",
+  "source": "Dark Horse",
+  "precision": "day",
+  "era": "",
+  "syn": "The six comic adaptations of The Last Wish in one volume, with a seventh never published before, The Voice of Reason.",
+  "wiki": "",
+  "syn_fr": "Les six adaptations en comics du Dernier Vœu en un volume, avec une septième inédite, La Voix de la raison.",
+  "kindKey": "comic",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": ""
+ },
+ {
   "universe": "marvel",
   "title": "Your Friendly Neighborhood Spider-Man",
   "date_sort": "2027-01-13",

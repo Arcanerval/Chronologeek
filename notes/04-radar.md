@@ -136,6 +136,11 @@ des six adaptations des nouvelles déjà au guide (`wc-grain`, `wc-lesser`,
 inédite, l'adaptation de *The Voice of Reason*. **À sa sortie, seule cette
 adaptation entre dans la timeline**, colonne CD Projekt RED, en `bonus`, comme
 les six autres : le recueil lui-même n'y entre pas.
+Le 16 décembre 2026 il a quitté le radar sans un mot : la carte tenait par le
+wiki, que Dark Horse ne faisait que corriger, et « collection » tombe sous
+`EDITEUR_HORS`. Le jour où le wiki ne l'a plus datée, rien ne la reposait.
+Depuis le 17, **un titre qui a son synopsis dans `EDITEUR_SYN` entre toujours**,
+qu'`EDITEUR_HORS` l'écarte ou non : écrire ce synopsis, c'est le décider.
 
 **Un wiki muet reprend la veille**, depuis le 20 octobre 2026. Ce jour-là
 Fandom a rendu 503 à l'API et 403 à la page : les quatorze comics et romans

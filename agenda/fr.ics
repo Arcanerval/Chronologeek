@@ -22,6 +22,19 @@ URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:76de73c57a5d0ec9103b-fr@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:The Witcher · The Witcher: The Last Wish — The Complete Collecti
+ on
+DESCRIPTION:Comic\n\nLes six adaptations en comics du Dernier Vœu en un vo
+ lume\, avec une septième inédite\, La Voix de la raison.\n\nhttps://chro
+ nologeek.app/fr/a-venir
+URL:https://chronologeek.app/fr/a-venir
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:3b88843dffe9339ba348-fr@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270113

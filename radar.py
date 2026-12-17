@@ -1760,7 +1760,9 @@ def pose_editeur(uni, titre, jour, kind, source, neuf):
             if syn:
                 e.update(syn=syn, syn_fr=syn_fr)
             return 1
-    if not neuf:
+    # Un synopsis écrit dans `EDITEUR_SYN` vaut décision : la carte entre même
+    # si `EDITEUR_HORS` l'écarte (le recueil The Last Wish, tranché le 6/12/2026).
+    if not (neuf or syn):
         return 0
     add(uni, titre, ds, dt, kind, source, prec, syn=syn, syn_fr=syn_fr)
     return 1
