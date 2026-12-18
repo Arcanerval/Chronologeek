@@ -133,6 +133,231 @@ window.CG_RES = function(cle, h){
   document.head.appendChild(st);
 })();
 
+/* ═══ BADGES, COCHE, VÉHICULE, FILTRES EN BAS ══════════════════════════
+   Proto du 17 décembre 2026, validé par Niko le 18. Quatre gestes, tous ici
+   pour valoir sur les dix-neuf timelines et dans les quatre langues :
+
+   · **Les badges de type** quittent les pastels (les 300 de Material, la
+     marque d'un site généré) : plaque papier, encre noire, un bloc de
+     couleur franche à gauche. Les couleurs sont redéfinies sur `:root`,
+     donc les pastilles des filtres et des correspondances suivent.
+
+   · **Le véhicule glisse sur la ligne** jusqu'à la case qu'on vient de
+     cocher, et c'est à son arrivée que la coche se valide. La durée suit la
+     distance, en racine : le média suivant se rejoint en une demi-seconde,
+     quarante arrêts plus loin en un peu plus d'une. La voie qui se remplit
+     (`.ln-svg .f`), le train et la jauge de la barre du bas prennent la
+     même durée et le même freinage. Il ne part que si la case cochée passe
+     devant lui : cocher en arrière valide sur place.
+
+   · **La coche se valide en trois temps** — le rond se remplit depuis le
+     centre, l'embranchement se peint vers la carte, puis le média se valide
+     de gauche à droite : une copie en couleur de la vignette se retire
+     derrière un filet à l'encre de l'univers, et le TERMINÉ glisse en place.
+     La copie est posée avant la première peinture (rAF) : sans elle, le
+     TERMINÉ se montrait, disparaissait, puis revenait. Rien de tout ça ne
+     joue au chargement (`cg-vpret` arrive après), ni sous « Sans
+     animations », ni en mouvement réduit — l'option remplace déjà
+     `matchMedia`, et son CSS coupe toute transition.
+
+   · **Sur téléphone, les filtres descendent dans la barre du bas.** Le haut
+     des pages était chargé : la barre collante des filtres disparaît sous
+     720 px, un bouton « Filtres » rejoint le compte et ouvre le panneau
+     depuis le bas. La jauge quitte alors la rangée et court sur toute la
+     largeur en tête de la barre — 331 px à 375, 276 à 320, là où elle
+     tombait à 40 px avec dix ères chez Marvel. Le bouton commence sous la
+     jauge et sous le train : son filet ne coupe plus la ligne. */
+(function(){
+  'use strict';
+  var H = document.documentElement;
+  var FR = H.lang !== 'en';
+  var st = document.createElement('style');
+  st.textContent = [
+    /* les badges */
+    ':root{--t-film:#1f6bff;--t-filmanim:#00a3d9;--t-serie:#00a65a;--t-anime:#a548e0;--t-jeu:#ff7a00;--t-video:#e8338a;',
+    '--t-dlc:#ffb000;--t-special:#ffb000;--t-short:#ffb000;--t-web:#ffb000;--t-comic:#12b5a5;--t-roman:#7b61ff;--t-audio:#9ccc00}',
+    '.bu-tags .b{position:relative;background:var(--paper)!important;color:var(--ink);border:0;border-radius:2px;padding:2px 7px 2px 15px;letter-spacing:.1em}',
+    '.bu-tags .b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--k,var(--ink));border-radius:2px 0 0 2px}',
+    '.sieve button i{border-radius:0!important;width:10px;height:10px}',
+    /* la coche : le rond, le trait, l'embranchement */
+    '@property --cg-r{syntax:"<percentage>";inherits:false;initial-value:0%}',
+    '.bu-chk[aria-checked="true"]{background:radial-gradient(circle closest-side,var(--uni) var(--cg-r),var(--ink) var(--cg-r));--cg-r:101%}',
+    '.bu-chk svg path{stroke-dasharray:24;stroke-dashoffset:24}',
+    '.bu-chk[aria-checked="true"] svg path{stroke-dashoffset:0}',
+    '.bu-side::after{background:linear-gradient(var(--uni),var(--uni)) 0 0/0% 100% no-repeat,var(--rest)}',
+    '.bu.done .bu-side::after{background:linear-gradient(var(--uni),var(--uni)) 0 0/100% 100% no-repeat,var(--rest)}',
+    '.cg-vpret .bu-chk{transition:--cg-r .14s cubic-bezier(.3,.9,.3,1) var(--cg-delai,0ms),border-color .12s var(--cg-delai,0ms)}',
+    '.cg-vpret .bu-chk svg path{transition:stroke-dashoffset .12s calc(var(--cg-delai,0ms) + .1s) linear}',
+    '.cg-vpret .bu-side::after{transition:background-size .16s calc(var(--cg-delai,0ms) + .12s) linear}',
+    /* le média se valide de gauche à droite */
+    '.cg-coul{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.05);',
+    'clip-path:inset(0 0 0 0);pointer-events:none;animation:cg-coul .56s calc(var(--cg-delai,0ms) + .16s) cubic-bezier(.55,.05,.35,1) both}',
+    '.cg-bord{position:absolute;z-index:2;top:0;bottom:0;left:0;width:5px;margin-left:-2px;background:var(--uni);pointer-events:none;',
+    'animation:cg-bord .56s calc(var(--cg-delai,0ms) + .16s) cubic-bezier(.55,.05,.35,1) both}',
+    '@keyframes cg-coul{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}',
+    '@keyframes cg-bord{0%{left:0;opacity:1}92%{left:100%;opacity:1}100%{left:100%;opacity:0}}',
+    '.bu.cg-valide .bu-done span{animation:cg-chip .2s calc(var(--cg-delai,0ms) + .7s) cubic-bezier(.2,.9,.3,1) both}',
+    '@keyframes cg-chip{from{transform:translateX(-12px);opacity:0}to{transform:none;opacity:1}}',
+    /* en route, le véhicule voyage seul : le libellé et le pointillé attendent son arrivée */
+    '.rows>.ici.cg-roule{color:transparent!important}.rows>.ici.cg-roule::after{opacity:0!important}',
+    '@media(prefers-reduced-motion:reduce){.cg-coul,.cg-bord{display:none}.bu.cg-valide .bu-done span{animation:none}',
+    '.cg-vpret .bu-chk,.cg-vpret .bu-chk svg path,.cg-vpret .bu-side::after{transition:none}}',
+    /* téléphone : les filtres dans la barre du bas */
+    '.cg-filt{display:none}',
+    '@media(max-width:720px){',
+    '.cg-fbas .sieve{display:none}',
+    '.cg-fbas .hud{display:flex;flex-wrap:wrap;align-items:stretch}',
+    '.cg-fbas .hud-panel{flex:1 0 100%;order:5}',
+    '.cg-fbas .hud-bar{position:static;flex:1 1 0;min-width:0;flex-wrap:nowrap;gap:12px;padding-top:34px;padding-left:16px;padding-right:12px}',
+    '.cg-fbas .hud .bar{position:absolute;top:16px;left:22px;right:22px;min-width:0;margin:0;flex:none}',
+    '.cg-fbas .hud-bar .ch{margin-left:auto;flex:0 0 auto}',
+    '.cg-fbas .hud-bar .lbl{white-space:nowrap}',
+    '.cg-fbas .cg-filt{display:flex;align-items:center;gap:6px;flex:0 0 auto;background:none;color:var(--paper);border:0;',
+    'border-left:2px solid var(--line);margin:37px 0 calc(7px + env(safe-area-inset-bottom,0px));padding:0 12px 0 11px;cursor:pointer;',
+    'font:800 15px/1 "Big Shoulders Display","BSD repli",sans-serif;letter-spacing:.07em;text-transform:uppercase}',
+    '.cg-fbas .cg-filt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}',
+    '.cg-fbas .cg-filt b{font-weight:900;color:var(--uni);font-size:13px}',
+    '.cg-fbas .cg-filt[aria-expanded="true"]{background:var(--paper);color:var(--ink)}',
+    '.cg-fbas .cg-filt[aria-expanded="true"] b{color:var(--ink)}',
+    '.cg-filt-ouvert .sieve{display:block;position:fixed;top:auto;left:0;right:0;bottom:var(--cg-hud,52px);z-index:79;',
+    'max-height:72vh;overflow:auto;border-bottom:0;border-top:2px solid var(--paper)}',
+    '.cg-filt-ouvert .sieve summary{display:none}',
+    '.cg-filt-ouvert .sieve .filt-body{padding:14px 0 16px}',
+    '}',
+    /* sous 360 px, le mot « Filtres » cède sa place : l'icône reste, le compte aussi */
+    '@media(max-width:359px){.cg-fbas .cg-filt{font-size:0;padding-left:12px;padding-right:12px}}',
+    '@media print{.cg-filt,.cg-coul,.cg-bord{display:none!important}}'
+  ].join('');
+  document.head.appendChild(st);
+
+  if (!document.querySelector('[data-check]') && document.readyState !== 'loading') return;
+
+  function calme(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  var EASE = 'cubic-bezier(.45,.05,.25,1)', voyage = null, avant = new WeakMap(), obs = null;
+  function duree(d){ return Math.round(Math.min(1400, 420 + 85 * Math.sqrt(Math.max(0, d) / 100))); }
+  function yDoc(el, bas){ var r = el.getBoundingClientRect(); return (bas ? r.bottom : r.top + r.height / 2) + scrollY; }
+  function depart(){
+    var ici = document.querySelector('.rows>.ici');
+    if (ici && ici.offsetParent) return { y: yDoc(ici), el: ici };
+    var s = document.querySelector('.era-sec:not([hidden]) .stn-dot');
+    return s ? { y: yDoc(s), el: null } : null;
+  }
+  function regle(el, prop, ms){
+    if (!el) return;
+    el.style.transition = prop + ' ' + ms + 'ms ' + EASE;
+    clearTimeout(el._cgT);
+    el._cgT = setTimeout(function(){ el.style.transition = ''; }, ms + 150);
+  }
+  /* « Vous en êtes là » est un seul élément, que `pose()` déplace dans un
+     setTimeout après le clic. On le reprend à la mutation même — avant la
+     peinture — pour le ramener d'où il part et le laisser glisser. */
+  function roule(v){
+    var ici = document.querySelector('.rows>.ici');
+    if (!ici || !ici.offsetParent) return;
+    var dy = v.y0 - yDoc(ici);
+    if (Math.abs(dy) < 4) return;
+    ici.classList.add('cg-roule');
+    ici.style.transition = 'none';
+    ici.style.transform = 'translateY(' + dy + 'px)';
+    void ici.offsetWidth;
+    ici.style.transition = 'transform ' + v.ms + 'ms ' + EASE;
+    ici.style.transform = '';
+    clearTimeout(ici._cgR);
+    ici._cgR = setTimeout(function(){ ici.classList.remove('cg-roule'); ici.style.transition = ''; }, v.ms);
+  }
+
+  document.addEventListener('click', function(e){
+    var chk = e.target.closest && e.target.closest('[data-check]');
+    if (!chk) return;
+    var bu = chk.closest('.bu');
+    if (!bu) return;
+    var etait = bu.classList.contains('done');
+    avant.set(bu, etait);
+    bu.style.setProperty('--cg-delai', '0ms');
+    voyage = null;
+    if (etait || calme()) return;
+    var d = depart();
+    if (!d) return;
+    if (d.el && !(d.el.compareDocumentPosition(bu) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+    var ms = duree(Math.abs(yDoc(bu, true) - d.y));
+    var v = voyage = { y0: d.y, ms: ms };
+    bu.style.setProperty('--cg-delai', Math.round(ms * .85) + 'ms');
+    regle(document.querySelector('.ln-svg .f'), 'stroke-dasharray', ms);
+    regle(document.querySelector('.hud-train'), 'left', ms);
+    regle(document.getElementById('k-fill'), 'transform', ms);
+    if (!window.MutationObserver) return;
+    if (obs) obs.disconnect();
+    obs = new MutationObserver(function(l){
+      for (var i = 0; i < l.length; i++) for (var j = 0; j < l[i].addedNodes.length; j++) {
+        var n = l[i].addedNodes[j];
+        if (n.classList && n.classList.contains('ici')) { obs.disconnect(); obs = null; if (voyage === v) { voyage = null; roule(v); } return; }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function(){ if (obs) { obs.disconnect(); obs = null; } if (voyage === v) voyage = null; }, 400);
+  }, true);
+
+  document.addEventListener('click', function(e){
+    var chk = e.target.closest && e.target.closest('[data-check]');
+    if (!chk) return;
+    var bu = chk.closest('.bu');
+    if (!bu || avant.get(bu)) return;
+    requestAnimationFrame(function(){
+      if (!bu.classList.contains('done') || calme()) return;
+      var fig = bu.querySelector('.bu-fig'), img = fig && fig.querySelector('img:not(.cg-coul)');
+      if (!img || !fig.offsetParent) return;
+      [].forEach.call(fig.querySelectorAll('.cg-coul,.cg-bord'), function(n){ n.remove(); });
+      var c = img.cloneNode();
+      c.className = 'cg-coul'; c.alt = ''; c.removeAttribute('loading');
+      var b = document.createElement('span');
+      b.className = 'cg-bord';
+      fig.insertBefore(c, img.nextSibling);
+      fig.insertBefore(b, c.nextSibling);
+      bu.classList.remove('cg-valide'); void bu.offsetWidth; bu.classList.add('cg-valide');
+      clearTimeout(bu._cgV);
+      var att = parseInt(bu.style.getPropertyValue('--cg-delai'), 10) || 0;
+      bu._cgV = setTimeout(function(){ c.remove(); b.remove(); bu.classList.remove('cg-valide'); }, att + 1000);
+    });
+  });
+
+  function pret(){
+    if (!document.querySelector('[data-check]')) return;
+    /* les transitions de la coche n'existent qu'après le premier rendu */
+    setTimeout(function(){ H.classList.add('cg-vpret'); }, 800);
+
+    var hud = document.getElementById('hud'), sieve = document.querySelector('.sieve');
+    if (!hud || !sieve || !hud.querySelector('.hud-bar')) return;
+    var det = sieve.querySelector('details.filt'), fc = document.getElementById('fcount');
+    var nom = FR ? 'Filtros' : 'Filters';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cg-filt';
+    btn.setAttribute('aria-label', nom);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>' + nom + ' <b></b>';
+    hud.insertBefore(btn, hud.querySelector('.hud-panel'));
+    H.classList.add('cg-fbas');
+    function compte(){
+      var t = fc ? fc.textContent.match(/(\d+)\s*\/\s*(\d+)/) : null;
+      btn.querySelector('b').textContent = t && t[1] !== t[2] ? t[1] + '/' + t[2] : '';
+    }
+    function ferme(){ H.classList.remove('cg-filt-ouvert'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (H.classList.contains('cg-filt-ouvert')) return ferme();
+      H.style.setProperty('--cg-hud', hud.querySelector('.hud-bar').offsetHeight + 'px');
+      if (det) det.open = true;
+      H.classList.add('cg-filt-ouvert');
+      btn.setAttribute('aria-expanded', 'true');
+    });
+    hud.querySelector('.hud-bar').addEventListener('click', ferme);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') ferme(); });
+    if (fc && window.MutationObserver) new MutationObserver(compte).observe(fc, { childList: true, characterData: true, subtree: true });
+    compte();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pret); else pret();
+})();
+
 /* ═══ UN VÉHICULE PAR UNIVERS ══════════════════════════════════════════
    Proto du 13 novembre 2026 (n° 6 de la liste du 5 novembre) : le train doré
    devient le véhicule de l'univers, aux trois endroits où il roule — le plan
@@ -7783,7 +8008,7 @@ function cgBillet(){
     univers: 'My universes', uNote: 'On the home page and on Upcoming. A star puts it first.',
     fav: 'Favourite', cacher: 'Hide', spoil: 'Spoilers', sp: 'Hide the synopsis until the box is ticked (the FAQ stays)',
     flou: 'Blur posters until ticked', aff: 'Display', cp: 'Compact cards, no thumbnails', txt: 'Larger text',
-    ctr: 'Stronger contrast', calme: 'No intro screen, no line animations',
+    ctr: 'Stronger contrast', calme: 'No animations (line and ticks)', arrivee: 'No intro screen on the home page',
     regarder: 'Where to watch', pays: 'My country', defaut: 'Default', pf: 'My platforms',
     pfNote: 'Shown first in “Where to watch”, and marked on the timeline.', pfVide: 'The platform list is unavailable right now.',
     jouer: 'Where to play', cs: 'My consoles', csNote: 'Shown first in “Where to play”.',
@@ -7802,7 +8027,7 @@ function cgBillet(){
     univers: 'Mis universos', uNote: 'En el inicio y en Próximamente. Una estrella lo pone primero.',
     fav: 'Favorito', cacher: 'Ocultar', spoil: 'Spoilers', sp: 'Ocultar la sinopsis hasta marcar la casilla (las preguntas se quedan)',
     flou: 'Difuminar los pósteres hasta marcarlos', aff: 'Visualización', cp: 'Fichas compactas, sin miniaturas', txt: 'Texto más grande',
-    ctr: 'Más contraste', calme: 'Sin pantalla de inicio ni animaciones de la línea',
+    ctr: 'Más contraste', calme: 'Sin animaciones (línea y marcas)', arrivee: 'Sin pantalla de bienvenida en el inicio',
     regarder: 'Dónde verlo', pays: 'Mi país', defaut: 'Por defecto', pf: 'Mis plataformas',
     pfNote: 'Aparecen primero en «Dónde verlo» y se señalan en la cronología.', pfVide: 'La lista de plataformas no está disponible ahora mismo.',
     jouer: 'Dónde jugar', cs: 'Mis consolas', csNote: 'Aparecen primero en «Dónde jugar».',
@@ -8215,7 +8440,7 @@ function cgBillet(){
     h += section(2, T.univers, c + '</div><p class="rg-n">' + T.uNote + '</p>');
 
     h += section(3, T.spoil, sw('sp', T.sp, o.sp) + sw('flou', T.flou, o.flou));
-    h += section(4, T.aff, sw('cp', T.cp, o.cp) + sw('txt', T.txt, o.txt) + sw('ctr', T.ctr, o.ctr) + sw('calme', T.calme, o.calme));
+    h += section(4, T.aff, sw('cp', T.cp, o.cp) + sw('txt', T.txt, o.txt) + sw('ctr', T.ctr, o.ctr) + sw('arrivee', T.arrivee, o.arrivee) + sw('calme', T.calme, o.calme));
 
     h += section(5, T.regarder, '<p class="rg-l"><label for="rg-pays">' + T.pays + '</label></p><select id="rg-pays">' +
       '<option value="">' + T.defaut + ' (' + esc(nomPays(EN ? 'US' : (function(m){ m = (/^es-(\w+)$/i.exec(navigator.language || '') || [0, 'ES'])[1].toUpperCase(); return m === '419' ? 'MX' : m; })())) + ')</option>' +

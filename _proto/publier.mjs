@@ -656,7 +656,7 @@ const BOOT =
      deux `new Image()` ci-dessous font le même travail au même endroit du
      `<head>`, et seulement quand il se joue. Le CSS ne charge rien non plus
      de son côté : un fond n'est demandé que si un élément le porte. */
-  '<script>try{if((!sessionStorage.getItem("cg-boot")&&!(window.CG_OPT&&CG_OPT.o.calme))||/[?&]boot\\b/.test(location.search)){' +
+  '<script>try{if((!sessionStorage.getItem("cg-boot")&&!(window.CG_OPT&&CG_OPT.o.arrivee))||/[?&]boot\\b/.test(location.search)){' +
   'var r=document.documentElement,f=0;r.className+=" boot";sessionStorage.setItem("cg-boot","1");' +
   'var s=function(d){if(f)return;f=1;setTimeout(function(){r.classList.add("boot-out");' +
   'setTimeout(function(){r.classList.remove("boot","boot-out");' +

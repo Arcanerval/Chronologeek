@@ -167,3 +167,29 @@ Le script de conversion n'est pas versionné — il ne resservira pas tel quel. 
 compte est la règle : **une image neuve se pose déjà à sa taille d'affichage ×4, en
 WebP.** Une capture de 4 000 px déposée dans `images/` annule le travail sans que
 rien ne le signale.
+
+## Badges, coche, véhicule, filtres en bas (18 décembre 2026)
+
+Proto du 17 décembre, validé par Niko le 18. Un seul bloc en tête de `_proto/e-app.js`
+(après « La taille des cartes selon le niveau ») tient les quatre gestes, pour les
+dix-neuf timelines et les quatre langues :
+
+- **Badges de type** en plaque papier et bloc de couleur franche (voir
+  `02-charte-couleurs.md`).
+- **Le véhicule glisse sur la ligne** jusqu'à la case cochée, et la coche se valide à
+  son arrivée (`--cg-delai` sur la ligne). Durée `420 + 85·√(distance/100)` ms, plafonnée
+  à 1 400 : le média suivant en ~0,55 s, quarante arrêts en ~1,15 s. La voie
+  (`.ln-svg .f`), le train et la jauge du bas prennent la même durée. Il ne part que si
+  la case cochée est après lui. « Vous en êtes là » est repris à la mutation même
+  (`pose()` le déplace dans un setTimeout) : avant la peinture, sans éclair.
+- **La coche en trois temps** : rond rempli depuis le centre, embranchement, puis le
+  média validé de gauche à droite (une copie en couleur de la vignette se retire derrière
+  un filet `--uni`), et le TERMINÉ glisse en place. Rien ne joue au chargement
+  (`cg-vpret`), sous « Sans animations » ni en mouvement réduit.
+- **Sous 720 px, les filtres passent dans la barre du bas** : bouton « Filtres », panneau
+  ouvert depuis le bas, jauge pleine largeur en tête de barre (331 px à 375 au lieu de
+  40 à 152). Le bouton commence sous la jauge et le train : son filet ne coupe pas la
+  ligne. Sous 360 px, il ne garde que l'icône.
+
+Pas de chiffres tabulaires : Big Shoulders n'en a pas (« 1111 » fait 44 px, « 0000 »
+81, `tabular-nums` ou pas). Ne pas le reproposer.

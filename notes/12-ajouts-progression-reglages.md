@@ -404,7 +404,13 @@ français seulement), ses univers masqués ou favoris (D, accueil et « À venir
 l'anti-spoil (E : le synopsis attend la coche, **la FAQ reste**, affiches floutées en
 option), les cartes compactes (F), le grand texte et le contraste (G), le calme (H :
 ni écran d'arrivée ni animations de la ligne), son pays (J), ses plateformes (K) et
-ses consoles (L). **Écartés par Niko** : le parcours par défaut, le thème clair,
+ses consoles (L). **Le calme a été coupé en deux le 18 décembre 2026**, demandé
+par Niko : `calme` (« Sans animations (ligne et coches) ») garde son CSS et le
+`matchMedia` remplacé, et coupe aussi le trajet du véhicule et la validation des
+coches ; `arrivee` (« Sans écran d'arrivée sur l'accueil ») est lu par `BOOT` de
+`publier.mjs`. Qui avait coché le calme reçoit les deux une fois, par la marque
+`cg-opt2` posée hors de `cg-options` (`TETE_REGLAGES`) : un zéro n'est jamais écrit,
+sans elle on ne saurait pas distinguer « jamais choisi » de « décoché ». **Écartés par Niko** : le parcours par défaut, le thème clair,
 « À venir » allégé — ne pas les reproposer.
 
 Où ça vit :

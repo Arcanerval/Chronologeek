@@ -80,6 +80,10 @@ const TOUJOURS = '<style>header .cg-roue{border:0!important;background:none!impo
 export const TETE_REGLAGES = TOUJOURS + '<script>(function(){' +
   'var o={},h=document.documentElement,d=h.dataset;' +
   'try{o=JSON.parse(localStorage.getItem("cg-options"))||{}}catch(e){}' +
+  // Le 18 décembre 2026, « calme » a perdu l'écran d'arrivée au profit de sa propre case
+  // (`arrivee`). Qui l'avait coché garde les deux, une fois : la marque `cg-opt2` vit hors
+  // de `cg-options` pour ne voyager dans aucun export.
+  'try{if(!localStorage.getItem("cg-opt2")){if(o.calme&&!o.arrivee){o.arrivee=1;localStorage.setItem("cg-options",JSON.stringify(o))}localStorage.setItem("cg-opt2","1")}}catch(e){}' +
   'var en=h.lang==="en",T={},c="",S=' + JSON.stringify(CSS) + ';' +
   '(o.t||[]).forEach(function(k){T[k]=1});' +
   'for(var k in S)if(o[k]){d["cg"+k.charAt(0).toUpperCase()+k.slice(1)]=1;c+=S[k]}' +

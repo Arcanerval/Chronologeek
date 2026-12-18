@@ -30,6 +30,12 @@ reste `avatar.html`, la clé reste `avatar`, l'URL reste `/avatar`. Et rien de c
 porte le mot dans une œuvre ne bouge — *Avatar : Le Dernier Maître de l'Air*, les
 *Chronicles of the Avatar*, *Team Avatar Tales*, l'Avatar lui-même, l'Avatar Almanac
 du radar. Le badge « Avatar Accompli » garde son nom : il joue sur le personnage.
-Badges de type : film `#64b5f6`, film animé `#90caf9`, série `#81c784`, série animée `#ce93d8`,
-jeu `#ffb74d`, spécial `#ffa726`, vidéo `#f472b6`.
+Badges de type, **couleurs franches depuis le 18 décembre 2026** (les pastels 300 de
+Material d'avant faisaient site généré) : film `#1f6bff`, film animé `#00a3d9`, série
+`#00a65a`, série animée `#a548e0`, jeu `#ff7a00`, vidéo `#e8338a`, DLC, spécial,
+court et web `#ffb000`, comic `#12b5a5`, roman `#7b61ff`, audio `#9ccc00`. Le badge est une
+plaque papier à encre noire, la couleur tient dans un bloc de 8 px à gauche. Elles sont
+redéfinies sur `:root` par le bloc « Badges, coche, véhicule, filtres en bas » de
+`e-app.js` : les `--t-*` des sources restent les anciennes et sont écrasées. Une couleur
+de type se change donc là, pas dans les pages.
 Cases à cocher : `border:2px solid #7e7ea8` + `box-shadow:0 0 0 1px rgba(126,126,168,.25)`.
