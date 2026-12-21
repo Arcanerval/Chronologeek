@@ -2059,6 +2059,7 @@ function cgBillet(){
     { u:'zelda',          prog:'cg-proto-zelda',          perso:'cg-perso-zelda',          alt:'cg-proto-zelda-alt' },
     { u:'godofwar',       prog:'cg-proto-godofwar',       perso:'cg-perso-godofwar',       alt:'cg-proto-godofwar-alt' },
     { u:'avp',            prog:'cg-proto-avp',            perso:'cg-perso-avp',            alt:'cg-proto-avp-alt' },
+    { u:'pokemon',        prog:'cg-proto-pokemon',        perso:'cg-perso-pokemon',        alt:'cg-proto-pokemon-alt' },
     { u:'dossier-sw',     prog:'cg-proto-dossier-sw',     perso:null }
   ];
 
@@ -3612,7 +3613,7 @@ function cgBillet(){
     ['stargate', 'Stargate'], ['gears-of-war', 'Gears of War'],
     ['mass-effect', 'Mass Effect'], ['dnd', FR ? 'Dungeons & Dragons' : 'Dungeons & Dragons'],
     ['terminator', 'Terminator'], ['avatar-cameron', FR ? 'Avatar (las películas de James Cameron)' : 'Avatar (James Cameron’s films)'],
-    ['pokemon', 'Pokémon'], ['dragons', FR ? 'How to Train Your Dragon' : 'How to Train Your Dragon'],
+    ['dragons', FR ? 'How to Train Your Dragon' : 'How to Train Your Dragon'],
     ['runeterra', 'Runeterra (League of Legends)'], ['indiana-jones', 'Indiana Jones'],
     ['pixar', 'Pixar Theory'], ['firefly', 'Firefly'],
     ['middle-earth', FR ? 'Tierra Media (los libros y las películas)' : 'Middle-earth (Books and Movies)'],
@@ -4237,6 +4238,9 @@ function cgBillet(){
     alienpredator: [['Rogue Reviewer', 'https://roguereviewer.wordpress.com/2020/10/12/defining-canon-in-an-alien-world/'],
           ['Fandom', 'https://alienanthology.fandom.com/wiki/Alien_Universe_Timeline'],
           ['Xenomorph Timeline', 'https://xenomorphtimeline.com/'], ['Reddit'], [WIKI]],
+    pokemon: [['Pikablob', 'https://www.tumblr.com/pikablob/792901660556083200/pokemon-legends-arceus-takes-place-in-1871'],
+              ['Reddit'], [WIKI], ['Bulbapedia', 'https://bulbapedia.bulbagarden.net/wiki/History_of_the_Pok%C3%A9mon_world'],
+              ['YouTube']],
     witcher: [['Fandom', 'https://witcher.fandom.com/wiki/Timeline'],
               ['Mina86', 'https://mina86.com/2022/witcher-chronological-order/'], ['Reddit'], [WIKI],
               ['BVG', BVG + 'the-witcher-timeline-everything-in-chronological-order/']],
@@ -6587,7 +6591,7 @@ function cgBillet(){
         jouer: 'Dónde jugar', salles: 'En cines' };
   var ECRAN = { film: 1, filmanim: 1, serie: 1, anime: 1, short: 1, special: 1, web: 1 };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA',
-              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP'];
+              'ASSASSINSCREED', 'DCANIM', 'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP', 'POKEMON'];
 
   var CSS = [
     '.wt{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:10px;',
@@ -7075,7 +7079,7 @@ function cgBillet(){
     residentevil: 'Resident Evil', monsterverse: 'Godzilla', borderlands: 'Borderlands', zelda: 'Zelda',
     godofwar: 'God of War', avp: 'Alien', alienpredator: 'Alien' };
   var NOMS = ['SW', 'MCU', 'DC', 'AVATAR', 'ST', 'TWD', 'DATA_DA', 'ASSASSINSCREED', 'DCANIM',
-              'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP'];
+              'JURASSIC', 'WITCHER', 'RE', 'BLADERUNNER', 'MONSTERVERSE', 'BORDERLANDS', 'ZELDA', 'GODOFWAR', 'AVP', 'POKEMON'];
 
   var route = ((window.CG_CHEMIN || location.pathname).split('/').filter(Boolean).pop() || '')
     .replace(/\.html$/, '').replace(/^en?-/, '');

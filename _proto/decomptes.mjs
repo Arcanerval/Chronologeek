@@ -49,7 +49,13 @@ export function decomptes(racine) {
       const a = (e.entries || []).filter(arret);
       return { fr: e.title, en: en.eras[i].title, es: (es.eras[i] || en.eras[i]).title, pt: (pt.eras[i] || en.eras[i]).title, n: a.length, date: (a[0] || {}).date || '' };
     });
-    univers[k] = { total: eras.reduce((s, e) => s + e.n, 0), stations: eras.length, eras };
+    /* Une œuvre comptée une fois : chez Pokémon, les trois timelines sont des
+       colonnes côte à côte et une œuvre de deux timelines y paraît deux fois
+       (21 décembre 2026). Les autres univers n'ont pas de doublon. */
+    const ids = new Set();
+    fr.eras.forEach(e => (e.entries || []).filter(arret).forEach(x => ids.add(x.id || x.ref || JSON.stringify(x))));
+    const somme = eras.reduce((s, e) => s + e.n, 0);
+    univers[k] = { total: ids.size < somme ? ids.size : somme, stations: eras.length, eras };
   }
   const d = donnees(racine, DOSSIER.fr);
   const eras = d.eras.map(e => (e.items || []).filter(x => x.kind === 'it').length);

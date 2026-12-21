@@ -43,6 +43,8 @@ export default {
   "Added at the very end of the Marvel timeline, at the end of 2028, right after the post-credits scenes of Avengers: Endgame Encore.":
     "Adicionado bem no fim da cronologia Marvel, no fim de 2028, logo depois das cenas pós-créditos de Avengers: Endgame Encore.",
   "Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.": "Adicionadas bem no fim da cronologia Marvel: a cena pré-créditos e as duas cenas pós-créditos do relançamento, antes de Avengers: Doomsday.",
+  "The games, the DLC and the web series in chronological order — 48 works, three timelines: Classic, Modern and Remake.":
+    "Os jogos, as DLCs e as séries web em ordem cronológica: 48 obras, três cronologias: Clássica, Moderna e Remake.",
   "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator.":
     "Os filmes, a série, os jogos, os romances e os quadrinhos em ordem cronológica: 119 obras, três cronologias: Alien, Predator e Alien vs. Predator.",
   "The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.":

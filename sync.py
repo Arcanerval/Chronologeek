@@ -29,7 +29,7 @@ Usage :
                                              puis rappelle quoi relancer
 
 Pages : sw, mcu, dc, avatar, startrek, twd, dragonage, assassinscreed, dcanimation,
-        jurassic, witcher, residentevil, bladerunner, monsterverse, borderlands, zelda, godofwar, avp, dossier, news, accueil, avenir, dossiers
+        jurassic, witcher, residentevil, bladerunner, monsterverse, borderlands, zelda, godofwar, avp, pokemon, dossier, news, accueil, avenir, dossiers
 """
 
 import re
@@ -97,6 +97,8 @@ PAGES = {
                    "e-godofwar.html", langue_source="en"),
     "avp": Paire("alienpredator.html", "fr/alienpredator.html", "alienpredator",
                  "e-avp.html", langue_source="en"),
+    "pokemon": Paire("pokemon.html", "fr/pokemon.html", "pokemon",
+                 "e-pokemon.html", langue_source="en"),
     "dossier":  Paire("deep-dives/star-wars.html", "fr/dossiers/star-wars.html",
                       "dossier-star-wars", "e-dossier-star-wars.html"),
     "news":     Paire("whats-new.html", "fr/nouveautes.html", "news", "e-nouveautes.html"),

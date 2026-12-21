@@ -7,6 +7,7 @@
 window.CG_NEWS = {
   months: [
     { key:"2026-12", label:"December 2026", items:[
+      {"nat":"site","uni":"pokemon","kind":"timeline","title":"New timeline: Pokémon","txt":"The games, the DLC and the web series in chronological order — 48 works, three timelines: Classic, Modern and Remake.","img":"/images/pokemontimeline.webp","href":"/pokemon","cta":"Open the timeline"},
       {"nat":"media","uni":"mcu","kind":"film","title":"Avengers: Doomsday","meta":"2028","txt":"Added at the very end of the Marvel timeline, at the end of 2028, right after the post-credits scenes of Avengers: Endgame Encore.","img":"/images/avengersdoomsday.webp","href":"/marvel#mcu-doom","cta":"See in the timeline"},
       {"nat":"site","uni":"avp","kind":"timeline","title":"New timeline: Alien / Predator","txt":"The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator.","img":"/images/alienpredatortimeline.webp","href":"/alienpredator","cta":"Open the timeline"},
       {"nat":"site","uni":"godofwar","kind":"timeline","title":"New timeline: God of War","txt":"The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.","img":"/images/gowtimeline.webp","href":"/godofwar","cta":"Open the timeline"}

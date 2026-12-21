@@ -65,6 +65,7 @@ const UNIVERS = {
   zelda:          { code: 'ZL',  page: 'en-zelda',          data: 'data-zelda',          encre: '#43b02a', cover: 'zelda' },
   godofwar:       { code: 'GOW', page: 'en-godofwar',       data: 'data-godofwar',       encre: '#ff9a1f', cover: 'gowtimeline' },
   avp:            { code: 'AVP', page: 'en-avp',            data: 'data-avp',            encre: '#a8f20c', cover: 'alienpredatortimeline' },
+  pokemon:        { code: 'PKM', page: 'en-pokemon',        data: 'data-pokemon',        encre: '#ffcb05', cover: 'pokemontimeline' },
 };
 
 const TYPES = {

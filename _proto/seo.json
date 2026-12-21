@@ -753,6 +753,32 @@
       "image": "https://chronologeek.app/images/alienpredatortimeline.webp"
     }
   },
+  "pokemon": {
+    "fr": {
+      "title": "Pokémon dans l’ordre chronologique | Chronologeek",
+      "ogTitle": "Timeline Pokémon — Chronologeek",
+      "desc": "Les jeux Pokémon dans l’ordre chronologique ou de sortie — 48 œuvres, jeux, DLC et séries web, en trois timelines : classique, moderne et des remakes.",
+      "image": "https://chronologeek.app/images/pokemontimeline.webp"
+    },
+    "en": {
+      "title": "Pokémon Timeline in Chronological Order | Chronologeek",
+      "ogTitle": "Pokémon Timeline — Chronologeek",
+      "desc": "The Pokémon games in chronological or release order — 48 works, games, DLC and web series, across three timelines: Classic, Modern and Remake.",
+      "image": "https://chronologeek.app/images/pokemontimeline.webp"
+    },
+    "es": {
+      "title": "Pokémon en orden cronológico | Chronologeek",
+      "ogTitle": "Pokémon en orden — Chronologeek",
+      "desc": "Los juegos de Pokémon en orden cronológico o de lanzamiento: 48 obras, juegos, DLC y series web, en tres cronologías: Clásica, Moderna y Remake.",
+      "image": "https://chronologeek.app/images/pokemontimeline.webp"
+    },
+    "pt": {
+      "title": "Pokémon em ordem cronológica | Chronologeek",
+      "ogTitle": "Pokémon em ordem — Chronologeek",
+      "desc": "Os jogos de Pokémon em ordem cronológica ou de lançamento: 48 obras, jogos, DLCs e séries web, em três cronologias: Clássica, Moderna e Remake.",
+      "image": "https://chronologeek.app/images/pokemontimeline.webp"
+    }
+  },
   "avp-alien": {
     "fr": {
       "title": "Alien dans l’ordre chronologique | Chronologeek",

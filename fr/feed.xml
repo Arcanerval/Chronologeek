@@ -8,24 +8,31 @@
   <updated>2026-12-01T12:00:00Z</updated>
   <author><name>Chronologeek</name></author>
   <entry>
+    <title>Nouvelle timeline : Pokémon</title>
+    <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/pokemon"/>
+    <id>tag:chronologeek.app,2026-12:nouvelle-timeline-pokemon</id>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <summary>Les jeux, les DLC et les séries web dans l'ordre chronologique — 48 œuvres, trois timelines : classique, moderne et des remakes.</summary>
+  </entry>
+  <entry>
     <title>Avengers : Doomsday</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/marvel#mcu-doom"/>
     <id>tag:chronologeek.app,2026-12:avengers-doomsday</id>
-    <updated>2026-12-01T12:00:00Z</updated>
+    <updated>2026-12-01T11:59:00Z</updated>
     <summary>Ajouté à la toute fin de la timeline Marvel, fin 2028, juste après les scènes post-crédits d'Avengers : Endgame Encore.</summary>
   </entry>
   <entry>
     <title>Nouvelle timeline : Alien / Predator</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/alienpredator"/>
     <id>tag:chronologeek.app,2026-12:nouvelle-timeline-alien-predator</id>
-    <updated>2026-12-01T11:59:00Z</updated>
+    <updated>2026-12-01T11:58:00Z</updated>
     <summary>Les films, la série, les jeux, les romans et les comics dans l'ordre chronologique — 119 œuvres, trois timelines : Alien, Predator et Alien vs. Predator.</summary>
   </entry>
   <entry>
     <title>Nouvelle timeline : God of War</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/godofwar"/>
     <id>tag:chronologeek.app,2026-12:nouvelle-timeline-god-of-war</id>
-    <updated>2026-12-01T11:58:00Z</updated>
+    <updated>2026-12-01T11:57:00Z</updated>
     <summary>Les jeux, le DLC, les comics, le livre et les vidéos dans l'ordre chronologique — 17 œuvres, de Sparte à Midgard.</summary>
   </entry>
   <entry>
@@ -209,12 +216,5 @@
     <id>tag:chronologeek.app,2026-08:lanterns</id>
     <updated>2026-08-01T11:55:00Z</updated>
     <summary>Ajoutée à la timeline DC, à la suite de Supergirl.</summary>
-  </entry>
-  <entry>
-    <title>Nouvelle timeline : The Walking Dead</title>
-    <link rel="alternate" type="text/html" href="https://chronologeek.app/fr/walkingdead"/>
-    <id>tag:chronologeek.app,2026-08:nouvelle-timeline-the-walking-dead</id>
-    <updated>2026-08-01T11:54:00Z</updated>
-    <summary>45 entrées, de l'épidémie de Los Angeles à New York — les sept séries et les huit webséries dans un seul fil.</summary>
   </entry>
 </feed>

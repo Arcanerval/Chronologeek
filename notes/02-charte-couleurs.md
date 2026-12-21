@@ -9,7 +9,9 @@ Resident Evil `#dc0000`, Blade Runner `#ff5f1f`, Monsterverse `#d946ef`,
 Borderlands `#ffe600`, The Legend of Zelda `#43b02a` (branches Fallen Hero
 `#e5484d`, Child `#f5a524`, Adult `#38bdf8`), God of War `#ff9a1f` (ères
 `#7a3d12` bronze, `#1f4a6b` glacier), Alien / Predator `#a8f20c` (vert fluo,
-les trois parcours).
+les trois parcours), Pokémon `#ffcb05` (jaune Pikachu, choisi par Niko le
+21 décembre 2026 ; timelines Classic `#ff5350`, Modern `#3d7dca` — le bleu du
+logo, qui était la couleur de l’univers au proto —, Remake `#c9a0ff`).
 Chaque page pose `data-universe` sur `<body>` (`sw`, `mcu`, `dc`, `avatar`) et `--tl-color`.
 
 **Assassin's Creed est passé du rouge à l'or le 24 septembre 2026**, sur

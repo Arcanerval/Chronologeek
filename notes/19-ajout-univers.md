@@ -57,3 +57,18 @@ le dialogue « Mes ajouts » ne s'ouvrait pas sur la page.
 - **La promo** : `video.mjs`, `carrousel.mjs` (deux tables), `stories.mjs`.
 - **Les images** : bannière 1920, vignettes ×4, la paire du bouton « remonter
   en haut » sur une seule toile, la vignette de la planche d'arrivée.
+
+**Ce que Pokémon a appris (publié le 21 décembre 2026)** :
+- La mention légale est **coupée en fin de ligne** dans plusieurs protos
+  (`en-borderlands.html`, `en-monsterverse.html` : « God of War and Alien /
+  Predator⏎are »). Un remplacement sur une seule ligne les rate : chercher aussi
+  la fin de ligne, et les clés de `traductions-monsterverse.mjs` suivent.
+- Le **nom et le code** du nouvel univers vont dans `IDENTIQUES` de
+  `es/lexique.mjs` et `pt/lexique.mjs`, sinon la nav fait manquer deux textes
+  à chacune des pages espagnoles et portugaises.
+- Un univers en **colonnes indépendantes** (DC Animation, The Witcher, Pokémon)
+  entre dans `INDEP` de `e-accueil.html` : sans lui la case affiche
+  « Départ / Terminus » entre deux timelines qui ne se suivent pas.
+- `decomptes.mjs` compte une œuvre une fois quand elle paraît dans plusieurs
+  colonnes. La table `E` de l'accueil se pose par `decomptes.mjs --ecrire`,
+  sinon `cablage.mjs` bloque la publication.

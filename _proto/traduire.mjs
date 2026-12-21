@@ -553,6 +553,10 @@ const TRADUCTIONS = [
 
   /* ── la carte Alien / Predator du 13 décembre 2026 ────────────── */
   ['Nouvelle timeline : Alien / Predator', 'New timeline: Alien / Predator'],
+  /* ── la carte Pokémon du 21 décembre 2026 ─────────────────────── */
+  ['Nouvelle timeline : Pokémon', 'New timeline: Pokémon'],
+  ["Les jeux, les DLC et les séries web dans l'ordre chronologique — 48 œuvres, trois timelines : classique, moderne et des remakes.",
+   "The games, the DLC and the web series in chronological order — 48 works, three timelines: Classic, Modern and Remake."],
   ["Les films, la série, les jeux, les romans et les comics dans l'ordre chronologique — 119 œuvres, trois timelines : Alien, Predator et Alien vs. Predator.",
    "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator."],
 

@@ -2,8 +2,8 @@
 import ES from '../es/avp.mjs';
 import { memes } from './outils.mjs';
 
-const LEGAL = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator are trademarks of their respective owners; Chronologeek is an independent fan project.';
-const LEGAL_PT = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War e Alien / Predator são marcas de seus respectivos proprietários; Chronologeek é um projeto de fãs independente.';
+const LEGAL = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.';
+const LEGAL_PT = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator e Pokémon são marcas de seus respectivos proprietários; Chronologeek é um projeto de fãs independente.';
 import { DESC } from '../avp-desc.mjs';
 
 export default {

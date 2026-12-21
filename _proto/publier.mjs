@@ -184,6 +184,13 @@ const ROUTES = [
     fr: { proto: 'e-avp.html',                sortie: 'fr/alienpredator.html',    url: '/fr/alienpredator' },
     en: { proto: 'en-avp.html',               sortie: 'alienpredator.html',       url: '/alienpredator' },
     es: { proto: 'es-avp.html', sortie: 'es/alienpredator.html', url: '/es/alienpredator' } },
+  // Pokémon, le dix-neuvième univers (21 décembre 2026) : `en-pokemon.html`
+  // est la source, `e-pokemon.html` en descend par traduire-pokemon.mjs. Page
+  // bâtie sur celle de Zelda : trois timelines en colonnes, aux onglets.
+  { cle: 'pokemon',
+    fr: { proto: 'e-pokemon.html',            sortie: 'fr/pokemon.html',          url: '/fr/pokemon' },
+    en: { proto: 'en-pokemon.html',           sortie: 'pokemon.html',             url: '/pokemon' },
+    es: { proto: 'es-pokemon.html', sortie: 'es/pokemon.html', url: '/es/pokemon' } },
   { cle: 'dossiers',
     fr: { proto: 'e-dossiers.html',           sortie: 'fr/dossiers/index.html',   url: '/fr/dossiers/' },
     en: { proto: 'en-dossiers.html',          sortie: 'deep-dives/index.html',    url: '/deep-dives/' },
@@ -319,6 +326,8 @@ const ASSETS = {
   'data-godofwar-en.js':       '/data/godofwar-en.js',
   'data-avp.js':               '/data/alienpredator-fr.js',
   'data-avp-en.js':            '/data/alienpredator-en.js',
+  'data-pokemon.js':           '/data/pokemon-fr.js',
+  'data-pokemon-en.js':        '/data/pokemon-en.js',
   'data-dossier-sw.js':    '/data/dossier-star-wars-fr.js',
   'data-dossier-sw-en.js': '/data/dossier-star-wars-en.js',
   'data-news.js':          '/data/news-fr.js',
@@ -343,6 +352,7 @@ const ASSETS = {
   'data-zelda-es.js': '/data/zelda-es.js',
   'data-godofwar-es.js': '/data/godofwar-es.js',
   'data-avp-es.js': '/data/alienpredator-es.js',
+  'data-pokemon-es.js': '/data/pokemon-es.js',
   'data-news-es.js': '/data/news-es.js',
   'data-dossier-sw-es.js': '/data/dossier-star-wars-es.js',
   'e-app-es.js':           '/app-es.js',
@@ -365,6 +375,7 @@ const ASSETS = {
   'data-zelda-pt.js': '/data/zelda-pt.js',
   'data-godofwar-pt.js': '/data/godofwar-pt.js',
   'data-avp-pt.js': '/data/alienpredator-pt.js',
+  'data-pokemon-pt.js': '/data/pokemon-pt.js',
   'data-news-pt.js': '/data/news-pt.js',
   'data-dossier-sw-pt.js': '/data/dossier-star-wars-pt.js',
   'e-app-pt.js':           '/app-pt.js',
@@ -647,7 +658,7 @@ const BOOT_PLANCHE = '/images/boot-univers.webp';
 // L'ordre est celui du site : les trois en clair, puis « Plus d'univers ».
 const BOOT_ENCRES = ['#4d9fff', '#e23636', '#f5c842', '#7dd3fc', '#b48cf2',
                      '#a8bf4f', '#e07b39', '#d4a02c', '#2dd4bf', '#45c46b',
-                     '#b0bec5', '#dc0000', '#ff5f1f', '#d946ef', '#ffe600', '#43b02a', '#ff9a1f', '#a8f20c'];
+                     '#b0bec5', '#dc0000', '#ff5f1f', '#d946ef', '#ffe600', '#43b02a', '#ff9a1f', '#a8f20c', '#ffcb05'];
 
 const BOOT =
   /* **Pas de `<link rel="preload">`**, et c'est voulu : il est inconditionnel,
@@ -795,7 +806,7 @@ const BOOT_PHRASES = {
     'Reiniciando el bucle temporal',
     'Alineando las cronologías',
     'Recalibrando el Animus',
-    'Ordenando dieciocho universos',
+    'Ordenando diecinueve universos',
     'Desenredando los flashbacks',
     'Consultando los archivos',
     'Despertando la Fuerza',
@@ -818,7 +829,7 @@ const BOOT_PHRASES = {
     'Reiniciando o loop temporal',
     'Alinhando as cronologias',
     'Recalibrando o Animus',
-    'Organizando dezoito universos',
+    'Organizando dezenove universos',
     'Desembaraçando os flashbacks',
     'Consultando os arquivos',
     'Despertando a Força',
@@ -840,7 +851,7 @@ const BOOT_PHRASES = {
     'Resetting the time loop',
     'Aligning the timelines',
     'Recalibrating the Animus',
-    'Sorting eighteen universes',
+    'Sorting nineteen universes',
     'Untangling the flashbacks',
     'Consulting the archives',
     'Waking up the Force',
@@ -862,7 +873,7 @@ const BOOT_PHRASES = {
     'Réinitialisation de la boucle temporelle',
     'Alignement des chronologies',
     'Recalibrage de l’Animus',
-    'Tri de dix-huit univers',
+    'Tri de dix-neuf univers',
     'Démêlage des flashbacks',
     'Consultation des archives',
     'Réveil de la Force',
@@ -897,7 +908,8 @@ const BOOT_PHRASES = {
 // Seize depuis Zelda, le 24 novembre 2026 : 15 × 0,151 = 2,265 s.
 // Dix-sept depuis God of War, le 6 décembre 2026 : 16 × 0,1415 = 2,264 s.
 // Dix-huit depuis Alien / Predator, le 13 décembre 2026 : 17 × 0,1332 = 2,264 s.
-const BOOT_PAS = 0.1332;
+// Dix-neuf depuis Pokémon, le 21 décembre 2026 : 18 × 0,1258 = 2,264 s.
+const BOOT_PAS = 0.1258;
 // L'intitulé du panneau de quai, au-dessus de la phrase.
 const BOOT_DEPART = { fr: 'Prochain départ', en: 'Now departing', es: 'Próxima salida', pt: 'Próxima partida' };
 const BOOT_CORPS = langue =>

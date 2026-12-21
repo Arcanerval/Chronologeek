@@ -12,9 +12,9 @@
 export const IDENTIQUES = [
   'Star Wars', 'Marvel', 'DC', 'Avatar Legends', 'Star Trek', 'The Walking Dead', 'Dragon Age',
   'Assassin’s Creed', "Assassin's Creed", 'DC Animation', 'Jurassic World', 'The Witcher',
-  'Resident Evil', 'Blade Runner', 'Monsterverse', 'Borderlands', 'The Legend of Zelda', 'God of War', 'Alien / Predator', 'Chronologeek', 'chronologeek.app',
+  'Resident Evil', 'Blade Runner', 'Monsterverse', 'Borderlands', 'The Legend of Zelda', 'God of War', 'Alien / Predator', 'Pokémon', 'Chronologeek', 'chronologeek.app',
   'TMDB', 'Open Library', 'RAWG', 'JustWatch', 'YouTube', 'Ko-fi', 'Wookieepedia',
-  'SW', 'MCU', 'AV', 'ST', 'TWD', 'DA', 'AC', 'DCA', 'JW', 'TW', 'RE', 'BR', 'MV', 'BL', 'ZL', 'GOW', 'AVP', 'DD',
+  'SW', 'MCU', 'AV', 'ST', 'TWD', 'DA', 'AC', 'DCA', 'JW', 'TW', 'RE', 'BR', 'MV', 'BL', 'ZL', 'GOW', 'AVP', 'PKM', 'DD',
   'Spider-Verse', 'Fox / X-Men', 'Elseworlds · Arrowverse · DCEU · DCU · Multiverse guide',
   'Navigation', 'Padawan', 'Trailer', 'Opening Credits', 'Escape',
   'bf', 'bfa', 'bs', 'ba', 'bj', 'bv', 'bsp', 'bw', 'bl', 'bc', 'bn', 'bd', 'bm', 'br', 'bh',
@@ -47,8 +47,8 @@ export const LEXIQUE = {
     'Cronologias dos universos em que vale a pena se perder. Todos os formatos, em ordem cronológica e sem spoilers. Feitas e mantidas por uma só pessoa que assiste a tudo duas vezes.',
   'This product uses the': 'Este produto usa a API do',
   'API but is not endorsed or certified by TMDB. Book data from': 'mas não é endossado nem certificado pelo TMDB. Dados de livros do',
-  '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator are trademarks of their respective owners; Chronologeek is an independent fan project.':
-    '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War e Alien / Predator são marcas de seus respectivos proprietários; o Chronologeek é um projeto independente de fã.',
+  '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.':
+    '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator e Pokémon são marcas de seus respectivos proprietários; o Chronologeek é um projeto independente de fã.',
   'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed and Jurassic World are trademarks of their respective owners; Chronologeek is an independent fan project.':
     'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed e Jurassic World são marcas de seus respectivos proprietários; o Chronologeek é um projeto independente de fã.',
   '© {n} Chronologeek —': '© {n} Chronologeek —',
@@ -70,8 +70,8 @@ export const LEXIQUE = {
   'Every universe, in order': 'Todos os universos, em ordem',
   'Choose your': 'Escolha seu',
   'universe': 'universo',
-  'Hop aboard the Multiverse Train. Explore the timelines of your favorite universes. Eighteen tracks, one departure point: the Nexus.':
-    'Embarque no Trem do Multiverso. Explore as cronologias dos seus universos favoritos. Dezoito linhas, um único ponto de partida: o Nexus.',
+  'Hop aboard the Multiverse Train. Explore the timelines of your favorite universes. Nineteen tracks, one departure point: the Nexus.':
+    'Embarque no Trem do Multiverso. Explore as cronologias dos seus universos favoritos. Dezenove linhas, um único ponto de partida: o Nexus.',
   'stations,': 'estações,',
   'stops.': 'paradas.',
   'Each station represents an era in a timeline, and each stop represents a new work—all in chronological order.':
@@ -82,7 +82,7 @@ export const LEXIQUE = {
   'Next departure': 'Próxima partida',
   'Resume ▸': 'Continuar ▸',
   'All lines': 'Todas as linhas',
-  'Eighteen timelines kept up to date, in French and English.': 'Dezoito cronologias sempre atualizadas, em francês, inglês, espanhol e português.',
+  'Nineteen timelines kept up to date, in French and English.': 'Dezenove cronologias sempre atualizadas, em francês, inglês, espanhol e português.',
   'Movies · TV Shows · Animation · Video Games · Full chronological timeline': 'Filmes · Séries · Animação · Videogames · Cronologia completa',
   'Movies · TV Shows · Animation · Other realities · Full chronological timeline': 'Filmes · Séries · Animação · Outras realidades · Cronologia completa',
   'The Last Airbender · Korra · Comics · Novels · Chronological timeline': 'The Last Airbender · Korra · Quadrinhos · Romances · Cronologia',
@@ -96,6 +96,7 @@ export const LEXIQUE = {
   'Games · Movies · Mangas · From Raccoon City to Requiem': 'Jogos · Filmes · Mangás · De Raccoon City a Requiem',
   'Movies · Shows · Comics · From the origins to 2099': 'Filmes · Séries · Quadrinhos · Das origens a 2099',
   'Movies · TV Show · Games · Novels · Comics · Three timelines': 'Filmes · Série · Jogos · Romances · Quadrinhos · Três cronologias',
+  'Games · Web series · Three timelines': 'Jogos · Séries web · Três cronologias',
   'Games · Comics · Book · From Sparta to Midgard': 'Jogos · Quadrinhos · Livro · De Esparta a Midgard',
   'Games · Three timelines · From Skyward Sword to Tears of the Kingdom': 'Jogos · Três linhas do tempo · De Skyward Sword a Tears of the Kingdom',
   'Games · DLC · Videos · From Pandora to Kairos': 'Jogos · DLC · Vídeos · De Pandora a Kairos',
@@ -273,8 +274,8 @@ export const LEXIQUE = {
   'Endgame': 'Fim de jogo',
   'Hide played': 'Ocultar o que foi jogado', 'Played': 'Jogado', 'Left to play': 'Falta jogar',
   'Mark “{t}” as played': 'Marcar “{t}” como jogado', 'Mark “{t}” as done': 'Marcar “{t}” como feito',
-  'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator are trademarks of their respective owners; Chronologeek is an independent fan project.':
-    'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War e Alien / Predator são marcas de seus respectivos proprietários; o Chronologeek é um projeto independente de fã.',
+  'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.':
+    'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator e Pokémon são marcas de seus respectivos proprietários; o Chronologeek é um projeto independente de fã.',
   'Reset your Star Trek progress?': 'Reiniciar seu progresso?',
   'Reveal the minor spoilers': 'Mostrar os spoilers menores', 'Reveal the major spoilers': 'Mostrar os spoilers maiores',
   'Reveal': 'Mostrar', 'Minor spoilers': 'Spoilers menores', 'Major spoilers': 'Spoilers maiores',

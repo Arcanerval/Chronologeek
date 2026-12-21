@@ -1191,7 +1191,7 @@ html[lang=en] .ln-hero .par-b button::before{content:'Track ' counter(voie)}
 }
 @media(prefers-reduced-motion:reduce){.lm-train .ping{display:none}}
 :root{--sw:#4d9fff; --mcu:#e23636; --dc:#f5c842; --av:#7dd3fc; --st:#b48cf2; --twd:#a8bf4f;
-  --da:#e07b39; --ac:#d4a02c; --dca:#2dd4bf; --jw:#45c46b; --wi:#b0bec5; --re:#dc0000; --br:#ff5f1f; --mv:#d946ef; --bl:#ffe600; --zl:#43b02a; --gow:#ff9a1f; --avp:#a8f20c; --soon:#8a8ab0;
+  --da:#e07b39; --ac:#d4a02c; --dca:#2dd4bf; --jw:#45c46b; --wi:#b0bec5; --re:#dc0000; --br:#ff5f1f; --mv:#d946ef; --bl:#ffe600; --zl:#43b02a; --gow:#ff9a1f; --avp:#a8f20c; --pkm:#ffcb05; --soon:#8a8ab0;
   --doss-deep:#5c2060}
 /* ══ MAQUETTE — les bandes revues ═══════════════════════════════════
    Le badge de ligne du pied de page : carré, à l'encre de l'univers,

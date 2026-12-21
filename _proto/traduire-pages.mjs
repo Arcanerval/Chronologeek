@@ -426,8 +426,8 @@ const TRADUCTIONS = [
   /* ── la case Blade Runner de l'accueil, 12 octobre 2026 ──────── */
   ['Blade Runner', 'Blade Runner'],
   ['Films · Séries · Comics · Des origines à 2099', 'Movies · Shows · Comics · From the origins to 2099'],
-  ['Dix-huit chronologies tenues à jour, en français et en anglais.',
-   'Eighteen timelines kept up to date, in French and English.'],
+  ['Dix-neuf chronologies tenues à jour, en français et en anglais.',
+   'Nineteen timelines kept up to date, in French and English.'],
   /* ── la case Monsterverse de l'accueil, 7 novembre 2026 ──────── */
   ['Monsterverse', 'Monsterverse'],
   ['Films · Séries · Comics · De Skull Island au Nouvel Empire',
@@ -448,10 +448,13 @@ const TRADUCTIONS = [
   ['Alien / Predator', 'Alien / Predator'],
   ['Films · Série · Jeux · Romans · Comics · Trois timelines',
    'Movies · TV Show · Games · Novels · Comics · Three timelines'],
+  /* ── la case Pokémon de l'accueil, 21 décembre 2026 ───────────── */
+  ['Pokémon', 'Pokémon'],
+  ['Jeux · Séries web · Trois timelines', 'Games · Web series · Three timelines'],
   ['Jeux · Films · Mangas · De Raccoon City à Requiem',
    'Games · Movies · Mangas · From Raccoon City to Requiem'],
-  ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War et Alien / Predator sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
-   '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator are trademarks of their respective owners; Chronologeek is an independent fan project.'],
+  ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator et Pokémon sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
+   '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.'],
 
   /* ── la case The Witcher de l'accueil, 20 septembre 2026 ────────
      « faits » plutôt que « vus » : cette timeline se lit et se joue autant
@@ -726,8 +729,8 @@ const TRADUCTIONS = [
      celui de la maquette que Niko a validée (maquette-accueil-train-en) ;
      celui de la page Star Wars est écrit ici, dans le même registre. */
   ['Tous les univers, dans l’ordre', 'Every universe, in order'],
-  ['Montez à bord du Train multiversel. Explorez les timelines de vos univers préférés. Dix-huit lignes, un seul départ : le Nexus.',
-   'Hop aboard the Multiverse Train. Explore the timelines of your favorite universes. Eighteen tracks, one departure point: the Nexus.'],
+  ['Montez à bord du Train multiversel. Explorez les timelines de vos univers préférés. Dix-neuf lignes, un seul départ : le Nexus.',
+   'Hop aboard the Multiverse Train. Explore the timelines of your favorite universes. Nineteen tracks, one departure point: the Nexus.'],
   ['arrêts.', 'stops.'],
   ['Chaque station est une ère, chaque arrêt une œuvre — dans l’ordre chronologique, tous supports confondus.',
    'Each station represents an era in a timeline, and each stop represents a new work—all in chronological order.'],

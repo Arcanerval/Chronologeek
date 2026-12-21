@@ -1,6 +1,6 @@
 /* Alien / Predator en espagnol neutre, tutoiement ; titres d'œuvres en anglais. */
-const LEGAL = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator are trademarks of their respective owners; Chronologeek is an independent fan project.';
-const LEGAL_ES = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War y Alien / Predator son marcas de sus respectivos propietarios; Chronologeek es un proyecto de fans independiente.';
+const LEGAL = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.';
+const LEGAL_ES = 'Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator y Pokémon son marcas de sus respectivos propietarios; Chronologeek es un proyecto de fans independiente.';
 import { DESC } from '../avp-desc.mjs';
 
 export default {
