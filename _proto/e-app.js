@@ -101,7 +101,7 @@ window.CG_RES = function(cle, h){
     I + ' .bu-time .d{font-size:23px}',
     // l'optionnel : une ligne serrée, sa vignette en petit, sur un fond effacé
     B + ' .bu-card{background:none;box-shadow:inset 0 0 0 1px rgba(255,253,247,.16)}',
-    B + ' .bu-card:hover{box-shadow:inset 0 0 0 1px rgba(255,253,247,.16),3px 3px 0 var(--uni)}',
+    '@media(hover:hover) and (pointer:fine){' + B + ' .bu-card:hover{box-shadow:inset 0 0 0 1px rgba(255,253,247,.16),3px 3px 0 var(--uni)}}',
     B + ' .bu-time{background:none;gap:3px;padding:6px 8px}',
     B + ' .bu-time .bu-n{font-size:10.5px}',
     B + ' .bu-time .d{font-size:19px;color:rgba(240,201,124,.85)}',
@@ -7112,7 +7112,7 @@ window.CG_N = function(s){
     '.bu-card:hover .bu-buy,.bu-buy:focus-visible,.bu-buy[aria-expanded=true]{opacity:1}',
     '.bu-buy:hover,.bu-buy[aria-expanded=true]{color:var(--hot)}',
     '.bu-buy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}',
-    '@media(hover:none){.bu-buy{opacity:1}}',
+    '@media not all and (hover:hover) and (pointer:fine){.bu-buy{opacity:1}}@media(max-width:720px){.bu-buy{top:4px}}',
     '.bu-txt .wl{margin-top:9px}'
   ].join('');
   var LIVRE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.6 1.6 0 0 0-1.6-1.6H4z"/>' +
@@ -7524,7 +7524,7 @@ window.CG_N = function(s){
     'background:var(--hot,#f0c97c) url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23131215\' stroke-width=\'3\'%3E%3Cpath d=\'M7 17 17 7M8 7h9v9\'/%3E%3C/svg%3E") center/16px no-repeat;',
     'opacity:0;transition:opacity .12s}',
     '.cg-fi .bu-fig:hover::after{opacity:1!important}',
-    '@media(hover:none){.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{opacity:1;width:20px;height:20px;background-size:13px}}',
+    '@media not all and (hover:hover) and (pointer:fine){.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{opacity:1;width:20px;height:20px;background-size:13px}}',
     'dialog.iti{margin:auto;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;',
     'background:#101019;color:#fffdf7;border:2px solid var(--uni,#f5c842);border-radius:3px;padding:20px;',
     'font:15px/1.5 \'Chivo\',sans-serif}dialog.iti::backdrop{background:rgba(4,4,10,.78)}',

@@ -23,7 +23,21 @@
 //
 // `--check` n'écrit rien et affiche le bilan.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync as poser, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { survol, TACTILE } from './tactile.mjs';
+// tout ce qui sort passe par là : les `:hover` y sont réservés à la souris
+function writeFileSync(f, c, ...o) {
+  const contenu = typeof c === 'string' ? survol(c, f) : c;
+  // Windows verrouille parfois un fichier une fraction de seconde (antivirus,
+  // indexation) : la publication s'arrêtait au milieu, deux fois le 22 décembre 2026
+  for (let i = 0; ; i++) {
+    try { return poser(f, contenu, ...o); }
+    catch (e) {
+      if (i > 9 || !['UNKNOWN', 'EBUSY', 'EPERM'].includes(e.code)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150);
+    }
+  }
+}
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -1006,7 +1020,7 @@ function selecteurLangue(route, langue) {
 }
 // Aplat, coins à 3 px, comme le reste du site. Le petit script ferme la liste
 // au clic à côté et sur Échap, ce que `<details>` ne fait pas seul.
-const SELECTEUR_CSS = '<style>.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}' +
+const SELECTEUR_CSS = TACTILE + '<style>.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}' +
   '.lang-pick>summary::-webkit-details-marker{display:none}' +
   '.lang-pick .lp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:170px;background:#1c1b20;' +
   'border:2px solid #3b3a41;border-radius:3px;padding:6px;display:grid;gap:2px}' +

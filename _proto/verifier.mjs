@@ -30,6 +30,7 @@
      · aucun contenu coupé par le bord de l'écran, à 1366 et à 375 px ;
      · les chiffres et le billet du HTML servi disent ce que le script écrit ;
      · la place réservée au plan est bien sa hauteur ;
+     · aucun `:hover` hors d'une règle réservée à la souris ;
      · tout lien interne mène à un fichier qui existe. */
 
 import { chromium } from 'playwright-core';
@@ -213,6 +214,17 @@ async function relever(largeur) {
     if (Math.abs(ecart) > 6) P.push({ grave: true, quoi: `la place du plan est fausse de ${ecart} px : ` +
       'relancer `node _proto/mesurer-plans.mjs`, puis publier' });
   }
+
+  // Un `:hover` hors d'une règle réservée à la souris reste collé sous le doigt
+  // (`tactile.mjs`). On lit les feuilles telles que le navigateur les tient, CSS
+  // posé par les scripts compris.
+  const colles = new Set();
+  const lire = (regles, souris) => { for (const r of regles) {
+    if (r.selectorText && !souris && r.selectorText.includes(':hover')) colles.add(r.selectorText);
+    else if (r.cssRules && !r.selectorText) lire(r.cssRules, souris || /hover:\s*hover/.test(r.conditionText || ''));
+  } };
+  for (const f of document.styleSheets) { try { lire(f.cssRules, false); } catch (_) {} }
+  if (colles.size) P.push({ grave: true, quoi: 'survol non réservé à la souris : ' + [...colles].slice(0, 4).join(' | ') });
 
   // Le débordement. `html` porte `overflow-x:clip` : un élément trop large ne
   // fait plus défiler la page, il est coupé — sans barre, sans un mot. On

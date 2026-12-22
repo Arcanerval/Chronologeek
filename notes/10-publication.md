@@ -811,6 +811,36 @@ Deux choses à savoir :
   2 000 px, identifiant renommé dans `data/starwars-en.js`. Un contrôle ajouté
   se prouve de la même façon, sur une copie qu'on restaure ensuite.
 
+### Le site sous le doigt : `tactile.mjs`
+
+Posé le 22 décembre 2026, demandé par Niko. Un module, appelé par `publier.mjs` :
+**les sources n'ont rien à écrire de plus.**
+
+- **Le survol est réservé à la souris.** Un téléphone n'a pas de survol : il
+  l'imite au premier tap et le laisse collé, donc une carte touchée restait
+  décalée. `survol()` enveloppe chaque règle `:hover` dans
+  `@media(hover:hover) and (pointer:fine)`, dans les pages et dans le CSS écrit
+  par les scripts. Il ne lit que la règle **entière dans une seule chaîne** : si
+  le sélecteur est concaténé (`B + ' .bu-card:hover{…}'`), la media query
+  s'écrit à la main. `verifier.mjs` sort en erreur sur un `:hover` nu, lu
+  dans les feuilles telles que le navigateur les tient.
+- **Ce que le survol montrait doit se montrer autrement.** Le lien de partage
+  d'une carte n'apparaissait que par ce survol collé ; il s'affiche maintenant
+  carte ouverte, et partout au Dossier, dont les cartes ne s'ouvrent pas.
+- **L'appui répond** (`:active`) par `scale`, jamais par `transform` : la case,
+  le ticket et les arrêts du plan ont déjà le leur. Safari ne l'applique que
+  si la page écoute `touchstart`, d'où l'écouteur vide.
+- **Une zone de tap s'agrandit par un `::before` transparent**, sans toucher au
+  dessin : la case fait 26 px et se tape sur 46. Les arrêts du plan ne
+  grandissent qu'en hauteur, ils sont à 15 px l'un de l'autre chez The Walking
+  Dead. Un bouton qui a déjà un `::before` ne s'y inscrit pas.
+- **Les champs font 16 px au doigt** : en dessous, un iPhone zoome dans le champ
+  et ne revient pas. **Jamais `maximum-scale=1`**, qui interdit le zoom à ceux
+  qui en ont besoin.
+
+Le survol collé, l'éclair gris au tap et le zoom ne se reproduisent pas dans
+l'émulation d'un navigateur : ils se jugent sur un vrai téléphone.
+
 ### Les badges VO devenus faux : `verifier-vf.mjs`
 
 Posé le 21 octobre 2026, demandé par Niko. Le badge VO dit qu'une œuvre
