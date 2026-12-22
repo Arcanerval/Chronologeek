@@ -71,6 +71,22 @@ compactes des réglages l'emportent (leurs règles sont en `!important`).
 
 ## Les images
 
+**Les pages servent une version légère, depuis le 22 décembre 2026.** Une timeline
+envoyait 1 à 1,7 Mo d'images à un téléphone ; en 4G lente, le décor de Marvel
+arrivait au bout de 9 s. `images-legeres.py` (Pillow) fabrique, pour chaque image
+que le site nomme : `images/p` (400 px, vignettes), `images/m` (1 000 px, plaques
+d'ère et cases d'accueil), `images/h` (le carré central, bannière du haut sur
+téléphone, 960 px au plus). `images-legeres.mjs` pose les adresses à la publication.
+
+- **Rien à faire à la main** : l'original se dépose dans `images/` comme avant, les
+  sources le nomment, `publier.mjs` fabrique ce qui manque ou a changé. Les trois
+  dossiers et `_proto/images-legeres.json` se commitent avec l'original.
+- **Une plaque d'ère est une `<img loading="lazy">` dans la page publiée** : en fond
+  CSS, toutes partaient au chargement, jusqu'à 50 000 px sous l'écran.
+- **Un gabarit réécrit dans une source** (`'<img src="'+e.img+'"`, la plaque) ne
+  correspond plus à `GABARITS` : la page garde alors l'original, sans erreur.
+- La carte à partager lit le décor du haut : elle reprend l'original, pas le carré.
+
 **Une vignette d'entrée porte le titre de son œuvre en `alt`**, depuis le
 5 septembre 2026 — `alt="'+esc(e.title)+'"` dans le gabarit de `row()`, la même
 fonction que le h3 juste à côté, et elle échappe bien `&`, `<`, `>` et `"`. Le

@@ -59,6 +59,14 @@ le dialogue « Mes ajouts » ne s'ouvrait pas sur la page.
   en haut » sur une seule toile, la vignette de la planche d'arrivée.
 
 **Ce que Pokémon a appris (publié le 21 décembre 2026)** :
+- **La case « Bientôt » (`.l-grid .lock`) change de largeur à chaque univers**, pour
+  finir la rangée : son `grid-column:span N` se recalcule par palier (4 colonnes, 3
+  sous 1080 px) et vaut toujours `auto` sous 720 px. Resté à `span 2` sur une seule
+  colonne, il en crée une seconde : la première tombe à 0 px et une timeline sur deux
+  disparaît de l'accueil mobile, les autres poussées à droite. C'est resté en ligne
+  du 21 au 22 décembre, vu par Niko. **Regarder l'accueil au téléphone, de haut en
+  bas, après chaque univers** ; `verifier.mjs` sort maintenant en erreur sur une
+  carte écrasée à zéro pixel et sur un mot plus large que sa case.
 - La mention légale est **coupée en fin de ligne** dans plusieurs protos
   (`en-borderlands.html`, `en-monsterverse.html` : « God of War and Alien /
   Predator⏎are »). Un remplacement sur une seule ligne les rate : chercher aussi

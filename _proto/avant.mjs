@@ -17,6 +17,7 @@
 // chargement), qui s'efface tout seul `apres` jours après la sortie.
 
 import { charge } from './jsonld.mjs';
+import { srcset } from './images-legeres.mjs';
 import { TETE_REGLAGES } from './reglages.mjs';
 
 const BASES = { en: '/works', fr: '/fr/oeuvres', es: '/es/obras', pt: '/pt/obras' };
@@ -200,7 +201,7 @@ function ligneHtml(l, t, fiches, langue, s) {
     const dur = vid ? t.scene : a.rt >= 60 ? `${Math.floor(a.rt / 60)} h ${String(a.rt % 60).padStart(2, '0')}` : `${a.rt} min`;
     const ch = fiches[a.id];
     html += `<li class="av-st${vid ? ' vid' : ''}"><span class="av-dot"></span>` +
-      `<img loading="lazy" src="${esc(a.img)}" alt="${esc(a.titre)}" width="160" height="90">` +
+      `<img loading="lazy" src="${esc(a.img)}"${srcset(a.img, '200px')} alt="${esc(a.titre)}" width="160" height="90">` +
       `<div class="av-tx"><h3>${esc(a.titre)}</h3><p>${esc(t.types[a.type] || a.type)} · ${esc(dur)}</p></div>` +
       (ch ? `<a class="av-go" href="${BASES[langue]}/${s.route}/${ch}">${esc(t.ou)}</a>` : '<span></span>') + '</li>';
   }

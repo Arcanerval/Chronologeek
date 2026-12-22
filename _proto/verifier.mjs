@@ -30,6 +30,8 @@
      · aucun contenu coupé par le bord de l'écran, à 1366 et à 375 px ;
      · les chiffres et le billet du HTML servi disent ce que le script écrit ;
      · la place réservée au plan est bien sa hauteur ;
+     · aucun lien, bouton ou carte écrasé à zéro pixel de large ;
+     · aucun mot plus large que sa case, posé sur la voisine ;
      · aucun `:hover` hors d'une règle réservée à la souris ;
      · tout lien interne mène à un fichier qui existe. */
 
@@ -184,7 +186,7 @@ async function relever(largeur) {
   if ('serviceWorker' in navigator) {
     const sw = await Promise.race([
       navigator.serviceWorker.ready.then(() => true),
-      new Promise(r => setTimeout(() => r(false), 10000)),
+      new Promise(r => setTimeout(() => r(false), 40000)),  // 160 fichiers à mettre en cache, trois navigateurs de front
     ]);
     if (!sw) P.push({ grave: true, quoi: 'service worker non installé (un fichier de PRECACHE manque ?)' });
   }
@@ -265,6 +267,31 @@ async function relever(largeur) {
     P.push({ grave: true, quoi: `${coupes.length} élément(s) coupé(s) par le bord à ${largeur} px — ` +
       `${nom(pire)} dépasse de ${dep} px (« ${(pire.textContent || pire.alt || '').trim().slice(0, 40)} »)` });
   }
+
+  // L'écrasé. Une colonne de grille tombée à 0 px garde ses cartes, hautes et
+  // invisibles : l'accueil mobile a caché une timeline sur deux du 21 au 22
+  // décembre 2026, et ce contrôle sautait tout ce qui n'avait pas de largeur.
+  const signe = n => n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.classList.length ? '.' + [...n.classList].join('.') : '') +
+    ` (« ${(n.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30)} »)`;
+  const visible = n => n.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !n.closest('[aria-hidden="true"]');
+  const ecrases = [...document.body.querySelectorAll('a,button,summary,h1,h2,h3,li,article')].filter(n => {
+    if (n.closest('svg') || !n.textContent.trim()) return false;
+    const r = n.getBoundingClientRect();
+    return r.width < 4 && r.height > 12 && getComputedStyle(n).display !== 'inline' && visible(n);
+  });
+  if (ecrases.length) P.push({ grave: true, quoi: `${ecrases.length} élément(s) écrasé(s) à ${largeur} px : ` + ecrases.slice(0, 3).map(signe).join(', ') });
+
+  // Le mot qui sort de sa case : `nowrap` dans un bloc trop étroit, il se pose
+  // sur le voisin (« AUJOURD’HUI » d'À venir, sur un téléphone).
+  const sortis = [...document.body.querySelectorAll('b,span,strong,em,p,div,button,a')].filter(n => {
+    if (n.scrollWidth <= n.clientWidth + 2 || n.clientWidth < 4 || n.closest('svg')) return false;
+    if (![...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return false;
+    const cs = getComputedStyle(n);
+    if (cs.overflowX !== 'visible' || cs.display === 'inline' || cs.position === 'absolute' || !visible(n)) return false;
+    const g = document.createRange(); g.selectNodeContents(n);
+    return g.getBoundingClientRect().right > n.parentElement.getBoundingClientRect().right + 2;
+  });
+  if (sortis.length) P.push({ grave: true, quoi: `${sortis.length} mot(s) plus large(s) que leur case à ${largeur} px : ` + sortis.slice(0, 3).map(signe).join(', ') });
 
   // Un <a> de SVG porte un `href` objet : on lit l'attribut.
   const liens = [...new Set([...document.querySelectorAll('a[href]')]

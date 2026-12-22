@@ -838,6 +838,10 @@ Posé le 22 décembre 2026, demandé par Niko. Un module, appelé par `publier.m
   et ne revient pas. **Jamais `maximum-scale=1`**, qui interdit le zoom à ceux
   qui en ont besoin.
 
+- **Le bouton « remonter » montre sa seconde image à l'appui et pendant toute la
+  remontée** (classe `monte`, retirée 0,7 s après l'arrivée) : elle vivait au survol
+  seul, donc jamais sur un téléphone.
+
 Le survol collé, l'éclair gris au tap et le zoom ne se reproduisent pas dans
 l'émulation d'un navigateur : ils se jugent sur un vrai téléphone.
 

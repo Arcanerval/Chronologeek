@@ -25,6 +25,7 @@
 
 import { readFileSync, writeFileSync as poser, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { survol, TACTILE } from './tactile.mjs';
+import { alleger } from './images-legeres.mjs';
 // tout ce qui sort passe par là : les `:hover` y sont réservés à la souris
 function writeFileSync(f, c, ...o) {
   const contenu = typeof c === 'string' ? survol(c, f) : c;
@@ -1020,7 +1021,9 @@ function selecteurLangue(route, langue) {
 }
 // Aplat, coins à 3 px, comme le reste du site. Le petit script ferme la liste
 // au clic à côté et sur Échap, ce que `<details>` ne fait pas seul.
-const SELECTEUR_CSS = TACTILE + '<style>.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}' +
+// Les compteurs du haut, sur téléphone : quatre ou cinq cases égales, et un mot trop
+// long pour la sienne (« AUJOURD’HUI », « Quadrinhos ») se posait sur la voisine
+const SELECTEUR_CSS = TACTILE + '<style>@media(max-width:720px){div.ln-board .s{min-width:min-content;padding-inline:5px}}@media(max-width:400px){div.ln-board .s{padding-inline:3px}div.ln-board span{letter-spacing:0}}@media(max-width:340px){div.ln-board span{font-size:7.7px}}.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}' +
   '.lang-pick>summary::-webkit-details-marker{display:none}' +
   '.lang-pick .lp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:170px;background:#1c1b20;' +
   'border:2px solid #3b3a41;border-radius:3px;padding:6px;display:grid;gap:2px}' +
@@ -1332,6 +1335,9 @@ ${RES_ITI}` : '') +
   // 8. service worker et mesure d'audience
   h = h.replace(/(\r?\n)<\/body>/, `$1${PIED}$1</body>`);
   if (!h.includes('/pwa.js')) problemes.push(`${c.sortie} : pied de page non injecté`);
+
+  // 9. les images à la taille où elles s'affichent
+  h = alleger(h);
 
   if (h === avant) problemes.push(`${c.sortie} : aucune transformation appliquée`);
 

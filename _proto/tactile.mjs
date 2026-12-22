@@ -80,6 +80,9 @@ export const TACTILE = '<style>html{-webkit-tap-highlight-color:transparent}' +
   'button:not(.bu-head){-webkit-user-select:none;user-select:none}' +
   // l'appui : `scale` et non `transform`, que la moitié des boutons emploie déjà
   'a:active,button:active,summary:active{filter:brightness(.8)}a:active,button:not(.bu-head):active{scale:.97}svg a:active{scale:none}' +
+  // le bouton « remonter » : sa seconde image vit au survol, que le doigt n'a pas.
+  // Elle se montre à l'appui et pendant toute la remontée (classe `monte`)
+  '#totop.monte{opacity:1;transform:none}#totop:active .nl,#totop.monte .nl{opacity:0}#totop:active .hv,#totop.monte .hv{opacity:1}#totop:active{filter:none}' +
   '@media(pointer:coarse){' +
   // sous 16 px, un iPhone zoome dans le champ et ne revient pas
   'input,select,textarea{font-size:16px!important}' +
@@ -94,4 +97,7 @@ export const TACTILE = '<style>html{-webkit-tap-highlight-color:transparent}' +
   '@media not all and (hover:hover) and (pointer:fine){.bu-card:has(.bu-head[aria-expanded=true]) .bu-link,.bu-card:not(:has(.bu-head[aria-expanded])) .bu-link{opacity:1}' +
   '.bu-card:has(.bu-head[aria-expanded=false]) .bu-link{pointer-events:none}}</style>' +
   // sans écouteur de toucher, Safari n'applique pas `:active`
-  '<script>addEventListener("touchstart",function(){},{passive:true})</script>';
+  '<script>addEventListener("touchstart",function(){},{passive:true});' +
+  '(function(){var t,m;function fin(){clearTimeout(m);m=setTimeout(function(){t.classList.remove("monte");t=0},700)}' +
+  'addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#totop");if(b){t=b;b.classList.add("monte");fin()}},true);' +
+  'addEventListener("scroll",function(){if(t)fin()},{passive:true})})()</script>';

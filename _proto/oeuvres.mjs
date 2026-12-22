@@ -34,6 +34,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { charge, SOURCES, decode, typeSchema } from './jsonld.mjs';
+import { srcset } from './images-legeres.mjs';
 import { TETE_REGLAGES } from './reglages.mjs';
 import { ENCRES } from './recherche.mjs';
 import { NUMEROS } from './sorties/numeros.mjs';
@@ -410,7 +411,7 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
   }
   const repetes = {};
   for (const l of m.lignes) { const k = compact(l.e.title); repetes[k] = (repetes[k] || 0) + 1; }
-  const vignette = (e, classe) => e.img ? `<img src="${esc(e.img)}" alt="${esc(decode(e.title))}" loading="lazy"${classe || ''}/>` : '<span></span>';
+  const vignette = (e, classe) => e.img ? `<img src="${esc(e.img)}"${srcset(e.img, '170px')} alt="${esc(decode(e.title))}" loading="lazy"${classe || ''}/>` : '<span></span>';
 
   // Le rail : une seule ligne, où deux places voisines partagent leur arrêt.
   const rail = [];

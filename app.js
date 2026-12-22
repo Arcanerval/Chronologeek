@@ -5045,7 +5045,8 @@ function cgBillet(){
     var el = document.querySelectorAll('.ln-bg, .attract .plane, .attract');
     for (var i = 0; i < el.length; i++) {
       var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(el[i]).backgroundImage || '');
-      if (m) return m[1];
+      // sur téléphone, le décor est le carré central (images/h) : la carte veut l'original
+      if (m) return m[1].replace('/images/h/', '/images/');
     }
     return '';
   }
