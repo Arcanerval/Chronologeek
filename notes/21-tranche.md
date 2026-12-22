@@ -162,3 +162,12 @@
   l'histoire), et **le haut des pages est déjà chargé**, une barre de plus n'y a
   pas sa place. Ne pas le reproposer, ni sous une autre forme (filtre, page par
   personnage).
+- **Le dessin est « Cinéma », tranché par Niko le 22 décembre 2026** après une dizaine de
+  tours d'essais. Refusés, à ne pas reproposer : teinte ou bichromie sur une image, bandes de
+  couleur sur l'accueil, défilement horizontal, écran coupé en deux, hauts de page Hublots,
+  Départs, Billet, Jeu vidéo et Comic, plaque noire derrière les textes, repères en cartes ou à
+  feuilleter, badges en jetons ronds, menu et réglages en plein écran blanc, pied de page aux
+  dix-neuf lignes ou en long générique. Plus de bouton « remonter en haut ».
+- **En haut d'une page, on ne retire aucune fonction** (plan, chiffres, voies, itinéraire,
+  billet) : seul le dessin change. **Le guide se lit à même la page**, jamais derrière un bouton.
+- **Tout composant neuf doit tenir à trente univers.**

@@ -3080,7 +3080,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
         '<div class="wrap zbody">'+body+'</div></section>';
     });
     html+='<div class="terminus wrap"><span class="stn-rail" aria-hidden="true"><span class="stn-dot tm"></span></span>'+
-      '<p><b>Terminal</b><span>End of the Pokémon network · '+ZONES.length+' station'+(ZONES.length>1?'s':'')+' · '+ALL.length+' paradas</span></p></div>';
+      '<p><b>Terminal</b><span>Fin de la red Pokémon · '+ZONES.length+(ZONES.length>1?' estaciones':' estación')+' · '+ALL.length+' paradas</span></p></div>';
     $('#timeline').innerHTML=html;
     /* une œuvre de deux timelines a deux arrêts : un id ne sert qu'une fois,
        le premier le garde, les autres se trouvent par data-id */
@@ -4176,7 +4176,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     var k=document.getElementById('t-k'), nm=document.getElementById('t-nm'), st=document.getElementById('t-st');
     if(nm){
       k.textContent=der<0?'Primera salida':(manque?'Parada saltada':(suiv?'Próxima parada':'Terminal alcanzada'));
-      nm.textContent=suiv?titre(suiv):'Pokémon network complete';
+      nm.textContent=suiv?titre(suiv):'Red Pokémon completada';
       var col=suiv&&suiv.closest('.col');
       st.textContent=cur?'Estación '+(info.indexOf(cur)+1)+' · '+nom(cur.sec)+(col?' · línea '+col.dataset.code:''):faits+' paradas de '+tot;
     }

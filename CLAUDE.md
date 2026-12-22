@@ -38,6 +38,7 @@ sujet, jamais ici, sauf si c'est une règle qui vaut pour tout le dépôt.
 | ajouter un univers : tous les points de câblage | `notes/19-ajout-univers.md` |
 | ce qui reste à faire | `notes/20-reste-a-faire.md` |
 | ce qui est tranché et ne revient pas | `notes/21-tranche.md` |
+| le dessin « Cinéma » : menu, pied, haut de page, réglages, `cinema.mjs`, `_proto/cinema/` | `notes/22-cinema.md` |
 
 Les mémoires (`MEMORY.md`) gardent leurs propres checklists : ajout d'un média,
 ajout d'un univers. Elles restent valables.
@@ -91,6 +92,8 @@ pages FR / EN / ES / PT + /data/ + app.js ← le site, jamais édité à la main
 
 ### Règles qui valent partout
 
+- **Le dessin vit dans `_proto/cinema/`**, posé en `!important` par-dessus le CSS des sources
+  (`notes/22-cinema.md`) : une règle de dessin s'écrit là, un `<style>` de source ne se verra pas.
 - **Le site est plat** : ni lueur, ni flou, ni dégradé décoratif, coins à 3 px au plus
   (détail dans `notes/17-aplats-images.md`).
 - **Un attribut `hidden` ne suffit jamais** : il faut la règle `[hidden]{display:none}` en face.

@@ -16,6 +16,7 @@
 // `banniere()` pose sur les quatre accueils un bandeau statique (pas de décalage au
 // chargement), qui s'efface tout seul `apres` jours après la sortie.
 
+import { attributs, LIEN, FIN } from './cinema.mjs';
 import { charge } from './jsonld.mjs';
 import { srcset } from './images-legeres.mjs';
 import { TETE_REGLAGES } from './reglages.mjs';
@@ -302,7 +303,7 @@ export function avant({ racine, langue, ch, site, fiches, s }) {
                 ...(fiches[a.id] ? { url: `${site}${BASES[langue]}/${s.route}/${fiches[a.id]}` } : {}) } })) },
   ];
   const html = `<!doctype html>
-<html lang="${langue}" style="--uni:${s.encre};--avr:${s.encre};--voie:${s.voie.encre}">
+<html lang="${langue}"${attributs('avant')} style="--uni:${s.encre};--avr:${s.encre};--voie:${s.voie.encre}">
 <head>
 <meta charset="utf-8"/>
 ${TETE_REGLAGES}
@@ -327,6 +328,7 @@ ${['en', 'fr', 'es', 'pt'].map(l => `<link rel="alternate" hreflang="${l}" href=
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/chivo-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/works/fiche.css"/>
+${LIEN}
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
@@ -358,10 +360,10 @@ ${header}
 ${ch.footer}
 <script>var AV=${JSON.stringify(JS).replace(/</g, '\\u003c')};</script>
 <script>${SCRIPT}</script>
-<script>(function(){var b=document.getElementById('burger'),d=document.getElementById('drawer');if(b&&d)b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
 <script data-goatcounter="https://arcanerval.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/pwa.js"></script>
 <script src="${langue === 'es' ? '/app-es.js' : langue === 'pt' ? '/app-pt.js' : '/app.js'}"></script>
+${FIN}
 </body>
 </html>
 `;

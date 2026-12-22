@@ -11,6 +11,7 @@
 // rien ne le signale. Même habillage que les fiches d'œuvres : menu, pied et CSS de la
 // page Star Wars publiée (`habillage()` d'`oeuvres.mjs`, `/works/fiche.css`).
 
+import { attributs, LIEN, FIN } from './cinema.mjs';
 import { TETE_REGLAGES } from './reglages.mjs';
 
 const MAJ = { fr: '12 décembre 2026', en: 'December 12, 2026', es: '12 de diciembre de 2026', pt: '12 de dezembro de 2026' };
@@ -181,7 +182,11 @@ const CSS = `.cf{max-width:780px;margin:0 auto;padding:48px 20px 64px}
 .cf a{color:var(--hot)}
 .cf code{font-size:13.5px;background:var(--plaque2,#26252b);padding:1px 5px;border-radius:3px}`;
 
-export function confidentialite({ langue, ch, site, urls }) {
+/* Les mentions du pied de page d'avant : TMDB veut la sienne sur le site, le pied court n'a plus la place.
+   Le texte vient des sources, `publier.mjs` le relève avant de poser le nouveau pied. */
+const MENTIONS = { fr: 'Sources et marques', en: 'Sources and trademarks', es: 'Fuentes y marcas', pt: 'Fontes e marcas' };
+
+export function confidentialite({ langue, ch, site, urls, mentions }) {
   const t = TEXTE[langue];
   const moi = urls[langue];
   // le sélecteur de langue (publier.mjs) : chaque langue mène à sa confidentialité
@@ -189,9 +194,10 @@ export function confidentialite({ langue, ch, site, urls }) {
     .replace(/<a class="lp-i" href="[^"]*" hreflang="(\w+)"([\s\S]*?)<\/a>/g,
       (t, l, reste) => urls[l] ? `<a class="lp-i" href="${urls[l]}" hreflang="${l}"${reste}</a>` : '');
   const corps = t.sections.map(([h, ps]) =>
-    `<h2>${esc(h)}</h2>\n` + ps.map(p => `<p>${p}</p>`).join('\n')).join('\n');
+    `<h2>${esc(h)}</h2>\n` + ps.map(p => `<p>${p}</p>`).join('\n')).join('\n') +
+    `\n<h2>${esc(MENTIONS[langue])}</h2>\n<p>${mentions.replace(/\s+/g, ' ').trim()}</p>`;
   const html = `<!doctype html>
-<html lang="${langue}" style="--uni:#f0c97c">
+<html lang="${langue}"${attributs('texte')} style="--uni:#f0c97c">
 <head>
 <meta charset="utf-8"/>
 ${TETE_REGLAGES}
@@ -215,6 +221,7 @@ ${TETE_REGLAGES}
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#131215"/>
 <link rel="stylesheet" href="/works/fiche.css"/>
+${LIEN}
 <style>${CSS}</style>
 </head>
 <body>
@@ -226,10 +233,10 @@ ${header}
 ${corps}
 </main>
 ${ch.footer}
-<script>(function(){var b=document.getElementById('burger'),d=document.getElementById('drawer');if(b&&d)b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
 <script data-goatcounter="https://arcanerval.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/pwa.js"></script>
 <script src="${langue === 'es' ? '/app-es.js' : langue === 'pt' ? '/app-pt.js' : '/app.js'}"></script>
+${FIN}
 </body>
 </html>
 `;

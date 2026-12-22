@@ -31,6 +31,7 @@
 //   · **`/works/<route>.json` donne `{id: chemin}`** : `e-app.js` s'en sert pour
 //     poser le bouton « Fiche complète » à l'ouverture d'une carte.
 
+import { attributs, LIEN, FIN } from './cinema.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { charge, SOURCES, decode, typeSchema } from './jsonld.mjs';
@@ -617,7 +618,7 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
   const station1 = decode(lignes[0].era.title || '');
 
   const html = `<!doctype html>
-<html lang="${langue}" style="--uni:${encre}">
+<html lang="${langue}"${attributs('fiche')} style="--uni:${encre}">
 <head>
 <meta charset="utf-8"/>
 ${TETE_REGLAGES}
@@ -643,6 +644,7 @@ ${Object.keys(LOC).filter(l => l !== langue).map(l => `<meta property="og:locale
 <meta name="theme-color" content="#131215"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/works/fiche.css"/>
+${LIEN}
 ${ld(fil)}
 ${ld(oeuvre)}
 </head>
@@ -672,12 +674,12 @@ ${blocEss}
 ${blocTx}
 </main>
 ${footer}
-<script>(function(){var b=document.getElementById('burger'),d=document.getElementById('drawer');if(b&&d)b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',${JSON.stringify(t.menu[1])}.replace(/.*/,o?${JSON.stringify(t.menu[1])}:${JSON.stringify(t.menu[0])}))})})();</script>
 <script data-goatcounter="https://arcanerval.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/pwa.js"></script>
 <script src="${langue === 'es' ? '/app-es.js' : langue === 'pt' ? '/app-pt.js' : '/app.js'}"></script>
 <script type="application/json" id="f-data">${donnees}</script>
 <script src="/works/fiche.js"></script>
+${FIN}
 </body>
 </html>
 `;

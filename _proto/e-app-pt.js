@@ -4682,6 +4682,8 @@ window.CG_KO = function(box, relance){
 
     var box = document.createElement('div');
     box.className = 'nx wrap';
+    /* l'affiche de la sortie : `cinema.js` la pose à gauche de l'encart */
+    if (entree.poster) box.dataset.po = entree.poster;
     box.innerHTML =
       '<div class="nx-in">' +
         '<span class="nx-lab"></span>' +
@@ -5479,7 +5481,7 @@ window.CG_KO = function(box, relance){
     var nom = C0.nomUnivers ? C0.nomUnivers() : document.title, code = C0.codeLigne ? C0.codeLigne(nom) : '';
     // le bouton enfoncé de la bascule sous le plan (`.par`, `.ln-go`) ; rien sur une page à un seul parcours
     var par = document.querySelector('.par [aria-pressed="true"], .ln-go [aria-pressed="true"]');
-    var parcours = par ? txt(par) : '';
+    var parcours = par ? txt(par.querySelector('.vt') || par) : '';
     var arrets = R.lignes.filter(function(l){ return l.t === 'bu'; }), fait = arrets.filter(function(l){ return l.fait; }).length;
     var PREFIXE = new RegExp('^' + nom.replace(/^Dossier\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*:\\s*', 'i');
     var polices = document.fonts ? Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'),
@@ -5750,7 +5752,7 @@ window.CG_KO = function(box, relance){
     [].forEach.call(tous, function(b){ var c = b.querySelector('[data-check]'); if (c && c.getAttribute('aria-checked') === 'true') faits++; });
     h.innerHTML = '<b></b><span></span>';
     h.querySelector('b').textContent = nom;
-    h.querySelector('span').textContent = (par ? par.textContent.replace(/\s+/g, ' ').trim() + ' · ' : '') +
+    h.querySelector('span').textContent = (par ? (par.querySelector('.vt') || par).textContent.replace(/\s+/g, ' ').trim() + ' · ' : '') +
       faits + ' / ' + tous.length + ' ' + T.arrets + ' · ' + location.host + location.pathname.replace(/\.html$/, '');
   }
   window.addEventListener('beforeprint', entete);

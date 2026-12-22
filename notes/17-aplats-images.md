@@ -1,5 +1,7 @@
 ## Les aplats, posés le 12 novembre 2026
 
+> Depuis le 22 décembre 2026, le dessin décrit ici est recouvert par « Cinéma » : lire `22-cinema.md`. Ce qui suit reste vrai pour les sources et le fonctionnement.
+
 Niko trouvait le site trop « codé par une IA ». Testé sur une maquette de la
 page Star Wars : le plan imprimé calé à gauche, les badges en tampons, en
 plaques émaillées ou en billets, et un haut de page « affiche » ont été

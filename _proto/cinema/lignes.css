@@ -1,0 +1,159 @@
+/* ═══ LES PAGES À PLUSIEURS LIGNES (DC, Pokémon…). Mêmes pièces que le haut : l'affiche, la case de voie, la palette. ═══ */
+
+/* ── quatre ou cinq voies en haut ── */
+T1 .ln-go:has(.par-b button:nth-child(4)){width:min(100%,1000px)}
+T1 .ln-go:has(.par-b button:nth-child(5)){width:min(100%,1180px)}
+T1 .ln-hero .par-b button .vt{min-width:0}
+
+/* ── LES DÉPARTS : une affiche par ligne, son code dans la case ── */
+T* .zone-sec .zbody{box-sizing:border-box}
+T* .zdep{margin:0 auto;padding:0 0 26px;text-align:center}
+T* .zdep-k{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 20px;font:500 17px/1.45 var(--ch);letter-spacing:0;text-transform:none;color:#fffdf7;text-wrap:balance}
+T* .zdep-k span{background:none;padding:0;border-radius:0;font:900 clamp(38px,4.4vw,60px)/.95 var(--bs);letter-spacing:.012em;text-transform:uppercase;color:#fffdf7}
+T* .zdep-g{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;max-width:1180px;margin:0 auto}
+T* .zdep-g:has(.dep:nth-child(2):last-child){max-width:760px}
+T* .dep{display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto minmax(74px,1fr);gap:0;padding:0;overflow:hidden;background:#0e0e10;border:2px solid #fffdf7;border-radius:3px;box-shadow:none;transform:none;text-align:center;color:#fffdf7;transition:border-color .15s}
+T* .dep-im{grid-column:1/-1;grid-row:1;display:block;aspect-ratio:16/9;background:#1b1b20 var(--im) center 25%/cover no-repeat}
+T* .dep-top{display:contents}
+T* .dep .ln-code{grid-column:1;grid-row:2;display:grid;place-items:center;align-self:stretch;width:auto;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:var(--k);color:#0e0e10;font:900 23px/1 var(--bs);letter-spacing:.02em}
+T* .dep-tx{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:10px 10px 13px;min-width:0;transition:background .15s,color .15s}
+T* .dep-nm{font:900 23px/1 var(--bs);letter-spacing:.012em;text-transform:uppercase;text-wrap:balance}
+T* .dep-inf{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font:800 16px/1.1 var(--bs);letter-spacing:.045em;text-transform:uppercase;color:rgba(255,253,247,.8)}
+T* .dep-dir,T* .dep-n{font:inherit;letter-spacing:inherit;color:inherit;margin:0}
+T* .dep-n b{font:inherit;color:inherit}
+T* .dep-bar{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:0;background:none}
+T* .dep-bar i{border-radius:0}
+T* .dep.on{border-color:var(--k);background:#0e0e10;box-shadow:none}
+T* .dep.on .dep-tx{background:var(--k);color:#0e0e10}
+T* .dep.on .dep-inf{color:#0e0e10}
+T* .dep.on .dep-bar i{background:#0e0e10}
+T* .dep.on .ln-code{border-right:2px dashed #0e0e10}
+T* .dep.on::after{top:0;right:0;border:0;border-radius:0;background:var(--k);color:#0e0e10;font:800 14px/1 var(--bs);letter-spacing:.06em;padding:6px 9px 5px 15px;clip-path:polygon(9px 100%,0 0,100% 0,100% 100%)}
+@media(hover:hover) and (pointer:fine){T* .dep:hover{border-color:var(--k);transform:none}}
+
+/* ── LA BARRE DES LIGNES, collée sous les filtres ── */
+T* .ztabs{margin:0 calc(50% - 50vw);padding:8px 20px;gap:8px;background:#0e0e10;border-bottom:1px solid rgba(255,253,247,.3);box-shadow:none;transition:opacity .2s,top .3s cubic-bezier(.16,1,.3,1)}
+html.bas[data-t][data-h="4"]:not(#z):not(#y):not(#x) .ztabs{top:var(--hb,0px)}
+T* .ztabs button{gap:0;padding:0;min-height:40px;overflow:hidden;border:2px solid rgba(255,253,247,.34);border-radius:3px;background:none;box-shadow:none;color:#fffdf7;font:800 17px/1 var(--bs);letter-spacing:.03em}
+T* .ztabs button .ln-code{align-self:stretch;display:grid;place-items:center;height:auto;min-width:48px;padding:0 6px;border:0;border-radius:0;color:#0e0e10;font:900 16px/1 var(--bs)}
+T* .ztabs .zt-nm{padding:0 0 0 11px}
+T* .ztabs .zt-n{padding:0 11px 0 9px;font:700 14px/1 var(--bs);letter-spacing:.02em;opacity:1;color:rgba(255,253,247,.74)}
+T* .ztabs button:hover{border-color:var(--k)}
+T* .ztabs button[aria-selected=true]{background:var(--k);border-color:var(--k);color:#0e0e10;box-shadow:none}
+T* .ztabs button[aria-selected=true] .ln-code{border-right:2px dashed #0e0e10}
+T* .ztabs button[aria-selected=true] .zt-n,T* .ztabs button[aria-selected=true] .zt-n b{color:#0e0e10}
+
+/* ── la ligne choisie ── */
+T* .cols:not(.zg-1) .col-h{display:none}
+T* .col-hint{margin:26px auto 0;padding:0 20px;font:500 16.5px/1.5 var(--ch);font-style:normal;text-align:center;text-wrap:balance;color:#fffdf7}
+T* .cols:not(.zg-1) .rows{padding-bottom:70px}
+T* .cols>.col.sl-l,T* .cols>.col.sl-r{animation:none}
+
+/* ── une ère à l'intérieur d'une ligne : son image entière, le nom posé dessus ── */
+T* .stn-sub{display:block;position:relative;margin:26px 0 10px}
+T* .stn-sub .sep-sig{position:absolute;left:0;bottom:34px;width:var(--rail);z-index:3;display:grid;place-items:center}
+T* .stn-sub .sep-sig i{width:30px;height:30px;box-sizing:border-box;border:6px solid #fffdf7;border-radius:0;background:#0e0e10;box-shadow:none;transform:none}
+T* .stn-sub .stn-plate{position:relative;height:auto;margin:0 0 0 calc(var(--rail) + 12px);border:0;background:none;box-shadow:none;overflow:hidden}
+T* .stn-sub .stn-img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:21/9;opacity:1;overflow:hidden}
+T* .stn-sub .stn-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+T* .stn-sub .stn-img::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 34%,rgba(14,14,16,.9))}
+T* .stn-sub .stn-txt{position:absolute;left:0;right:0;bottom:22px;margin:0;padding:0 16px;gap:8px;opacity:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+T* .stn-sub .stn-txt::before{display:none}
+T* .stn-sub .stn-nm{font-size:clamp(40px,5.6vw,84px);line-height:.95}
+T* .stn-sub .stn-k .ln-code{display:none}
+
+/* ── le bout d'une ligne : les correspondances ── */
+T* .fin-ligne{column-gap:12px;align-items:start;padding:0 0 22svh}
+T* .fl-rail{position:relative;align-self:start}
+T* .fl-rail::before{content:'';position:absolute;left:calc(50% - 3px);width:6px;top:-70px;height:70px;background:var(--br);display:none}
+T* .fl-dot{width:34px;height:34px;box-sizing:border-box;border:7px solid #fffdf7;border-radius:0;background:#0e0e10;box-shadow:none}
+T* .fl-box{border:0;padding:0 calc(var(--rail) + 12px) 0 0;background:none;text-align:center}
+T* .fl-t{justify-content:center;font:900 clamp(28px,3.2vw,44px)/1 var(--bs);text-wrap:balance}
+T* .fl-t .ln-code{display:none}
+T* .fl-k{margin:18px 0 12px;font:800 17px/1 var(--bs);letter-spacing:.06em;color:rgba(255,253,247,.8)}
+T* .fl-g{justify-content:center;gap:10px}
+T* .fl-go{gap:0;padding:0;min-height:50px;overflow:hidden;border:2px solid #fffdf7;border-radius:3px;background:#0e0e10;color:#fffdf7;font:900 20px/1 var(--bs);letter-spacing:.02em}
+T* .fl-go .ln-code{align-self:stretch;display:grid;place-items:center;height:auto;min-width:54px;border:0;border-radius:0;color:#0e0e10;font:900 18px/1 var(--bs)}
+T* .fl-go .zt-n{padding:0 14px 0 8px;font:700 15px/1 var(--bs);opacity:1;color:rgba(255,253,247,.74)}
+T* .fl-go:hover{border-color:var(--k)}
+T* .fl-nm{padding-left:13px}
+T* .fl-next{margin-top:22px;font:800 19px/1.1 var(--bs);letter-spacing:.03em;color:#fffdf7;text-decoration:underline;text-decoration-color:rgba(255,253,247,.6);text-decoration-thickness:2px;text-underline-offset:6px}
+T* .fl-next em{display:none}
+
+/* ── « Plus de retour en arrière » ── */
+T* .sep-row:not(.stn-sub):not([hidden]){column-gap:12px;margin:14px 0}
+T* .sep-row .sep-sig i{border-radius:0}
+T* .sep-row .sep{border:2px solid #e5484d;border-radius:3px;background:#0e0e10;box-shadow:none;text-align:center;padding:20px 22px}
+T* .sep-row .sep h3{justify-content:center;font:900 clamp(26px,2.8vw,38px)/1 var(--bs);color:#fffdf7;text-wrap:balance}
+T* .sep-row .sep h3 svg{stroke:#e5484d}
+T* .sep-row .sep p{font:500 16.5px/1.55 var(--ch);color:#fffdf7;text-align:center;text-wrap:pretty;max-width:none}
+
+/* ── L'ÉVÉNEMENT : la révélation reste sur l'affiche ── */
+T* .era-sec.evt .stn-txt{bottom:calc(100lvh - 100svh + var(--hud-h,50px) + 128px)}
+T* .era-sec.evt .zbody{margin-top:calc(-1 * (100lvh - 100svh + var(--hud-h,50px) + 108px));padding:0 20px 20svh;position:relative;z-index:1}
+T* .crisis-wrap .crisis-content{padding:0}
+T* .crisis-spoil{width:min(100%,760px);margin:0 auto;border:2px solid #fffdf7;border-radius:3px;background:#0e0e10}
+T* .crisis-spoil>summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;box-sizing:border-box;padding:12px 16px;font:900 21px/1.05 var(--bs);letter-spacing:.02em;text-transform:uppercase;text-align:center;text-wrap:balance;color:#fffdf7}
+T* .crisis-spoil>summary:hover{background:#fffdf7;color:#0e0e10}
+T* .crisis-spoil-content{border-top:1px solid rgba(255,253,247,.3);padding:20px 22px 24px;font:500 16.5px/1.6 var(--ch);text-align:center;text-wrap:pretty;color:#fffdf7}
+T* .bn{border:2px solid #fffdf7;border-radius:3px;background:#0e0e10}
+T* .stn-hint{font-size:16.5px;line-height:1.55;color:#fffdf7;max-width:860px;text-wrap:pretty}
+T* .multi .stn-k .emb,T* .evt .stn-k .emb{border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit}
+T* .stn-k .emb::before{content:'· '}
+T* .zone-sec .stn-lines{display:none}
+T* :is(.dep,.ztabs button,.fl-go,.fl-next,.crisis-spoil>summary):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+@media(min-width:721px) and (max-width:1000px){T* .zdep-g:has(.dep:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}T1 .ln-go:has(.par-b button:nth-child(5)) .par-b{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}T1 .ln-go:has(.par-b button:nth-child(5)) .par-b button{grid-column:span 2}T1 .ln-go:has(.par-b button:nth-child(5)) .par-b button:nth-child(n+4){grid-column:span 3}T* .ztabs .zt-nm{display:none}T* .ztabs .zt-n{padding-left:10px}}
+@media(max-width:720px){
+T1 .ln-hero .par-b:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+T1 .ln-hero .par-b:has(button:nth-child(4)) button{min-height:46px;grid-template-columns:36px minmax(0,1fr);font-size:18px}
+T1 .ln-hero .par-b:has(button:nth-child(5)) button:first-child{grid-column:1/-1}
+T* .zdep{margin:0;padding:0 14px 20px 6px}
+T* .zdep-k{font-size:15.5px;margin-bottom:14px;gap:6px}
+T* .zdep-g{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px}
+T* .dep{grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto minmax(66px,1fr)}
+T* .dep .ln-code{font-size:17px}
+T* .dep-tx{padding:8px 5px 11px;gap:4px}
+T* .dep-nm{font-size:18px}
+T* .dep-inf{font-size:14px;letter-spacing:.02em;gap:1px 8px}
+T* .dep.on::after{font-size:12.5px;padding:5px 7px 4px 13px}
+/* trois lignes : l'une sous l'autre, l'affiche à gauche */
+T* .zdep-g:has(.dep:nth-child(3):last-child){grid-template-columns:1fr}
+T* .zdep-g:has(.dep:nth-child(3):last-child) .dep{grid-template-columns:38% 48px minmax(0,1fr);grid-template-rows:minmax(84px,auto)}
+T* .zdep-g:has(.dep:nth-child(3):last-child) .dep-im{grid-column:1;grid-row:1;aspect-ratio:auto}
+T* .zdep-g:has(.dep:nth-child(3):last-child) .ln-code{grid-column:2;grid-row:1}
+T* .zdep-g:has(.dep:nth-child(3):last-child) .dep-tx{grid-column:3;grid-row:1}
+T* .zdep-g:has(.dep:nth-child(3):last-child) .dep-nm{font-size:21px}
+T* .zdep-g:has(.dep:nth-child(3):last-child) .dep.on::after{right:auto;left:0;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);padding:5px 13px 4px 7px}
+T* .ztabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 0 0 -8px;padding:6px 10px}
+T* .ztabs button{min-height:44px;justify-content:stretch}
+T* .ztabs button .ln-code{min-width:40px;padding:0 3px;font-size:15px}
+T* .ztabs .zt-n{flex:1;padding:0 3px;text-align:center;font-size:14px}
+T* .col-hint{font-size:15.5px;margin-top:18px;padding:0 14px 0 6px}
+T* .stn-sub{margin:14px 0 4px}
+T* .stn-sub .stn-plate{margin-left:calc(var(--rail) + 8px)}
+T* .stn-sub .stn-img{aspect-ratio:16/11}
+T* .stn-sub .stn-txt{bottom:14px;padding:0 8px;gap:5px}
+T* .stn-sub .stn-nm{font-size:min(38px,10vw)}
+T* .stn-sub .sep-sig i{width:26px;height:26px;border-width:5px}
+T* .fl-box{padding-right:14px}
+T* .fl-g{display:grid;gap:8px}
+T* .fl-go{justify-content:flex-start;font-size:18px;min-height:48px}
+T* .fl-go .zt-n{margin-left:auto}
+T* .fl-dot{width:30px;height:30px;border-width:6px}
+T* .sep-row .sep{padding:16px 14px;margin-right:14px}
+T* .sep-row .sep p{font-size:15.5px}
+T* .stn-hint{font-size:14.5px;line-height:1.45}
+T* .era-sec.evt .zbody{padding:0 14px 20svh}
+T* .crisis-spoil>summary{font-size:18px;min-height:54px}
+T* .crisis-spoil-content{font-size:15.5px;padding:16px 14px 20px}
+}
+@media(prefers-reduced-motion:reduce){T* .ztabs{transition:none}}
+/* une image très claire (Les origines) doit laisser lire le nom et la consigne */
+T* .zone-sec>.stn .stn-img::after{background:linear-gradient(rgba(14,14,16,.12),rgba(14,14,16,.3) 34%,rgba(14,14,16,.84) 68%,rgba(14,14,16,.92))}
+T* .zdep{padding-bottom:0}
+T* .stn-k .emb::before{content:'·';margin-right:8px}
+@media(max-width:720px){T* .zdep{padding-bottom:0}}
+T* .sep-row .sep h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
+T* .sep-row .sep h3 .d{margin:0;flex-basis:100%;text-align:center;font:800 18px/1 var(--bs);letter-spacing:.05em;color:rgba(255,253,247,.8)}
+@media(max-width:360px){T1 .ln-hero .par-b:has(button:nth-child(4)) button{font-size:16px;grid-template-columns:30px minmax(0,1fr)}T* .dep{grid-template-columns:38px minmax(0,1fr)}T* .dep .ln-code{font-size:15px}T* .dep-nm{font-size:16px}T* .dep-inf{font-size:13px}T* .ztabs button .ln-code{min-width:34px;font-size:13.5px}T* .ztabs .zt-n{font-size:12.5px;padding:0 1px}T* .fl-go{font-size:16px}}

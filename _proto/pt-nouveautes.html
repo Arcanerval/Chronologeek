@@ -998,7 +998,7 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
     '</section>';
   }
   function meta(n,l){
-    return pl(n,'change')+(l?' · '+l+(l>1?' linhas abertas':' linha aberta'):'');
+    return pl(n,'mudança')+(l?' · '+l+(l>1?' linhas abertas':' linha aberta'):'');
   }
 
   /* ── le plan du haut : aujourd'hui, puis un mois par station ─────
@@ -1017,7 +1017,7 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
       h+='<a class="lm-st'+(i%2?' lo':'')+(m.key===NOW_M?' cur':'')+(m.key?'':' org')+'" href="#m-'+(m.key||'avant')+'"'+
         ' data-m="'+(m.key||'avant')+'"'+
         ' style="left:'+(x*100).toFixed(3)+'%;--s:'+s+'px;--d:'+(0.12+0.95*x).toFixed(2)+'s"'+
-        ' aria-label="'+esc(nom)+'"><span class="lm-lb">'+esc(nom)+'<small>'+pl(k,'change')+'</small></span></a>';
+        ' aria-label="'+esc(nom)+'"><span class="lm-lb">'+esc(nom)+'<small>'+pl(k,'mudança')+'</small></span></a>';
     });
     map.innerHTML='<span class="lm-dep">Hoje</span>'+
       '<div class="lm-track"><div class="lm-fill"></div>'+h+'<span class="lm-train">'+TRAIN+'</span></div>'+
@@ -1084,7 +1084,7 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
     else if(KIND[h.kind]) bits.push(KIND[h.kind][0]);
     if(h.meta) bits.push(h.meta);
     document.getElementById('last-m').textContent=bits.join(' · ');
-    var mo=newest.label.split(' ');
+    var mo=newest.label.replace(' de ',' ').split(' ');
     document.getElementById('last-d').innerHTML=esc(mo[0].slice(0,4)+(mo[0].length>4?'.':''))+
       '<small>'+esc(mo[1]||'')+'</small>';
     tk.href=h.href||'#c-0';
@@ -1154,15 +1154,15 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
       var st=document.querySelector('.lm-st[data-m="'+sec.dataset.m+'"]');
       if(st){
         st.hidden=(vis.length===0);
-        var sm=st.querySelector('small'); if(sm) sm.textContent=pl(vis.length,'change');
+        var sm=st.querySelector('small'); if(sm) sm.textContent=pl(vis.length,'mudança');
       }
     });
     var lmn=document.getElementById('lm-n'); if(lmn) lmn.textContent=n;
 
-    document.getElementById('fcount').textContent=n+' change'+(n>1?'s':'')+' exibidas';
+    document.getElementById('fcount').textContent=n+' mudança'+(n>1?'s':'')+' exibidas';
     document.getElementById('empty').hidden=(n>0);
     document.getElementById('h-n').textContent=n;
-    document.getElementById('h-lbl').textContent='change'+(n>1?'s':'');
+    document.getElementById('h-lbl').textContent='mudança'+(n>1?'s':'');
     document.getElementById('h-bar').innerHTML=segs;
     document.getElementById('h-last').textContent=
       newest?('última · '+newest.label.toLowerCase()):'';

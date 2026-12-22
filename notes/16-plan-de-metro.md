@@ -1,5 +1,7 @@
 ## Le plan de métro, publié le 28 septembre 2026
 
+> Depuis le 22 décembre 2026, le dessin décrit ici est recouvert par « Cinéma » : lire `22-cinema.md`. Ce qui suit reste vrai pour les sources et le fonctionnement.
+
 L'accueil et la page Star Wars sont passés au design « ligne de métro ».
 **Les maquettes ne sont plus la source** : `maquette-accueil-train*.html` et
 `maquette-starwars-train.html` ont été recopiées dans `e-accueil.html` et

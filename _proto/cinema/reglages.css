@@ -1,0 +1,20 @@
+/* ═══ LES RÉGLAGES DU VISITEUR. `reglages.mjs` les pose sur <html> avant l'affichage ; le dessin
+   passe en `!important` sur presque tout, alors chacun se redit ici, un cran au-dessus. ═══ */
+
+/* sans vignettes */
+R*[data-cg-cp] .bu .bu-fig{display:none}
+R*[data-cg-cp] .bu .bu-head{grid-template-columns:minmax(0,1fr) auto;padding-left:0}
+R*[data-cg-cp] .bu .bu-head :is(.bu-txt,.bu-tags,.bu-title,.bu-meta,.bu-note){grid-column:1}
+R*[data-cg-cp] .bu .bu-head>.bu-end{grid-column:2}
+
+/* les affiches floutées et le synopsis caché tant que l'œuvre n'est pas cochée */
+R*[data-cg-flou] .bu:has([data-check][aria-checked="false"]) :is(.bu-fig img,.expand-poster img){filter:blur(9px) saturate(.8)}
+R*[data-cg-flou] .bu .bu-fig{overflow:hidden}
+R*[data-cg-sp] .bu:has([data-check][aria-checked="false"]) .expand-synopsis{display:none}
+
+/* sans animations */
+R*[data-cg-calme] :is(*,*::before,*::after){animation:none;transition:none;scroll-behavior:auto}
+R*[data-cg-calme] *::before,R*[data-cg-calme] *::after{animation:none;transition:none}
+
+/* ce qui est caché reste caché */
+R* [hidden]{display:none}

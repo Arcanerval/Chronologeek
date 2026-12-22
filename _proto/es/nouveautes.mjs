@@ -107,6 +107,12 @@ export default {
 
 /* Le bloc `i18n-off` des mois : la branche anglaise, en espagnol. */
 export const RETOUCHES = [
+  ["pl(n,'change')", "pl(n,'cambio')"],
+  ["pl(k,'change')", "pl(k,'cambio')"],
+  ["pl(vis.length,'change')", "pl(vis.length,'cambio')"],
+  ["n+' change'+(n>1?'s':'')", "n+' cambio'+(n>1?'s':'')"],
+  ["textContent='change'+(n>1?'s':'')", "textContent='cambio'+(n>1?'s':'')"],
+  ["newest.label.split(' ')", "newest.label.replace(' de ',' ').split(' ')"],
   ["(total>1?'changes':'change')", "(total>1?'cambios':'cambio')"],
   ["var FR = document.documentElement.lang !== 'en';", "var FR = false;"],
   ["['January','February','March','April','May','June',", "['enero','febrero','marzo','abril','mayo','junio',"],

@@ -1,0 +1,205 @@
+/* ═══ LES MENUS. Le menu ouvert est en affiches. ═══ */
+T*{--hd:70px;--pap:#fffdf7;--noir:#0e0e10;--gris:rgba(255,253,247,.76);--trait:rgba(255,253,247,.34);--omb:0 1px 2px rgba(8,8,10,.9),0 2px 10px rgba(8,8,10,.75)}
+T* :is(.ndx,.ndx-v,.rg-v,.rg-ret)[hidden]{display:none}
+
+/* ── LE BANDEAU : logo au centre, posé sur l'affiche en haut de page, noir dès qu'on descend ou qu'on l'ouvre ── */
+T* header{background:var(--noir);border-bottom:2px solid var(--pap);margin-bottom:calc(-2px - var(--hd) - env(safe-area-inset-top,0px));transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .2s,border-color .2s}
+T* header .wrap{display:grid;grid-template-columns:1fr minmax(120px,270px) 1fr;align-items:center;gap:26px;height:var(--hd);box-sizing:border-box;padding-top:0;padding-bottom:0}
+T* :is(.ln-hero,.plan){padding-top:var(--hd)}
+T*.sommet header{background:transparent;border-color:transparent}
+T*.ouvert header{background:var(--noir);border-color:rgba(255,253,247,.18);transform:none}
+T* header :is(.nav-links,.burger,.drawer,.drawer.open){display:none}
+T* header .brand{grid-column:2;grid-row:1;width:100%;min-width:0}
+T* header .brand img{filter:drop-shadow(0 1px 2px rgba(8,8,10,.9))}
+T* .mn{display:flex;align-items:center;gap:30px}
+T* .mn.g{grid-column:1;grid-row:1}
+T* .mn.d{margin-left:auto}
+T* .m-dr{grid-column:3;grid-row:1;display:flex;align-items:center;gap:20px}
+T* .mn :is(a,button){position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0;border:0;background:none;font:800 20px/1 var(--bs);letter-spacing:.035em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--pap);cursor:pointer}
+T*.sommet:not(.ouvert) .mn :is(a,button){text-shadow:var(--omb)}
+T* .mn :is(a,button)::after{content:'';position:absolute;left:0;right:0;bottom:5px;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+T* .mn :is(a,button):hover::after,T* .mn :is([aria-current],[data-ici])::after,T* header:has(.ndx-l [aria-current]) .m-u::after{transform:none}
+T* .mn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.2;transition:transform .2s}
+T* .mn [aria-expanded=true]{color:var(--hot)}
+T* .mn [aria-expanded=true] svg{transform:rotate(180deg)}
+T* header .nav-tools{display:flex;gap:4px;margin:0;flex:none}
+T* header .cg-roue{width:44px;height:44px}
+T* header .lang-btn{display:grid;place-items:center;min-width:44px;height:44px}
+T* header .lang-btn svg{width:32px;box-shadow:none}
+T* .m-ouv{display:none}
+T* :is(.mn a,.mn button,.m-ouv,.ndx a,.ndx button,footer a,.rg button,.rg select):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+html[data-m]:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable;background:#0e0e10}
+
+/* ── LE MENU OUVERT : il prolonge le bandeau, à la hauteur de ce qu'il contient ── */
+T* .ndx{position:absolute;top:100%;left:0;right:0;box-sizing:border-box;max-height:calc(100dvh - var(--ht,70px));overflow:hidden auto;overscroll-behavior:contain;background:var(--noir);border-bottom:2px solid var(--pap);padding:26px max(24px,calc(50vw - 640px)) 30px}
+T* .ndx-v{position:fixed;inset:0;z-index:40;background:rgba(8,8,10,.62)}
+T* .ndx :is(.ndx-p,.ndx-r){display:none}
+T* .ndx-l a{color:var(--pap);text-decoration:none;text-transform:uppercase;font:800 18px/1.05 var(--bs);letter-spacing:.02em}
+
+/* Affiches : l'image de chaque univers, intacte, son nom dessous */
+M1 .ndx-l{--c:7;--g:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px var(--g)}
+M1 .ndx-l a{display:block;box-sizing:border-box;width:calc((100% - (var(--c) - 1)*var(--g))/var(--c) - .1px);text-align:center}
+M1 .ndx-l img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#1b1b20;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
+M1 .ndx-l span{display:block;margin-top:9px;text-wrap:balance}
+M1 .ndx-l a:is(:hover,[aria-current]) img{outline-color:var(--k)}
+M1 .ndx-l a:is(:hover,[aria-current]) span{color:var(--k)}
+
+
+/* ═══ LE PIED : une bande courte ═══ */
+T* footer{padding:0;background:var(--noir);border:0;border-top:2px solid var(--pap)}
+T* footer .foot{display:block;max-width:1280px;margin:0 auto;padding:26px 24px 24px}
+T* footer :is(.f-lines,.f-head,.f-uni,.f-more,.legal){display:none}
+T* .pd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px 30px}
+T* .pd .f-logo{display:block;width:min(270px,100%);height:auto}
+T* .pd-l{display:flex;gap:30px}
+T* footer .pd-l a{display:inline-flex;align-items:center;min-height:44px;padding:0;font:800 20px/1 var(--bs);letter-spacing:.035em;text-transform:uppercase;text-decoration:none;color:var(--pap)}
+T* .f-suiv{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 16px}
+T* .pd .kofi{margin:0;padding:0}
+T* .pd .soc{display:flex;gap:2px;margin:0}
+T* .pd .soc a{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;color:inherit;opacity:1}
+T* .pd .soc svg{width:23px;height:23px;fill:currentColor}
+T* footer .pd-s{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;max-width:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,253,247,.18);font:14px/1.5 var(--ch);color:var(--gris);opacity:1}
+T* .pd-s span{padding:5px 0}
+T* footer .pd-s a{padding:5px 0;font:inherit;color:var(--pap);text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:4px}
+T* footer .pd a:hover{color:var(--hot)}
+
+/* ═══ LES RÉGLAGES : la fenêtre de l'itinéraire, ses cases et ses étiquettes ═══ */
+T* .rg{width:min(850px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;padding:0;overflow:hidden auto;background:var(--noir);color:var(--pap);border:2px solid var(--pap);border-radius:3px;box-shadow:none;font:15px/1.5 var(--ch)}
+T* .rg::backdrop{background:rgba(8,8,10,.86)}
+T* .rg-in{padding:0;background:none}
+T* .rg :is(.rg-filet,h2 svg,.rg-dek){display:none}
+T* .rg-ban{height:152px;margin-bottom:-74px;background:linear-gradient(transparent 45%,#0e0e10 99%),var(--im) center 28%/cover no-repeat}
+T* .rg[data-vue] .rg-ban{display:none}
+T* .rg-tete{position:relative;z-index:3;display:flex;align-items:center;gap:4px;margin:0;padding:12px 20px 14px 24px;border:0;background:none}
+T* .rg[data-vue] .rg-tete{position:sticky;top:0;background:var(--noir)}
+T* .rg:not([data-vue]) h2{text-shadow:var(--omb)}
+T* .rg:not([data-vue]) .rg-x{position:absolute;top:-82px;right:12px;background:var(--noir)}
+T* .rg:not([data-vue]) .rg-x:hover{background:var(--pap)}
+T* .rg .rg-i{flex:none;width:20px;height:20px;fill:none;stroke:var(--uni,var(--hot));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+T* .rg h2{flex:1;margin:0;font:900 34px/1 var(--bs);letter-spacing:.015em;text-transform:uppercase;color:var(--pap)}
+T* :is(.rg-x,.rg-ret){position:static;display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:3px;background:none;color:var(--pap);font-size:20px;cursor:pointer}
+T* .rg-x{order:3}
+T* .rg-ret{margin-left:-12px}
+T* .rg-ret svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6}
+T* :is(.rg-x,.rg-ret):hover{background:var(--pap);color:var(--noir)}
+T* .rg-corps{min-height:0;padding:6px 24px 8px}
+T* .rg-corps::before{content:none}
+/* les quatre cases */
+T* .rg-4{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding-bottom:20px}
+T* .rg-c{display:block;min-width:0;margin:0;padding:0;border:0;background:none;text-align:left;color:var(--pap);cursor:pointer}
+T* .rg-c small{display:flex;align-items:center;gap:8px;margin:0 0 7px;font:800 15px/1 var(--bs);letter-spacing:.07em;text-transform:uppercase;color:var(--gris)}
+T* .rg-c>span,T* .rg select{display:flex;align-items:center;width:100%;height:52px;box-sizing:border-box;margin:0;border:2px solid var(--trait);border-radius:3px;font:800 21px/1.2 var(--bs);letter-spacing:.01em;text-transform:none;color:var(--pap);background-color:#1b1b20;cursor:pointer}
+T* .rg-c>span{padding:0 12px 0 14px;gap:8px}
+T* .rg-c b{flex:1;display:flex;align-items:center;gap:7px;min-width:0;height:30px;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+T* .rg-c b img{width:auto;height:28px;max-width:80px;border-radius:3px}
+T* .rg-c b img.cs{height:18px;max-width:74px;margin-right:6px;border-radius:0;filter:brightness(0) invert(1)}
+T* .rg-c b em{font-style:normal;font-size:18px;color:var(--gris)}
+T* .rg-c>span>svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6}
+T* .rg select{padding:0 44px 0 14px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;background:#1b1b20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffdf7' stroke-width='2.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/22px no-repeat}
+T* .rg-c:hover>span,T* .rg select:hover{border-color:var(--pap)}
+T* .rg option{font:15px/1.4 var(--ch);background:#1b1b20;color:var(--pap)}
+/* le tableau */
+T* .rg-r{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:center;gap:14px;padding:11px 0;border-top:1px solid rgba(255,253,247,.18)}
+T* .rg-rt{display:flex;align-items:center;gap:9px;font:800 15px/1.1 var(--bs);letter-spacing:.07em;text-transform:uppercase;color:var(--gris)}
+T* .rg-r>div,T* :is(.rg-ch,.rg-seg){display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;background:none}
+T* :is(.rg-ch,.rg-seg) button,T* .rg-sw{display:inline-flex;align-items:center;gap:7px;width:auto;min-height:38px;box-sizing:border-box;margin:0;padding:0 11px;border:2px solid var(--trait);border-radius:3px;background:none;color:var(--gris);font:800 16px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+T* :is(.rg-ch,.rg-seg) button::before,T* .rg-ch:not(.barre) button[aria-pressed=true]::before{content:none}
+T* :is(.rg-ch,.rg-seg) button:hover,T* .rg-sw:hover{border-color:var(--pap);color:var(--pap);background:none}
+T* .rg-ch:not(.barre) button[aria-pressed=true],T* .rg-seg button[aria-pressed=true],T* .rg-sw:has(:checked),T* .rg-ch.barre button[aria-pressed=false]{background:var(--pap);border:2px solid var(--pap);color:var(--noir);font-weight:800}
+T* .rg-ch.barre button[aria-pressed=true]{border:2px solid var(--trait);color:var(--gris);text-decoration:none}
+T* .rg-ch.barre button:not([style]) i{display:none}
+T* .rg-ch.barre i{width:10px;height:10px;box-shadow:inset 0 0 0 2px var(--k,#8a8894)}
+T* .rg-ch.barre button[aria-pressed=false] i{background:var(--k,#8a8894);box-shadow:none}
+T* .rg-seg button[aria-pressed=true],T* .rg-sw:has(:checked),T* .rg #rg-pf button[aria-pressed=true],T* .rg #rg-cs button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--noir)}
+T* .rg-sw{position:relative}
+T* .rg-sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+T* .rg-sw:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+/* les listes longues */
+T* .rg-n{margin:0 0 16px;font:15px/1.45 var(--ch);font-style:normal;color:var(--gris)}
+T* .rg[data-vue] .rg-corps{padding-bottom:24px}
+T* .rg-ch img{height:22px;border-radius:2px}
+T* #rg-pf button{min-height:44px;padding:0 12px 0 9px}
+T* #rg-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+T* #rg-cs button{justify-content:center;min-height:56px}
+T* .rg-ch img.cs{height:20px;max-width:104px;filter:brightness(0) invert(1)}
+T* .rg-ch button[aria-pressed=true] img.cs{filter:brightness(0)}
+T* .rg-u{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
+T* .rg-uc{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:0;padding:0;border:0;border-radius:0;background:none;opacity:1}
+T* .rg-uc b{display:none}
+T* .rg-uc img{grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#1b1b20;outline:2px solid transparent;outline-offset:2px;transition:opacity .15s}
+T* .rg-uc span{grid-column:1/-1;margin-top:8px;font:800 17px/1.05 var(--bs);letter-spacing:.02em;text-align:center;text-transform:uppercase;white-space:nowrap;color:var(--pap)}
+T* .rg-uc button{width:44px;height:40px;border-radius:3px;color:rgba(255,253,247,.6);background:none}
+T* .rg-uc button[data-v=fav]{justify-self:end}
+T* .rg-uc button:hover{background:none;color:var(--pap)}
+T* .rg-uc button svg{width:22px;height:22px}
+T* .rg-uc.fav img{outline-color:var(--hot)}
+T* .rg-uc.fav span,T* .rg-uc button[data-v=fav][aria-pressed=true]{color:var(--hot)}
+T* .rg-uc.off img{opacity:.28}
+T* .rg-uc.off span{color:rgba(255,253,247,.6);text-decoration-thickness:2px}
+T* .rg-uc button[data-v=off][aria-pressed=true]{color:var(--pap);background:none}
+/* le bas de la fenêtre */
+T* .rg-bar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:14px 24px 18px;background:var(--noir);border:0;border-top:2px dashed rgba(255,253,247,.4)}
+T* .rg-raz{padding:12px 0;font:800 17px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;color:var(--gris);text-decoration:underline;text-decoration-color:var(--trait);text-decoration-thickness:2px;text-underline-offset:6px}
+T* .rg-raz:hover{color:var(--pap)}
+T* .rg-go{min-height:48px;padding:0 26px;border:0;border-radius:3px;background:var(--hot);color:var(--noir);font:900 20px/1 var(--bs);letter-spacing:.02em;text-transform:uppercase}
+T* .rg-go:hover{background:var(--pap)}
+T* .rg[data-vue] .rg-raz{visibility:hidden}
+
+/* ═══ ORDINATEUR ÉTROIT ET TABLETTE ═══ */
+@media(max-width:1180px){T* .mn{gap:20px}T* .mn :is(a,button){font-size:18px;letter-spacing:.02em}T* .m-dr{gap:12px}}
+@media(max-width:1000px){M1 .ndx-l{--c:5}T* header .wrap{gap:14px}T* .mn{gap:14px}T* .mn :is(a,button){font-size:16px;letter-spacing:.01em}}
+
+/* ═══ LE TÉLÉPHONE ═══ */
+@media(max-width:720px){
+T*{--hd:60px}
+T* .mn{display:none}
+T* header .wrap{grid-template-columns:1fr minmax(0,190px) 1fr;gap:10px;padding-left:12px;padding-right:12px}
+T* header .cg-roue{display:none}
+T* .m-dr{justify-self:end}
+T* .m-ouv{grid-column:1;grid-row:1;justify-self:start;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--pap);cursor:pointer}
+T* .m-ouv svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.6}
+T*.sommet:not(.ouvert) .m-ouv svg{filter:drop-shadow(0 1px 2px rgba(8,8,10,.9))}
+T* .m-ouv .x,T* .m-ouv[aria-expanded=true] .m{display:none}
+T* .m-ouv[aria-expanded=true] .x{display:inline}
+T* header .lang-btn svg{width:28px}
+/* le menu ouvert : les pages, les univers, les réglages, sur toute la hauteur */
+T*.ouvert,T*.ouvert body{overflow:hidden}
+T* .ndx{height:calc(100dvh - var(--ht,60px));padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));border:0}
+T* .ndx .ndx-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+T* .ndx-p a,T* .ndx .ndx-r{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;box-sizing:border-box;padding:0;border:2px solid var(--trait);border-radius:3px;background:none;font:800 19px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--pap);cursor:pointer}
+T* .ndx-p a[aria-current]{background:var(--pap);border-color:var(--pap);color:var(--noir)}
+T* .ndx .ndx-r{width:100%;margin-top:18px}
+T* .ndx-r svg{width:20px;height:20px}
+M1 .ndx-l{--c:3;--g:9px;gap:14px var(--g)}
+M1 .ndx-l a{font-size:15.5px;letter-spacing:.01em}
+M1 .ndx-l span{margin-top:6px}
+/* le pied */
+T* footer .foot{padding:28px 18px 20px}
+T* .pd{grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px}
+T* .pd .f-logo{width:220px}
+T* .f-suiv{order:2;justify-content:center}
+T* .pd-l{order:1}
+T* footer .pd-s{order:3;gap:0 18px;padding-top:10px;font-size:13.5px}
+/* les réglages */
+T* .rg-tete{padding:10px 8px 6px 16px}
+T* .rg h2{font-size:28px}
+T* .rg-corps{padding:4px 16px 6px}
+T* .rg-4{gap:12px 10px;padding-bottom:16px}
+T* .rg-c small{font-size:14px;letter-spacing:.04em}
+T* .rg-c>span,T* .rg select{height:50px;font-size:18px}
+T* .rg-c>span{padding:0 8px 0 11px}
+T* .rg select{padding:0 36px 0 11px;background-position:right 8px center}
+T* .rg-r{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0}
+T* .rg-rt{justify-content:center}
+T* .rg-ban{height:140px;margin-bottom:-60px}
+T* .rg:not([data-vue]) .rg-x{top:-74px;right:6px}
+T* .rg-r>div,T* .rg-r :is(.rg-ch,.rg-seg){justify-content:center}
+T* .rg-r :is(.rg-ch,.rg-seg) button,T* .rg-sw{min-height:42px;font-size:15.5px;padding:0 10px}
+T* .rg-u{grid-template-columns:1fr 1fr;gap:14px 10px}
+T* .rg-c b img{height:24px}
+T* .rg-c b{font-size:16.5px;letter-spacing:0}
+T* #rg-cs{grid-template-columns:1fr 1fr}
+T* .rg-bar{padding:12px 16px 14px}
+}
+@media(prefers-reduced-motion:reduce){T* header,T* .mn ::after,T* .mn svg,M1 .ndx-l img,T* .rg button,T* .rg-sw{transition:none}}

@@ -1,5 +1,7 @@
 ### Le menu : trois univers en clair, trois sous un déroulant
 
+> Depuis le 22 décembre 2026, le dessin décrit ici est recouvert par « Cinéma » : lire `22-cinema.md`. Ce qui suit reste vrai pour les sources et le fonctionnement.
+
 Six univers alignés débordaient la barre. Depuis le **18 août 2026**, Star Wars,
 Marvel et DC restent en clair ; Avatar Legends, Star Trek, The Walking Dead,
 Dragon Age depuis le 20 août, Assassin's Creed depuis le 25, DC Animation

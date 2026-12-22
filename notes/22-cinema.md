@@ -1,0 +1,59 @@
+## Le dessin « Cinéma », sur tout le site depuis le 22 décembre 2026
+
+Choisi par Niko après une série d'essais (Cinéma, Cases, Jeu vidéo, Carte). Il habille les
+pages existantes : données, moteur, URL et clés du navigateur n'ont pas bougé.
+
+### Où il vit
+
+- **`_proto/cinema/*.css`** → `/cinema.css`, **`_proto/cinema/cinema.js`** → `/cinema.js`.
+  Ne jamais éditer les deux fichiers de la racine.
+- **`_proto/cinema.mjs`** compile la feuille (`feuille()`) et habille chaque page à la
+  publication (`habiller()`, étape 10 de `publier()`) : attributs de `<html>`, bandeau, menu,
+  pied, haut de page. Les fiches, la confidentialité et « avant Doomsday » prennent le menu et
+  le pied de la page Star Wars, comme avant (`habillage()`), et posent `LIEN` et `FIN`.
+- Les sources `e-*.html`, `en-*`, `es-*`, `pt-*` gardent leur ancien menu et leur ancien pied :
+  `habiller()` y lit les libellés et les liens, puis les remplace. **Un univers ajouté entre au
+  menu tout seul**, par `var U` de l'accueil.
+
+### La feuille
+
+- Chaque déclaration sort en `!important` : elle passe sur le CSS des sources et sur celui
+  qu'`e-app.js` écrit au chargement. **`!simple`** retire cet `!important` à une déclaration
+  quand un script doit garder le dernier mot. Seul cas : les marges du plan, que `etage()`
+  agrandit quand les étiquettes montent d'un étage. Sans lui, elles couvraient les voies.
+- Préfixes, du plus faible au plus fort : `H*`, `H4`, `T*`, `M1`, `T1`, `P*` (pages sans
+  timeline), `R*` (réglages du visiteur).
+- `data-da` vaut `h` (accueil) ou `c` ; `data-g` porte le genre : `accueil`, la clé de
+  l'univers, `dossier-sw`, `dossiers`, `a-venir`, `nouveautes`, `fiche`, `texte`, `avant`.
+- **Un réglage du visiteur se redit dans `reglages.css`.** Le CSS de `reglages.mjs` est moins
+  fort que le dessin : une option neuve sans sa ligne ici ne ferait rien, sans erreur.
+- La feuille est en `media="screen"` : l'impression garde la sienne.
+
+### Le script
+
+- Textes des quatre langues dans la table `L` en tête du fichier.
+- **Il n'écrit jamais dans `localStorage`.**
+- « Texte plus grand » pose un `zoom` sur `<body>` : une mesure prise à l'écran se divise par
+  `zoom()` avant de redevenir un style, sinon le train quitte la ligne.
+- Marvel, les autres univers : `terre()` retire la lettre finale. **10005, 10005A, 10005A/B et
+  10005B sont la même Terre** pour les panneaux (demandé par Niko) ; le badge garde le texte exact.
+
+### L'écran d'arrivée
+
+Il ne s'ouvre de lui-même que sur les pages qui proposent découvrir **et** revoir (ou rejouer) :
+c'est là qu'il évite un spoil. `habiller()` retire l'ouverture des autres pages ; `#choix`
+l'ouvre toujours. La clé reste `<clé>-mode`. Le réglage « Sans intro à l'accueil » (`arrivee`) ne parle que de l'accueil.
+
+### Ce qui a mordu
+
+- **`<header>` apparaît dans un commentaire CSS** de DC, Zelda, Pokémon et d'autres : une
+  recherche sur toute la page mangeait du `<style>` au vrai menu, et la page sortait vide sans
+  erreur. `habiller()` cherche le menu et le pied après `</head>`.
+- Changer une hauteur du haut de page demande `node _proto/mesurer-plans.mjs`, puis une
+  publication : `verifier.mjs` le dit.
+
+### Les mentions légales
+
+Le pied court ne les tient plus. Le texte entier (« ni approuvé ni certifié par TMDB », les
+marques) est au bas de la page Confidentialité, relevé dans le pied des sources par
+`publier.mjs` : le corriger là-bas. Les sources de données restent citées au pied.

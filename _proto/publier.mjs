@@ -35,7 +35,7 @@ function writeFileSync(f, c, ...o) {
   for (let i = 0; ; i++) {
     try { return poser(f, contenu, ...o); }
     catch (e) {
-      if (i > 9 || !['UNKNOWN', 'EBUSY', 'EPERM'].includes(e.code)) throw e;
+      if (i > 99 || !['UNKNOWN', 'EBUSY', 'EPERM'].includes(e.code)) throw e;
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150);
     }
   }
@@ -62,6 +62,7 @@ import { confidentialite } from './confidentialite.mjs';
 import { avant, banniere, BANNIERE_CSS, SORTIES } from './avant.mjs';
 import { faqAccueil, FAQ_CSS, FAQ_ANCRE } from './faq-accueil.mjs';
 import { decomptes, appliquer, accorderBande } from './decomptes.mjs';
+import { feuille, script, habiller, universDe } from './cinema.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, '..');
@@ -1135,6 +1136,10 @@ const TRACES = [
 /* ── Transformation d'un proto ──────────────────────────────────────────── */
 
 const problemes = [];
+// Les dix-neuf univers du menu, lus dans l'accueil de chaque langue, et les mentions
+// légales du pied d'avant, que la page Confidentialité porte depuis le dessin « Cinéma ».
+const UNIVERS = Object.fromEntries(LANGUES.map(l => [l, universDe(lire(`_proto/${ROUTES.find(r => r.cle === 'accueil')[l].proto}`), LIENS)]));
+const MENTIONS = {};
 const bilan = [];
 // Les chiffres de l'accueil et des Dossiers, comptés une fois dans les
 // données. Voir `decomptes.mjs` : chaque ajout de média en faisait autant de
@@ -1347,6 +1352,11 @@ ${RES_ITI}` : '') +
   // 9. les images à la taille où elles s'affichent
   h = alleger(h);
 
+  // 10. le dessin « Cinéma » : bandeau, menu, pied et haut de page (cinema.mjs)
+  MENTIONS[langue] = MENTIONS[langue] || (h.match(/<div class="legal">([\s\S]*?)<br\/>/) || [])[1];
+  h = habiller(h, { genre: route.cle, langue, moi: c.url, univ: URLS[langue][route.cle], ou: c.sortie, problemes,
+    U: { liste: UNIVERS[langue], accueil: URLS[langue].accueil, dossiers: URLS[langue].dossiers, avenir: URLS[langue]['a-venir'], nouveautes: URLS[langue].nouveautes } });
+
   if (h === avant) problemes.push(`${c.sortie} : aucune transformation appliquée`);
 
   bilan.push({ sortie: c.sortie, titre: seo.title, octets: h.length, retires, recalcules, ld: ld.length, entrees });
@@ -1388,6 +1398,12 @@ for (const [src, dest] of Object.entries(ASSETS)) {
     LIGNES.filter(L => L.cle === CLE_DE[src][0]).map(L => ({ ligne: L.ligne, nom: nomDe(L.nom, CLE_DE[src][1]) })));
   // Le CSS écrit par `e-app.js` et `e-perso.js` suit la même règle que les pages.
   if (/\.js$/.test(dest) && !/^\/data\//.test(dest)) contenu = repli(contenu).out;
+  copies.push({ dest, octets: contenu.length });
+  if (!CHECK) ecrire(dest.slice(1), contenu);
+}
+
+// Le dessin « Cinéma » : une feuille et un script pour toutes les pages (cinema.mjs)
+for (const [dest, contenu] of [['/cinema.css', feuille(repli)], ['/cinema.js', repli(script()).out]]) {
   copies.push({ dest, octets: contenu.length });
   if (!CHECK) ecrire(dest.slice(1), contenu);
 }
@@ -1577,7 +1593,7 @@ const AVANT_PLAN = [];
   // La politique de confidentialité, au même habillage (`confidentialite.mjs`).
   const urlsCf = { fr: '/fr/confidentialite', en: '/privacy', es: '/es/privacidad', pt: '/pt/privacidade' };
   for (const langue of LANGUES) {
-    const r = confidentialite({ langue, ch: ch[langue], site: SITE, urls: urlsCf });
+    const r = confidentialite({ langue, ch: ch[langue], site: SITE, urls: urlsCf, mentions: MENTIONS[langue] });
     r.html = repli(r.html.replace(/<\/head>/i, () => SELECTEUR_CSS + '\n</head>')).out;
     if (/undefined|NaN/.test(r.html)) problemes.push(`${r.url} : valeur vide dans la page`);
     if (!CHECK) writeFileSync(join(RACINE, r.sortie), r.html);

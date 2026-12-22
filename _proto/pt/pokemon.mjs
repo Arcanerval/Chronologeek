@@ -285,3 +285,8 @@ export default {
   "The three timelines or the release order?":
     "As três cronologias ou a ordem de lançamento?",
 };
+
+export const RETOUCHES = [
+  ["End of the Pokémon network · '+ZONES.length+' station'+(ZONES.length>1?'s':'')+'", "Fim da rede Pokémon · '+ZONES.length+(ZONES.length>1?' estações':' estação')+'"],
+  ["'Pokémon network complete'", "'Rede Pokémon concluída'"],
+];

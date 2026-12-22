@@ -93,6 +93,12 @@ export default {
 };
 
 export const RETOUCHES = [
+  ["pl(n,'change')", "pl(n,'mudança')"],
+  ["pl(k,'change')", "pl(k,'mudança')"],
+  ["pl(vis.length,'change')", "pl(vis.length,'mudança')"],
+  ["n+' change'+(n>1?'s':'')", "n+' mudança'+(n>1?'s':'')"],
+  ["textContent='change'+(n>1?'s':'')", "textContent='mudança'+(n>1?'s':'')"],
+  ["newest.label.split(' ')", "newest.label.replace(' de ',' ').split(' ')"],
   ["(total>1?'changes':'change')", "(total>1?'mudanças':'mudança')"],
   ["var FR = document.documentElement.lang !== 'en';", "var FR = false;"],
   ["['January','February','March','April','May','June',", "['janeiro','fevereiro','março','abril','maio','junho',"],

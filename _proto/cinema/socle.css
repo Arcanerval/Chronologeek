@@ -1,0 +1,79 @@
+/* La barre d'essai : hors du design, à lire avec les yeux fermés */
+#essai-bar{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;background:#fff;color:#111;padding:7px 16px;font:600 13px/1.4 system-ui,sans-serif;position:relative;z-index:99}
+#essai-bar span{display:flex;gap:4px;flex-wrap:wrap}
+#essai-bar a{color:#111;text-decoration:none;padding:4px 10px}
+#essai-bar a[aria-current]{background:#111;color:#fff}
+
+/* ── Le socle : ce que les trois directions corrigent ── */
+html:not([data-da="0"]){--doux:rgba(255,253,247,.72);--filet:rgba(255,253,247,.14);--bs:'Big Shoulders Display','BSD repli',sans-serif;--ch:'Chivo','Chivo repli',sans-serif}
+/* un menu d'une seule encre */
+html:not([data-da="0"]) header{border-bottom:1px solid var(--filet)}
+html:not([data-da="0"]) .nav-links a,html:not([data-da="0"]) .nav-more>summary{color:var(--doux);font:500 14.5px/1.4 var(--ch);letter-spacing:0;text-transform:none;border-bottom-color:transparent}
+html:not([data-da="0"]) .nav-links a:hover,html:not([data-da="0"]) .nav-more>summary:hover{color:var(--paper);filter:none}
+html:not([data-da="0"]) .nav-links a[aria-current]{color:var(--paper);border-bottom-color:var(--uni,var(--paper))}
+html:not([data-da="0"]) .nav-links{gap:20px}
+/* les petites lignes se lisent, elles ne crient plus */
+html:not([data-da="0"]) .bu-n,html:not([data-da="0"]) .lm-dep,html:not([data-da="0"]) .lm-lb small,html:not([data-da="0"]) .upd,html:not([data-da="0"]) .stn-meta,html:not([data-da="0"]) .stn-k,html:not([data-da="0"]) .bu-meta .dur,html:not([data-da="0"]) .hud .lbl,html:not([data-da="0"]) .tl-meta,html:not([data-da="0"]) .tl-ends i,html:not([data-da="0"]) .terminus span,html:not([data-da="0"]) .fcount,html:not([data-da="0"]) .nx-lab,html:not([data-da="0"]) .t-k,html:not([data-da="0"]) .t-st{font-family:var(--ch);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px}
+html:not([data-da="0"]) .stn-meta b,html:not([data-da="0"]) .tl-meta b{color:inherit;font-weight:700}
+/* les repères de lecture : des colonnes, plus des boîtes */
+html:not([data-da="0"]) .keys-title{color:var(--paper);text-transform:none;letter-spacing:0;font-size:30px;margin-top:40px}
+html:not([data-da="0"]) .key{border:0;background:none;padding:18px 0 0;border-top:1px solid var(--filet);border-radius:0}
+html:not([data-da="0"]) .key::before{display:none}
+html:not([data-da="0"]) .keys{gap:28px 36px}
+html:not([data-da="0"]) .key-h{justify-content:flex-start;text-transform:none;letter-spacing:0;font-size:22px}
+html:not([data-da="0"]) .key-h svg{display:none}
+html:not([data-da="0"]) .key p{text-align:left;font-size:14.5px;line-height:1.55;color:var(--doux)}
+html:not([data-da="0"]) .itag{background:none;border:0;padding:6px 0;color:var(--doux);font-weight:500}
+html:not([data-da="0"]) .cuts{border:0;border-top:1px solid var(--filet);border-radius:0;margin-top:0}
+html:not([data-da="0"]) .nx-hote .keys+.cuts,html:not([data-da="0"]) .cuts:first-of-type{margin-top:40px}
+html:not([data-da="0"]) .cuts>summary{justify-content:flex-start;text-transform:none;letter-spacing:0;padding:16px 0}
+html:not([data-da="0"]) .cuts .chev{margin-left:auto}
+html:not([data-da="0"]) .cuts .n{background:none;color:var(--doux);font-weight:500;font-size:13px;letter-spacing:0;text-transform:none;padding:0}
+html:not([data-da="0"]) .cuts-body{border-top:0;padding:0 0 24px}
+html:not([data-da="0"]) .cuts-intro,html:not([data-da="0"]) .cuts-list{text-align:left}
+html:not([data-da="0"]) .nx-in{background:none;border:0}
+html:not([data-da="0"]) .sieve{border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);background:var(--ink)}
+html:not([data-da="0"]) .filt>summary{text-transform:none;letter-spacing:0;font:500 14.5px/1.4 var(--ch)}
+html:not([data-da="0"]) .hud{border-top:1px solid var(--filet)}
+/* l'accueil */
+html:not([data-da="0"]) .lines h2{text-transform:none;letter-spacing:0;font-size:clamp(34px,4.6vw,56px);font-weight:900;line-height:1}
+html:not([data-da="0"]) .field i{opacity:0}
+html:not([data-da="0"]) .duo .deep,html:not([data-da="0"]) .duo .sy{border-top:0}
+html:not([data-da="0"]) .duo .sy .sy-txt::before,html:not([data-da="0"]) .k-lab{display:none}
+html:not([data-da="0"]) .av-ban-in{border:0}
+/* accents et jambages entiers sur le billet */
+html:not([data-da="0"]) .t-nm{line-height:1.2;padding:2px 0 0;margin:-2px 0 -1px}
+html:not([data-da="0"]) .ticket .start.t-go{text-transform:none;letter-spacing:.01em;font-size:20px}
+/* les types en bas de casse */
+html:not([data-da="0"]) .bu-tags .b,html:not([data-da="0"]) .bu-tags .ft{text-transform:lowercase}
+html:not([data-da="0"]) .bu-tags .b::first-letter,html:not([data-da="0"]) .bu-tags .ft::first-letter{text-transform:uppercase}
+html:not([data-da="0"]) #totop{width:72px;height:72px}
+html:not([data-da="0"]) .bu-sub .ep,html:not([data-da="0"]) .bu-sub span{border-left:0}
+html:not([data-da="0"]) .bu-tags>span:not(.b):not(.lv):not(.ft){border:0;background:none;padding:0;font:500 13px/1.3 var(--ch);letter-spacing:0;text-transform:lowercase}
+html:not([data-da="0"]) .bu-tags>span:not(.b):not(.lv):not(.ft)::first-letter{text-transform:uppercase}
+html:not([data-da="0"]) .bu-tags{gap:4px 12px}
+html:not([data-da="0"]) .stn-saga{font:500 15px/1.4 var(--ch);letter-spacing:0;text-transform:none;color:var(--paper)}
+html:not([data-da="0"]) .stn-saga::before{display:none}
+html:not([data-da="0"]) .ln-hero .dek{max-width:900px;text-wrap:balance}
+@media(max-width:720px){
+html:not([data-da="0"]) .m-hd h1,html:not([data-da="0"]) .stn-nm{line-height:.98}
+html:not([data-da="0"]) #totop{width:56px;height:56px}
+#essai-bar a{padding:4px 7px;font-size:12px}
+}
+/* la fiche ouverte */
+html:not([data-da="0"]) .faq{border-left:0;border-top:1px solid var(--filet);background:none;border-radius:0}
+html:not([data-da="0"]) .faq>summary{padding:12px 0;font-size:15px;font-weight:600}
+html:not([data-da="0"]) .faq .a{padding:0 0 14px;font-size:14.5px;line-height:1.55}
+html:not([data-da="0"]) .en-faq{gap:0;margin-top:22px}
+html:not([data-da="0"]) .expand-inner{gap:24px}
+html:not([data-da="0"]) .expand-synopsis{font-size:15px;line-height:1.6}
+html:not([data-da="0"]) .expand-meta strong,html:not([data-da="0"]) .wt>strong{font:500 14px/1.4 var(--ch);letter-spacing:0;text-transform:none;color:var(--doux)}
+html:not([data-da="0"]) .expand-trailer-link,html:not([data-da="0"]) .iti-fiche{text-transform:none;letter-spacing:.01em;font-size:17px;border-radius:0}
+html:not([data-da="0"]) .rows>.ici{font:600 14px/1.4 var(--ch);letter-spacing:0;text-transform:none}
+html:not([data-da="0"]) .rows>.ici::after{border-top:1px solid currentColor}
+html:not([data-da="0"]) .bu-done span{text-transform:none;letter-spacing:.01em;font-size:15px;border-radius:0}
+@media(max-width:720px){html:not([data-da="0"]) .bu .bu-title,html:not([data-da="0"]) .tl-nm,html:not([data-da="0"]) .stn-nm{hyphens:auto;overflow-wrap:break-word;min-width:0}}
+
+/* aucun titre coupé en plein mot */
+html:not([data-da="0"]) :is(.bu .bu-title,.stn-nm,.tl-nm){hyphens:manual}
+@media(min-width:721px) and (max-width:1080px){html:not([data-da="0"]) .nav-links{gap:12px}html:not([data-da="0"]) .nav-links a,html:not([data-da="0"]) .nav-more>summary{font-size:12.5px;white-space:nowrap}}

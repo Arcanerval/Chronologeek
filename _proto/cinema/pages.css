@@ -1,0 +1,83 @@
+/* ═══ LES PAGES SANS TIMELINE : À venir, Nouveautés, Dossiers, fiches, textes.
+   P* passe sur T1. Une station de mois n'a pas d'affiche : elle ne prend pas l'écran. ═══ */
+
+/* À venir et Nouveautés : le mois en grand, posé sur la ligne */
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn{position:relative;top:auto;height:auto;display:grid;overflow:visible;padding:86px 0 0;z-index:auto}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec:first-of-type .stn{padding-top:40px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-rail{display:grid;place-items:center;visibility:visible;position:relative;left:auto;bottom:auto;width:auto;height:auto}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-dot{width:38px;height:38px;box-sizing:border-box;border:7px solid #fffdf7;border-radius:50%;background:#0e0e10;box-shadow:none}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec.now .stn-dot{border-color:var(--hot);background:#0e0e10}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-plate{height:auto;min-height:0;background:none}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-txt{position:relative;bottom:auto;opacity:1;align-items:flex-start;text-align:left;padding:0;gap:9px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-nm{font-size:clamp(48px,7vw,104px);line-height:.9}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-meta{justify-content:flex-start;font-size:16px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-cx{justify-content:flex-start}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-po{right:0}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .rows{padding:26px 0 0}
+/* la page trace déjà sa ligne d'un bout à l'autre, stations comprises */
+P*:is([data-g=a-venir],[data-g=nouveautes]) .rows::before{display:none}
+
+/* le haut : la phrase d'abord, puis les chiffres, la ligne, et l'abonnement en dernier */
+P*:is([data-g=a-venir],[data-g=nouveautes],[data-g=dossiers]) .ln-hero .dek{order:0;margin-top:14px;max-width:760px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .ln-head .tag{margin-top:0;padding:14px 0 0;font:600 16px/1.3 var(--ch);letter-spacing:0;text-transform:none}
+P*[data-g=a-venir] .ln-hero>.wrap{min-height:0;padding-top:120px}
+P*[data-g=a-venir] .ln-hero .ag{order:5;justify-content:center;margin:0 auto 26px;max-width:980px}
+
+/* les Dossiers : deux lignes de texte, l'accroche puis le détail */
+P*[data-g=dossiers] .l-grid .slot .tl-lead{grid-row:2;padding:0;font:600 18px/1.45 var(--ch);color:#fffdf7;text-wrap:pretty}
+P*[data-g=dossiers] .l-grid .lock .lock-bd{align-items:flex-start;text-align:left}
+P*[data-g=dossiers] .l-grid .lock :is(strong,.tl-d){text-align:left}
+
+/* les fiches : le titre se replie, l'affiche se tait derrière lui */
+P*:is([data-g=fiche],[data-g=nouveautes]) .ln-bg::after{background:linear-gradient(rgba(14,14,16,.3),rgba(14,14,16,.62) 34%,rgba(14,14,16,.8) 72%,#0e0e10 99%)}
+P*[data-g=fiche] .ln-hero>.wrap{min-height:calc(100svh - 300px);padding-top:120px}
+P*[data-g=fiche] .f-fil{margin:0 0 16px;font-size:14px;color:rgba(255,253,247,.86);text-shadow:0 1px 2px rgba(8,8,10,.9)}
+P*[data-g=fiche] .ln-head h1{font-size:clamp(60px,10vw,148px);line-height:.88;white-space:normal;max-width:1180px}
+P*[data-g=fiche] .ln-head h1 .nm{white-space:normal}
+P*[data-g=fiche] .f-fin{font:800 clamp(20px,2.4vw,32px)/1.1 var(--bs);letter-spacing:.03em;color:var(--hot);margin-top:10px;text-shadow:0 1px 2px rgba(8,8,10,.9),0 2px 10px rgba(8,8,10,.75)}
+P*[data-g=fiche] .ln-board{gap:20px 34px}
+P*[data-g=fiche] .ln-board .s{flex:none}
+P*[data-g=fiche] .ln-board b{font-size:36px;text-transform:uppercase;padding-bottom:5px;border-bottom:4px solid var(--k,var(--hot))}
+P*[data-g=fiche] .ln-board .s:last-child b{color:var(--hot)}
+P*[data-g=fiche] .f-plan{order:2;width:min(760px,100%);box-sizing:border-box;margin-bottom:30px}
+P*[data-g=fiche] .f-bouts{font:700 14px/1 var(--bs);letter-spacing:.05em;color:#fffdf7}
+
+/* confidentialité et « avant » : le bandeau est posé par-dessus la page */
+P*[data-g=texte] main.cf{padding-top:120px}
+P*[data-g=texte] .cf .tag{color:#0e0e10}
+P*[data-g=avant] .av-hero .in{padding-top:116px}
+
+/* le Dossier : ses livres n'ont pas d'image, le texte prend toute la place */
+@media(max-width:720px){
+P*[data-g=dossier-sw] .bu .bu-head{grid-template-columns:minmax(0,1fr);column-gap:0}
+P*[data-g=dossier-sw] .bu .bu-head :is(.bu-txt,.bu-tags,.bu-title,.bu-note){grid-column:1}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .filt>summary{white-space:nowrap;font-size:21px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .filt>summary .fcount{font-size:13px}
+P*[data-g=fiche] .ticket .t-go{padding:0 12px}
+P*[data-g=fiche] .ticket .t-go .f-go-t{display:none}
+P*[data-g=fiche] .ticket .t-go em{display:inline;font-size:22px;color:#fffdf7}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn{padding-top:56px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-dot{width:30px;height:30px;border-width:6px}
+P*:is([data-g=a-venir],[data-g=nouveautes]) .stn-nm{font-size:min(13vw,56px)}
+P*[data-g=a-venir] .ln-hero>.wrap{padding-top:104px}
+P*[data-g=fiche] .ln-hero>.wrap{min-height:0;padding-top:max(150px,22svh)}
+P*[data-g=fiche] .ln-head h1{font-size:min(23vw,96px)}
+P*[data-g=fiche] .ln-board{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 26px}
+P*[data-g=fiche] .ln-board .s{padding:0}
+P*[data-g=fiche] .ln-board b{font-size:28px}
+P*[data-g=texte] main.cf{padding-top:92px}
+P*[data-g=avant] .av-hero .in{padding-top:88px}
+}
+
+/* DC Animation : « DCAMU » a cinq lettres, l'étiquette des départs en attend quatre */
+@media(min-width:721px){P*[data-g=dcanimation] .dep .ln-code{font-size:18px}}
+/* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
+P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
+/* le logo se touche sur toute la hauteur du bandeau */
+@media(max-width:720px){P* header .brand{padding-top:14px;padding-bottom:14px}}
+/* The Witcher : le second choix (chronologique ou sortie) n'a pas de numéro de voie */
+P* .ln-hero .par-b button:not(:has(.vn)){grid-template-columns:minmax(0,1fr);min-height:46px}
+P* .ln-hero .par-b:has(button .vn)+.par-b,P* .ln-hero .par+.par{margin-top:10px}
+/* « Dernière mise à jour » touchait le titre ; et l'affiche floutée des Nouveautés laissait une bande grise */
+P*:is([data-g=a-venir],[data-g=nouveautes]) .ln-head .tag{display:block;padding-top:12px}
+P*[data-g=nouveautes] .ln-bg::after{background:linear-gradient(rgba(14,14,16,.5),rgba(14,14,16,.82) 34%,#0e0e10 62%)}

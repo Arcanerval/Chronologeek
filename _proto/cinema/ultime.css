@@ -1,0 +1,107 @@
+/* ═══ ULTIME : haut H1, accueil H2, épisodes H3. Ici, ce qui s'ajoute, et d'abord pour le téléphone. ═══ */
+H4 body{background:#0e0e10}
+H4 .rows::after{display:none}
+H4 .rows>.fil{position:absolute;z-index:0;left:calc(var(--rail)/2 - 3px);top:0;bottom:0;width:6px;background:var(--uni);transform:scaleY(0);transform-origin:top;pointer-events:none}
+H4 .bu-tags .b,H4 .bu-tags .ft,H4 .bu-tags>span:not(.b):not(.lv):not(.ft){font-size:11px}
+/* l'écran le plus grand que le navigateur peut donner : pas de bande vide quand sa barre se replie */
+H4 .stn,H4 #dec{height:100lvh}
+H4 #dec{margin-bottom:-100lvh}
+H4 .stn-txt{bottom:calc(100lvh - 100svh + var(--hud-h,50px) + 30px)}
+
+@media(max-width:720px),(max-height:500px){
+/* on descend : le bandeau et Grogu s'effacent, on remonte : ils reviennent */
+H4 header{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+H4 #totop{transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1)}
+H4 .hud{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+html.bas[data-h="4"]:not(#z):not(#y):not(#x) header{transform:translateY(-101%)}
+html.bas[data-h="4"]:not(#z):not(#y):not(#x) #totop{opacity:0;transform:translateY(14px);pointer-events:none}
+/* tant que le premier écran est là, le tableau du haut dit déjà tout : le bandeau du bas attend */
+html.haut[data-h="4"]:not(#z):not(#y):not(#x) .hud:not(:has([aria-expanded=true])){transform:translateY(105%)}
+/* le doigt voit tout de suite qu'il a touché */
+H4 .bu-head:active .bu-fig img,H4 a.slot:active .tl-img img{filter:brightness(.72)}
+H4 .bu-head:active .bu-title,H4 a.slot:active .tl-nm{color:var(--c,var(--uni))}
+}
+@media(max-width:720px){
+/* ── le premier écran tient dans un vrai téléphone, barre d'adresse comprise ── */
+H4 .ln-hero>.wrap{padding:20px 16px 42px;min-height:0}
+H4 .ln-head h1{font-size:min(21vw,calc(148vw / var(--nb,9)))}
+H4 .ln-head h1 .tag{margin-bottom:8px}
+H4 .ln-hero .dek{font-size:15px;line-height:1.4;margin-top:10px}
+H4 .ln-hero .dek b{margin-top:3px}
+H4 .ln-hero .upd{margin-top:6px;font-size:11.5px;letter-spacing:.05em}
+H4 .ln-hero .ln-map{margin-top:0}
+H4 .ln-board{margin-top:12px;width:100%}
+H4 .ln-board .s{padding:9px 2px 8px;flex:1 1 0;min-width:0}
+H4 .ln-board b{font-size:26px}
+H4 .ln-board span{font-size:11px;line-height:1.15;letter-spacing:0;text-transform:none;font-weight:600;color:rgba(255,253,247,.86);margin-top:4px}
+H4 .ln-go{margin-top:14px;gap:10px;width:100%}
+H4 .par{width:100%}
+H4 .ln-hero .par-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px;width:100%}
+H4 .ln-hero .par-b button{min-height:52px;justify-content:center;padding:6px 4px;font-size:15.5px;letter-spacing:.02em;line-height:1.05}
+H4 .ln-hero .par-b button::before{font-size:11px;letter-spacing:.1em}
+H4 .ln-hero .iti-b{min-height:32px;font-size:15px}
+H4 .ticket-row{margin-top:-30px;padding:0 12px}
+H4 .ticket{padding-right:12px;gap:12px}
+H4 .ticket .t-go{min-height:48px;padding:0 14px;font-size:17px}
+H4 .t-k,H4 .t-st{font-size:12px;letter-spacing:.03em}
+/* ── les repères se feuillettent au pouce au lieu d'empiler deux écrans ── */
+H4 .keys{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px;align-items:stretch}
+H4 .keys::-webkit-scrollbar{display:none}
+H4 .key{flex:0 0 82%;scroll-snap-align:start;box-sizing:border-box}
+H4 .key p{font-size:15px;line-height:1.5}
+/* ── stations ── */
+H4 .stn-txt{padding:0 14px;gap:8px}
+H4 .stn-nm{font-size:min(19vw,calc(158vw / var(--w,8)));line-height:.96}
+H4 .stn-cx .cx{font-size:11px}
+/* ── les arrêts ── */
+H4 .era-sec>.wrap:not(.stn){padding:0 0 0 8px}
+H4 .rows{gap:36px}
+H4 .bu:not(:has(.lv.must)) .bu-title{font-size:24px}
+H4 .bu-note{font-size:14.5px;line-height:1.45;padding-right:14px;color:rgba(255,253,247,.86)}
+H4 .bu:has(.lv.must) .bu-title{font-size:min(38px,10vw)}
+H4 .bu-sub .si{font-size:15px;padding:5px 0}
+H4 .bu-sub .si::before{margin-top:-7px}
+/* ── accueil ── */
+H4 .plan .wrap{padding:22px 14px 40px}
+H4 .m-dek{font-size:15.5px}
+H4 .lines>.wrap{padding-top:44px;padding-bottom:24svh}
+H4 .l-grid{margin:0 -12px 0 -14px}
+H4 .l-grid .slot{padding:15px 0 19px}
+H4 .l-grid .slot .tl-img{aspect-ratio:16/9}
+H4 .l-grid .slot .tl-nm{font-size:min(38px,10vw)}
+H4 .l-grid .slot .tl-meta{font-size:15px;letter-spacing:.03em;gap:14px;color:rgba(255,253,247,.9)}
+H4 .l-grid .slot .tl-code{top:36px;font-size:15px}
+}
+@media(max-width:350px){H4 .ln-hero .par-b button{font-size:14px}H4 .ln-board b{font-size:23px}H4 .ln-board span{font-size:10.5px}H4 .bu-card>.bu-head{column-gap:10px}H4 .ticket .t-go{padding:0 10px;font-size:15px}}
+/* ── téléphone couché ── */
+@media(max-height:500px) and (min-width:560px){
+H4 .ln-hero>.wrap{min-height:0;padding-top:16px;padding-bottom:40px}
+H4 .ln-head h1{font-size:clamp(52px,9vw,84px)}
+H4 .stn-nm{font-size:clamp(44px,8vw,76px)}
+H4 .stn-txt{gap:6px}
+H4 .bu:has(.lv.must){padding:10px 0}
+H4 .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+}
+@media(prefers-reduced-motion:reduce){H4 header,H4 #totop,H4 .hud,H4 #dec i{transition:none}}
+H4 .bu-tags .b{white-space:nowrap}
+@media(max-width:720px){
+#essai-bar{flex-wrap:nowrap;overflow-x:auto;gap:12px;padding:5px 10px}
+#essai-bar span{flex-wrap:nowrap}
+#essai-bar a{white-space:nowrap}
+H4 .keys{align-items:flex-start}
+H4 .ln-hero .lm-now{margin-bottom:0;padding-bottom:0}
+H4 .ln-hero .ln-map{margin-bottom:0;padding-bottom:0}
+H4 .ln-go{margin-top:10px;gap:6px}
+H4 .t-nm{font-size:19px;line-height:1.08}
+H4 .ticket{padding-top:10px;padding-bottom:10px}
+H4 .ticket .t-go{font-size:16px;padding:0 12px;letter-spacing:.02em}
+}
+@media(max-width:350px){H4 .bu-tags .b{letter-spacing:.02em;padding-right:5px}H4 .bu-tags{gap:5px}}
+html[data-h="4"]:not(#z):not(#y):not(#x),H4 .field{background-color:#0e0e10}
+@media(max-height:500px) and (min-width:560px){
+H4 .stn{padding-left:0;padding-right:0}
+H4 .sieve{transition:top .3s cubic-bezier(.16,1,.3,1)}
+html.bas[data-h="4"]:not(#z):not(#y):not(#x) .sieve{top:0}
+}
+H4 .lines{margin-top:32px}
+H4 #totop span{width:100%;height:100%}

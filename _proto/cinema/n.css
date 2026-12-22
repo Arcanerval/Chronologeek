@@ -1,0 +1,187 @@
+/* Troisième série : l'accueil de B, les pages de C, la ligne partout, les palettes sur les dates et les durées. */
+html{--pal1:#36363d;--pal2:#212125;--lu:color-mix(in srgb,var(--uni,#fff) 72%,#fff)}
+html:not([data-v="0"]) .pl{font-family:var(--bs);font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:1;display:inline-flex;flex-wrap:wrap;gap:.12em .26em}
+html:not([data-v="0"]) .pl .w{display:inline-flex;gap:.05em;white-space:nowrap}
+html:not([data-v="0"]) .pl i{position:relative;display:inline-block;width:.64em;height:1.2em;line-height:1.19em;text-align:center;font-style:normal;border-radius:.07em;overflow:hidden;color:#fffdf7;background:linear-gradient(var(--pal1) 50%,var(--pal2) 50%)}
+html:not([data-v="0"]) .pl i.pt{width:.38em}
+html:not([data-v="0"]) .pl i::before{content:'';position:absolute;inset:50% 0 auto;height:1px;background:rgba(8,8,10,.45);z-index:2}
+html:not([data-v="0"]) .pl i.lg{width:.86em}
+html:not([data-v="0"]) .dur.pl i::before{display:none}
+html:not([data-v="0"]) .pl i::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(var(--pal1) 50%,var(--pal2) 50%);opacity:0}
+html:not([data-v="0"]) .pl.go i::after{animation:palette .42s linear both;animation-delay:calc(var(--i)*34ms)}
+@keyframes palette{0%{content:'K';opacity:1}18%{content:'7'}36%{content:'R'}54%{content:'0'}72%{content:'E'}90%{content:'S';opacity:1}100%{content:'';opacity:0}}
+@media(prefers-reduced-motion:reduce){html:not([data-v="0"]) .pl.go i::after{animation:none}}
+html[data-da=c] .bu .bu-time .d{font-size:22px}
+html[data-da=c] .bu:has(.lv.must) .bu-time .d{font-size:25px}
+html[data-da=c] .bu:not(:has(.lv)) .bu-time .d{font-size:18px}
+html[data-da=c] .bu:has(.lv.must) .bu-time .pl i{color:var(--lu)}
+html[data-da=c] .bu-meta .dur.pl{font-size:16px;font-weight:700;text-transform:uppercase;color:var(--paper)}
+html[data-da=c] .bu .bu-time{gap:8px}
+@media(min-width:721px){html[data-da=c] .bu .bu-card:has(>.bu-time){grid-template-columns:160px minmax(0,1fr)}}
+
+/* ═══ Téléphone, G et H : la ligne descend sans s'arrêter, chaque arrêt est posé dessus ═══ */
+@media(max-width:720px){
+html[data-da=c]:is([data-v=g],[data-v=h]){--rail:36px;--lx:28px}
+html[data-da=c]:is([data-v=g],[data-v=h]) #timeline>svg,html[data-da=c]:is([data-v=g],[data-v=h]) .stn-rail{display:none}
+html[data-da=c]:is([data-v=g],[data-v=h]) .era-sec>.wrap:not(.stn){padding:0 0 0 10px;position:relative;z-index:2}
+html[data-da=c]:is([data-v=g],[data-v=h]) .rows{padding:34px 0 44px;gap:34px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:12px;align-items:start}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu-side{position:relative;display:block;align-self:stretch;margin:0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu-side .bu-chk{left:50%;top:-3px;transform:translateX(-50%);width:34px;height:34px;border-width:4px;z-index:3}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu-chk::before{content:'';position:absolute;inset:-9px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu.done .bu-side::before{content:'';position:absolute;left:calc(50% - 3px);width:6px;top:0;bottom:-34px;background:var(--uni)}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-card{display:block}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-time{display:flex;align-items:center;justify-content:flex-start;margin:0 0 10px;padding:0;min-height:28px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-time .bu-n{display:none}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-time .d{font-size:21px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-time .d{font-size:27px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:not(:has(.lv)) .bu-time .d{font-size:18px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-card>.bu-head{display:grid;grid-template-columns:40vw minmax(0,1fr);column-gap:13px;padding:0 14px 0 0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-fig{width:100%;margin:0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-txt{padding:0;align-self:start}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-title{font-size:23px;line-height:1}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-tags{margin-bottom:5px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-end,html[data-da=c]:is([data-v=g],[data-v=h]) .bu-link{display:none}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:not(:has(.lv)) .bu-card>.bu-head{grid-template-columns:27vw minmax(0,1fr)}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:not(:has(.lv)) .bu-title{font-size:20px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-card>.bu-head{display:block;padding:0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-fig{display:block}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-txt{display:block;padding:14px 16px 0 0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-title{font-size:38px;line-height:.93;text-wrap:balance}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-card>.bu-sub{display:flex;flex-direction:row;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:12px 0 0;padding:0 14px 0 0;gap:16px}
+html[data-da=c] .bu-sub .arc{flex:none;flex-wrap:nowrap;border:0;padding:0}
+html[data-da=c] .bu-sub .si{white-space:nowrap}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu .bu-panel{padding:18px 16px 6px 0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .terminus{padding:26px 20px 0 10px;grid-template-columns:var(--rail) 1fr}
+/* la station : la photo en grand, la ligne la traverse, le rond blanc tient le titre */
+html[data-da=c][data-v=g] .stn-img{height:min(112vw,60svh)}
+html[data-da=c]:is([data-v=g],[data-v=h]) .stn-txt{align-items:flex-start;text-align:left;padding:0 14px 0 58px;gap:7px}
+html[data-da=c][data-v=g] .stn-txt{position:relative;margin-top:calc(-.62*var(--st))}
+html[data-da=c]:is([data-v=g],[data-v=h]) .stn{--st:min(17.5vw,calc(150vw / var(--w,8)))}
+html[data-da=c]:is([data-v=g],[data-v=h]) .stn-nm{font-size:var(--st);line-height:.98;text-wrap:balance}
+html[data-da=c]:is([data-v=g],[data-v=h]) .stn-meta{justify-content:flex-start;font-size:15px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .stn-k{font-size:15px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .stn-txt::before{content:'';position:absolute;left:calc(var(--lx) - 19px);top:calc(.49*var(--st) - 19px);width:38px;height:38px;border-radius:50%;background:var(--paper);border:7px solid #0e0e10;box-shadow:0 0 0 4px var(--paper);box-sizing:border-box;z-index:3}
+html[data-da=c]:is([data-v=g],[data-v=h]) .era-sec.seg .stn-txt::before{border-radius:0;transform:rotate(45deg) scale(.8)}
+/* la ligne elle-même */
+html[data-da=c][data-v=g] .era-sec::before{content:'';position:absolute;z-index:1;left:calc(var(--lx) - 3px);width:6px;top:0;bottom:0;background:var(--paper);pointer-events:none}
+html[data-da=c][data-v=g] .era-sec.seg::before{background:repeating-linear-gradient(var(--paper) 0 14px,transparent 14px 22px)}
+html[data-da=c][data-v=g] .stn{padding-top:0}
+html[data-da=c][data-v=g] .stn-plate{isolation:auto}
+html[data-da=c][data-v=g] .stn-txt{z-index:2}
+}
+
+/* ═══ H : le décor de l'ère reste derrière, la voie monte, le train est fixe ═══ */
+html[data-v=h] #timeline>svg,html[data-v=h] .stn-rail,html[data-v=h] .rows>.ici{display:none}
+html[data-v=h] .era-sec{background:#0e0e10}
+html[data-v=h] .stn{position:sticky;top:0;height:100svh;padding:0;overflow:hidden;z-index:0}
+html[data-v=h] .stn-plate{height:100%;position:relative}
+html[data-v=h] .stn-img{position:absolute;inset:0;height:100%;width:100%;opacity:calc(1 - .8*var(--k,0))}
+html[data-v=h] .stn-img::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(14,14,16,.88))}
+html[data-v=h] .stn-txt{position:absolute;left:0;right:0;bottom:calc(var(--hud-h,50px) + 44px);margin:0;opacity:calc(1 - 1.6*var(--k,0))}
+html[data-v=h] .stn-k,html[data-v=h] .stn-meta{color:var(--paper)}
+html[data-v=h] .era-sec>.wrap:not(.stn){position:relative;z-index:1}
+html[data-v=h] .rows{position:relative;padding-top:40px;padding-bottom:30svh}
+html[data-v=h] .rows::before,html[data-v=h] .rows::after{content:'';position:absolute;left:calc(var(--rail)/2 - 3px);width:6px;top:0;background:var(--paper);pointer-events:none}
+html[data-v=h] .rows::before{bottom:0;opacity:.45}
+html[data-v=h] .rows::after{height:var(--f,0px);background:var(--uni)}
+html[data-v=h] .bu{position:relative;z-index:1;animation:none;opacity:1}
+html[data-v=h] .bu-side{z-index:2}
+html[data-v=h] .bu-chk{background:#0e0e10}
+html[data-v=h] .bu-chk[aria-checked=true]{background:var(--uni)}
+html[data-v=h] .bu.done .bu-side::before{display:none}
+html[data-v=h]:not([data-h]) .bu-tags .b,html[data-v=h] .bu-note{color:var(--paper)}
+html[data-v=h] .bu-panel{background:rgba(14,14,16,.9)}
+#ntr{position:fixed;z-index:3;left:0;top:46vh;width:64px;height:40px;margin:-20px 0 0 -32px;transform:translateX(var(--x,40px)) rotate(90deg);opacity:0;pointer-events:none;transition:opacity .2s}
+#ntr.on{opacity:1}
+#ntr span{display:block;width:100%;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat}
+@media(max-width:720px){#ntr{width:46px;height:30px;margin:-15px 0 0 -23px}
+html[data-v=h] .rows::before,html[data-v=h] .rows::after{left:calc(var(--rail)/2 - 3px)}
+html[data-v=h] .stn-txt::before{display:none}
+html[data-da=c][data-v=h] .stn-txt{margin:0;padding:0 20px;bottom:calc(var(--hud-h,50px) + 30px)}
+html[data-v=h] .bu .bu-panel{padding:16px}
+}
+
+/* ═══ I : la ligne au milieu, la date est le panneau de la station ═══ */
+html[data-v=i] #timeline>svg,html[data-v=i] .stn-rail,html[data-v=i] .rows>.ici,html[data-v=i] .bu-end,html[data-v=i] .bu-link,html[data-v=i] .bu-time .bu-n,html[data-v=i] .bu-side::after{display:none}
+html[data-v=i] .rows{position:relative;padding:48px 0 96px;gap:64px}
+html[data-v=i] .rows::before{content:'';position:absolute;top:0;bottom:-90px;left:calc(50% - 3px);width:6px;background:var(--uni)}
+html[data-v=i] .era-sec.seg .rows::before{background:repeating-linear-gradient(var(--uni) 0 14px,transparent 14px 22px)}
+html[data-v=i] .stn-plate{z-index:1}
+html[data-v=i] .bu,html[data-v=i] .bu:has(.lv.must){display:block;position:relative;padding:0}
+html[data-v=i] .bu .bu-card{display:block}
+html[data-v=i] .bu-side{position:absolute;left:50%;top:0;width:0;height:0;margin:0;z-index:3}
+html[data-v=i] .bu-side .bu-chk{left:0;top:0;transform:translateX(-50%);width:36px;height:36px;border:5px solid var(--paper);background:#0e0e10}
+html[data-v=i] .bu-chk[aria-checked=true]{background:var(--uni)}
+html[data-v=i] .bu-chk::before{content:'';position:absolute;inset:-9px}
+html[data-v=i] .bu .bu-time{position:absolute;z-index:2;left:50%;top:46px;transform:translateX(-50%);display:block;width:max-content;max-width:200px;margin:0;padding:7px;background:#0e0e10;text-align:center}
+html[data-v=i] .bu .bu-time .d{justify-content:center}
+html[data-v=i] .bu .bu-panel{position:relative;z-index:4;max-width:980px;margin:28px auto 0;background:#17171a;padding:24px 28px}
+@media(min-width:721px){
+html[data-v=i] .bu .bu-card>.bu-head,html[data-v=i] .bu:has(.lv.must) .bu-card>.bu-head,html[data-v=i] .bu:has(.lv.imp) .bu-card>.bu-head{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);column-gap:0;padding:0;align-items:center;min-height:104px}
+html[data-v=i] .bu .bu-card>.bu-head .bu-fig{grid-column:1;grid-row:1;justify-self:end;width:200px;align-self:center}
+html[data-v=i] .bu:has(.lv.imp) .bu-card>.bu-head .bu-fig{width:min(100%,330px)}
+html[data-v=i] .bu:has(.lv.must) .bu-card>.bu-head .bu-fig{width:100%}
+html[data-v=i] .bu .bu-card>.bu-head .bu-txt{grid-column:3;grid-row:1;padding:0;align-self:center}
+html[data-v=i] .bu:nth-child(even) .bu-card>.bu-head .bu-fig{grid-column:3;justify-self:start}
+html[data-v=i] .bu:nth-child(even) .bu-card>.bu-head .bu-txt{grid-column:1;text-align:right}
+html[data-v=i] .bu:nth-child(even) :is(.bu-tags,.bu-meta){justify-content:flex-end}
+html[data-v=i] .bu .bu-title{font-size:26px}
+html[data-v=i] .bu:has(.lv.must) .bu-title{font-size:clamp(30px,4.2vw,58px)}
+html[data-v=i] .bu .bu-card>.bu-sub,html[data-v=i] .bu:has(.lv.must) .bu-card>.bu-sub,html[data-v=i] .bu:has(.lv.imp) .bu-card>.bu-sub{padding:14px 0 0;margin-left:calc(50% + 110px)}
+html[data-v=i] .bu:nth-child(even) .bu-card>.bu-sub{margin:0 calc(50% + 110px) 0 0}
+html[data-v=i] .bu:nth-child(even) .bu-sub .arc{justify-content:flex-end}
+}
+@media(max-width:720px){
+html[data-v=i] .stn{padding-top:0}
+html[data-v=i] .stn-img{height:min(112vw,60svh)}
+html[data-v=i] .stn-nm{font-size:min(20vw,calc(172vw / var(--w,8)));line-height:.98}
+html[data-v=i] .stn-txt{margin-top:calc(-.62*min(20vw,calc(172vw / var(--w,8))));gap:8px;padding:0 12px}
+html[data-v=i] .rows{padding:38px 0 60px;gap:44px}
+html[data-v=i] .rows::before{bottom:0}
+html[data-v=i] .bu .bu-card>.bu-head,html[data-v=i] .bu:has(.lv.must) .bu-card>.bu-head{display:block;padding:92px 0 0}
+html[data-v=i] .bu .bu-time .d{font-size:23px}
+html[data-v=i] .bu:has(.lv.must) .bu-time .d{font-size:30px}
+html[data-v=i] .bu:has(.lv.must) .bu-card>.bu-head{padding-top:100px}
+html[data-v=i] .bu .bu-fig{display:block;width:64vw;margin:0 auto;position:relative;z-index:1}
+html[data-v=i] .bu:has(.lv.must) .bu-fig{width:100vw;margin:0 -20px}
+html[data-v=i] .bu:not(:has(.lv)) .bu-fig{display:none}
+html[data-v=i] .bu .bu-txt{position:relative;z-index:1;display:block;background:#0e0e10;text-align:center;padding:12px 0 8px}
+html[data-v=i] .bu :is(.bu-tags,.bu-meta){justify-content:center}
+html[data-v=i] .bu .bu-title{font-size:26px;text-wrap:balance}
+html[data-v=i] .bu:has(.lv.must) .bu-title{font-size:42px;line-height:.93}
+html[data-v=i] .bu .bu-card>.bu-sub{position:relative;z-index:1;background:#0e0e10;display:flex;flex-direction:row;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px;padding:4px 20px 10px;gap:16px}
+html[data-v=i] .bu .bu-panel{margin:10px -20px 0;padding:20px}
+}
+
+/* finitions */
+html[data-da=c] .era-sec.seg .stn{margin-left:0;margin-right:0}
+html[data-v=h] .era-sec.seg,html[data-v=i] .era-sec.seg{padding-left:0;margin-left:0;--rail:64px}
+html[data-v=h] .era-sec.seg .rows::before{background:repeating-linear-gradient(var(--paper) 0 14px,transparent 14px 22px)}
+@media(min-width:721px){html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-time .d{font-size:23px}}
+@media(min-width:721px) and (max-width:1180px){
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-card>.bu-head{grid-template-columns:30vw minmax(0,1fr) 24px;column-gap:18px}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-fig{width:30vw}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-card>.bu-sub{padding-left:calc(30vw + 18px)}
+}
+@media(max-width:720px){
+html[data-da=c] .era-sec.seg{padding-left:0;margin-left:0;--rail:36px}
+html[data-da=c] .terminus{display:block;padding:0 20px 40px 58px;position:relative}
+html[data-da=c]:is([data-v=g],[data-v=h]) .terminus::before{content:'';position:absolute;left:14px;top:4px;width:28px;height:28px;background:var(--paper)}
+html[data-v=i] .terminus{padding:0 20px 40px;text-align:center}
+html[data-da=c] .terminus .stn-rail{display:none}
+html[data-v=i] .bu-sub .arc:first-child{margin-left:auto}
+html[data-v=i] .bu-sub .arc:last-child{margin-right:auto}
+}
+html[data-v=i] .terminus{display:block;text-align:center}
+html[data-da=c] .era-sec.seg .stn-plate{margin-left:0;border:0}
+html[data-v=h] .era-sec.seg .bu.dev,html[data-v=i] .era-sec.seg .bu.dev{margin-left:0}
+html[data-v=h] .terminus,html[data-v=i] .terminus{display:block}
+html[data-v=h] .terminus{padding-left:98px}
+html[data-v=i] .terminus,html[data-v=i] .terminus p{text-align:center;justify-content:center}
+@media(max-width:720px){
+html[data-da=c] .era-sec.seg .bu.dev{margin-left:0}
+html[data-da=c]:is([data-v=g],[data-v=h]) .terminus{padding:0 20px 40px 58px;margin:0}
+}
+html[data-v=i] .era-sec:not(:has(~.era-sec)) .rows::before{bottom:0}
+html[data-v=i] .terminus{padding-top:20px}

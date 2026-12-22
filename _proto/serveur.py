@@ -41,6 +41,8 @@ class Serveur(socketserver.ThreadingTCPServer):
     # une par une : la vérification met des minutes au lieu de secondes.
     allow_reuse_address = True
     daemon_threads = True
+    # Cinq connexions en attente par défaut : au-delà, Windows refuse, et l'image manque.
+    request_queue_size = 128
 
 
 with Serveur(("", PORT), Pages) as srv:

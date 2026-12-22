@@ -1,0 +1,363 @@
+/* ═══ LE HAUT DE PAGE CINÉMA. T* commun, T1 Cinéma. ═══ */
+T*{--col:760px;--sou:78px;--poi:9px;--pal1:#36363e;--pal2:#212127}
+
+/* ── L'AFFICHE : l'image garde ses proportions et passe sous le billet, elle ne fond qu'à son dernier quart ── */
+T* .ln-hero{border-bottom:0;overflow:visible;background:none}
+T1 .ln-hero::before{display:none}
+T1 .ln-bg{inset:0 0 auto;height:max(100%,56.25vw);background-position:center top}
+T1 .ln-bg::after{content:'';position:absolute;inset:0 0 -2px;background:linear-gradient(rgba(14,14,16,.36),rgba(14,14,16,.5) 34%,rgba(14,14,16,.54) 74%,#0e0e10 99%)}
+T* :is(.nx,.nx-hote){position:relative;z-index:1}
+T* .ln-hero>.wrap{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+T1 .ln-hero>.wrap{min-height:calc(100svh - 64px - 128px);justify-content:flex-end;padding-top:min(9vh,90px);padding-bottom:0}
+T* .ln-head h1{font-size:var(--tf,120px);line-height:.82}
+T* .ln-head h1 .nm{max-width:none;white-space:nowrap;letter-spacing:.012em}
+T1 .ln-head h1 .tag,T1 .m-hd h1 .tag{display:block;width:max-content;max-width:100%;box-sizing:border-box;background:#fffdf7;color:#0e0e10;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);text-align:center;text-transform:uppercase;font:800 18px/1 var(--bs);letter-spacing:.07em;padding:6px 19px 6px 12px;margin:0 auto 14px}
+/* posés à même l'image, les petits textes gardent une ombre courte : ni plaque, ni voile */
+T1 .ln-hero :is(.dek,.lm-lb,.lm-dep,.lm-cnt,.lm-now,.ln-board span,.iti-b){text-shadow:0 1px 2px rgba(8,8,10,.9),0 2px 10px rgba(8,8,10,.75)}
+
+/* ── LE COMPTEUR : des palettes, le mot dessous avec la couleur de son type ── */
+T1 .ln-board{order:1;display:flex;justify-content:center;align-items:flex-start;gap:34px;width:auto;margin:22px auto 0;background:none;border:0;overflow:visible}
+T1 .ln-board .s{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0;border:0;min-width:0;flex:none}
+T1 .ln-board b{font:900 42px/1 var(--bs);color:#fffdf7}
+T1 .ln-board b.pl{text-transform:none;gap:.12em;padding-bottom:5px;border-bottom:4px solid var(--k,var(--hot))}
+T1 .ln-board b .w,T1 .ln-board b .w i{text-transform:none;letter-spacing:0;font:inherit;line-height:1.19;margin:0;color:inherit;text-shadow:none}
+T1 .ln-board .s:last-child b.pl i{color:var(--hot)}
+T1 .ln-board span:not(.w){display:flex;align-items:center;gap:7px;margin:0;font:600 15px/1.1 var(--ch);letter-spacing:0;text-transform:none;color:#fffdf7}
+T* .ln-hero .dek{order:2;font-size:16px;line-height:1.4;max-width:none;margin:16px 0 0;color:#fffdf7}
+T* .ln-hero .dek b{display:block;font-weight:500}
+
+/* ── le plan de la ligne ── */
+T1 .ln-map{order:3}
+T* .ln-hero .ln-map{width:100%;box-sizing:border-box;margin-bottom:0}
+T* .lm-lb{font-size:17px}
+T* :is(.lm-dep,.lm-cnt){color:#fffdf7}
+T* .lm-lb small{display:block;letter-spacing:0;text-transform:none;font:600 13px/1.2 var(--ch);color:#fffdf7}
+T1 .lm-track{height:6px;border-radius:0;box-shadow:none;background:#a5a3a0}
+T1 .lm-st{border-width:4px;background:#0e0e10;border-color:#fffdf7;box-shadow:none}
+T1 .lm-st.v{background:var(--uni)}
+T1 .lm-st.cur{border-color:var(--hot);box-shadow:none}
+
+/* ── LES VOIES : trois panneaux de quai, le numéro dans sa case ── */
+T* .ln-go{order:4;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,var(--col));margin-top:0}
+T* .ln-hero .par,T* .ln-hero .par-b{width:100%}
+T1 .ln-hero .par-b{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+T1 .ln-hero .par-b button{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:stretch;gap:0;min-height:56px;padding:0;background:#0e0e10;color:#fffdf7;border:2px solid #fffdf7;border-radius:3px;box-shadow:none;font:900 23px/1 var(--bs);letter-spacing:.015em;text-wrap:balance;white-space:normal;cursor:pointer;place-content:stretch;transition:background .15s,color .15s,border-color .15s}
+T1 .ln-hero .par-b button::before{display:none}
+T1 .ln-hero .par-b .vn{display:grid;place-content:center;justify-items:center;background:#fffdf7;color:#0e0e10;font:800 12px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;transition:background .15s,color .15s}
+T1 .ln-hero .par-b .vn b{font:900 26px/.95 var(--bs);letter-spacing:0}
+T1 .ln-hero .par-b .vt{display:grid;place-items:center;text-align:center;padding:4px 8px 5px}
+T1 .ln-hero .par-b button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0e0e10}
+T1 .ln-hero .par-b button[aria-pressed=true] .vn{background:#0e0e10;color:var(--hot)}
+@media(hover:hover) and (pointer:fine){T1 .ln-hero .par-b button[aria-pressed=false]:hover{border-color:var(--hot);color:var(--hot)}T1 .ln-hero .par-b button[aria-pressed=false]:hover .vn{background:var(--hot)}}
+T1 .ln-hero .iti-b{display:block;border:0;background:none;padding:8px 10px;margin:0;min-height:0;font:800 18px/1.1 var(--bs);letter-spacing:.03em;color:#fffdf7;text-decoration:underline;text-decoration-color:rgba(255,253,247,.6);text-decoration-thickness:2px;text-underline-offset:6px}
+T1 .ln-hero .iti-b:hover{text-decoration-color:var(--hot)}
+
+/* ── LE BILLET : celui du site, penché et poinçonné, revenu à sa taille ── */
+T* .ticket-row{margin:8px auto 0;padding:6px 20px}
+T* .ticket{width:min(100%,560px);box-sizing:border-box;min-height:74px;margin:0 auto;padding:9px 14px 9px 0;gap:16px;border-radius:0;box-shadow:none;transform:rotate(-1.2deg);transition:transform .15s cubic-bezier(.2,.9,.3,1);-webkit-mask:radial-gradient(var(--poi) at var(--sou) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(var(--poi) at var(--sou) 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(var(--poi) at var(--sou) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(var(--poi) at var(--sou) 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+T* .ticket .t-stub{width:var(--sou);box-sizing:border-box;margin:-9px 0}
+T* .ticket .t-stub span{font-size:30px}
+T* .ticket .t-txt{flex:1;min-width:0;max-width:none}
+T* .ticket .t-k,T* .ticket .t-st{display:block;font:500 12.5px/1.25 var(--ch);letter-spacing:0;text-transform:none}
+T* .ticket .t-st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+T* .ticket .t-nm{font-size:23px;line-height:1;margin:1px 0 2px;white-space:normal;text-wrap:balance}
+T* .ticket .start.t-go{font:900 18px/1 var(--bs);letter-spacing:.02em;text-transform:uppercase;min-height:44px;padding:12px 15px 11px}
+T* .ticket .t-go em{display:inline}
+@media(hover:hover) and (pointer:fine){T* .ticket:hover{transform:rotate(0deg) translateY(-2px)}}
+T* .upd{font:500 14px/1.3 var(--ch);letter-spacing:0;text-transform:none;color:rgba(255,253,247,.84)}
+T* .upd.sous{position:relative;z-index:1;margin:8px auto 0;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ── LA PROCHAINE SORTIE : l'affiche du film, et le compte à rebours en grand ── */
+T* .nx{margin:0 auto;padding-top:38px;padding-bottom:8px}
+T* .nx-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"po lab cd" "po t cd" "po a d";grid-template-rows:1fr auto 1fr;align-items:center;column-gap:24px;row-gap:7px;width:min(100%,560px);box-sizing:border-box;background:none;border:0;padding:0;text-align:left}
+T* .nx-po{grid-area:po;display:block;width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:3px;background:#1b1b20}
+T* .nx-lab{grid-area:lab;align-self:end;font:500 15px/1.2 var(--ch);letter-spacing:0;text-transform:none;color:rgba(255,253,247,.8)}
+T* .nx-t{grid-area:t;font:900 38px/.95 var(--bs);text-transform:uppercase;color:#fffdf7;text-wrap:balance}
+T* .nx-t.long{font-size:28px}
+T* .nx-ep{white-space:nowrap;opacity:1;font-weight:700;color:rgba(255,253,247,.66)}
+T* .nx-cd{grid-area:cd;align-self:end;justify-self:end;border:0;padding:0;font:900 74px/1 var(--bs);letter-spacing:0}
+T* .nx-cd.pl i{color:var(--hot)}
+T* .nx-cd.mot{font-size:42px}
+T* .nx-d{grid-area:d;align-self:start;justify-self:end;opacity:1;font:800 24px/1 var(--bs);color:#fffdf7}
+T* .nx-a{grid-area:a;align-self:start;justify-self:start;font:500 15px/1.3 var(--ch);color:#fffdf7;border-bottom:1px solid rgba(255,253,247,.5)}
+T* .nx-a:hover{border-bottom-color:var(--hot)}
+
+/* ── LE GUIDE, à même la page, puis les sujets en boutons ── */
+T* #intro{display:none}
+T* .nx-hote{padding-top:30px;padding-bottom:36px}
+T* .guide{padding:0 0 28px;text-align:center}
+T* .guide p{font-size:17px;line-height:1.6;color:#fffdf7;text-align:center;text-wrap:pretty;margin:0 0 10px;max-width:none}
+T* .guide .intro-tags{display:block;margin:14px 0 0;text-align:center}
+T* .guide .itag{background:none;border:0;padding:0;font-weight:500;justify-content:center;font-size:15px;color:rgba(255,253,247,.74)}
+T* .guide .itag svg{display:none}
+T* .rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+T* .rpb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:14px 10px;background:none;border:2px solid rgba(255,253,247,.24);border-radius:3px;color:#fffdf7;font:800 18px/1.05 var(--bs);text-align:center;text-wrap:balance;cursor:pointer;-webkit-tap-highlight-color:transparent}
+T* .rpb svg{width:26px;height:26px;fill:none;stroke:var(--uni);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+T* .rpb:hover{border-color:#fffdf7}
+T* .rpb[aria-expanded=true]{background:var(--uni);border-color:var(--uni);color:#0e0e10}
+T* .rpb[aria-expanded=true] svg{stroke:#0e0e10}
+T* .rp-t{padding:24px 0 0;border:0;text-align:center}
+T* .rp-t[hidden]{display:none}
+T* .rp-t p{font-size:16.5px;line-height:1.6;color:rgba(255,253,247,.9);text-align:center;text-wrap:pretty;margin:0 0 8px;max-width:none}
+T* .rp-t .cuts-list{display:grid;gap:18px;text-align:center;margin:16px 0 0}
+T* .rp-t .cut{display:block;border:0;padding:0;margin:0;text-align:center}
+T* .rp-t .cut dt{text-wrap:balance;font:800 21px/1.15 var(--bs);color:#fffdf7;text-align:center;margin:0 0 3px}
+T* .rp-t .cut dd{font-size:16px;line-height:1.55;color:rgba(255,253,247,.84);text-align:center;text-wrap:pretty;margin:0;max-width:none}
+T* .rp-t .bref-l{list-style-position:inside;text-align:center;padding:0;margin:12px 0}
+T* .rp-t .sg-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:22px}
+
+/* ── LES FILTRES : un tableau, une ligne par question, les cases à droite ── */
+T* .sieve .filt>summary{gap:12px;padding:15px 2px;font:900 21px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;color:#fffdf7}
+T* .filt>summary .fi{width:21px;height:21px;fill:none;stroke:var(--uni);stroke-width:2.6;stroke-linecap:round}
+T* .filt>summary .fcount{font:500 14.5px/1 var(--ch);letter-spacing:0;text-transform:none;color:rgba(255,253,247,.76)}
+T* .filt>summary:hover{color:var(--hot)}
+T* .filt-body{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:0;width:min(100%,980px);margin:0 auto;padding:4px 0 24px;border:0}
+T* .filt-body .search{width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;gap:12px;background:#1b1b20;border:2px solid transparent;border-radius:3px;margin:0 0 6px}
+T* .filt-body .search:focus-within{border-color:var(--hot)}
+T* .search svg{width:20px;height:20px;stroke:var(--uni)}
+T* .search input{font-size:17px;min-height:48px}
+T* .search input::placeholder{color:rgba(255,253,247,.66)}
+T* .fl{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,253,247,.18)}
+T* .fl .lab{display:block;width:auto;margin:0;text-align:left;font:500 15px/1.2 var(--ch);letter-spacing:0;text-transform:none;color:rgba(255,253,247,.76)}
+T* .fl .cs{display:flex;flex-wrap:wrap;gap:8px}
+T* .fl button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;box-sizing:border-box;padding:0 13px;border:2px solid rgba(255,253,247,.34);border-radius:3px;background:none;color:rgba(255,253,247,.74);font:800 17px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+T* .fl button i{width:11px;height:11px;border-radius:0;background:none;box-shadow:inset 0 0 0 2px var(--k);flex:none}
+T* .fl button .ic{width:18px;height:18px}
+T* .fl button small{font:600 13px/1 var(--ch);letter-spacing:0;opacity:.72}
+T* .fl button[aria-pressed=true]{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+T* .fl button[aria-pressed=true] i{background:var(--k);box-shadow:none}
+T* .fl button[aria-pressed=false]:hover{border-color:#fffdf7;color:#fffdf7}
+T* .fl button.last{margin:0}
+T* .fl button.tout{border-color:transparent;color:var(--hot);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+T* .fl button.tout[hidden]{display:none}
+T* .fl .marks{display:flex;gap:8px;flex-wrap:wrap}
+T* .fl .marks>span:first-child{width:auto;margin:0}
+T* .fl .marks>span{font:800 14px/1 var(--bs);letter-spacing:.05em;padding:6px 10px;border-radius:3px}
+T* .filt-body>:is(.rng-h,.src-h){font-size:14px;line-height:1.5;opacity:1;letter-spacing:0;color:rgba(255,253,247,.76);text-align:center}
+T* .filt-body>.rng-h{padding-top:18px}
+T* .filt-body>.src-h{padding-top:4px}
+
+/* ── MES BADGES : une planche de coupons à découper ; un coupon gagné est imprimé, détaché, poinçonné ── */
+T* .bx{background:rgba(8,8,10,.9)}
+T* .bx-in{max-width:820px;border:2px solid #fffdf7;border-radius:3px;box-shadow:none;background:#0e0e10}
+T* .bx-h{background:#0e0e10;border-bottom:0;padding:18px 20px 14px;z-index:4}
+T* .bx-h h3{font-size:32px;letter-spacing:.015em}
+T* .bx-h .n{font-size:26px}
+T* .bx-h button{display:grid;place-items:center;width:44px;height:44px;background:none;color:#fffdf7;border:0;border-radius:3px;font-size:20px}
+T* .bx-h button:hover{background:#fffdf7;color:#0e0e10}
+T* .bx-g{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:8px 20px 24px;padding:0;border:2px dashed rgba(255,253,247,.5);counter-reset:bon}
+T* .bx-g::before,T* .bx-g::after{content:'';position:absolute;z-index:3;width:28px;height:28px;background:#0e0e10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffdf7' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/svg%3E") center/20px no-repeat}
+T* .bx-g::before{left:22px;top:-15px}
+T* .bx-g::after{right:-15px;bottom:34px;transform:rotate(-90deg)}
+T* .bg1,T* .bg1.on,T* .bg1.on:nth-child(even){counter-increment:bon;position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 24px;align-items:stretch;gap:0;min-height:130px;box-sizing:border-box;margin:0;padding:0;background:none;border:0;border-bottom:2px dashed rgba(255,253,247,.5);border-radius:0;box-shadow:none;transform:none;-webkit-mask:none;mask:none;opacity:1;filter:none;text-align:left}
+T* .bg1:nth-child(odd):not(:last-child){border-right:2px dashed rgba(255,253,247,.5)}
+T* .bg1:last-child,T* .bg1:nth-last-child(2):nth-child(odd){border-bottom:0}
+T* .bg1:last-child:nth-child(odd){grid-column:1/-1}
+T* .bg1 .bg-stub{display:grid;place-items:center;width:auto;margin:14px 0;border:0;border-right:2px dotted rgba(255,253,247,.4);background:none}
+T* .bg1 .i{font-size:36px;filter:grayscale(1);opacity:.6}
+T* .bg1 .bg-b{display:flex;flex-direction:column;justify-content:center;padding:14px 12px 14px 16px}
+T* .bg1 .bg-b::before{content:'Coupon n° ' counter(bon);font:700 13px/1 var(--bs);letter-spacing:.07em;text-transform:uppercase;color:rgba(255,253,247,.66);margin-bottom:6px}
+T* .bg1 .t,T* .bg1.on .t{font-size:24px;line-height:1;text-wrap:balance;color:#fffdf7}
+T* .bg1 .d,T* .bg1.on .d{font-size:13.5px;line-height:1.35;margin-top:4px;color:rgba(255,253,247,.76)}
+T* .bg1 .st{align-self:flex-start;margin-top:8px;font:800 14px/1 var(--bs);letter-spacing:.07em;text-transform:uppercase;color:rgba(255,253,247,.66)}
+/* le code-barres du bord */
+T* .bg1::after{content:'';margin:16px 12px 16px 0;background:repeating-linear-gradient(rgba(255,253,247,.36) 0 2px,transparent 2px 4px,rgba(255,253,247,.36) 4px 5px,transparent 5px 8px,rgba(255,253,247,.36) 8px 11px,transparent 11px 13px)}
+/* gagné : le papier, la souche en couleur, le trou du poinçon et le tampon */
+T* .bg1.on::before{content:'';position:absolute;inset:6px 9px;z-index:0;background:linear-gradient(90deg,var(--c) 67px,#fffdf7 67px);transform:rotate(-1.1deg);-webkit-mask:radial-gradient(circle 8px at 67px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 67px 100%,transparent 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 8px at 67px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 67px 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+T* .bg1.on:nth-child(even)::before{transform:rotate(1deg)}
+T* .bg1.on>*{position:relative;z-index:1}
+T* .bg1.on .bg-stub{background:none;border-right:2px dashed #0e0e10;margin:18px 0}
+T* .bg1.on .i{filter:none;opacity:1}
+T* .bg1.on .t{color:#0e0e10}
+T* .bg1.on .d{color:#3a3840}
+T* .bg1.on .bg-b::before{color:#55525c}
+T* .bg1.on .st{color:#0e0e10;border:2px solid #0e0e10;padding:4px 8px 3px;transform:rotate(-3deg)}
+T* .bg1.on::after{position:relative;z-index:1;margin:22px 20px 22px -8px;background:repeating-linear-gradient(#0e0e10 0 2px,transparent 2px 4px,#0e0e10 4px 5px,transparent 5px 8px,#0e0e10 8px 11px,transparent 11px 13px)}
+
+/* ── L'ITINÉRAIRE : départ et arrivée sur leur ligne, les filtres en tableau, le total sur un billet ── */
+T* dialog.iti{width:min(720px,calc(100vw - 24px));box-sizing:border-box;padding:0;background:#0e0e10;border:2px solid #fffdf7;border-radius:3px;font:15px/1.5 var(--ch)}
+T* dialog.iti::backdrop{background:rgba(8,8,10,.86)}
+T* .iti-h{margin:0;padding:18px 20px 10px 24px}
+T* .iti-h h2{font-size:34px;letter-spacing:.015em}
+T* .iti-x{display:grid;place-items:center;width:44px;height:44px;border-radius:3px;font-size:20px}
+T* .iti-x:hover{background:#fffdf7;color:#0e0e10}
+T* .iti-ad{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:6px 24px 20px}
+T* .iti-ad::before{content:'';position:absolute;left:35px;width:6px;top:58px;bottom:46px;background:var(--uni)}
+T* .iti-ad label{position:relative;display:block;padding-left:46px}
+T* .iti-ad label::before{content:'';position:absolute;left:0;bottom:12px;width:28px;height:28px;box-sizing:border-box;border:5px solid #fffdf7;border-radius:50%;background:#0e0e10}
+T* .iti-ad label+label::before{border-radius:0}
+T* .iti-t{font:800 15px/1 var(--bs);letter-spacing:.07em;text-transform:uppercase;opacity:1;color:rgba(255,253,247,.78);margin:0 0 6px}
+T* .iti select{height:52px;box-sizing:border-box;padding:0 44px 0 14px;font:800 21px/1.2 var(--bs);letter-spacing:.01em;color:#fffdf7;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;border:2px solid rgba(255,253,247,.34);border-radius:3px;background:#1b1b20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffdf7' stroke-width='2.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/22px no-repeat;cursor:pointer}
+T* .iti select:hover{border-color:#fffdf7}
+T* .iti option{font:15px/1.4 var(--ch);background:#1b1b20;color:#fffdf7}
+T* .iti-f{margin:0;padding:0 24px}
+T* .iti-g{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:14px;margin:0;padding:11px 0;border-top:1px solid rgba(255,253,247,.18)}
+T* .iti-g .iti-t{margin:0}
+T* .iti-g>div{display:flex;flex-wrap:wrap;gap:7px}
+T* .iti-f button{gap:7px;min-height:38px;box-sizing:border-box;padding:0 11px;border:2px solid rgba(255,253,247,.34);border-radius:3px;background:none;color:rgba(255,253,247,.74);opacity:1;text-decoration:none;font:800 16px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+T* .iti-f button i{width:10px;height:10px;border-radius:0;background:none;box-shadow:inset 0 0 0 2px var(--k)}
+T* .iti-f button small{font:600 12.5px/1 var(--ch);letter-spacing:0;opacity:.72}
+T* .iti-f button[aria-pressed=true]{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+T* .iti-f button[aria-pressed=true] i{background:var(--k);box-shadow:none}
+T* .iti-f button[aria-pressed=false]:hover{border-color:#fffdf7;color:#fffdf7}
+T* .iti-bas{position:sticky;bottom:0;z-index:2;padding:16px 24px 24px;background:#0e0e10;border-top:2px dashed rgba(255,253,247,.4)}
+T* .iti-bil{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:78px;padding-right:14px;background:linear-gradient(90deg,var(--uni) 78px,#fffdf7 78px);color:#0e0e10;transform:rotate(-.7deg);-webkit-mask:radial-gradient(circle 9px at 78px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 78px 100%,transparent 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 78px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 78px 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+T* .iti-st{display:grid;place-items:center;align-self:stretch;margin:10px 0;border-right:2px dashed #0e0e10;font:900 30px/1 var(--bs)}
+T* .iti-s{margin:0;font:900 25px/1.05 var(--bs);text-transform:none;text-wrap:balance;color:#0e0e10}
+T* .iti-go{width:auto;margin:0;min-height:48px;padding:12px 17px 11px;background:#0e0e10;color:#fffdf7;border:0;border-radius:0;font:900 19px/1 var(--bs);letter-spacing:.02em;text-transform:uppercase}
+T* .iti-go:hover:not(:disabled){background:#2c2c33}
+T* .iti-go:disabled{opacity:.35}
+/* la page de l'itinéraire : le même billet en tête */
+T* .iti-ban{border:0;background:#fffdf7;color:#0e0e10;border-radius:0;padding:16px 20px}
+T* .iti-ban .k{font:800 15px/1 var(--bs);letter-spacing:.07em;opacity:.8;margin-bottom:4px}
+T* .iti-ban .tr em{color:inherit;text-decoration:underline;text-decoration-color:var(--uni);text-decoration-thickness:4px;text-underline-offset:4px}
+T* .iti-ban button{background:#0e0e10;border:0;color:#fffdf7;min-height:42px;padding:8px 14px;border-radius:0}
+T* .iti-ban button:hover{background:#2c2c33;color:#fffdf7}
+
+T* :is(.rpb,.par-b button,.iti-b,.start,.nx-a,.fl button,.bx-h button,.filt>summary,.iti button,.iti select):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* ── LES MAJUSCULES DU SITE : tous les petits libellés des encadrés ── */
+T1 .ln-board span:not(.w){font:800 16px/1.05 var(--bs);letter-spacing:.055em;text-transform:uppercase}
+T* .lm-lb small{font:800 14px/1.15 var(--bs);letter-spacing:.05em;text-transform:uppercase}
+T* .upd{font:800 15px/1.2 var(--bs);letter-spacing:.07em;text-transform:uppercase}
+T* .ticket .t-k,T* .ticket .t-st{font:800 13.5px/1.2 var(--bs);letter-spacing:.055em;text-transform:uppercase}
+T* .nx-lab,T* .nx-a{font:800 16px/1.2 var(--bs);letter-spacing:.06em;text-transform:uppercase}
+T* .rpb{text-transform:uppercase;letter-spacing:.025em}
+T* .hud-bar .lbl{font:800 15px/1.2 var(--bs);letter-spacing:.06em;text-transform:uppercase}
+T* .hud-bar .lbl b{letter-spacing:0;text-transform:none}
+@media(max-width:720px){T* .hud-bar .lbl{font-size:0}T* .nx-lab,T* .nx-a{font-size:15px}T* .lab{font-size:15px}T* .rpb{font-size:16.5px;letter-spacing:.01em}T* .upd{font-size:14px}T* .ticket .t-k,T* .ticket .t-st{font-size:13px;letter-spacing:.03em}}
+T* .fl .lab{font:800 16px/1.1 var(--bs);letter-spacing:.06em;text-transform:uppercase}
+T* .filt>summary .fcount{font:800 15px/1 var(--bs);letter-spacing:.06em;text-transform:uppercase}
+
+/* ── l'accueil suit ── */
+T* .m-dek{font-size:16.5px}
+T1 .plan .wrap{padding-top:min(13vh,110px)}
+T1 .plan::before{background:linear-gradient(rgba(14,14,16,.36),rgba(14,14,16,.46) 14%,rgba(14,14,16,.76) 34%,rgba(14,14,16,.86) 70%,#0e0e10)}
+T1 .plan{border-bottom:0}
+
+/* ═══ PLUS LARGE QUE LE TÉLÉPHONE ═══ */
+@media(min-width:721px){T* .lm-dep{display:block}T1 .ln-hero .ln-map{padding-top:84px!simple;padding-bottom:80px!simple}}
+@media(min-width:721px) and (max-width:1200px){T* .lm-lb{font-size:15px}}
+@media(min-width:721px) and (max-height:820px){T1 .ln-hero>.wrap{padding-top:4vh}T1 .ln-board b{font-size:36px}T1 .ln-board{margin-top:16px}T* .ln-hero .dek{margin-top:12px}T1 .ln-hero .ln-map{padding-top:80px!simple;padding-bottom:76px!simple}}
+@media(min-width:721px) and (max-width:900px){T1 .ln-hero .par-b button{font-size:20px}}
+
+/* ═══ LE TÉLÉPHONE ═══ */
+@media(max-width:720px){
+T*{--sou:52px;--poi:7px}
+T1 .ln-bg{height:calc(100% + 60px);background-position:center top}
+T1 .ln-bg::after{background:linear-gradient(rgba(14,14,16,.34),rgba(14,14,16,.5) 30%,rgba(14,14,16,.56) 72%,#0e0e10 99%)}
+T1 .ln-hero>.wrap{min-height:0;padding:15svh 14px 0}
+T1 .ln-head h1 .tag,T1 .m-hd h1 .tag{font-size:15px;margin-bottom:10px;white-space:nowrap}
+T1 .ln-board{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:4px;width:100%;margin-top:18px}
+T1 .ln-board .s{gap:6px}
+T1 .ln-board:has(.s:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}
+T1 .ln-board b{font-size:28px}
+T1 .ln-board b.pl{flex-wrap:nowrap}
+T1 .ln-board span:not(.w){gap:4px;font-size:13px;letter-spacing:.02em;text-align:center}
+T* .ln-hero .dek{font-size:14.5px;margin-top:14px}
+T* .ln-hero .ln-map{padding:20px 10px 14px 14px;margin:8px 0 0}
+T1 .lm-track{height:5px}
+T1 .lm-st{border-width:3px}
+T* .lm-now{display:block;margin-top:14px;font-size:15px}
+T1 .ln-go{gap:2px;margin-top:4px}
+T1 .ln-hero .par-b{gap:7px}
+T1 .ln-hero .par-b button{grid-template-columns:30px minmax(0,1fr);min-height:54px;font-size:17px;line-height:.98}
+T1 .ln-hero .par-b .vn{font-size:11px;letter-spacing:.02em}
+T1 .ln-hero .par-b .vn b{font-size:22px}
+T1 .ln-hero .par-b .vt{padding:4px 3px 5px}
+html:is([lang=es],[lang=pt])[data-t][data-h]:not(#z):not(#y):not(#x):not(#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:15px}
+html:is([lang=es],[lang=pt])[data-g=witcher][data-t][data-h]:not(#z):not(#y):not(#x):not(#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:13.5px}
+T1 .ln-hero .iti-b{padding:13px 10px;font-size:17px}
+
+T* .ticket-row{margin-top:0;padding:4px 14px}
+T* .ticket{min-height:70px;padding:8px 10px 8px 0;gap:11px}
+T* .ticket .t-stub{margin:-8px 0}
+T* .ticket .t-stub span{font-size:22px}
+T* .ticket .t-nm{font-size:18px}
+T* .ticket .t-k,T* .ticket .t-st{font-size:12px}
+T* .ticket .start.t-go{font-size:16px;min-height:44px;padding:11px 11px 10px}
+T* .ticket .t-go em{display:none}
+T* .upd{font-size:13px}
+
+T* .nx{padding-top:28px;padding-bottom:4px}
+T* .nx-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"po lab" "po t" "po cd" "po d" "po a";grid-template-rows:auto;column-gap:16px;row-gap:8px;align-content:center}
+T* .nx-po{width:116px}
+T* .nx-t{font-size:29px}
+T* .nx-t.long{font-size:25px}
+T* .nx-cd{justify-self:start;font-size:46px}
+T* .nx-cd.mot{font-size:30px}
+T* .nx-d{justify-self:start;font-size:20px}
+T* .nx-lab,T* .nx-a{font-size:14px}
+T* :is(.nx,.nx-hote){padding-left:14px;padding-right:14px}
+
+T* .nx-hote{padding-top:28px}
+T* .guide{padding-bottom:22px}
+T* .guide p{font-size:16px;line-height:1.55}
+T* .guide .itag{font-size:14px}
+T* .rpg{grid-template-columns:1fr 1fr;gap:8px}
+T* .rpb{min-height:88px;gap:8px;padding:11px 8px;font-size:17px}
+T* .rpb svg{width:23px;height:23px}
+T* .rpb:last-child:nth-child(odd){grid-column:1/-1}
+T* .rp-t{padding-top:20px}
+T* .rp-t p,T* .rp-t .cut dd{font-size:15.5px}
+
+T* .filt-body{padding:14px 0 18px}
+T* .filt-body .search{min-height:48px;margin-bottom:4px}
+T* .fl{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0}
+T* .fl:has(#hide-done) .lab{display:none}
+T* .fl .lab{text-align:center}
+T* .fl .cs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+T* .fl .cs>*{grid-column:span 2}
+T* .fl[data-n="1"] .cs>*{grid-column:1/-1}
+T* .fl[data-n="2"] .cs>*,T* .fl[data-n="4"] .cs>*{grid-column:span 3}
+T* .fl button{min-height:44px;padding:0 5px;gap:6px;font-size:15.5px;letter-spacing:.01em}
+T* .fl .marks{justify-content:center}
+T* .fl .cs>.marks{grid-column:1/-1}
+T* .bx-in{max-height:88dvh}
+T* .bx-h{padding:12px 10px 8px 16px}
+T* .bx-h h3{font-size:26px}
+T* .bx-g{grid-template-columns:1fr;margin:8px 12px 18px}
+T* .bx-g::before,T* .bx-g::after{width:24px;height:24px;background-size:17px}
+T* .bx-g::before{top:-13px}
+T* .bx-g::after{right:-13px}
+T* .bg1,T* .bg1.on,T* .bg1.on:nth-child(even){grid-template-columns:68px minmax(0,1fr) 22px;min-height:124px;border-right:0}
+T* .bg1:nth-child(odd):not(:last-child){border-right:0}
+T* .bg1:nth-last-child(2):nth-child(odd){border-bottom:2px dashed rgba(255,253,247,.5)}
+T* .bg1.on::before{inset:6px 7px}
+T* .bg1.on::before{background:linear-gradient(90deg,var(--c) 61px,#fffdf7 61px);-webkit-mask:radial-gradient(circle 7px at 61px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 61px 100%,transparent 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 7px at 61px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 61px 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+T* .bg1 .i{font-size:31px}
+T* .bg1 .t,T* .bg1.on .t{font-size:22px}
+T* .iti-h{padding:12px 10px 6px 16px}
+T* .iti-h h2{font-size:28px}
+T* .iti-ad{padding:4px 16px 16px;gap:12px}
+T* .iti-ad::before{left:26px;bottom:42px}
+T* .iti-ad label{padding-left:38px}
+T* .iti-ad label::before{width:26px;height:26px}
+T* .iti select{font-size:18px;height:50px;padding-left:11px}
+T* .iti-f{padding:0 16px}
+T* .iti-g{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0}
+T* .iti-g .iti-t{text-align:center}
+T* .iti-g>div{justify-content:center}
+T* .iti-f button{min-height:42px;font-size:15.5px;padding:0 10px}
+T* .iti-bas{padding:12px 14px 16px}
+T* .iti-bil{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;min-height:70px;padding-right:10px;background:linear-gradient(90deg,var(--uni) 52px,#fffdf7 52px);-webkit-mask:radial-gradient(circle 7px at 52px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 52px 100%,transparent 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 7px at 52px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 52px 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+T* .iti-st{font-size:22px}
+T* .iti-s{font-size:18px}
+T* .iti-go{font-size:16px;max-width:112px;padding:10px 10px 9px}
+T* .m-dek{font-size:15px}
+}
+@media(max-width:360px){
+T1 .ln-board b{font-size:24px}
+T1 .ln-board span:not(.w){font-size:12px;letter-spacing:0;gap:3px}
+T* .iti-bil{grid-template-columns:52px minmax(0,1fr);gap:8px 10px;padding-bottom:10px}
+T* .iti-st{grid-row:1/3;margin-bottom:0}
+T* .iti-s{grid-column:2;padding-top:12px}
+T* .iti-go{grid-column:2;max-width:none;min-height:44px}
+T1 .ln-hero .par-b button{font-size:15px;grid-template-columns:26px minmax(0,1fr)}
+T* .rpb{font-size:15.5px}
+T* .ticket .t-nm{font-size:16.5px}
+T* .ticket .start.t-go{font-size:15px;padding:11px 9px 10px}
+T* .nx-po{width:98px}
+T* .fl button{font-size:14px;gap:4px;padding:0 3px}
+}
+@media(prefers-reduced-motion:reduce){T1 .ln-hero .par-b button,T* .ticket,T* .fl button{transition:none}}
