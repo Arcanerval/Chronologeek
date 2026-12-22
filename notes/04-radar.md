@@ -481,3 +481,8 @@ Quatre points qui ont demandé un arbitrage :
 
 Tout cela vit dans un bloc `i18n-off` : les deux libellés (« Bande-annonce » /
 « Trailer ») sont choisis à l'exécution, comme les noms de mois.
+
+**Les durées de Rebels sont écrites à la main** (`MANUAL_MINUTES` de `runtime.py`,
+22 décembre 2026). TMDB fond en un numéro, ou range hors saison, les épisodes
+doubles que le site compte pour deux, comme Disney+ : le calcul par numéro perdait
+24 min sur la saison 3 et 23 sur la saison 1.

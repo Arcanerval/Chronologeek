@@ -2321,8 +2321,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     var got=cache[k]?Promise.resolve(cache[k]):
       fetch('https://api.themoviedb.org/3/'+type+'/'+id+'?api_key='+CFG.tmdbKey+
             '&language='+CFG.tmdbLang+'&append_to_response=videos')
-        .then(function(r){return r.json();})
-        .then(function(d){ cache[k]=d; return d; });
+        .then(function(r){ if(!r.ok&&r.status!==404) throw 0; return r.json(); })
+        .then(function(d){ cache[k]=d; return d; }).catch(function(){ return d; });
 
     got.then(function(d){
       /* À défaut de bande-annonce, le générique : `Opening Credits` est une
@@ -2346,7 +2346,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
           '" target="_blank" rel="noopener">▶ '+T.trailer+'</a>':'')+
         '</div></div>';
     }).catch(function(){
-      box.innerHTML='<div class="expand-loading">'+T.loadFail+'</div>';
+      delete panel.dataset.loaded; box.innerHTML='<div class="expand-loading">'+T.loadFail+'</div>'; if(window.CG_KO) CG_KO(box,function(){ loadRich(art); });
     });
   }
 

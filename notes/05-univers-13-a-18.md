@@ -301,3 +301,7 @@ dans `PROTO` de `SOURCES` (`e-app.js`) et `alienpredator: { u: 'avp' }` dans `RA
   pour Predator). Bannière `alienpredatortimeline.webp`, bouton « remonter »
   `avptop1/2.webp`. Pas de table `RT` : la timeline mêle romans et comics.
 - **Alien / Predator a quitté le vote** (`CANDIDATS`) à sa publication.
+
+**Pokémon : une œuvre, plusieurs arrêts.** Une œuvre commune à deux timelines est
+rendue dans chaque colonne. Seul le premier arrêt garde l'`id` ; tout le reste se
+cherche par `data-id` (22 décembre 2026).

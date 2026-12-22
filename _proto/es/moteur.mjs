@@ -90,6 +90,8 @@ export default {
   'Your addition': 'Tu añadido',
   'Dismiss': 'Descartar',
 
+  'Try again': 'Reintentar',
+
   /* ── Google Drive, transfert, export ──────────────────────────────── */
   'Google’s window was closed: nothing was synced.': 'Se cerró la ventana de Google: no se ha sincronizado nada.',
   'Your browser blocked Google’s window: allow pop-ups for chronologeek.app, then click again.':

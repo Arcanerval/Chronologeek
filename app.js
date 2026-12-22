@@ -4074,6 +4074,22 @@ function cgBillet(){
   else pose();
 })();
 
+/* ═══ UNE FICHE RATÉE SE RELANCE ══════════════════════════════════════
+   « Chargement impossible » restait jusqu'au rechargement de la page : la
+   page rappelle maintenant TMDB à la réouverture de la carte, et ce bouton
+   le fait sans la refermer (22 décembre 2026). */
+window.CG_KO = function(box, relance){
+  var FR = document.documentElement.lang !== 'en';
+  var l = box.querySelector('.expand-loading'), b = document.createElement('button');
+  if (!l) return;
+  b.type = 'button'; b.className = 'en-retry';
+  b.style.cssText = 'margin-left:10px;min-height:36px;padding:0 14px;border:2px solid currentColor;border-radius:3px;' +
+    'background:none;color:var(--hot,#f0c97c);font:700 13px Chivo,sans-serif;cursor:pointer';
+  b.textContent = FR ? 'Réessayer' : 'Try again';
+  b.addEventListener('click', function(ev){ ev.stopPropagation(); relance(); });
+  l.appendChild(b);
+};
+
 /* ═══ COCHER EN SÉRIE — Maj + clic ════════════════════════════════════
    Le Dossier porte 535 lignes et Star Trek 248 : quelqu'un qui arrive en
    ayant déjà vu quarante œuvres devait faire quarante clics, et rien dans

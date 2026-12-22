@@ -41,3 +41,12 @@ redéfinies sur `:root` par le bloc « Badges, coche, véhicule, filtres en bas 
 `e-app.js` : les `--t-*` des sources restent les anciennes et sont écrasées. Une couleur
 de type se change donc là, pas dans les pages.
 Cases à cocher : `border:2px solid #7e7ea8` + `box-shadow:0 0 0 1px rgba(126,126,168,.25)`.
+
+**Les petits textes passent 4,5:1 par `_proto/contrastes.mjs` (22 décembre 2026)**,
+une feuille posée par `publier.mjs` après le CSS des pages. Aucune couleur
+d'univers n'y bouge : c'est l'encre posée dessus, ou le texte écrit dans cette
+couleur, qui s'éclaircit. Concernés : les rouges de Marvel et de Resident Evil, le
+fuchsia du Monsterverse, l'orange de Dragon Age, les souvenirs d'Assassin's Creed.
+**Un univers neuf à encre sombre** (moins de 4,5:1 sur `#131215` éclairci de sa
+teinte) s'ajoute aux listes `--c:var(--xx)` de ce fichier. Les boutons désactivés
+restent pâles exprès.

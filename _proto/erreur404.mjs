@@ -74,7 +74,7 @@ const esc = s => String(s)
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const CSS = `*{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#08080f;--paper:#fffdf7;--hot:#f5c842}
+:root{--ink:#131215;--paper:#fffdf7;--hot:#f5c842}
 body{background:var(--ink);color:var(--paper);min-height:100vh;
   font:16px/1.55 'Chivo',system-ui,-apple-system,'Segoe UI',sans-serif;
   display:flex;align-items:center;justify-content:center;padding:40px 20px}
@@ -139,7 +139,7 @@ export function erreur404({ racine, langue, urls }) {
 <meta name="robots" content="noindex,follow"/>
 <title>${esc(t.titre)} | Chronologeek</title>
 <link rel="icon" type="image/png" href="/images/icon-192.png"/>
-<meta name="theme-color" content="#08080f"/>
+<meta name="theme-color" content="#131215"/>
 <style>${POLICES}${CSS}</style>
 </head>
 <body>

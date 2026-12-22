@@ -279,3 +279,29 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   if (manque) process.exit(1);
 }
+
+/* ── La bande du haut, accordée ────────────────────────────────────────
+   Une ligne tirée d'un guide (Predator, DCEU, les livres du Witcher) garde les
+   cases du guide : « 0 Série », « 1 Jeux ». Une case à zéro se masque, un « 1 »
+   passe au singulier. Un pluriel inconnu est rendu, pour que la publication le dise. */
+const SINGULIER = {
+  fr: { 'Films': 'Film', 'Longs métrages': 'Long métrage', 'Films animés': 'Film animé', 'Séries': 'Série', 'Séries animées': 'Série animée',
+        'Jeux': 'Jeu', 'Jeux vidéo': 'Jeu vidéo', 'Livres': 'Livre', 'Romans': 'Roman', 'Comics': 'Comic', 'Courts': 'Court', 'Spéciaux': 'Spécial' },
+  en: { 'Movies': 'Movie', 'Films': 'Film', 'Feature films': 'Feature film', 'Animated movies': 'Animated movie', 'Shows': 'Show', 'TV shows': 'TV show',
+        'Series': 'Series', 'Games': 'Game', 'Video games': 'Video game', 'Books': 'Book', 'Novels': 'Novel', 'Comics': 'Comic', 'Shorts': 'Short', 'Specials': 'Special' },
+  es: { 'Películas': 'Película', 'Largometrajes': 'Largometraje', 'Películas animadas': 'Película animada', 'Series': 'Serie', 'Series animadas': 'Serie animada',
+        'Juegos': 'Juego', 'Videojuegos': 'Videojuego', 'Libros': 'Libro', 'Novelas': 'Novela', 'Cómics': 'Cómic', 'Cortos': 'Corto', 'Especiales': 'Especial' },
+  pt: { 'Filmes': 'Filme', 'Longas-metragens': 'Longa-metragem', 'Filmes animados': 'Filme animado', 'Séries': 'Série', 'Séries animadas': 'Série animada',
+        'Jogos': 'Jogo', 'Livros': 'Livro', 'Romances': 'Romance', 'Quadrinhos': 'Quadrinho', 'Curtas': 'Curta', 'Especiais': 'Especial' },
+};
+export function accorderBande(html, langue) {
+  const inconnus = [];
+  const neuf = html.replace(/<div class="ln-board stats">[\s\S]*?<\/div>\s*<\/div>/, bande =>
+    bande.replace(/<div class="s"([^>]*)>(<b[^>]*>)([01])(<\/b><span>)([^<]*)/g, (t, attr, b, n, m, mot) => {
+      if (n === '0') return /id="(s-tot|s-h)"/.test(b) || /hidden/.test(attr) ? t : `<div class="s"${attr} hidden>${b}0${m}${mot}`;
+      const un = SINGULIER[langue][mot];
+      if (!un && /[sx]$/.test(mot)) inconnus.push(mot);
+      return `<div class="s"${attr}>${b}1${m}${un || mot}`;
+    }));
+  return { html: neuf, inconnus };
+}

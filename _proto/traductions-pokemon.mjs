@@ -88,7 +88,7 @@ export const PK_GABARITS = [
 export const PK_IDENTIQUES = [
   'Pokémon', 'PKM', 'pokemon', 'classic', 'modern', 'remake', 'cg-proto-pokemon', 'chronologeek-pokemon.json',
   '/images/pokemontimeline.webp', 'Masters EX', 'Pokémon Stadium, Battle Revolution, Ranch, Champions',
-  'Pokémon Snap &amp; New Pokémon Snap', 'Pokémon Colosseum', 'Pokémon Ranger', 'Pokémon Y', 'REMAKE', 'release', 'all', 'short', 'web', '"] [id="', 'CLS', 'MOD', 'RMK', '<span class="stn-k"><span class="code">PKM</span>Station',
+  'Pokémon Snap &amp; New Pokémon Snap', 'Pokémon Colosseum', 'Pokémon Ranger', 'Pokémon Y', 'REMAKE', 'release', 'all', 'short', 'web', '"] [id="', '"] [data-id="', 'CLS', 'MOD', 'RMK', '<span class="stn-k"><span class="code">PKM</span>Station',
 ];
 
 export const PK_TRADUCTIONS = [

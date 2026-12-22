@@ -640,7 +640,7 @@ ${Object.keys(LOC).filter(l => l !== langue).map(l => `<meta property="og:locale
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" type="image/png" href="/images/icon-192.png"/>
 <link rel="manifest" href="/manifest.json"/>
-<meta name="theme-color" content="#08080f"/>
+<meta name="theme-color" content="#131215"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/works/fiche.css"/>
 ${ld(fil)}

@@ -91,6 +91,8 @@ export const TACTILE = '<style>html{-webkit-tap-highlight-color:transparent}' +
   zone('.iti-b,.nx-a,.fl-next', '-10px -6px') + zone('.cg-filt', '-9px 0') + zone('.ztabs button', '-8px -2px') +
   zone('.fl-go,.av-go,.xg', '-4px -2px') + zone('.sgroup button,.srow button', '-4px -3px') +
   zone('.bu-link', '-9px -9px -9px -1px') + zone('.bu-buy', '-9px -2px -9px -16px') + '}' +
+  // « Maj + clic » ne veut rien dire sans clavier
+  '@media not all and (hover:hover) and (pointer:fine){.rng-h{display:none}}' +
   // le lien de partage se montrait par le survol collé, carte ouverte : il s'y
   // montre pour de bon, et fermée il ne se tape plus sans se voir. Les cartes du
   // Dossier ne s'ouvrent pas : il y reste visible, à côté du livre

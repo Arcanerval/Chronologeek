@@ -26,6 +26,7 @@
 import { readFileSync, writeFileSync as poser, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { survol, TACTILE } from './tactile.mjs';
 import { alleger } from './images-legeres.mjs';
+import { CONTRASTES } from './contrastes.mjs';
 // tout ce qui sort passe par là : les `:hover` y sont réservés à la souris
 function writeFileSync(f, c, ...o) {
   const contenu = typeof c === 'string' ? survol(c, f) : c;
@@ -60,7 +61,7 @@ import { oeuvres, habillage } from './oeuvres.mjs';
 import { confidentialite } from './confidentialite.mjs';
 import { avant, banniere, BANNIERE_CSS, SORTIES } from './avant.mjs';
 import { faqAccueil, FAQ_CSS, FAQ_ANCRE } from './faq-accueil.mjs';
-import { decomptes, appliquer } from './decomptes.mjs';
+import { decomptes, appliquer, accorderBande } from './decomptes.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, '..');
@@ -424,7 +425,7 @@ const IMAGES = Object.fromEntries(LANGUES.map(langue => [langue,
 const PWA = [
   '<link rel="icon" type="image/png" href="/images/icon-192.png"/>',
   '<link rel="manifest" href="/manifest.json"/>',
-  '<meta name="theme-color" content="#08080f"/>',
+  '<meta name="theme-color" content="#131215"/>',
   '<link rel="apple-touch-icon" href="/images/icon-192.png"/>',
   '<meta name="apple-mobile-web-app-capable" content="yes"/>',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>',
@@ -657,7 +658,7 @@ const PRERENDU_CSS =
 //
 // **Il ne retarde rien.** C'est une superposition : la page se construit
 // dessous pendant qu'il est là, et `e-app.js` le retire dès qu'elle est prête.
-// Le fond est écrit en dur (`#08080f`, la couleur du manifeste) parce que
+// Le fond est écrit en dur (`#131215`, la couleur du manifeste) parce que
 // `var(--ink)` vit dans la feuille de la page, qui n'est pas encore lue.
 //
 // **Une fois par session, et pas une de plus** : revenir à l'accueil depuis
@@ -743,7 +744,7 @@ const BOOT =
      le corps existe, donc avant les dix couches d'images, qui en demandent
      un. */
   'html.boot::before{content:"";position:fixed;inset:0;z-index:998;' +
-  'background:#08080f;opacity:1;transition:opacity .34s ease}' +
+  'background:#131215;opacity:1;transition:opacity .34s ease}' +
   /* Les dix univers en **fondu enchaîné**, une couche par univers, toutes
      empilées : chacune paraît en fondu par-dessus la précédente et y reste.
      Un défilement continu avait été essayé et écarté — il glisse là où un
@@ -787,7 +788,7 @@ const BOOT =
   /* les arrêts : un rond vide, qui prend l'encre de son univers au
      passage du train */
   '#cgb i{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;' +
-  'border-radius:50%;background:#08080f;border:2.5px solid rgba(255,253,247,.55);box-sizing:border-box}' +
+  'border-radius:50%;background:#131215;border:2.5px solid rgba(255,253,247,.55);box-sizing:border-box}' +
   'html.boot-img #cgb i{animation:cgarret .36s ease forwards}' +
   '@keyframes cgarret{55%{transform:scale(1.5)}' +
   'to{background:var(--c);border-color:#fffdf7}}' +
@@ -1023,7 +1024,7 @@ function selecteurLangue(route, langue) {
 // au clic à côté et sur Échap, ce que `<details>` ne fait pas seul.
 // Les compteurs du haut, sur téléphone : quatre ou cinq cases égales, et un mot trop
 // long pour la sienne (« AUJOURD’HUI », « Quadrinhos ») se posait sur la voisine
-const SELECTEUR_CSS = TACTILE + '<style>@media(max-width:720px){div.ln-board .s{min-width:min-content;padding-inline:5px}}@media(max-width:400px){div.ln-board .s{padding-inline:3px}div.ln-board span{letter-spacing:0}}@media(max-width:340px){div.ln-board span{font-size:7.7px}}.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}' +
+const SELECTEUR_CSS = TACTILE + CONTRASTES + '<style>.ln-board .s[hidden]{display:none}@media(max-width:720px){div.ln-board .s{min-width:min-content;padding-inline:5px}}@media(max-width:400px){div.ln-board .s{padding-inline:3px}div.ln-board span{letter-spacing:0}}@media(max-width:340px){div.ln-board span{font-size:7.7px}}.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}' +
   '.lang-pick>summary::-webkit-details-marker{display:none}' +
   '.lang-pick .lp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:170px;background:#1c1b20;' +
   'border:2px solid #3b3a41;border-radius:3px;padding:6px;display:grid;gap:2px}' +
@@ -1335,6 +1336,13 @@ ${RES_ITI}` : '') +
   // 8. service worker et mesure d'audience
   h = h.replace(/(\r?\n)<\/body>/, `$1${PIED}$1</body>`);
   if (!h.includes('/pwa.js')) problemes.push(`${c.sortie} : pied de page non injecté`);
+
+  // 8 bis. « 0 Série », « 1 Jeux » : la bande du haut s'accorde
+  {
+    const b = accorderBande(h, langue);
+    h = b.html;
+    for (const mot of b.inconnus) problemes.push(`${c.sortie} : « 1 ${mot} », singulier inconnu (SINGULIER de decomptes.mjs)`);
+  }
 
   // 9. les images à la taille où elles s'affichent
   h = alleger(h);

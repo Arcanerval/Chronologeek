@@ -551,7 +551,8 @@ lent il coupe le fondu, et c'est le bon arbitrage.
 l'être.** Android, Windows et iOS le dessinent eux-mêmes à partir du manifeste
 — l'icône sur `background_color` —, **avant que la moindre ligne de la page
 soit lue** : aucun HTML ne peut s'y substituer. Ce qui est fait, et c'est tout
-ce qui était faisable : `background_color` et `theme_color` valent `#08080f`,
+ce qui était faisable : `background_color` et `theme_color` valent `#131215`
+(l'encre du site ; `#08080f` jusqu'au 22 décembre 2026),
 la couleur exacte du voile, donc le splash système enchaîne sur l'écran
 d'arrivée sans rupture de fond ; et celui-ci se joue bien à chaque lancement de
 l'app, une app qui démarre ouvrant une session neuve, donc un `sessionStorage`
@@ -927,3 +928,10 @@ Kelnacca*, au bout du tome 2 de *La Haute République* chez Panini (2025) ;
 *Brotherhood*, devenu *Comme des frères* chez Pocket (2023) ; et *Legacy*,
 faux positif, le comic Legends de Delcourt. Rien ailleurs. Les deux badges
 ont été retirés le jour même.
+
+**La bande du haut s'accorde à la publication (22 décembre 2026).** Une ligne
+tirée d'un guide gardait ses cases : « 0 Série », « 1 Jeux ». `accorderBande()`
+de `decomptes.mjs` masque une case à zéro et met un « 1 » au singulier. **Un
+libellé pluriel neuf s'ajoute à `SINGULIER`, dans les quatre langues** : inconnu,
+il est signalé à la publication. Et `verifier.mjs` refuse désormais deux éléments
+au même `id`.

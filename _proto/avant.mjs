@@ -209,11 +209,11 @@ function ligneHtml(l, t, fiches, langue, s) {
 }
 
 const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
-.av-hero{background:var(--plaque,#1c1b20);border-bottom:5px solid var(--av)}
+.av-hero{background:var(--plaque,#1c1b20);border-bottom:5px solid var(--avr)}
 .av-hero .in{max-width:1120px;margin:0 auto;padding:44px 20px;display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center}
-.av-k{display:inline-block;background:var(--av);color:#fff;font:800 14px 'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
+.av-k{display:inline-block;background:var(--avr);color:#fff;font:800 14px 'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
 .av-hero h1{font:900 clamp(40px,7vw,76px)/.92 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:14px 0 16px}
-.av-hero h1 em{font-style:normal;color:var(--av)}
+.av-hero h1 em{font-style:normal;color:var(--avr)}
 .av-dek{max-width:640px;color:rgba(255,253,247,.86);font-size:17px;line-height:1.55}
 .av-cd[hidden]{display:none}
 .av-cd{display:flex;gap:14px;align-items:baseline;margin-top:22px}
@@ -226,14 +226,14 @@ const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 .av-pace button[aria-pressed=true]{background:var(--hot);color:#131215;border-color:var(--hot)}
 .av-routes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .av-rt{background:var(--plaque,#1c1b20);border:2px solid transparent;border-radius:3px;padding:18px;text-align:left;color:inherit;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px}
-.av-rt:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--av)}
-.av-rt[aria-pressed=true]{border-color:var(--av)}
+.av-rt:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--avr)}
+.av-rt[aria-pressed=true]{border-color:var(--avr)}
 .av-rt .nm{font:900 24px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase}
 .av-rt .sub{font-size:14px;color:rgba(255,253,247,.65)}
 .av-rt .num{font:800 20px 'Big Shoulders Display',sans-serif;letter-spacing:.03em}
 .av-rt .num i{font-style:normal;color:var(--hot)}
 .av-eta{font-size:14px;font-weight:700;padding:4px 8px;border-radius:3px;align-self:flex-start;background:var(--rest,#3b3a41)}
-.av-eta.ok{background:#3ddc84;color:#131215}.av-eta.ko{background:var(--av);color:#fff}
+.av-eta.ok{background:#3ddc84;color:#131215}.av-eta.ko{background:var(--avr);color:#fff}
 .av-rt[data-r=officiel]{border-left:6px solid var(--hot)}
 .av-ligne{margin-top:44px}
 .av-ligne>h2{font:900 34px 'Big Shoulders Display',sans-serif;text-transform:uppercase}
@@ -242,10 +242,10 @@ const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 .av-stn{font:900 18px 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--hot);margin:26px 0 10px 54px}
 .av-stn.v{color:var(--voie)}
 .av-ol{list-style:none;position:relative;margin:0;padding:0}
-.av-ol::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:6px;background:var(--av)}
+.av-ol::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:6px;background:var(--avr)}
 .av-ol.v::before{background:var(--voie)}
 .av-st{position:relative;display:grid;grid-template-columns:48px 116px 1fr auto;gap:14px;align-items:center;margin-bottom:10px}
-.av-dot{width:22px;height:22px;border-radius:50%;background:#131215;border:5px solid var(--av);margin-left:13px;z-index:1}
+.av-dot{width:22px;height:22px;border-radius:50%;background:#131215;border:5px solid var(--avr);margin-left:13px;z-index:1}
 .av-ol.v .av-dot{border-color:var(--voie)}
 .av-st.vid .av-dot{width:14px;height:14px;border-width:4px;margin-left:17px}
 .av-st img{width:116px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--plaque2,#26252b)}
@@ -254,7 +254,7 @@ const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 .av-go{font:700 14px 'Big Shoulders Display',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:inherit;border:2px solid var(--rest,#3b3a41);border-radius:3px;padding:5px 10px;white-space:nowrap}
 .av-go:hover{border-color:var(--hot);color:var(--hot)}
 .av-term{display:flex;align-items:center;gap:14px;margin-top:6px}
-.av-term .av-dot{width:44px;height:44px;margin-left:2px;background:var(--av);border:0;display:grid;place-items:center;font:900 15px 'Big Shoulders Display',sans-serif;color:#fff}
+.av-term .av-dot{width:44px;height:44px;margin-left:2px;background:var(--avr);border:0;display:grid;place-items:center;font:900 15px 'Big Shoulders Display',sans-serif;color:#fff}
 .av-term b{font:900 26px 'Big Shoulders Display',sans-serif;text-transform:uppercase;display:block}
 .av-term span{color:rgba(255,253,247,.6);font-size:14px}
 .av-cta{margin:44px 0 0}
@@ -302,7 +302,7 @@ export function avant({ racine, langue, ch, site, fiches, s }) {
                 ...(fiches[a.id] ? { url: `${site}${BASES[langue]}/${s.route}/${fiches[a.id]}` } : {}) } })) },
   ];
   const html = `<!doctype html>
-<html lang="${langue}" style="--uni:${s.encre};--av:${s.encre};--voie:${s.voie.encre}">
+<html lang="${langue}" style="--uni:${s.encre};--avr:${s.encre};--voie:${s.voie.encre}">
 <head>
 <meta charset="utf-8"/>
 ${TETE_REGLAGES}
@@ -323,7 +323,7 @@ ${['en', 'fr', 'es', 'pt'].map(l => `<link rel="alternate" hreflang="${l}" href=
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" type="image/png" href="/images/icon-192.png"/>
 <link rel="manifest" href="/manifest.json"/>
-<meta name="theme-color" content="#08080f"/>
+<meta name="theme-color" content="#131215"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/chivo-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/works/fiche.css"/>
@@ -411,7 +411,7 @@ cartes();
 export function banniere(s, langue, chiffres) {
   const t = T[langue], b = t.ban, film = s.film[langue];
   const fin = new Date(new Date(s.date[langue] + 'T00:00:00Z').getTime() + s.apres * 864e5).toISOString().slice(0, 10);
-  return `<section class="av-ban" id="av-ban-${s.cle}" style="--av:${s.encre}"><div class="wrap"><div class="av-ban-in">
+  return `<section class="av-ban" id="av-ban-${s.cle}" style="--avr:${s.encre}"><div class="wrap"><div class="av-ban-in">
 <img class="av-ban-po" src="${s.affiche}" alt="${esc(film)}" width="150" height="225" loading="lazy">
 <div class="av-ban-tx"><span class="av-ban-k">${esc(b.k(jourTxt(s.date[langue], langue)))}</span>
 <h2>${t.h1(esc(film))}</h2><p>${esc(b.p)}</p>
@@ -427,12 +427,12 @@ else{b.remove();l.textContent=${JSON.stringify(t.sorti)};}})();</script>`;
 
 export const BANNIERE_CSS = `<style>
 .av-ban{margin:34px auto 6px}
-.av-ban-in{display:grid;grid-template-columns:150px 1fr auto;background:#1c1b20;border-radius:3px;overflow:hidden;border-bottom:5px solid var(--av)}
+.av-ban-in{display:grid;grid-template-columns:150px 1fr auto;background:#1c1b20;border-radius:3px;overflow:hidden;border-bottom:5px solid var(--avr)}
 .av-ban-po{width:150px;height:100%;min-height:200px;object-fit:cover;display:block}
 .av-ban-tx{padding:22px 26px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-.av-ban-k{align-self:flex-start;background:var(--av);color:#fff;font:800 13px 'Big Shoulders Display',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px}
+.av-ban-k{align-self:flex-start;background:var(--avr);color:#fff;font:800 13px 'Big Shoulders Display',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px}
 .av-ban-tx h2{font:900 clamp(28px,3.6vw,42px)/.95 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#f3efe6;margin:0}
-.av-ban-tx h2 em{font-style:normal;color:var(--av)}
+.av-ban-tx h2 em{font-style:normal;color:var(--avr)}
 .av-ban-tx p{color:#d9d5cc;font-size:15px;margin:0;max-width:560px}
 .av-ban-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .av-ban-r span{font:700 14px 'Big Shoulders Display',sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid #3b3a41;border-radius:3px;padding:3px 9px;color:#f3efe6}

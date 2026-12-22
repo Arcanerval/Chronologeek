@@ -30,6 +30,7 @@
      · aucun contenu coupé par le bord de l'écran, à 1366 et à 375 px ;
      · les chiffres et le billet du HTML servi disent ce que le script écrit ;
      · la place réservée au plan est bien sa hauteur ;
+     · aucun identifiant porté par deux éléments ;
      · aucun lien, bouton ou carte écrasé à zéro pixel de large ;
      · aucun mot plus large que sa case, posé sur la voisine ;
      · aucun `:hover` hors d'une règle réservée à la souris ;
@@ -267,6 +268,12 @@ async function relever(largeur) {
     P.push({ grave: true, quoi: `${coupes.length} élément(s) coupé(s) par le bord à ${largeur} px — ` +
       `${nom(pire)} dépasse de ${dep} px (« ${(pire.textContent || pire.alt || '').trim().slice(0, 40)} »)` });
   }
+
+  // Deux éléments au même id : l'ancre, l'étiquette et le filtre n'en voient
+  // qu'un. Pokémon en avait 24, une œuvre y ayant un arrêt par timeline.
+  const vusId = new Set(), doublesId = new Set();
+  for (const e of document.querySelectorAll('[id]')) { if (e.closest('svg')) continue; if (vusId.has(e.id)) doublesId.add(e.id); vusId.add(e.id); }
+  if (doublesId.size) P.push({ grave: true, quoi: `${doublesId.size} identifiant(s) en double : ` + [...doublesId].slice(0, 4).join(', ') });
 
   // L'écrasé. Une colonne de grille tombée à 0 px garde ses cartes, hautes et
   // invisibles : l'accueil mobile a caché une timeline sur deux du 21 au 22

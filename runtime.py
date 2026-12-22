@@ -84,7 +84,17 @@ ZERO_MINUTES = {
 }
 
 # Si TMDB n'a pas la donnee, mets-la ici : {"id-entree": minutes}
-MANUAL_MINUTES = {}
+MANUAL_MINUTES = {
+    # Rebels : le site compte comme Disney+ (les episodes doubles comptent deux),
+    # TMDB fond Spark of Rebellion, Siege of Lothal et Steps Into Shadow en un
+    # seul numero ou les range hors saison. Le calcul par numero en perdait.
+    "sw-rebels-s1":  369,   # 4 courts (12) + Spark of Rebellion (45) + 13 x 24
+    "sw-rebels-s1b": 212,   # Siege of Lothal (44) + 7 x 24
+    "sw-rebels-s2":   24,
+    "sw-rebels-s2b": 120,
+    "sw-rebels-s2c": 568,   # S2 16-22 (164) + S3 1-17 (404)
+    "sw-rebels-s3":  120,   # S3 18-22 : cinq episodes
+}
 
 # Saison a utiliser quand le numero d'episode est dans le titre mais pas la
 # saison (anthologies type Tales of the Jedi : tout est en saison 1).

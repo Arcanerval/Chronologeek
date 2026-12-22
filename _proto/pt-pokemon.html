@@ -3082,6 +3082,10 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     html+='<div class="terminus wrap"><span class="stn-rail" aria-hidden="true"><span class="stn-dot tm"></span></span>'+
       '<p><b>Terminal</b><span>End of the Pokémon network · '+ZONES.length+' station'+(ZONES.length>1?'s':'')+' · '+ALL.length+' paradas</span></p></div>';
     $('#timeline').innerHTML=html;
+    /* une œuvre de deux timelines a deux arrêts : un id ne sert qu'une fois,
+       le premier le garde, les autres se trouvent par data-id */
+    var poses={}; [].forEach.call(document.querySelectorAll('#timeline .bu[id]'),function(a){
+      var x=a.id; if(poses[x]) a.removeAttribute('id'); poses[x]=1; });
   })();
 
   /* ── mobile : le carrousel de colonnes et ses onglets ──────────────
@@ -3337,7 +3341,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
         /* l'arrêt de CETTE colonne : sur la page des trois timelines, une
            œuvre a une copie par timeline, et getElementById ne rendait que
            la première — les filtres ne touchaient pas les autres */
-        var el=document.querySelector('.col[data-era="'+i+'"] [id="'+e.id+'"]')||document.getElementById(e.id);
+        var el=document.querySelector('.col[data-era="'+i+'"] [data-id="'+e.id+'"]')||document.querySelector('.col[data-era="'+i+'"] [id="'+e.id+'"]')||document.getElementById(e.id);
         /* Un séparateur n'est pas un résultat : il suit sa bande, sauf en
            recherche où il n'aurait plus rien à séparer. */
         if(isSep(e)){ el.hidden=!!q; return; }
@@ -3449,7 +3453,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   $('#start').addEventListener('click',function(){
     if(!next) return;
     // la copie de la colonne affichée d'abord (page des trois timelines)
-    var el=document.querySelector('.col.on [id="'+next.id+'"]')||document.getElementById(next.id);
+    var el=document.querySelector('.col.on [data-id="'+next.id+'"]')||document.getElementById(next.id);
     if(el.hidden){ // une entrée masquée par un filtre ne se rejoint pas
       $('#q').value=''; $('#searchbox').classList.remove('on');
       offLv={}; offK={}; offOpt={}; hideDone=false;
@@ -3549,7 +3553,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     var got=cache[k]?Promise.resolve(cache[k]):
       fetch('https://api.themoviedb.org/3/'+type+'/'+id+'?api_key='+CFG.tmdbKey+
             '&language='+CFG.tmdbLang+'&append_to_response=videos')
-        .then(function(r){return r.json();})
+        .then(function(r){ if(!r.ok&&r.status!==404) throw 0; return r.json(); })
         .then(function(d){
           var v=(d.videos&&d.videos.results)||[];
           if(v.some(function(x){return x.type==='Trailer'&&x.site==='YouTube';})){ cache[k]=d; return d; }
@@ -3562,7 +3566,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
           return fetch('https://api.themoviedb.org/3/'+type+'/'+id+'/videos?api_key='+
                        CFG.tmdbKey+'&language=en-US')
             .then(function(r){return r.json();})
-            .then(function(en){ d.videos={results:v.concat(en.results||[])}; cache[k]=d; return d; });
+            .then(function(en){ d.videos={results:v.concat(en.results||[])}; cache[k]=d; return d; }).catch(function(){ return d; });
         });
 
     got.then(function(d){
@@ -3591,7 +3595,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
           '" target="_blank" rel="noopener">▶ '+T.trailer+'</a>':'')+
         '</div></div>';
     }).catch(function(){
-      box.innerHTML='<div class="expand-loading">'+T.loadFail+'</div>';
+      delete panel.dataset.loaded; box.innerHTML='<div class="expand-loading">'+T.loadFail+'</div>'; if(window.CG_KO) CG_KO(box,function(){ loadRich(art); });
     });
   }
 

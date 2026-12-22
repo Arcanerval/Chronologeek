@@ -289,3 +289,10 @@ le Dossier, qui écrit « À jour · », et les cinq pages perdaient leur « Mis
 à jour · » au premier passage de leur chaîne. **Changer le mois d'une page
 peut changer le lexique des autres** : relire le diff des `e-*` après un
 passage de chaîne inversée.
+
+**Une fiche ratée se relance (22 décembre 2026).** `loadRich` marquait la fiche
+chargée avant d'avoir la réponse, et gardait en cache une erreur 5xx de TMDB comme
+une fiche vide : « Chargement impossible » restait jusqu'au rechargement de la page.
+Un échec retire `data-loaded` (rouvrir la carte relance) et pose un bouton
+« Réessayer » (`CG_KO`, dans `e-app.js`). La seconde requête, celle des
+bandes-annonces anglaises, peut échouer sans emporter la fiche.
