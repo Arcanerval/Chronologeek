@@ -28,13 +28,15 @@
      · chaque ancre de l'`ItemList` présente dans le DOM ;
      · le service worker installé (PRECACHE complet) ;
      · aucun contenu coupé par le bord de l'écran, à 1366 et à 375 px ;
+     · les chiffres et le billet du HTML servi disent ce que le script écrit ;
+     · la place réservée au plan est bien sa hauteur ;
      · tout lien interne mène à un fichier qui existe. */
 
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname, extname, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = dirname(ICI);
@@ -186,6 +188,32 @@ async function relever(largeur) {
     if (!sw) P.push({ grave: true, quoi: 'service worker non installé (un fichier de PRECACHE manque ?)' });
   }
 
+  // Les chiffres servis contre les chiffres écrits. Le JS repasse sur la bande,
+  // le HUD et le billet : un HTML resté à « 63 arrêts » ne se voit donc jamais à
+  // l'écran, mais c'est lui que lisent les moteurs, et lui qui s'affiche d'abord.
+  if (document.getElementById('s-tot')) {
+    const servi = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), 'text/html');
+    const dit = doc => [
+      ...[...doc.querySelectorAll('.ln-board .s')].map(c => c.hidden ? '' : c.textContent),
+      ...['k-tot', 'k-time', 'k-left', 'fcount', 't-k', 't-nm', 't-st'].map(i => (doc.getElementById(i) || {}).textContent || ''),
+    ].map(t => t.replace(/\s+/g, ' ').trim());
+    const a = dit(servi), b = dit(document);
+    const faux = b.map((t, i) => t === a[i] ? '' : `« ${a[i]} » servi, « ${t} » à l'écran`).filter(Boolean);
+    if (faux.length) P.push({ grave: true, quoi: 'HTML servi périmé (decomptes.mjs) : ' + faux.join(' ; ') });
+  }
+
+  // La place réservée au plan (`plans.json`) contre sa vraie hauteur.
+  const plan = document.querySelector('#ln-map,#metro');
+  if (plan && plan.querySelector('svg')) {
+    const vide = plan.cloneNode(false);
+    vide.removeAttribute('style');
+    plan.after(vide);
+    const ecart = Math.round(plan.offsetHeight - vide.offsetHeight);
+    vide.remove();
+    if (Math.abs(ecart) > 6) P.push({ grave: true, quoi: `la place du plan est fausse de ${ecart} px : ` +
+      'relancer `node _proto/mesurer-plans.mjs`, puis publier' });
+  }
+
   // Le débordement. `html` porte `overflow-x:clip` : un élément trop large ne
   // fait plus défiler la page, il est coupé — sans barre, sans un mot. On
   // cherche donc le contenu réel (texte, image, bouton, champ) qui sort de
@@ -297,6 +325,9 @@ async function main() {
     }
   }
   if (FILTRES.length) urls = urls.filter(u => FILTRES.some(f => u.includes(f)));
+  // `--part=2/3` : le deuxième tiers des pages, pour en lancer trois de front
+  const part = (process.argv.find(x => x.startsWith('--part=')) || '').match(/(\d+)\/(\d+)/);
+  if (part) urls = urls.filter((_, i) => i % part[2] === part[1] - 1);
   if (!urls.length) { console.error('aucune page ne correspond'); process.exit(1); }
 
   const srv = await serveur();
@@ -368,4 +399,7 @@ async function main() {
   console.log('  Aucun problème.');
 }
 
-main().catch(e => { console.error(e.stack || e); process.exit(1); });
+export { serveur, urlsDeRoutes };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  main().catch(e => { console.error(e.stack || e); process.exit(1); });

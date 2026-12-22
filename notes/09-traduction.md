@@ -378,6 +378,15 @@ dans les deux langues, et `node _proto/decomptes.mjs` dit ce qui a dérivé
 dans les protos (`--ecrire` corrige les protos français, puis
 `traduire-pages.mjs`).
 
+**Les pages de timeline aussi, depuis le 22 décembre 2026** (`timeline()`) :
+bande du premier écran, « N / N affichées », HUD et billet. Leur JS les réécrit
+au chargement, donc un chiffre périmé ne se voyait pas à l'écran, mais c'est le
+HTML servi que lisent les moteurs : quatorze pages sur vingt étaient fausses
+(« 63 arrêts » pour 78, « 0 » pour Pokémon). `verifier.mjs` compare désormais
+le servi et l'écrit. Un compteur qui réunit plusieurs types s'inscrit dans
+`TYPES_DE`. **Les descriptions de `seo.json`, elles, restent à la main** : un
+média ajouté y change le nombre s'il est cité (cinq étaient en retard).
+
 Un arrêt est **toute entrée qui n'est ni `separator` ni `note`** — c'est ce
 qui redonnait exactement les douze cartes —, et une œuvre du Dossier un item
 `kind:'it'`. Trois choses restent à la main, et c'est voulu : **les dates de

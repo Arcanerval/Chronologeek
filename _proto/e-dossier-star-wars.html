@@ -1947,18 +1947,18 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      il n'a ni type ni case, le masquer sur un filtre de média le ferait
      disparaître sans qu'on l'ait demandé. */
   function applyFilters(){
-    var q=dec($('#q').value||'').trim().toLowerCase(), shown=0;
+    var q=dec($('#q').value||'').trim().toLowerCase(), N=window.CG_N||String, qn=N(q), shown=0;
     D.eras.forEach(function(era,i){
       var sec=document.querySelector('.era-sec[data-era="'+i+'"]');
       var vis=0;
       $$('.scr',sec).forEach(function(el){
-        el.hidden=!!q && el.dataset.t.indexOf(q)===-1;
+        el.hidden=!!q && N(el.dataset.t).indexOf(qn)===-1;
       });
       era.items.forEach(function(x){
         if(x.kind!=='it') return;
         var el=document.getElementById(x.id);
         var ok=!offK[x.k] && !(hideDone&&prog[x.id]) &&
-               (!q || el.dataset.t.indexOf(q)>-1 || ((window.CG_ALT||{})[x.id]||'').indexOf(q)>-1);
+               (!q || N(el.dataset.t).indexOf(qn)>-1 || ((window.CG_ALT||{})[x.id]||'').indexOf(qn)>-1);
         el.hidden=!ok;
         if(ok){ vis++; shown++; }
       });

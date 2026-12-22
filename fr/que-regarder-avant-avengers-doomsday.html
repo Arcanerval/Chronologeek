@@ -24,38 +24,41 @@
 <link rel="icon" type="image/png" href="/images/icon-192.png"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#08080f"/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/chivo-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/works/fiche.css"/>
 <style>.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 .av-hero{background:var(--plaque,#1c1b20);border-bottom:5px solid var(--av)}
 .av-hero .in{max-width:1120px;margin:0 auto;padding:44px 20px;display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center}
-.av-k{display:inline-block;background:var(--av);color:#fff;font:800 14px 'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
-.av-hero h1{font:900 clamp(40px,7vw,76px)/.92 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:14px 0 16px}
+.av-k{display:inline-block;background:var(--av);color:#fff;font:800 14px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
+.av-hero h1{font:900 clamp(40px,7vw,76px)/.92 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;margin:14px 0 16px}
 .av-hero h1 em{font-style:normal;color:var(--av)}
 .av-dek{max-width:640px;color:rgba(255,253,247,.86);font-size:17px;line-height:1.55}
+.av-cd[hidden]{display:none}
 .av-cd{display:flex;gap:14px;align-items:baseline;margin-top:22px}
-.av-cd b{font:900 64px/1 'Big Shoulders Display',sans-serif;color:var(--hot)}
-.av-cd span{font:700 18px 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,253,247,.6)}
+.av-cd b{font:900 64px/1 'Big Shoulders Display','BSD repli',sans-serif;color:var(--hot)}
+.av-cd span{font:700 18px 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,253,247,.6)}
 .av-po{width:220px;aspect-ratio:2/3;object-fit:cover;border-radius:3px;display:block;background:var(--plaque2,#26252b)}
 .av-pace{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:40px 0 18px}
-.av-pace h2{font:900 26px 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin-right:8px}
-.av-pace button{font:700 16px 'Big Shoulders Display',sans-serif;letter-spacing:.04em;background:var(--plaque,#1c1b20);color:inherit;border:2px solid var(--rest,#3b3a41);border-radius:3px;padding:6px 14px;cursor:pointer}
+.av-pace h2{font:900 26px 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;margin-right:8px}
+.av-pace button{font:700 16px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.04em;background:var(--plaque,#1c1b20);color:inherit;border:2px solid var(--rest,#3b3a41);border-radius:3px;padding:6px 14px;cursor:pointer}
 .av-pace button[aria-pressed=true]{background:var(--hot);color:#131215;border-color:var(--hot)}
 .av-routes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .av-rt{background:var(--plaque,#1c1b20);border:2px solid transparent;border-radius:3px;padding:18px;text-align:left;color:inherit;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px}
 .av-rt:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--av)}
 .av-rt[aria-pressed=true]{border-color:var(--av)}
-.av-rt .nm{font:900 24px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.av-rt .nm{font:900 24px/1.05 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase}
 .av-rt .sub{font-size:14px;color:rgba(255,253,247,.65)}
-.av-rt .num{font:800 20px 'Big Shoulders Display',sans-serif;letter-spacing:.03em}
+.av-rt .num{font:800 20px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.03em}
 .av-rt .num i{font-style:normal;color:var(--hot)}
 .av-eta{font-size:14px;font-weight:700;padding:4px 8px;border-radius:3px;align-self:flex-start;background:var(--rest,#3b3a41)}
 .av-eta.ok{background:#3ddc84;color:#131215}.av-eta.ko{background:var(--av);color:#fff}
 .av-rt[data-r=officiel]{border-left:6px solid var(--hot)}
 .av-ligne{margin-top:44px}
-.av-ligne>h2{font:900 34px 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.av-ligne>h2{font:900 34px 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase}
 .av-meta{color:rgba(255,253,247,.6);margin:2px 0 8px}
 .av-src{font-size:13px;color:rgba(255,253,247,.5);margin:0 0 14px}
-.av-stn{font:900 18px 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--hot);margin:26px 0 10px 54px}
+.av-stn{font:900 18px 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--hot);margin:26px 0 10px 54px}
 .av-stn.v{color:var(--voie)}
 .av-ol{list-style:none;position:relative;margin:0;padding:0}
 .av-ol::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:6px;background:var(--av)}
@@ -65,21 +68,21 @@
 .av-ol.v .av-dot{border-color:var(--voie)}
 .av-st.vid .av-dot{width:14px;height:14px;border-width:4px;margin-left:17px}
 .av-st img{width:116px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--plaque2,#26252b)}
-.av-tx h3{font:800 20px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:0}
+.av-tx h3{font:800 20px/1.1 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;margin:0}
 .av-tx p{font-size:13px;color:rgba(255,253,247,.6);margin:2px 0 0}
-.av-go{font:700 14px 'Big Shoulders Display',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:inherit;border:2px solid var(--rest,#3b3a41);border-radius:3px;padding:5px 10px;white-space:nowrap}
+.av-go{font:700 14px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:inherit;border:2px solid var(--rest,#3b3a41);border-radius:3px;padding:5px 10px;white-space:nowrap}
 .av-go:hover{border-color:var(--hot);color:var(--hot)}
 .av-term{display:flex;align-items:center;gap:14px;margin-top:6px}
-.av-term .av-dot{width:44px;height:44px;margin-left:2px;background:var(--av);border:0;display:grid;place-items:center;font:900 15px 'Big Shoulders Display',sans-serif;color:#fff}
-.av-term b{font:900 26px 'Big Shoulders Display',sans-serif;text-transform:uppercase;display:block}
+.av-term .av-dot{width:44px;height:44px;margin-left:2px;background:var(--av);border:0;display:grid;place-items:center;font:900 15px 'Big Shoulders Display','BSD repli',sans-serif;color:#fff}
+.av-term b{font:900 26px 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;display:block}
 .av-term span{color:rgba(255,253,247,.6);font-size:14px}
 .av-cta{margin:44px 0 0}
-.av-cta a{display:inline-block;font:800 18px 'Big Shoulders Display',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:12px 20px;border-radius:3px;background:var(--hot);color:#131215}
+.av-cta a{display:inline-block;font:800 18px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:12px 20px;border-radius:3px;background:var(--hot);color:#131215}
 @media(max-width:820px){.av-hero .in{grid-template-columns:1fr 120px;gap:20px}.av-po{width:120px}.av-routes{grid-template-columns:1fr}}
 @media(max-width:560px){.av-hero .in{grid-template-columns:1fr;padding-top:28px}.av-po{display:none}.av-cd b{font-size:52px}
 .av-st{grid-template-columns:48px 1fr;row-gap:4px}.av-st img{grid-column:2;width:100%;max-width:200px}.av-tx,.av-go{grid-column:2}.av-go{justify-self:start}.av-st.vid img{display:none}}</style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://chronologeek.app/fr/"},{"@type":"ListItem","position":2,"name":"Que regarder avant Avengers : Doomsday","item":"https://chronologeek.app/fr/que-regarder-avant-avengers-doomsday"}]},{"@context":"https://schema.org","@type":"ItemList","name":"La liste officielle de Marvel — Avengers : Doomsday","numberOfItems":15,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Movie","name":"Captain America : First Avenger","url":"https://chronologeek.app/fr/oeuvres/marvel/captain-america-the-first-avenger"}},{"@type":"ListItem","position":2,"item":{"@type":"Movie","name":"Avengers","url":"https://chronologeek.app/fr/oeuvres/marvel/avengers"}},{"@type":"ListItem","position":3,"item":{"@type":"Movie","name":"Avengers : Infinity War","url":"https://chronologeek.app/fr/oeuvres/marvel/avengers-infinity-war"}},{"@type":"ListItem","position":4,"item":{"@type":"Movie","name":"Avengers : Endgame","url":"https://chronologeek.app/fr/oeuvres/marvel/avengers-endgame"}},{"@type":"ListItem","position":5,"item":{"@type":"TVSeries","name":"Loki","url":"https://chronologeek.app/fr/oeuvres/marvel/loki"}},{"@type":"ListItem","position":6,"item":{"@type":"Movie","name":"Shang-Chi et la Légende des Dix Anneaux","url":"https://chronologeek.app/fr/oeuvres/marvel/shang-chi-and-the-legend-of-the-ten-rings"}},{"@type":"ListItem","position":7,"item":{"@type":"Movie","name":"Spider-Man : No Way Home","url":"https://chronologeek.app/fr/oeuvres/marvel/spider-man-no-way-home"}},{"@type":"ListItem","position":8,"item":{"@type":"Movie","name":"Doctor Strange in the Multiverse of Madness","url":"https://chronologeek.app/fr/oeuvres/marvel/doctor-strange-in-the-multiverse-of-madness"}},{"@type":"ListItem","position":9,"item":{"@type":"Movie","name":"Black Panther : Wakanda Forever","url":"https://chronologeek.app/fr/oeuvres/marvel/black-panther-wakanda-forever"}},{"@type":"ListItem","position":10,"item":{"@type":"Movie","name":"X-Men","url":"https://chronologeek.app/fr/oeuvres/marvel/x-men"}},{"@type":"ListItem","position":11,"item":{"@type":"Movie","name":"X-Men 2","url":"https://chronologeek.app/fr/oeuvres/marvel/x-men-2"}},{"@type":"ListItem","position":12,"item":{"@type":"Movie","name":"Deadpool & Wolverine","url":"https://chronologeek.app/fr/oeuvres/marvel/deadpool-and-wolverine"}},{"@type":"ListItem","position":13,"item":{"@type":"Movie","name":"Captain America : Brave New World","url":"https://chronologeek.app/fr/oeuvres/marvel/captain-america-brave-new-world"}},{"@type":"ListItem","position":14,"item":{"@type":"Movie","name":"Thunderbolts*","url":"https://chronologeek.app/fr/oeuvres/marvel/thunderbolts"}},{"@type":"ListItem","position":15,"item":{"@type":"Movie","name":"Les 4 Fantastiques : Premiers Pas","url":"https://chronologeek.app/fr/oeuvres/marvel/the-fantastic-four-first-steps"}}]}]</script>
-<style>.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}.lang-pick>summary::-webkit-details-marker{display:none}.lang-pick .lp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:170px;background:#1c1b20;border:2px solid #3b3a41;border-radius:3px;padding:6px;display:grid;gap:2px}.lp-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:2px;color:#f4efe6;text-decoration:none;font:700 15px/1 'Chivo',sans-serif}.lp-i svg{width:30px;height:auto;flex:none;box-shadow:0 0 0 2px rgba(13,11,18,.6)}a.lp-i:hover,a.lp-i:focus-visible{background:#26252b}.lp-i[aria-current]{color:#f0c97c}</style><script>addEventListener("click",function(e){document.querySelectorAll("details.lang-pick[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-pick[open]").forEach(function(d){d.removeAttribute("open")})})</script>
+<style>.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}.lang-pick>summary::-webkit-details-marker{display:none}.lang-pick .lp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:170px;background:#1c1b20;border:2px solid #3b3a41;border-radius:3px;padding:6px;display:grid;gap:2px}.lp-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:2px;color:#f4efe6;text-decoration:none;font:700 15px/1 'Chivo','Chivo repli',sans-serif}.lp-i svg{width:30px;height:auto;flex:none;box-shadow:0 0 0 2px rgba(13,11,18,.6)}a.lp-i:hover,a.lp-i:focus-visible{background:#26252b}.lp-i[aria-current]{color:#f0c97c}</style><script>addEventListener("click",function(e){document.querySelectorAll("details.lang-pick[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-pick[open]").forEach(function(d){d.removeAttribute("open")})})</script>
 </head>
 <body>
 <header>
@@ -120,10 +123,10 @@
 <main id="main">
 <section class="av-hero"><div class="in">
 <div>
-<span class="av-k" id="av-k">Au cinéma le 16 décembre</span>
+<span class="av-k" id="av-k">Au cinéma</span>
 <h1>Que regarder avant <em>Avengers : Doomsday</em></h1>
 <p class="av-dek">Sans spoil. La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez si vous finirez à temps.</p>
-<div class="av-cd"><b id="av-j">–</b><span id="av-jl">jours</span></div>
+<div class="av-cd" hidden><b id="av-j">–</b><span id="av-jl">jours</span></div>
 </div>
 <img class="av-po" src="https://image.tmdb.org/t/p/w342/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg" alt="Avengers : Doomsday" width="220" height="330">
 </div></section>

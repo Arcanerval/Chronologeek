@@ -19,6 +19,13 @@
    2063 pour le 21e siècle de Star Trek, dont la seule entrée est une note ;
    « ~2324 » pour le 24e, et pas la date de la première série. On les garde
    par ère, et seule une ère neuve reçoit la date de sa première entrée.
+   Depuis le 22 décembre 2026, **les pages de timeline passent par ici aussi**
+   (`timeline()`) : bande du premier écran, « N / N affichées », HUD et billet.
+   Le JS les réécrit au chargement, donc rien ne se voyait à l'écran, mais le
+   HTML servi — ce que lisent les moteurs, et ce qui s'affiche avant le script
+   — disait « 63 arrêts » pour 78, « 0 » pour Pokémon, et quatorze pages sur
+   vingt étaient fausses. `verifier.mjs` compare maintenant les deux.
+
    Le mois « À jour · … » n'est pas touché non plus : c'est la date
    éditoriale, que seul Niko connaît.
 
@@ -28,7 +35,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { charge, SOURCES } from './jsonld.mjs';
+import { charge, SOURCES, erasDeLigne } from './jsonld.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 
@@ -63,10 +70,15 @@ export function decomptes(racine) {
      main depuis la refonte, et la somme des quatre cases ne tombait plus juste. */
   const natures = {};
   d.eras.forEach(e => (e.items || []).filter(x => x.kind === 'it').forEach(x => { natures[x.k] = (natures[x.k] || 0) + 1; }));
-  const dossier = { total: eras.reduce((s, n) => s + n, 0), stations: eras.length, eras, natures };
+  // la première œuvre et son ère, par langue, pour le billet (titres déjà échappés)
+  const premier = Object.fromEntries(Object.keys(DOSSIER).map(l => {
+    const e = donnees(racine, DOSSIER[l]).eras[0];
+    return [l, [e.title, e.items.find(x => x.kind === 'it').title]];
+  }));
+  const dossier = { total: eras.reduce((s, n) => s + n, 0), stations: eras.length, eras, natures, premier };
   const total = Object.values(univers).reduce((s, u) => s + u.total, 0);
   const stations = Object.values(univers).reduce((s, u) => s + u.stations, 0);
-  return { univers, dossier, total, stations, n: Object.keys(univers).length };
+  return { racine, univers, dossier, total, stations, n: Object.keys(univers).length };
 }
 
 /* ── L'application, page par page ─────────────────────────────────────── */
@@ -158,15 +170,91 @@ function dossier(html, langue, V, nom) {
   r.sub('fcount', /(id="fcount">)\d+ \/ \d+/, (_, a) => `${a}${n} / ${n}`);
   r.sub('k-tot', /(id="k-tot">)\d+/, (_, a) => a + n);
   r.sub('k-left', /(id="k-left">)\d+/, (_, a) => a + n);
+  billet(r, html, V.dossier.premier[langue][1], 1, V.dossier.premier[langue][0]);
+  return r;
+}
+
+/* Le billet « Commencer » : vide dans le HTML, il s'écrivait au chargement et
+   poussait la page. `titre` est déjà échappé. */
+function billet(r, html, titre, rang, gare) {
+  const mot = (html.match(/st\.textContent=cur\?'([^']*)'\+/) || [])[1];
+  if (!mot) r.manquants.push('billet : le mot « Station » est introuvable');
+  r.sub('billet', /(id="t-nm">)[^<]*(<\/span><span class="t-st" id="t-st">)[^<]*/,
+    (_, a, b) => `${a}${titre}${b}${mot}${rang} · ${gare}`);
+}
+
+/* Une page de timeline, telle que son script l'écrit pour qui n'a rien coché :
+   mêmes règles de comptage, même billet. La ligne d'un réseau (`/arrowverse`)
+   compte ses seules entrées. */
+const TYPES_DE = {                       // un compteur qui réunit plusieurs types
+  dcanimation: { film: ['filmanim'], jeu: ['jeu', 'dlc'] },
+  witcher: { jeu: ['jeu', 'dlc'] },
+  pokemon: { web: ['web', 'short'] },
+  sw: { film: ['film', 'filmanim'] }, mcu: { film: ['film', 'filmanim'] },
+};
+const PAR_TITRE = { dc: ['film'] };      // *Suicide Squad* est dans deux lignes
+const PAR_SERIE = { sw: 1, mcu: 1, dc: 1 }; // une série tient sur plusieurs entrées
+const echappe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function timeline(html, langue, V, nom, cle, ligne) {
+  const r = remplaceur(html, nom);
+  const w = charge(V.racine, ...SOURCES[cle][langue]);
+  const D = w[SOURCES[cle][langue][1]], RT = w.RT || {};
+  const eras = ligne ? erasDeLigne(D, ligne) : D.eras;
+  const vus = new Set(), tout = [];
+  for (const e of eras) for (const x of (e.entries || []).filter(arret)) {
+    if (vus.has(x.id)) continue;
+    vus.add(x.id); tout.push(x);
+  }
+  const n = tout.length;
+  const h = Math.round(tout.reduce((s, x) => s + (x.rt || RT[x.id] ||
+    (x.covers || []).reduce((t, i) => t + (RT[i] || 0), 0)), 0) / 60);
+  const compte = t => {
+    if (t === 'serie' && PAR_SERIE[cle])
+      return new Set(tout.filter(x => x.type === 'serie' || x.type === 'anime').map(x => x.tmdb || x.title)).size;
+    const ts = (TYPES_DE[cle] || {})[t] || [t], l = tout.filter(x => ts.includes(x.type));
+    return (PAR_TITRE[cle] || []).includes(t) ? new Set(l.map(x => x.title)).size : l.length;
+  };
+  r.sub('s-tot', /(id="s-tot">)\d+/, (_, a) => a + n);
+  r.sub('k-tot', /(id="k-tot">)\d+/, (_, a) => a + n);
+  r.sub('fcount', /(id="fcount">)\d+ \/ \d+/, (_, a) => `${a}${n} / ${n}`);
+  // ceux-là, toutes les pages ne les portent pas
+  if (/id="k-left"/.test(html)) r.sub('k-left', /(id="k-left">)\d+/, (_, a) => a + n);
+  if (/id="s-h"/.test(html)) r.sub('s-h', /(id="s-h">)\d+/, (_, a) => a + h);
+  if (/id="k-time"/.test(html)) r.sub('k-time', /(id="k-time">)\d+/, (_, a) => a + h);
+  if (/<b id="s-(?!tot|h")[a-z]+"/.test(html)) r.sub('compteurs', /<div class="s"><b id="s-(?!tot"|h")([a-z]+)">\d+/g, (_, t) => {
+    const c = compte(t);
+    return `<div class="s"${c || !ligne ? '' : ' hidden'}><b id="s-${t}">${c}`;
+  });
+  if (/<div class="s" data-k=/.test(html)) r.sub('compteurs', /<div class="s" data-k="([^"]+)"><b>\d+/g, (_, ts) => {
+    const c = tout.filter(x => ts.split(',').includes(x.type)).length;
+    return `<div class="s" data-k="${ts}"${c ? '' : ' hidden'}><b>${c}`;
+  });
+  const era = eras.find(e => (e.entries || []).some(arret));
+  // une ligne seule porte le nom de sa bande, le réseau celui de sa zone
+  let gare = ligne ? era.title : era.zone || era.title;
+  const z4 = (html.match(/var Z4="([^"]*)"/) || [])[1];
+  if (cle === 'dc' && !ligne && z4) gare = z4;
+  gare = String(gare).replace(/\s+·\s+\d.*$/, '');
+  if (cle === 'mcu') gare = gare.split(' — ')[0];
+  // sur un réseau, le code de la colonne, lu dans la page
+  const lg = (html.match(/\(col\?'([^']*)'\+col/) || [])[1];
+  const codes = (html.match(/var CODES=(\[[^\]]*\]|\{main:[^}]*\})/) || [])[1];
+  if (lg && codes) {
+    const C = new Function('return ' + codes)();
+    const c = Array.isArray(C) ? C[D.eras.indexOf(era)] : C[era.branch];
+    if (c) gare += lg + c;
+  }
+  billet(r, html, echappe(tout[0].title), eras.indexOf(era) + 1, echappe(gare));
   return r;
 }
 
 const PAGES = { accueil, dossiers, 'dossier-sw': dossier };
 
 /* Pour `publier.mjs` : `null` si la route n'a pas de décompte. */
-export function appliquer(html, cle, langue, V, nom = cle) {
+export function appliquer(html, cle, langue, V, nom = cle, ligne = null) {
   const f = PAGES[cle];
-  return f ? f(html, langue, V, nom) : null;
+  return f ? f(html, langue, V, nom) : SOURCES[cle] ? timeline(html, langue, V, nom, cle, ligne) : null;
 }
 
 /* ── En ligne de commande ─────────────────────────────────────────────── */

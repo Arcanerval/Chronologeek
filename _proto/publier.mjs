@@ -507,6 +507,13 @@ function repli(texte) {
       if (face) return tout;
       n++;
       return `${decl}${q}${nom}${q},${q}${nom === 'Chivo' ? 'Chivo' : 'BSD'} repli${q}`;
+    })
+    // la forme courte, `font:900 26px 'Big Shoulders Display',sans-serif` : la
+    // page Doomsday n'écrit que celle-là, et son titre passait de trois lignes
+    // à une à l'arrivée de la police (0,19 de décalage, 22 décembre 2026)
+    .replace(/(font:[^;}'"]*)'(Big Shoulders Display|Chivo)'(?!,'(?:BSD|Chivo) repli')/g, (_, decl, nom) => {
+      n++;
+      return `${decl}'${nom}','${nom === 'Chivo' ? 'Chivo' : 'BSD'} repli'`;
     });
   return { out, n };
 }
@@ -534,7 +541,8 @@ function repli(texte) {
 const RES_RADAR = {
   sw: ['starwars', 'ecran'], 'dossier-sw': ['starwars', 'ecrit'], mcu: ['marvel'],
   dc: ['dc'], avatar: ['avatar'], startrek: ['startrek'], twd: ['twd'],
-  assassinscreed: ['assassinscreed'], witcher: ['witcher'],
+  assassinscreed: ['assassinscreed'], witcher: ['witcher'], residentevil: ['residentevil'],
+  bladerunner: ['bladerunner'], monsterverse: ['monsterverse'], godofwar: ['godofwar'],
 };
 const RES_NX = { d: 84.2, m: 141.15 };
 const RES_SR = { d: 76.08, m: 65.35 };
@@ -543,8 +551,27 @@ const RES_FX = { d: 30.85, m: 30.85 };
 
 // La place du bouton « Calculer mon itinéraire », que `e-app.js` pose dans `.ln-go`
 // après le premier rendu : +0,015 de décalage sur téléphone sans elle. Star Trek
-// n'a pas de niveaux, donc pas de bouton.
-const RES_ITI = "<style>.ln-go:not(:has(.iti-b))::after{content:'';display:block;height:27px}</style>";
+// l'a aussi depuis ses niveaux (13 novembre 2026).
+const RES_ITI = "<style>.ln-go:not(:has(.iti-b))::after{content:'';display:block;height:26px}</style>";
+
+// La place du plan de ligne (`#ln-map`) et de celui de l'accueil (`#metro`), que
+// les scripts de page dessinent en fin de corps : sur une connexion lente la page
+// se peint avant, plan vide, et le dessin poussait le billet « Commencer » de 50 à
+// 110 px sous le doigt (0,07 à 0,17 de décalage, mesuré le 22 décembre 2026).
+// Leur hauteur dépend du nombre d'étages d'étiquettes, donc des textes : elle se
+// mesure au navigateur, par `mesurer-plans.mjs`, dans `plans.json`. `:empty`
+// lâche la réserve dès que le plan est là ; `.js`, parce que sans script il ne
+// vient jamais. `verifier.mjs` sort en erreur si une hauteur a vieilli.
+let PLANS = {};
+try { PLANS = JSON.parse(lire('_proto/plans.json')); } catch (_) {}
+const PALIERS = ['', '(min-width:385px)', '(min-width:721px)', '(min-width:881px)', '(min-width:1041px)', '(min-width:1181px)'];
+function reservePlan(url) {
+  const h = PLANS[url];
+  if (!h) return '';
+  const sel = '.js #ln-map:empty,.js #metro:not(:has(svg))';
+  return '\n<style>' + h.map((v, i) => i && v === h[i - 1] ? '' :
+    PALIERS[i] ? `@media${PALIERS[i]}{${sel}{min-height:${v}px}}` : `${sel}{min-height:${v}px}`).join('') + '</style>';
+}
 
 function reservations(cle, langue) {
   const R = {};
@@ -1110,7 +1137,7 @@ function publier(route, langue) {
 
   // 0. les décomptes écrits dans la page, recalculés depuis les données
   let recalcules = 0;
-  const dc = appliquer(h, route.cle, langue, DECOMPTES, c.proto);
+  const dc = appliquer(h, route.cle, langue, DECOMPTES, c.proto, route.ligne);
   if (dc) { h = dc.html; recalcules = dc.changes.length; problemes.push(...dc.manquants); }
 
   // 1. le proto ne doit plus s'interdire aux moteurs
@@ -1133,8 +1160,9 @@ function publier(route, langue) {
   h = h.replace(/(<meta charset="[^"]*"\s*\/?>)/i,
                 `$1\n${PWA}\n${LIEN_FLUX(langue)}\n${PRERENDU_CSS}` +
                 (reservations(route.cle, langue) ? `\n${reservations(route.cle, langue)}` : '') +
-                (SOURCES[route.cle] && route.cle !== 'startrek' ? `
+                (SOURCES[route.cle] ? `
 ${RES_ITI}` : '') +
+                reservePlan(c.url) +
                 (route.cle === 'accueil' ? `\n${BOOT}` : ''));
   // La roue dentée des réglages, juste avant le drapeau de langue (voir reglages.mjs).
   {
@@ -1522,7 +1550,7 @@ const AVANT_PLAN = [];
   const urlsCf = { fr: '/fr/confidentialite', en: '/privacy', es: '/es/privacidad', pt: '/pt/privacidade' };
   for (const langue of LANGUES) {
     const r = confidentialite({ langue, ch: ch[langue], site: SITE, urls: urlsCf });
-    r.html = r.html.replace(/<\/head>/i, () => SELECTEUR_CSS + '\n</head>');
+    r.html = repli(r.html.replace(/<\/head>/i, () => SELECTEUR_CSS + '\n</head>')).out;
     if (/undefined|NaN/.test(r.html)) problemes.push(`${r.url} : valeur vide dans la page`);
     if (!CHECK) writeFileSync(join(RACINE, r.sortie), r.html);
     autres.push({ dest: r.url, octets: r.html.length, note: 'confidentialité' });
@@ -1534,7 +1562,7 @@ const AVANT_PLAN = [];
     const plan = { cle: s.univers };
     for (const langue of LANGUES) {
       const r = avant({ racine: RACINE, langue, ch: ch[langue], site: SITE, fiches: OEUVRES.tables[s.route] || {}, s });
-      r.html = r.html.replace(/<\/head>/i, () => SELECTEUR_CSS + '\n</head>');
+      r.html = repli(r.html.replace(/<\/head>/i, () => SELECTEUR_CSS + '\n</head>')).out;
       if (/undefined|NaN/.test(r.html)) problemes.push(`${r.url} : valeur vide dans la page`);
       if (!CHECK) writeFileSync(join(RACINE, r.sortie), r.html);
       autres.push({ dest: r.url, octets: r.html.length, note: `avant ${s.cle}` });
@@ -1546,7 +1574,7 @@ const AVANT_PLAN = [];
       if (!h.includes(ancre)) { problemes.push(`${acc.url} : ancre du bandeau « ${s.cle} » introuvable`); continue; }
       if (h.includes(`id="av-ban-${s.cle}"`)) continue;
       h = h.replace(ancre, () => banniere(s, langue, r.chiffres) + '\n' + ancre);
-      if (!h.includes('.av-ban{')) h = h.replace(/<\/head>/i, () => BANNIERE_CSS + '\n</head>');
+      if (!h.includes('.av-ban{')) h = h.replace(/<\/head>/i, () => repli(BANNIERE_CSS).out + '\n</head>');
       if (!CHECK) writeFileSync(fa, h);
     }
     AVANT_PLAN.push(plan);
@@ -1562,7 +1590,7 @@ const AVANT_PLAN = [];
     if (!h.includes(FAQ_ANCRE)) { problemes.push(`${acc.url} : ancre de la FAQ introuvable`); continue; }
     const f = faqAccueil(langue);
     h = h.replace(FAQ_ANCRE, () => f.html + FAQ_ANCRE);
-    h = h.replace(/<\/head>/i, () => FAQ_CSS + '\n' + f.ld + '\n</head>');
+    h = h.replace(/<\/head>/i, () => repli(FAQ_CSS).out + '\n' + f.ld + '\n</head>');
     if (!CHECK) writeFileSync(fa, h);
   }
 }

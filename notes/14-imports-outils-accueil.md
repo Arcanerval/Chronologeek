@@ -85,6 +85,11 @@ jours après la sortie. Les pages entrent au plan du site (`AVANT_PLAN` de `publ
   puis **la spéciale Chronologeek** (`chronologeek` de `SORTIES`, 34 titres choisis par Niko (39, puis 34 le même jour pour finir à 5 h par jour)
   le 30 novembre 2026, à la place des seuls films, eux aussi remis dans l'ordre du guide),
   la saga (essentiels depuis la Phase IV) et tous les essentiels, calculés depuis les données.
+- **Le film sorti, le compte à rebours part dès la publication** (22 décembre 2026) :
+  `.av-cd` est en `display:flex`, donc son `hidden` ne cachait rien, et la page a
+  affiché « – jours » du 16 au 22 décembre. La règle `[hidden]` est là, et le HTML
+  servi dit déjà « Au cinéma ». `verifier.mjs` n'ouvre pas ces quatre pages : elles
+  se contrôlent à part.
 - **La vidéo** d'annonce est `node _proto/sortie.mjs avant-doomsday` : elle dit que la page
   propose quatre parcours **sans en dérouler un seul** (aucun titre à l'écran), demandée par
   Niko le 30 novembre 2026 ; ses chiffres viennent de `trajets()` d'`avant.mjs`. X-Men, X2, Deadpool et Logan sont dans la saga et dans tous les essentiels (`plus` de `SORTIES`) ; la case « voie X-Men » a été retirée le 30 novembre 2026, à la demande de Niko. Le

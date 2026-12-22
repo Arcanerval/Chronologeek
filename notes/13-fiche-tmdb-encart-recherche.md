@@ -274,6 +274,12 @@ trouvable, quelle que soit la langue de la page.**
   (`e._h`) : il se recalcule quand `CG_ALT` arrive (`e._a`). **Une page
   neuve reprend cette ligne** — sans elle sa recherche marche, mais dans une
   seule langue, et rien ne le dit.
+- **Accents et apostrophes ne comptent plus, le 22 décembre 2026** : « pokemon »
+  rendait zéro contre 72 pour « pokémon », et l'apostrophe droite d'un clavier
+  ne trouvait rien là où le titre porte la courbe. `window.CG_N()`, dans
+  `e-app.js`, replie accents, apostrophes, espaces insécables, œ et æ ; la ligne
+  de filtre y passe le titre **et** la frappe (`qn`), `CG_ALT` est déjà replié.
+  `q` reste la frappe brute, pour le message « Aucun résultat pour ».
 
 **Et « Updated · <mois> <année> » est un gabarit dans cinq chaînes
 inversées** (Assassin's Creed, DC Animation, Jurassic World, The Witcher,

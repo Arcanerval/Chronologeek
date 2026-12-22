@@ -214,6 +214,7 @@ const CSS = `.av{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 .av-hero h1{font:900 clamp(40px,7vw,76px)/.92 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:14px 0 16px}
 .av-hero h1 em{font-style:normal;color:var(--av)}
 .av-dek{max-width:640px;color:rgba(255,253,247,.86);font-size:17px;line-height:1.55}
+.av-cd[hidden]{display:none}
 .av-cd{display:flex;gap:14px;align-items:baseline;margin-top:22px}
 .av-cd b{font:900 64px/1 'Big Shoulders Display',sans-serif;color:var(--hot)}
 .av-cd span{font:700 18px 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,253,247,.6)}
@@ -271,6 +272,9 @@ export function avant({ racine, langue, ch, site, fiches, s }) {
     (m, l, reste) => s.url[l] ? `<a class="lp-i" href="${s.url[l]}" hreflang="${l}"${reste}</a>` : '');
   const titre = t.titre(film);
   const desc = t.desc(off.length, hOff);
+  // Le film sorti, le compte à rebours part dès le HTML : caché par le script après
+  // coup, il ferait remonter la page (22 décembre 2026).
+  const dehors = s.date[langue] <= new Date().toISOString().slice(0, 10);
   const dateTxt = jourTxt(s.date[langue], langue);
   const cartes = Object.keys(regles).map(k => {
     const l = listes[k];
@@ -319,6 +323,8 @@ ${['en', 'fr', 'es', 'pt'].map(l => `<link rel="alternate" hreflang="${l}" href=
 <link rel="icon" type="image/png" href="/images/icon-192.png"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#08080f"/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/chivo-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/works/fiche.css"/>
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
@@ -328,10 +334,10 @@ ${header}
 <main id="main">
 <section class="av-hero"><div class="in">
 <div>
-<span class="av-k" id="av-k">${esc(t.kick(dateTxt))}</span>
+<span class="av-k" id="av-k">${esc(dehors ? t.sorti : t.kick(dateTxt))}</span>
 <h1>${t.h1(esc(film))}</h1>
 <p class="av-dek">${esc(t.dek)}</p>
-<div class="av-cd"><b id="av-j">–</b><span id="av-jl">${esc(t.jours(2))}</span></div>
+<div class="av-cd"${dehors ? ' hidden' : ''}><b id="av-j">–</b><span id="av-jl">${esc(t.jours(2))}</span></div>
 </div>
 <img class="av-po" src="${s.affiche}" alt="${esc(film)}" width="220" height="330">
 </div></section>

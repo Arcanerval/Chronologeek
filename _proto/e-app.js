@@ -6518,6 +6518,15 @@ function cgBillet(){
    qu'il n'est pas arrivé, ou s'il n'arrive pas, la recherche fait ce qu'elle
    faisait. Une frappe partie avant lui est rejouée à son arrivée.
    ══════════════════════════════════════════════════════════════════════ */
+/* La graphie ne doit pas faire échouer une recherche (22 décembre 2026) :
+   « pokemon » ne rendait rien là où « Pokémon » en rendait 72, et un clavier
+   de téléphone tape « ’ » là où nos titres écrivent « ' ». Les pages passent
+   leur titre et la frappe par `CG_N` avant de comparer. */
+window.CG_N = function(s){
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u00a0\u202f]/g, ' ')
+    .replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae');
+};
 (function(){
   var q = document.getElementById('q');
   if (!q || !document.getElementById('timeline')) return;
@@ -6531,7 +6540,7 @@ function cgBillet(){
         if (!d || !d.e) return;
         var m = {};
         for (var i = 0; i < d.e.length; i++)
-          if (typeof d.e[i][5] === 'string') m[d.e[i][2]] = d.e[i][5].toLowerCase();
+          if (typeof d.e[i][5] === 'string') m[d.e[i][2]] = CG_N(d.e[i][5].toLowerCase());
         window.CG_ALT = m;
         if (q.value) q.dispatchEvent(new Event('input', { bubbles: true }));
       })

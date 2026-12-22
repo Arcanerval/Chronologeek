@@ -1659,8 +1659,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-map" id="ln-map" aria-label="Plan de la ligne Marvel"></div>
 
     <div class="ln-board stats">
-      <div class="s"><b>61</b><span>Longs métrages</span></div>
-      <div class="s"><b>25</b><span>Séries</span></div>
+      <div class="s"><b id="s-film">61</b><span>Longs métrages</span></div>
+      <div class="s"><b id="s-serie">26</b><span>Séries</span></div>
       <div class="s"><b>3</b><span>Spéciaux</span></div>
       <div class="s"><b id="s-tot">124</b><span>Arrêts</span></div>
       <div class="s"><b id="s-h">489 h</b><span>Trajet restant</span></div>
@@ -2277,14 +2277,14 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
   /* ── filtrage : on masque, on ne redessine pas (les dépliants tiennent) ── */
   function applyFilters(){
-    var q=($('#q').value||'').trim().toLowerCase(), shown=0;
+    var q=($('#q').value||'').trim().toLowerCase(), N=window.CG_N||String, qn=N(q), shown=0;
     ERAS.forEach(function(era,i){
       var vis=0;
       era.entries.forEach(function(e){
         var el=document.getElementById(e.id);
         var ok=!offLv[e.level] && !offK[e.type] && !(hideDone&&prog[e.id]) &&
                !OPTS.some(function(o){ return offOpt[o.v] && o.test(e); }) &&
-               (!q || e.title.toLowerCase().indexOf(q)>-1 || ((window.CG_ALT||{})[e.id]||'').indexOf(q)>-1);
+               (!q || N(e.title.toLowerCase()).indexOf(qn)>-1 || ((window.CG_ALT||{})[e.id]||'').indexOf(qn)>-1);
         el.hidden=!ok; if(ok){ vis++; shown++; }
       });
       document.querySelector('.era-sec[data-era="'+i+'"]').hidden=(vis===0);

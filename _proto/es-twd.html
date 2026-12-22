@@ -2224,18 +2224,18 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      seize fois, et c'est « Season 5 Episodes 1-8 » qu'on cherche. */
   function hay(e){
     if(e._h&&e._a===window.CG_ALT) return e._h;
-    e._a=window.CG_ALT; e._h=(e.title+' '+(e.date||'')+' '+(e.subitems||[]).join(' ')+' '+((e._a||{})[e.id]||'')).toLowerCase();
+    e._a=window.CG_ALT; e._h=(window.CG_N||String)((e.title+' '+(e.date||'')+' '+(e.subitems||[]).join(' ')+' '+((e._a||{})[e.id]||'')).toLowerCase());
     return e._h;
   }
   function applyFilters(){
-    var q=($('#q').value||'').trim().toLowerCase(), shown=0;
+    var q=($('#q').value||'').trim().toLowerCase(), N=window.CG_N||String, qn=N(q), shown=0;
     ERAS.forEach(function(era,i){
       var vis=0;
       era.entries.forEach(function(e){
         if(e.type==='note') return;
         var el=document.getElementById(e.id);
         var ok=!offLv[e.level] && !offK[e.type] && !(hideDone&&prog[e.id]) &&
-               (!q || hay(e).indexOf(q)>-1);
+               (!q || hay(e).indexOf(qn)>-1);
         el.hidden=!ok; if(ok){ vis++; shown++; }
       });
       /* Une ère dont il ne reste rien se retire en entier, bandeaux compris :

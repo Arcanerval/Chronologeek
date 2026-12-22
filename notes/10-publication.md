@@ -291,6 +291,27 @@ Cinq choses à savoir :
 
   Un bloc de plus arrivé après le premier rendu se réserve de la même façon :
   une entrée dans `reservations()`, un `CG_RES()` à son insertion.
+
+  **Le plan de ligne et le billet, le 22 décembre 2026.** Quatre blocs
+  bougeaient encore sur connexion lente (mesuré à 390 et 1 440 px, cache coupé) :
+  - **Le plan** (`#ln-map`, `#metro` de l'accueil) est dessiné par le script de
+    fin de corps : la page se peignait avant, plan vide, puis le billet
+    « Commencer » descendait de 50 à 110 px sous le doigt. Sa hauteur suit les
+    étages d'étiquettes, donc les textes et la langue : elle se mesure par
+    `node _proto/mesurer-plans.mjs` (une minute), qui écrit `_proto/plans.json`,
+    et `reservePlan()` de `publier.mjs` la pose en CSS par paliers, sur le plan
+    **vide seulement**. Le palier de 385 px n'est pas décoratif : à 375 et à
+    390 px de large, un étage d'étiquettes (23 px) apparaît ou non.
+    **Une ère ajoutée ou renommée : publier, `mesurer-plans.mjs`, publier.**
+    `verifier.mjs` le réclame dès 6 px d'écart.
+  - **Le billet** (`t-nm`, `t-st`) était vide dans le HTML : `decomptes.mjs` y
+    écrit la première œuvre et sa station.
+  - **L'encart « prochaine sortie »** : Resident Evil, Blade Runner, Monsterverse
+    et God of War manquaient à `RES_RADAR`. **Un univers qui entre au radar
+    s'y inscrit.**
+  - **La page Doomsday** n'avait pas les polices de repli : `repli()` ne lisait
+    que `font-family:`, pas la forme courte `font:900 26px 'Big Shoulders
+    Display'`. Il lit les deux, et la page précharge ses deux polices.
 - **Liste noire, jamais liste blanche.** Les neuf univers n'ont pas le même
   schéma : Star Wars et Marvel portent leur texte dans `faq`, DC et Star Trek
   dans `subitems`, Assassin's Creed dans `notes` et `desc`, et **The Walking
@@ -766,7 +787,8 @@ GitHub Actions (`CI`, pas de navigateur), et `--sans-navigateur` le saute. **Un
 échec veut dire : ne pas commiter**, les pages étant déjà écrites. Il sert le
 site lui-même, au mappage de `serveur.py`, sur un port libre ; 30 s pour tout,
 `node _proto/verifier.mjs starwars dc` pour quelques pages (sous Git Bash, pas
-de `/` en tête : il le prend pour un chemin Windows).
+de `/` en tête : il le prend pour un chemin Windows). **`--part=1/3`** n'en
+ouvre qu'un tiers : le site a 136 pages, trois parts se lancent de front.
 
 Ce qu'il relève : erreur JS (console ou non rattrapée), ressource du site en
 4xx, image locale morte (lazy forcées), « undefined » / « NaN » / « [object
