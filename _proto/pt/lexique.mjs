@@ -82,7 +82,7 @@ export const LEXIQUE = {
   'Next departure': 'Próxima partida',
   'Resume ▸': 'Continuar ▸',
   'All lines': 'Todas as linhas',
-  'Nineteen timelines kept up to date, in French and English.': 'Dezenove cronologias sempre atualizadas, em francês, inglês, espanhol e português.',
+  'Nineteen timelines kept up to date, in English, French, Spanish and Portuguese.': 'Dezenove cronologias sempre atualizadas, em português, inglês, francês e espanhol.',
   'Movies · TV Shows · Animation · Video Games · Full chronological timeline': 'Filmes · Séries · Animação · Videogames · Cronologia completa',
   'Movies · TV Shows · Animation · Other realities · Full chronological timeline': 'Filmes · Séries · Animação · Outras realidades · Cronologia completa',
   'The Last Airbender · Korra · Comics · Novels · Chronological timeline': 'The Last Airbender · Korra · Quadrinhos · Romances · Cronologia',

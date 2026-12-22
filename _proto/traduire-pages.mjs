@@ -426,8 +426,8 @@ const TRADUCTIONS = [
   /* ── la case Blade Runner de l'accueil, 12 octobre 2026 ──────── */
   ['Blade Runner', 'Blade Runner'],
   ['Films · Séries · Comics · Des origines à 2099', 'Movies · Shows · Comics · From the origins to 2099'],
-  ['Dix-neuf chronologies tenues à jour, en français et en anglais.',
-   'Nineteen timelines kept up to date, in French and English.'],
+  ['Dix-neuf chronologies tenues à jour, en français, anglais, espagnol et portugais.',
+   'Nineteen timelines kept up to date, in English, French, Spanish and Portuguese.'],
   /* ── la case Monsterverse de l'accueil, 7 novembre 2026 ──────── */
   ['Monsterverse', 'Monsterverse'],
   ['Films · Séries · Comics · De Skull Island au Nouvel Empire',
