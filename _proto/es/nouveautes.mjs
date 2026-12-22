@@ -37,6 +37,9 @@ export default {
   "1 BBY": "1 BBY", "~202X": "~202X", "9 ABY": "9 ABY", "399 AG": "399 AG", "5-10 ABY": "5-10 ABY", "6 BBY": "6 BBY",
   "~95 AG": "~95 AG", "~0-4 ABY": "~0-4 ABY", "19-18 BBY": "19-18 BBY", "290 BG": "290 BG", "34 ABY": "34 ABY",
 
+  "1253 p.R.": "1253 p.R.",
+  "Added to The Witcher timeline, on the CD Projekt Red side — the comic, in 1253, right after The Witcher. It is included in The Witcher: The Last Wish – The Complete Collection.":
+    "Añadido a la cronología The Witcher, del lado de CD Projekt Red: el cómic, en 1253, justo después de The Witcher. Está incluido en el álbum The Witcher: The Last Wish – The Complete Collection.",
   "Added at the very end of the Marvel timeline, at the end of 2028, right after the post-credits scenes of Avengers: Endgame Encore.":
     "Añadida al final de la cronología Marvel, a finales de 2028, justo después de las escenas poscréditos de Avengers: Endgame Encore.",
   "Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.":

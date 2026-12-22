@@ -8,31 +8,38 @@
   <updated>2026-12-01T12:00:00Z</updated>
   <author><name>Chronologeek</name></author>
   <entry>
+    <title>The Voice of Reason</title>
+    <link rel="alternate" type="text/html" href="https://chronologeek.app/witcher#wc-voice"/>
+    <id>tag:chronologeek.app,2026-12:the-voice-of-reason</id>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <summary>Añadido a la cronología The Witcher, del lado de CD Projekt Red: el cómic, en 1253, justo después de The Witcher. Está incluido en el álbum The Witcher: The Last Wish – The Complete Collection.</summary>
+  </entry>
+  <entry>
     <title>New timeline: Pokémon</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/pokemon"/>
     <id>tag:chronologeek.app,2026-12:new-timeline-pokemon</id>
-    <updated>2026-12-01T12:00:00Z</updated>
+    <updated>2026-12-01T11:59:00Z</updated>
     <summary>Los juegos, los DLC y las series web en orden cronológico: 48 obras, tres cronologías: Clásica, Moderna y Remake.</summary>
   </entry>
   <entry>
     <title>Avengers: Doomsday</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/marvel#mcu-doom"/>
     <id>tag:chronologeek.app,2026-12:avengers-doomsday</id>
-    <updated>2026-12-01T11:59:00Z</updated>
+    <updated>2026-12-01T11:58:00Z</updated>
     <summary>Añadida al final de la cronología Marvel, a finales de 2028, justo después de las escenas poscréditos de Avengers: Endgame Encore.</summary>
   </entry>
   <entry>
     <title>New timeline: Alien / Predator</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/alienpredator"/>
     <id>tag:chronologeek.app,2026-12:new-timeline-alien-predator</id>
-    <updated>2026-12-01T11:58:00Z</updated>
+    <updated>2026-12-01T11:57:00Z</updated>
     <summary>Las películas, la serie, los juegos, las novelas y los cómics en orden cronológico: 119 obras, tres cronologías: Alien, Predator y Alien vs. Predator.</summary>
   </entry>
   <entry>
     <title>New timeline: God of War</title>
     <link rel="alternate" type="text/html" href="https://chronologeek.app/godofwar"/>
     <id>tag:chronologeek.app,2026-12:new-timeline-god-of-war</id>
-    <updated>2026-12-01T11:57:00Z</updated>
+    <updated>2026-12-01T11:56:00Z</updated>
     <summary>Los juegos, el DLC, los cómics, el libro y los vídeos en orden cronológico: 17 obras, de Esparta a Midgard.</summary>
   </entry>
   <entry>
@@ -209,12 +216,5 @@
     <id>tag:chronologeek.app,2026-08:new-timeline-dragon-age</id>
     <updated>2026-08-01T11:56:00Z</updated>
     <summary>43 obras, de The Stolen Throne a The Veilguard: los juegos y sus DLC, los libros, los cómics y las series en un solo hilo.</summary>
-  </entry>
-  <entry>
-    <title>Lanterns</title>
-    <link rel="alternate" type="text/html" href="https://chronologeek.app/dc#dcu-lanterns"/>
-    <id>tag:chronologeek.app,2026-08:lanterns</id>
-    <updated>2026-08-01T11:55:00Z</updated>
-    <summary>Añadida a la cronología DC, después de Supergirl.</summary>
   </entry>
 </feed>

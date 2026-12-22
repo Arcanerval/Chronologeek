@@ -553,6 +553,11 @@ const TRADUCTIONS = [
 
   /* ── la carte Alien / Predator du 13 décembre 2026 ────────────── */
   ['Nouvelle timeline : Alien / Predator', 'New timeline: Alien / Predator'],
+  /* ── The Voice of Reason, ajouté le 22 décembre 2026 ─────────────── */
+  ['The Voice of Reason', 'The Voice of Reason'],
+  ['1253 p.R.', '1253 p.R.'],
+  ["Ajouté à la timeline The Witcher, côté CD Projekt Red — le comic, en 1253, juste après The Witcher. Il est inclus dans l'album The Witcher : The Last Wish – The Complete Collection.",
+   "Added to The Witcher timeline, on the CD Projekt Red side — the comic, in 1253, right after The Witcher. It is included in The Witcher: The Last Wish – The Complete Collection."],
   /* ── la carte Pokémon du 21 décembre 2026 ─────────────────────── */
   ['Nouvelle timeline : Pokémon', 'New timeline: Pokémon'],
   ["Les jeux, les DLC et les séries web dans l'ordre chronologique — 48 œuvres, trois timelines : classique, moderne et des remakes.",

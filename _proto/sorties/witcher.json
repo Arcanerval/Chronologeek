@@ -237,6 +237,10 @@
    {
     "ref": "wc-lastwish",
     "rel": "2026"
+   },
+   {
+    "ref": "wc-voice",
+    "rel": "2026"
    }
   ]
  }

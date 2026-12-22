@@ -37,6 +37,13 @@ window.CG_NEWS = {
     /* Le plus récent en haut : un journal se lit par le début, et la
        vedette du premier écran reprend simplement cette première ligne. */
     { key:"2026-12", label:"Décembre 2026", items:[
+      { nat:"media", uni:"witcher", kind:"comic",
+        title:"The Voice of Reason", meta:"1253 p.R.", vo:true,
+        txt:"Ajouté à la timeline The Witcher, côté CD Projekt Red — le comic, "+
+            "en 1253, juste après The Witcher. Il est inclus dans l'album "+
+            "The Witcher : The Last Wish – The Complete Collection.",
+        img:"/images/thewitchervoiceofreasoncomic.webp",
+        href:"e-witcher.html#wc-voice", cta:"Voir dans la timeline" },
       { nat:"site", uni:"pokemon", kind:"timeline",
         title:"Nouvelle timeline : Pokémon",
         txt:"Les jeux, les DLC et les séries web dans l'ordre chronologique "+

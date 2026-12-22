@@ -68,4 +68,8 @@ export default {
   "Geralt of Rivia is a Witcher, one of the few capable of hunting the monsters that prey on humanity. A mutant who is tasked with killing unnatural beings. He uses magical signs, potions, and the pride of every Witcher - two swords, steel and silver. But a contract has gone wrong, and Geralt finds himself without his signature weapons. Now he needs them back, because sorcerers are scheming, and across the world clouds are gathering. The season of storms is coming...":
     "Geralt de Rívia é um bruxo, um dos poucos capazes de caçar os monstros que ameaçam a humanidade. Um mutante cuja função é matar seres antinaturais. Ele usa sinais mágicos, poções e o orgulho de todo bruxo: duas espadas, de aço e de prata. Mas um contrato deu errado, e Geralt fica sem suas armas. Agora ele precisa recuperá-las, porque os feiticeiros conspiram e, no mundo todo, nuvens se acumulam. A estação das tempestades está chegando...",
   "Adaptation of the short story from The Last Wish.": "Adaptação do conto de The Last Wish.",
+  "Adaptation of the short story from The Last Wish. Included in The Witcher: The Last Wish – The Complete Collection.":
+    "Adaptação do conto de The Last Wish. Incluída no álbum The Witcher: The Last Wish – The Complete Collection.",
+  "Recovering from his wounds at the temple of Melitele in Ellander, Geralt is cared for by the priestess Nenneke. Between visits from old acquaintances, the witcher looks back on the road that brought him there.":
+    "Enquanto se recupera dos ferimentos no templo de Melitele, em Ellander, Geralt é cuidado pela sacerdotisa Nenneke. Entre visitas de velhos conhecidos, o bruxo relembra o caminho que o levou até ali.",
 };

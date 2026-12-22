@@ -40,6 +40,9 @@ export default {
   "Open the timeline": "Abrir a cronologia",
   "See in the Deep Dive": "Ver no Dossiê",
   "Open the Deep Dive": "Abrir o Dossiê",
+  "1253 p.R.": "1253 p.R.",
+  "Added to The Witcher timeline, on the CD Projekt Red side — the comic, in 1253, right after The Witcher. It is included in The Witcher: The Last Wish – The Complete Collection.":
+    "Adicionado à cronologia The Witcher, do lado da CD Projekt Red: o quadrinho, em 1253, logo depois de The Witcher. Ele está incluído no álbum The Witcher: The Last Wish – The Complete Collection.",
   "Added at the very end of the Marvel timeline, at the end of 2028, right after the post-credits scenes of Avengers: Endgame Encore.":
     "Adicionado bem no fim da cronologia Marvel, no fim de 2028, logo depois das cenas pós-créditos de Avengers: Endgame Encore.",
   "Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.": "Adicionadas bem no fim da cronologia Marvel: a cena pré-créditos e as duas cenas pós-créditos do relançamento, antes de Avengers: Doomsday.",
