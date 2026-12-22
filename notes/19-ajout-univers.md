@@ -72,3 +72,14 @@ le dialogue « Mes ajouts » ne s'ouvrait pas sur la page.
 - `decomptes.mjs` compte une œuvre une fois quand elle paraît dans plusieurs
   colonnes. La table `E` de l'accueil se pose par `decomptes.mjs --ecrire`,
   sinon `cablage.mjs` bloque la publication.
+- **Les séries web de Pokémon** (22 décembre 2026, demandé par Niko : « ça fait
+  trop vide ») : identifiants TMDB et résumé de chaque épisode dans
+  `_proto/pokemon-episodes.mjs` (anglais, français, espagnol relevés chez TMDB ;
+  portugais traduit à la main, TMDB n'en a presque pas). Les épisodes s'écrivent
+  « Season 1 Episode 2 », comme les Short Treks : c'est la forme que lisent
+  `series.mjs` et la fiche pour son « Résumé des épisodes ». `oeuvres.mjs` ne
+  compte qu'une fois une entrée présente dans plusieurs colonnes : sans ça,
+  chaque épisode sortait deux fois sur sa fiche.
+- **Le choix d'arrivée de Pokémon** n'offre que deux voies, les trois timelines
+  ou l'ordre de sortie (Niko : « en arrivant on comprend rien ») ; une timeline
+  seule se choisit ensuite dans la page.

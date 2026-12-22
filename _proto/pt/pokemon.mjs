@@ -1,7 +1,11 @@
 /* Pokémon en portugais du Brésil, « você » ; titres et noms en anglais :
    les jeux principaux ne sont pas traduits en portugais. */
 
+import { EPISODES } from '../pokemon-episodes.mjs';
+
 export default {
+  /* los resúmenes de episodios (TMDB, pokemon-episodes.mjs) */
+  ...Object.fromEntries(Object.values(EPISODES).map(e => [e.en, e.pt])),
   "Pokémon": "Pokémon",
   "/images/pokemontimeline.webp": "/images/pokemontimeline.webp",
   "Chronologeek — Pokémon (proto E)": "Chronologeek — Pokémon (proto E)",
@@ -278,6 +282,6 @@ export default {
     "Mapa da rede Pokémon",
   "Web series":
     "Séries web",
-  "The three timelines, one of them, or the release order?":
-    "As três cronologias, só uma ou a ordem de lançamento?",
+  "The three timelines or the release order?":
+    "As três cronologias ou a ordem de lançamento?",
 };

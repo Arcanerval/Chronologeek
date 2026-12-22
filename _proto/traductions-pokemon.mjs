@@ -20,6 +20,8 @@
    Forêt de Vestigion, Stark Mountain = Mont Abrupt, Battle Frontier = Zone
    de Combat, Red Gyarados = Léviator Rouge, Sceptile = Jungko. */
 
+import { EPISODES } from './pokemon-episodes.mjs';
+
 /* Les titres des jeux, ceux de l'édition française (Poképédia), et les
    notes « During … » qui en dépendent. */
 const TITRES = {
@@ -78,8 +80,8 @@ export const PK_GABARITS = [
   [/^(\d+) entries$/, m => `${m[1]} entrées`],
   /* les episodes, ecrits comme les series du site : titre de la serie,
      episodes en sous-lignes */
-  [/^Episode (\d+)$/, m => 'Épisode ' + m[1]],
-  [/^Episodes (\d+-\d+)$/, m => 'Épisodes ' + m[1]],
+  [/^Season (\d+) Episode (\d+)$/, m => `Saison ${m[1]} Épisode ${m[2]}`],
+  [/^Season (\d+) Episodes (\d+-\d+)$/, m => `Saison ${m[1]} Épisodes ${m[2]}`],
 ];
 
 /* Ce qui s'écrit pareil des deux côtés : noms, codes, identifiants. */
@@ -90,6 +92,8 @@ export const PK_IDENTIQUES = [
 ];
 
 export const PK_TRADUCTIONS = [
+  /* les résumés d'épisodes, relevés chez TMDB (pokemon-episodes.mjs) */
+  ...Object.values(EPISODES).map(e => [e.en, e.fr]),
   /* ── l'interface ──────────────────────────────────────────────────── */
   ['Why this version? (Spoilers)', 'Pourquoi cette version ? (Spoilers)'],
   ['Classic Trainer', 'Dresseur classique'],
@@ -124,7 +128,7 @@ export const PK_TRADUCTIONS = [
   ['<p><b>Terminus</b><span>End of the Pokémon network ·', '<p><b>Terminus</b><span>Fin du réseau Pokémon ·'],
   ['Pokémon network complete', 'Réseau Pokémon terminé'],
   ['Release order', 'Ordre de sortie'],
-  ['The three timelines, one of them, or the release order?', 'Les trois timelines, l’une d’elles, ou l’ordre de sortie ?'],
+  ['The three timelines or the release order?', 'Les trois timelines ou l’ordre de sortie ?'],
   ['CLASSIC', 'CLASSIQUE'],
   ['MODERN', 'MODERNE'],
   ['THE GAME BOY ADVANCE YEARS · 2003-2005', 'LES ANNÉES GAME BOY ADVANCE · 2003-2005'],

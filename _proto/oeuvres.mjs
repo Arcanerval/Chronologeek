@@ -354,7 +354,8 @@ function oeuvresDe(en) {
   for (const l of en.lignes) {
     const k = compact(l.e.title) + '|' + (l.e.tmdb && l.e.tmdb !== '0' ? l.e.tmdb : '');
     if (!groupes.has(k)) groupes.set(k, []);
-    groupes.get(k).push(l.e.id);
+    /* une entrée qui paraît dans plusieurs colonnes (Pokémon) ne compte qu'une fois */
+    if (!groupes.get(k).includes(l.e.id)) groupes.get(k).push(l.e.id);
   }
   const pris = {};
   const out = [];

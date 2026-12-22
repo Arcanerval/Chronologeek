@@ -44,6 +44,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LIENS } from './pokemon-liens.mjs';
+import { SERIES, EPISODES } from './pokemon-episodes.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 
@@ -134,7 +135,10 @@ for (const l of LIGNES) {
   const ep = / – (Episode \d+)$/.exec(title);
   const e = { id: 'pkm-' + k, type, level, title: ap(ep ? title.slice(0, ep.index) : title), date };
   /* les vagues d'un DLC aussi : une par ligne, les unes sous les autres (Niko) */
-  const sous = ep ? [ep[1]] : (type === 'web' || type === 'dlc') && precision ? precision.split(' · ') : [];
+  const sous = (ep ? [ep[1]] : (type === 'web' || type === 'dlc') && precision ? precision.split(' · ') : [])
+    /* « Season 1 Episode 2 », comme les Short Treks : c'est ce que lisent
+       series.mjs et la fiche pour les résumés d'épisodes TMDB (22/12/2026) */
+    .map(s => type === 'web' && /^Episodes? /.test(s) ? 'Season 1 ' + s : s);
   if (sous.length) e.subitems = sous;
   const prec = type === 'web' || type === 'dlc' ? '' : precision;
   if (pendant) e.tags = ['parallel'];
@@ -269,6 +273,12 @@ for (const [k, id] of Object.entries(RAWG)) {
 }
 fs.writeFileSync(CACHE_F, JSON.stringify(CACHE, null, 1) + '\n', 'utf8');
 for (const k of ORDRE) if (!E[k].media) { E[k].media = 'tv'; E[k].tmdb = '0'; }
+/* Les séries web chez TMDB, et le résumé de chaque épisode (pokemon-episodes.mjs) */
+for (const k of ORDRE) {
+  const s = SERIES[k.replace(/^(gen|evo)\d+$/, '$1')];
+  if (s && E[k].type === 'web') E[k].tmdb = String(s);
+  if (EPISODES[k]) E[k].desc = EPISODES[k].en;
+}
 /* Un episode sans image : la miniature de sa video YouTube. */
 for (const k of ORDRE) {
   const v = !E[k].img && E[k].link && /[?&]v=([\w-]+)/.exec(E[k].link.href);

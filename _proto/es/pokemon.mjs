@@ -2,7 +2,11 @@
    jouables en anglais, comme les titres du site. Lieux et personnages non
    jouables sous leur nom espagnol quand les jeux en ont un. */
 
+import { EPISODES } from '../pokemon-episodes.mjs';
+
 export default {
+  /* los resúmenes de episodios (TMDB, pokemon-episodes.mjs) */
+  ...Object.fromEntries(Object.values(EPISODES).map(e => [e.en, e.es])),
   "Pokémon": "Pokémon",
   "/images/pokemontimeline.webp": "/images/pokemontimeline.webp",
   "Chronologeek — Pokémon (proto E)": "Chronologeek — Pokémon (proto E)",
@@ -279,6 +283,6 @@ export default {
     "Plano de la red Pokémon",
   "Web series":
     "Series web",
-  "The three timelines, one of them, or the release order?":
-    "¿Las tres cronologías, una sola o el orden de lanzamiento?",
+  "The three timelines or the release order?":
+    "¿Las tres cronologías o el orden de lanzamiento?",
 };
