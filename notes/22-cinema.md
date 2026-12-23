@@ -58,6 +58,20 @@ pages existantes : données, moteur, URL et clés du navigateur n'ont pas bougé
   sa page. Au téléphone, les codes disparaissent et elle ne se touche plus. Pas de véhicule dessus :
   Niko l'a fait retirer le 23 décembre 2026, « c'est bizarre ».
 
+### Les fiches d'œuvres (23 décembre 2026)
+
+Dessin dans `_proto/cinema/fiche.css`, HTML dans `oeuvres.mjs`, animation dans `e-fiche.js`.
+
+- **Le haut** : l'image de l'œuvre nette et entière (`.f-aff`), sur le décor de son ère. Avant,
+  elle s'étirait en fond et son logo doublait le titre.
+- **Les décors viennent de `_proto/decors-eres.json`**, relevé dans les timelines par
+  `node _proto/decors-eres.mjs` (serveur 8951 lancé). **À relancer après un univers, une ère ou
+  une image de station neufs** : sans lui, la fiche prend le décor de l'ère voisine, sans erreur.
+- `--lg` est la longueur du mot le plus long du titre, posée au build : elle borne sa taille.
+- « Où placer Assassin's Creed… ? » : quand le titre contient l'univers, le « ? » suit le titre.
+- La ligne reprend le rail de « Que regarder avant » ; une série aux places multiples a des
+  points pleins sur le plan, les anneaux se chevauchaient.
+
 ### L'écran d'arrivée
 
 Il ne s'ouvre de lui-même que sur les pages qui proposent découvrir **et** revoir (ou rejouer) :

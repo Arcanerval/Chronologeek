@@ -35,10 +35,19 @@ import { attributs, LIEN, FIN } from './cinema.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { charge, SOURCES, decode, typeSchema } from './jsonld.mjs';
-import { srcset } from './images-legeres.mjs';
+import { srcset, version } from './images-legeres.mjs';
 import { TETE_REGLAGES } from './reglages.mjs';
 import { ENCRES } from './recherche.mjs';
 import { NUMEROS } from './sorties/numeros.mjs';
+
+// Le décor d'ère de chaque arrêt, relevé dans les timelines (`decors-eres.mjs`).
+const DECORS = JSON.parse(readFileSync(new URL('./decors-eres.json', import.meta.url), 'utf8'));
+function decor(route, l, m) {
+  const t = DECORS[route];
+  if (!t) return l.e.img || '';
+  const n = [l.e.id, ...(l.era.entries || []).map(e => e.id), ...m.lignes.map(x => x.e.id)].find(i => t.e[i] !== undefined);
+  return n === undefined ? l.e.img || '' : t.d[t.e[n]];
+}
 
 const CODES = { sw:'SW', mcu:'MCU', dc:'DC', avatar:'AV', startrek:'ST', twd:'TWD', dragonage:'DA',
   assassinscreed:'AC', dcanimation:'DCA', jurassic:'JW', witcher:'TW', residentevil:'RE', bladerunner:'BR', monsterverse:'MV', borderlands:'BL', zelda:'ZL', godofwar:'GOW', avp:'AVP', pokemon:'PKM' };
@@ -615,6 +624,12 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
   const footer = ici(ch.footer);
   const L = compact(titre).length;
   const taille = L <= 10 ? '' : L <= 18 ? ' l2' : L <= 30 ? ' l3' : ' l4';
+  // Le mot le plus long décide du corps du titre : il doit tenir dans sa colonne.
+  const lg = Math.max(...titre.split(/[\s\u00a0-]+/).map(x => [...x].length), 4);
+  const dec = decor(route, lignes[0], m), decM = version(dec, 'm');
+  // « Où placer Assassin's Creed ? » : sans l'univers, le point d'interrogation suit le titre
+  const fin = nb(t.fin(m.nom, !contient)), seul = fin.trim() === '?';
+  const affiche = p.img ? `<img class="f-aff" src="${esc(p.img)}"${srcset(p.img, '(max-width:1000px) 100vw, 640px')} alt="" width="760" height="428" fetchpriority="high" decoding="async"/>` : '';
   const station1 = decode(lignes[0].era.title || '');
 
   const html = `<!doctype html>
@@ -651,10 +666,10 @@ ${ld(oeuvre)}
 <body>
 ${header}
 <section class="ln-hero f-hero">
-  ${p.img ? `<div class="ln-bg" style="background-image:url(${esc(p.img)})" aria-hidden="true"></div>` : '<div class="ln-bg" style="background-image:none" aria-hidden="true"></div>'}
+  <div class="ln-bg" style="background-image:none" aria-hidden="true">${dec ? `<img class="f-dec" src="${esc(decM)}"${decM !== dec ? ` srcset="${esc(decM)} 1000w, ${esc(dec)} 1920w" sizes="100vw"` : ''} alt="" decoding="async"/>` : ''}</div>
   <div class="wrap">
     <nav class="f-fil" aria-label="${t.fil}"><a href="${sAccueil}">${t.accueil}</a> › <a href="${urlU}">${esc(m.nom)}</a> › ${ligneU ? `<a href="${ligneU.url}">${esc(ligneU.nom)}</a> › ` : ''}${esc(titre)}</nav>
-    <div class="ln-head"><h1 class="disp"><span class="tag">${t.tag}</span> <span class="nm${taille}">${esc(titre)}</span> <span class="f-fin">${esc(nb(t.fin(m.nom, !contient)))}</span></h1></div>
+    <div class="f-une${affiche ? '' : ' nu'}">${affiche}<div class="ln-head"><h1 class="disp" style="--lg:${lg}"><span class="tag">${t.tag}</span> <span class="nm${taille}">${esc(titre)}${seul ? (langue === 'fr' ? '\u00a0?' : '?') : ''}</span>${seul ? '' : ` <span class="f-fin">${esc(fin)}</span>`}</h1></div></div>
     <div class="ln-board stats f-board">${cases}</div>
     ${plan}
   </div>
