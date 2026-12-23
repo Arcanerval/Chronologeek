@@ -1,7 +1,8 @@
 /* ═══ ULTIME : haut H1, accueil H2, épisodes H3. Ici, ce qui s'ajoute, et d'abord pour le téléphone. ═══ */
 H4 body{background:#0e0e10}
 H4 .rows::after{display:none}
-H4 .rows>.fil{position:absolute;z-index:0;left:calc(var(--rail)/2 - 3px);top:0;bottom:0;width:6px;background:var(--uni);transform:scaleY(0);transform-origin:top;pointer-events:none}
+H4 .rows>.fil{position:absolute;z-index:0;left:calc(var(--rail)/2 - 3px);top:0;bottom:0;width:6px;background:var(--uni);pointer-events:none}
+H4 .rows>:is(.fil,.v-on).va{transition:clip-path .5s cubic-bezier(.16,1,.3,1)}
 H4 .bu-tags .b,H4 .bu-tags .ft,H4 .bu-tags>span:not(.b):not(.lv):not(.ft){font-size:11px}
 /* l'écran le plus grand que le navigateur peut donner : pas de bande vide quand sa barre se replie */
 H4 .stn,H4 #dec{height:100lvh}

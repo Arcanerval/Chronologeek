@@ -2,8 +2,6 @@
 T*{--off:52px;--hu:#a99fff}
 T* .rows.aig::before,T* .rows.aig::after{display:none}
 T* .rows>.v-tr{position:absolute;z-index:0;left:0;top:0;bottom:0;width:calc(var(--rail) + var(--off));pointer-events:none;font-style:normal}
-T* .rows>.v-on{overflow:hidden}
-T* .v-on>i{display:block;height:100%}
 T* .v-tr svg{display:block;overflow:visible}
 T* .v-tr path{fill:none;stroke-width:6;stroke-linejoin:round;stroke:#87868a}
 T* .v-tr path.h{stroke:#5d5790}

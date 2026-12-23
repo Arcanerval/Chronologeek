@@ -296,7 +296,8 @@ html[lang]:not(#z#y) .bu-sub:not(.stack) .arc::before{bottom:28px!important}
 html[lang]:not(#z#y) .bu-sub:not(.stack) .arc:last-child::before{bottom:12px!important}
  html[lang]:not(#z#y#x) body{background:#0e0e10!important}
 html[lang]:not(#z#y#x) .rows::after{display:none!important}
-html[lang]:not(#z#y#x) .rows>.fil{position:absolute!important;z-index:0!important;left:calc(var(--rail)/2 - 3px)!important;top:0!important;bottom:0!important;width:6px!important;background:var(--uni)!important;transform:scaleY(0)!important;transform-origin:top!important;pointer-events:none!important}
+html[lang]:not(#z#y#x) .rows>.fil{position:absolute!important;z-index:0!important;left:calc(var(--rail)/2 - 3px)!important;top:0!important;bottom:0!important;width:6px!important;background:var(--uni)!important;pointer-events:none!important}
+html[lang]:not(#z#y#x) .rows>:is(.fil,.v-on).va{transition:clip-path .5s cubic-bezier(.16,1,.3,1)!important}
 html[lang]:not(#z#y#x) .bu-tags .b,html[lang]:not(#z#y#x) .bu-tags .ft,html[lang]:not(#z#y#x) .bu-tags>span:not(.b):not(.lv):not(.ft){font-size:11px!important}
 html[lang]:not(#z#y#x) .stn,html[lang]:not(#z#y#x) #dec{height:100lvh!important}
 html[lang]:not(#z#y#x) #dec{margin-bottom:-100lvh!important}
@@ -1204,8 +1205,6 @@ html[lang][lang]:not(#z#y#x) .fl-go{font-size:16px!important}}
 html[lang][lang]:not(#z#y#x){--off:52px!important;--hu:#a99fff!important}
 html[lang][lang]:not(#z#y#x) .rows.aig::before,html[lang][lang]:not(#z#y#x) .rows.aig::after{display:none!important}
 html[lang][lang]:not(#z#y#x) .rows>.v-tr{position:absolute!important;z-index:0!important;left:0!important;top:0!important;bottom:0!important;width:calc(var(--rail) + var(--off))!important;pointer-events:none!important;font-style:normal!important}
-html[lang][lang]:not(#z#y#x) .rows>.v-on{overflow:hidden!important}
-html[lang][lang]:not(#z#y#x) .v-on>i{display:block!important;height:100%!important}
 html[lang][lang]:not(#z#y#x) .v-tr svg{display:block!important;overflow:visible!important}
 html[lang][lang]:not(#z#y#x) .v-tr path{fill:none!important;stroke-width:6!important;stroke-linejoin:round!important;stroke:#87868a!important}
 html[lang][lang]:not(#z#y#x) .v-tr path.h{stroke:#5d5790!important}

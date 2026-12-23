@@ -37,6 +37,10 @@ pages existantes : données, moteur, URL et clés du navigateur n'ont pas bougé
   `zoom()` avant de redevenir un style, sinon le train quitte la ligne.
 - Marvel, les autres univers : `terre()` retire la lettre finale. **10005, 10005A, 10005A/B et
   10005B sont la même Terre** pour les panneaux (demandé par Niko) ; le badge garde le texte exact.
+- **Seules les coches colorent la ligne, jamais le véhicule** (Niko, 23 décembre 2026) :
+  `colorer()` peint la voie d'une œuvre cochée jusqu'à ses deux voisines ; entre deux œuvres non
+  cochées, elle reste grise. C'est une découpe (`clip-path`) sur `.fil`, ou sur `.v-on` là où la
+  ligne quitte la Terre-616. Le véhicule, lui, suit toujours le défilement.
 
 ### Le bandeau et le bas de l'accueil (23 décembre 2026)
 

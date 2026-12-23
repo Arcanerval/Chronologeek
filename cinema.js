@@ -263,6 +263,26 @@
     if(mt){new MutationObserver(zero).observe(mt,{childList:true,subtree:true});zero()}
   })();
 
+  /* ── LA COULEUR DE LA LIGNE : une œuvre cochée colore la voie jusqu'à ses deux voisines, et le véhicule
+     n'y change rien. Entre deux œuvres non cochées, la voie reste grise. Chaque œuvre a son rectangle dans
+     la découpe, réduit à rien quand elle n'est pas cochée : leur nombre ne bouge pas, et la couleur pousse
+     donc de l'arrêt vers ses voisins quand on coche. ── */
+  function colorer(r,anime){
+    var s=r._voie?$(':scope>.v-on',r):$(':scope>.fil',r);
+    if(!s){if(r._voie)return;s=fait('i','fil');s.setAttribute('aria-hidden','true');r.insertBefore(s,r.firstChild)}
+    var q=r.getBoundingClientRect();if(!q.height)return;
+    var z=zoom(r),bas=q.height/z,L=$$('[data-check]',r).map(function(c){var k=c.getBoundingClientRect();return k.height?{y:(k.top+k.height/2-q.top)/z,on:c.getAttribute('aria-checked')==='true'}:null}).filter(Boolean);
+    s.classList.toggle('va',!!anime&&!calme);
+    s.style.clipPath='polygon('+(L.map(function(o,i){
+      var a=o.on?(i?L[i-1].y:0):o.y,b=o.on?(L[i+1]?L[i+1].y:bas):o.y;a=a.toFixed(1)+'px';b=b.toFixed(1)+'px';
+      return '0 '+a+',100% '+a+',100% '+b+',0 '+b+',0 '+a}).join(',')||'0 0,0 0,0 0')+')'}
+  if(TL&&!accueil)(function(){
+    var ro=new ResizeObserver(function(l){l.forEach(function(e){colorer(e.target)})}),att=0,R=[];
+    suite.push(function(){$$('.rows',TL).forEach(function(r){ro.observe(r);colorer(r)})});
+    new MutationObserver(function(l){l.forEach(function(m){var r=m.target.closest('.rows');if(r&&R.indexOf(r)<0)R.push(r)});
+      if(!att)att=requestAnimationFrame(function(){att=0;R.splice(0).forEach(function(r){colorer(r,1)})})}).observe(TL,{subtree:true,attributes:true,attributeFilter:['aria-checked']});
+  })();
+
   /* ── LA LIGNE : le décor de l'ère reste, les œuvres passent dessus, le train ne bouge pas ── */
   if(TL&&!accueil){
     var tr=fait('span','','<span></span>');tr.id='ntr';tr.setAttribute('aria-hidden','true');document.body.appendChild(tr);
@@ -274,9 +294,7 @@
         var r=$('.col.on:not([hidden]) .rows',e)||$('.rows',e),bas=$('.zdep',e)||r||$('.zbody',e);if(!bas)return;
         var q=(r||bas).getBoundingClientRect(),qt=bas.getBoundingClientRect().top,av=Math.min(1,Math.max(0,r?(innerHeight*.98-qt)/(innerHeight*.5):(innerHeight*.72-qt)/(innerHeight*.4)));
         var im=$('.stn-img',e),tx=$('.stn-txt',e),fi=r&&r.querySelector(':scope>.fil'),vo=r&&r._voie;
-        if(r&&!fi&&!vo){fi=fait('i','fil');fi.setAttribute('aria-hidden','true');r.insertBefore(fi,r.firstChild)}
         if(im)im.style.setProperty('opacity',(1-.8*av).toFixed(3),'important');if(tx)tx.style.setProperty('opacity',Math.max(0,1-1.6*av).toFixed(3),'important');
-        if(fi)fi.style.setProperty('transform','scaleY('+(Math.min(1,Math.max(0,(y-q.top)/q.height))).toFixed(5)+')','important');
         // le train se cale sur le trait, pas sur une œuvre : la première de l'ère peut rouler sur une autre voie
         var pv=vo&&vo((y-q.top)/zz);
         if(r&&q.top<y&&q.bottom>y){vu=true;var z=fi&&!vo?fi.getBoundingClientRect():null,x=pv?q.left/zz+pv.x:z?(z.left+z.width/2)/zz:q.left/zz+parseFloat(getComputedStyle(r).getPropertyValue('--rail'))/2;
@@ -371,7 +389,7 @@
         // une ère qui finit ailleurs ne rejoint la ligne que si la suivante y roule
         if(av&&!(R[i+1]&&terre(R[i+1].v[0]))){x.v[x.v.length-1].after(panneau('retour',T.t616));av=''}
         var aig=!!(debut||$('.aig-p',x.r));x.r.classList.toggle('aig',aig);
-        if(!aig){x.r._voie=null;$$('.v-tr',x.r).forEach(function(n){n.remove()})}
+        if(!aig){x.r._voie=null;$$('.v-tr',x.r).forEach(function(n){n.remove()});colorer(x.r)}
         else{var f=$(':scope>.fil',x.r);if(f)f.remove();tracer(x.r);ro.observe(x.r)}});
       defil();
     }
@@ -388,13 +406,13 @@
       T.sort(function(a,b){return a.h-b.h});
       var s='<svg width="'+(x0+off+12)+'" height="'+H+'" aria-hidden="true">'+T.map(function(t){return '<path class="'+(t.h?'h':'l')+'" d="'+t.d+'"/>'}).join('')+'</svg>';
       $$(':scope>.v-tr',r).forEach(function(n){n.remove()});
-      var fond=fait('i','v-tr',s),plein=fait('i','v-tr v-on','<i>'+s+'</i>');fond.setAttribute('aria-hidden','true');plein.setAttribute('aria-hidden','true');
+      var fond=fait('i','v-tr',s),plein=fait('i','v-tr v-on',s);fond.setAttribute('aria-hidden','true');plein.setAttribute('aria-hidden','true');
       r.insertBefore(plein,r.firstChild);r.insertBefore(fond,plein);
       r._voie=function(y){
         var k=1,yy=Math.min(H,Math.max(0,y));while(k<P.length-1&&P[k][1]<yy)k++;
         var a=P[k-1],b=P[k],u=b[1]>a[1]?(yy-a[1])/(b[1]-a[1]):0;
-        plein.style.setProperty('transform','translateY('+(yy-H).toFixed(1)+'px)','important');plein.firstChild.style.setProperty('transform','translateY('+(H-yy).toFixed(1)+'px)','important');
         return {x:a[0]+(b[0]-a[0])*u,a:b[0]>a[0]?-45:b[0]<a[0]?45:0}};
+      colorer(r);
     }
     suite.push(aiguiller);
     var prevu=0;new MutationObserver(function(l){if(!prevu&&l.some(function(m){return m.target.classList.contains('bu')||m.target.classList.contains('era-sec')}))prevu=requestAnimationFrame(function(){prevu=0;aiguiller()})}).observe(TL,{subtree:true,attributes:true,attributeFilter:['hidden']});
