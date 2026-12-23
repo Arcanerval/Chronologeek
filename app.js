@@ -4391,9 +4391,8 @@ window.CG_KO = function(box, relance){
 })();
 
 /* ═══ « VOUS EN ÊTES LÀ » ═════════════════════════════════════════════
-   Le bouton « Reprendre » ramène à la dernière entrée vue, mais il vit
-   tout en haut de la page : en défilant, plus rien ne dit où l'on s'était
-   arrêté. Un trait posé sous la dernière entrée cochée le dit sans qu'on
+   Le bouton « Reprendre » mène au prochain arrêt, et il vit tout en haut
+   de la page : en défilant, plus rien ne dit où l'on s'était arrêté. Un trait posé sous la dernière entrée cochée le dit sans qu'on
    ait à remonter, et il se déplace à chaque case cochée.
 
    Cinq choses à savoir :
@@ -4454,19 +4453,28 @@ window.CG_KO = function(box, relance){
   }
   function retire(){ if (trait.parentNode) trait.parentNode.removeChild(trait); }
   /* Le train est partout à la dernière case cochée — l'intro, la barre du
-     bas, ce trait, « Reprendre » — et l'accueil doit dire la même chose.
+     bas, ce trait — et l'accueil doit dire la même chose.
      Il n'a que les coches sous la main, pas l'ordre des œuvres : la page
      lui laisse donc sa position, en part de la ligne, sous le nom de sa
-     route (`cg-train`). Sans elle, l'accueil retombe sur le décompte. */
+     route (`cg-train`). Sans elle, l'accueil retombe sur le décompte.
+     `cg-arret` porte de même la place de l'œuvre où mène « Reprendre » :
+     celle qui suit la dernière cochée, ou la première sautée si la
+     dernière de la page est cochée. C'est la règle du billet des pages. */
   function route(p){ return (p.split('/').pop() || '').replace(/\.html$/, '').replace(/^en?-/, ''); }
   function retient(){
     var cases = document.querySelectorAll('[data-id] [data-check]'), der = -1;
     for (var i = 0; i < cases.length; i++)
       if (cases[i].getAttribute('aria-checked') === 'true') der = i;
+    var but = der + 1;
+    if (but >= cases.length)
+      for (but = 0; but < cases.length && cases[but].getAttribute('aria-checked') === 'true';) but++;
     try {
       var t = JSON.parse(localStorage.getItem('cg-train') || '{}');
       t[route(location.pathname)] = cases.length ? (der + 1) / cases.length : 0;
       localStorage.setItem('cg-train', JSON.stringify(t));
+      var b = JSON.parse(localStorage.getItem('cg-arret') || '{}');
+      b[route(location.pathname)] = cases.length ? (Math.min(but, cases.length - 1) + .5) / cases.length : 0;
+      localStorage.setItem('cg-arret', JSON.stringify(b));
     } catch (e) {}
   }
   function pose(){

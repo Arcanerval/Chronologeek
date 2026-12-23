@@ -847,6 +847,13 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
       cum+=E[j][1];
     }
   }
+  /* la station où mène « Reprendre » (cg-arret, posé par e-app.js), à défaut celle du train */
+  function arret(defaut){
+    var r=null, cum=0, t;
+    try{ t=JSON.parse(localStorage.getItem('cg-arret')||'{}'); r=t['dossier-star-wars']; if(typeof r!=='number') r=t['star-wars']; }catch(e){}
+    if(typeof r==='number') for(var j=0;j<E.length;j++){ cum+=E[j][1]; if(r*N<=cum) return j; }
+    return defaut;
+  }
   function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
   var TRAIN='<svg viewBox="0 0 38 20"><circle class="ping" cx="19" cy="10" r="12"/><rect class="body" x="1" y="1" width="36" height="18" rx="8"/>'+
     '<rect class="win" x="8" y="6" width="5" height="5" rx="1"/><rect class="win" x="16.5" y="6" width="5" height="5" rx="1"/><rect class="win" x="25" y="6" width="5" height="5" rx="1"/></svg>';
@@ -942,12 +949,12 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
     bar.insertAdjacentHTML('beforeend',mini(p,done,'s'));
     fill.style.width=(p.x*100).toFixed(2)+'%';
 
-    /* le billet : reprendre là où le train s'est arrêté, ou partir */
-    var a=document.getElementById('resume-link');
+    /* le billet : reprendre au prochain arrêt, ou partir */
+    var a=document.getElementById('resume-link'), sj=arret(p.j);
     if(done&&pct<100){
       a.href='/fr/dossiers/star-wars#reprendre';
       document.getElementById('t-k').textContent=T.next;
-      document.getElementById('t-st').textContent=T.st+' '+(p.j+1)+' · '+E[p.j][0];
+      document.getElementById('t-st').textContent=T.st+' '+(sj+1)+' · '+E[sj][0];
       document.getElementById('t-pc').innerHTML=pct+' %<small>'+done+' / '+TOTAL+'</small>';
     }else{
       a.href='/deep-dives/star-wars';

@@ -2195,19 +2195,16 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     startBtn();
   }
 
-  /* ── Commencer / Reprendre : le bouton ramène à la dernière entrée vue ── */
-  var next=null;
+  /* ── Commencer / Reprendre : le bouton mène à l'arrêt écrit sur le billet ── */
   function startBtn(){
     var vues=ALL.filter(function(e){ return prog[e.id]; });
-    next=vues[vues.length-1]||ALL[0];
     $('#start').innerHTML=(vues.length?T.resume:'Start')+' <em>▸</em>';
   }
   /* venu de la reprise de l'accueil : le clic de « Reprendre » est joué
      pour le visiteur, sinon il lui faut le refaire une fois arrivé. */
   if(location.hash==='#reprendre') addEventListener('load',function(){ $('#start').click(); });
   $('#start').addEventListener('click',function(){
-    if(!next) return;
-    var el=document.getElementById(next.id);
+    var el=$('#ticket')._arret||document.getElementById(ALL[ALL.length-1].id); // tout est coché : le terminus
     if(el.hidden){ // une entrée masquée par un filtre ne se rejoint pas
       $('#q').value=''; $('#searchbox').classList.remove('on');
       offLv={}; offK={}; hideDone=false;
@@ -2750,6 +2747,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     /* la dernière case cochée est tout au bout, mais un arrêt a été sauté
        plus haut : le terminus n'est pas atteint, le billet y renvoie */
     if(!suiv && faits<tot){ suiv=rows.filter(function(r){return !coche(r);})[0]||null; manque=!!suiv; }
+    document.getElementById('ticket')._arret=suiv; // « Reprendre » mène là, et nulle part ailleurs
     var cur=suiv?info.filter(function(e){return e.sec.contains(suiv);})[0]:null;
     /* la prochaine station : la première posée DEVANT le train. Celle de
        l'œuvre suivante peut être derrière lui — le train vient d'y passer. */

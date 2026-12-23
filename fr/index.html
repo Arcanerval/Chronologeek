@@ -1313,6 +1313,17 @@ if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au
     return {done:done,pos:eras.length,era:eras.length-1};
   }
 
+  /* la station où mène « Reprendre » (cg-arret, posé par e-app.js) : le billet
+     annonce l'arrivée, pas le train. À défaut, celle du train. */
+  function arret(x,defaut){
+    var r=null, eras=E[x.u], sum=0, cum=0, i;
+    try{ r=JSON.parse(localStorage.getItem('cg-arret')||'{}')[(x.href.split('/').pop()||'').replace(/\.html$/,'').replace(/^en?-/,'')]; }catch(e){}
+    if(typeof r!=='number') return defaut;
+    for(i=0;i<eras.length;i++) sum+=eras[i][1];
+    for(i=0;i<eras.length;i++){ cum+=eras[i][1]; if(r*sum<=cum) return i; }
+    return defaut;
+  }
+
   /* ── le plan ─────────────────────────────────────────────────────── */
   var box=document.getElementById('metro'), tip=document.getElementById('m-tip');
   var geo=[], first=true;
@@ -1556,7 +1567,7 @@ if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au
 
     var r=document.getElementById('resume');
     if(!running.length){ r.hidden=true; return; }
-    var x=head.x, era=E[x.u][head.p.era];
+    var x=head.x, st_=arret(x,head.p.era), era=E[x.u][st_];
     r.hidden=false;
     var a=document.getElementById('resume-link');
     a.href=x.href+'#reprendre';
@@ -1565,7 +1576,7 @@ if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au
     st.className='t-stub'+(WHITE[x.u]?' w':'');
     st.firstChild.textContent=x.code;
     document.getElementById('t-nm').textContent=x.name;
-    document.getElementById('t-st').textContent='Station '+(head.p.era+1)+' · '+nice(era[0]);
+    document.getElementById('t-st').textContent='Station '+(st_+1)+' · '+nice(era[0]);
     document.getElementById('t-pc').textContent=Math.round(head.p.done/x.total*100)+' %';
     at=U.indexOf(x);
   }

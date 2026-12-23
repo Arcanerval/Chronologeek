@@ -44,19 +44,20 @@
   guides en attendant : ce serait cet outil-là, en moins bien, et au prix de
   la cohérence de ceux-ci.
 
-- **« Reprendre » ramène à la dernière entrée vue, pas à la première non
-  vue.** Tranché par Niko le 26 août 2026. Le bouton visait jusque-là le
-  premier trou de la progression, ce qui renvoyait au début dès qu'une œuvre
-  avait été sautée : sauter est un choix, pas un oubli, et le bouton n'a pas
-  à y ramener. `startBtn()` prend donc la **dernière** entrée cochée dans
-  l'ordre de `ALL` — `vues[vues.length-1]` —, avec `ALL[0]` et le libellé
-  « Commencer » quand rien n'est coché. Les neuf pages qui ont ce bouton
-  portent le même bloc, et il faut l'écrire dans les **sources** : les cinq
-  protos français (`e-starwars`, `e-marvel`, `e-dc`, `e-avatar`,
-  `e-dossier-star-wars`) et les quatre protos anglais des chaînes inversées
-  (`en-startrek`, `en-twd`, `en-dragonage`, `en-assassinscreed`). L'accueil
-  et la liste des Dossiers n'ont rien à changer : leur bandeau de reprise ne
-  fait que renvoyer vers la page avec `#reprendre`, qui rejoue le clic.
+- **« Reprendre » mène à l'arrêt écrit sur le billet, et nulle part ailleurs.**
+  Tranché par Niko le 23 décembre 2026 ; remplace la règle du 26 août (« la dernière
+  entrée vue »), qui menait au bas de la page dès que la dernière œuvre était cochée,
+  pendant que le billet annonçait autre chose. L'arrêt : l'œuvre qui **suit la dernière
+  cochée** ; si la dernière de la page est cochée, **la première sautée** (« Arrêt
+  manqué ») ; tout coché, le terminus. Une œuvre sautée en route ne ramène donc pas en
+  arrière tant qu'il reste une suite. `dessine()` pose cet arrêt sur `#ticket`
+  (`_arret`) et le clic de `#start` le lit : une seule réponse pour les deux. Les
+  billets de l'accueil et des Dossiers annoncent sa station par `cg-arret`, posé par
+  `e-app.js` à côté de `cg-train`.
+- **Le véhicule voyage avec le lecteur**, au milieu de l'écran, le long de la ligne.
+  Un essai le garait à la dernière œuvre cochée et le faisait rouler à chaque coche
+  (Star Wars, 23 décembre 2026) : écarté par Niko, « le fait que le véhicule voyage
+  avec nous c'est logique ».
 - **`cg_last` est la timeline où l'on a coché en dernier, pas la dernière
   visitée.** Corrigé le 13 septembre 2026, sur un signalement de Niko : la
   barre de reprise de l'accueil « avait l'air d'en sortir un au hasard tous
