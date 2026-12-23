@@ -38,7 +38,8 @@ def nommees():
             for ligne in t.splitlines():
                 if ligne.lstrip().startswith('var U=['):
                     fonds.update(NOM.findall(ligne))
-    return toutes, fonds
+    # les deux planches de l'écran d'arrivée ont déjà leur version de téléphone
+    return toutes - {'arrivee', 'arrivee-m'}, fonds
 
 
 def plan(w, h, fond):

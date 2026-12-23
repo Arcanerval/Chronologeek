@@ -28,13 +28,7 @@ gardent l'ancien menu et l'ancien pied de page.
 
 **Trois écrans communs ont suivi le même jour**, au même dessin :
 
-- **L'écran d'arrivée** (`publier.mjs`) : les cases sont devenues une ligne
-  de métro — douze arrêts vides qui prennent leur encre au passage d'un
-  train doré, la voie se colorant derrière lui — et la phrase se lit sous
-  un « Prochain départ » / « Now departing » (`BOOT_DEPART`). Le fondu des
-  vignettes ne change pas. Le train part avec la planche (`boot-img`) :
-  `--t` vaut `(n-1) × BOOT_PAS`, et l'arrêt k s'allume à k × P, l'instant
-  où le train l'atteint.
+- **L'écran d'arrivée** : redessiné depuis, voir `notes/10-publication.md`, point 11.
 - **Les deux barres du bas** (`e-app.js`) partagent une seule forme,
   `cgBillet()` : filet aux douze encres, billet papier à souche dorée
   encochée. Kickers « Voyager hors ligne » et « Consigne ». Pas d'ombre sur

@@ -39,7 +39,7 @@ Où ça vit :
 - **`e-app.js`** : ses chaînes CSS ont suivi (billet doré de la ligne
   terminée en aplat sans reflet, jauge dorée fixe, encart « prochaine
   sortie » en aplat, trait des réglages uni, carte de partage sans halo).
-- **`publier.mjs`** (écran d'arrivée sans halo), **`oeuvres.mjs`** (premier
+- **`arrivee.mjs`** (écran d'arrivée sans halo), **`oeuvres.mjs`** (premier
   écran des fiches net), **`erreur404.mjs`** (coins).
 
 Un nouveau composant se pose donc sans `box-shadow:0 0`, sans `blur`, sans

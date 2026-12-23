@@ -72,7 +72,9 @@ Dessin dans `_proto/cinema/fiche.css`, HTML dans `oeuvres.mjs`, animation dans `
 - La ligne reprend le rail de « Que regarder avant » ; une série aux places multiples a des
   points pleins sur le plan, les anneaux se chevauchaient.
 
-### L'écran d'arrivée
+### L'écran du parcours (découvrir ou revoir)
+
+L'intro de l'accueil, elle, est dans `notes/10-publication.md`, point 11.
 
 Il ne s'ouvre de lui-même que sur les pages qui proposent découvrir **et** revoir (ou rejouer) :
 c'est là qu'il évite un spoil. `habiller()` retire l'ouverture des autres pages ; `#choix`

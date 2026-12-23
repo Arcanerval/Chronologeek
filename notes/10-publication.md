@@ -495,147 +495,56 @@ Quatre choses à savoir :
 - **Il n'entre pas dans `PRECACHE` de `sw.js`.** La recherche demande le réseau,
   comme le radar, et `addAll` est tout ou rien.
 
-**11. L'écran d'arrivée**, posé le 6 septembre 2026, idée de Niko. Les neuf
-univers **en fondu enchaîné** sur deux secondes, le logo par-dessus, et **neuf
-cases qui prennent chacune l'encre de son univers**, l'une après l'autre — c'est
-ce que le site a
-à dire, et ça se voit avant la première ligne de texte. **Sur les deux accueils
-seulement**, **une fois par session** : revenir à l'accueil depuis une timeline
-ne le rejoue pas. `?boot` le force, comme `?app=` force la barre
-d'installation.
+**11. L'écran d'arrivée**, « les lignes s'ouvrent », refait le 23 décembre 2026
+à la demande de Niko (« plus dynamique et plus beau »). Il vit dans
+`_proto/arrivee.mjs`, que `publier.mjs` pose sur les quatre accueils. Le premier
+dessin (septembre 2026 : images floues sous un voile, train sur sa ligne d'arrêts)
+est dans l'historique de `publier.mjs`.
 
-Il tient dans le `<head>` — un `<style>` et huit lignes de script — plus trois
-lignes posées juste après `<body>` pour les cases, qui demandent un élément et
-donc un `document.body`. Le tout posé par `publier.mjs` pour la seule route
-`accueil` : rien dans les protos, rien dans `e-app.js`.
+Le déroulé : les lignes des univers **jaillissent du Nexus** en faisceau, vers le haut
+et vers le bas ; elles **s'écartent et deviennent des lames** ; chaque lame **découvre
+l'image nette** de son univers ; puis les lames s'ouvrent sur l'accueil et **le logo
+rejoint sa place dans le menu**. La bande du milieu est le fond de l'écran, pas une
+plaque : aucun texte n'est posé sur une image, aucune image n'est teintée.
 
-**Un fondu, pas un défilement.** Le premier jet faisait glisser la bande
-verticalement : ça glisse là où un fondu pose, et le passage d'un univers au
-suivant coupait l'écran d'un trait net. Ce sont maintenant **dix couches
-empilées**, chacune calée sur sa vignette et amenée en fondu par-dessus la
-précédente, à 0,2 s d'intervalle. Le glissement est écarté ; ne pas le
-reproposer.
+- **Une fois par session**, `?boot` le force, le réglage `arrivee` le coupe. Un clic,
+  un toucher ou une touche le passe.
+- **Les lignes n'attendent aucune image** : sur un réseau lent, l'écran bouge déjà
+  pendant que la planche arrive. Les images se découvrent 0,95 s après le départ des
+  lignes, ou dès que la planche est là (`boot-img`).
+- **La sortie attend deux choses, et c'est la plus tardive qui décide** : 1,7 s
+  d'images à l'écran, et le document prêt — sans quoi l'application installée montrait
+  une page vide. **5,2 s au plus**, quoi qu'il arrive. Environ 3,5 s en tout, sortie comprise.
+- **Deux planches**, `images/arrivee.webp` (320 × 480 par univers, 395 Ko) et
+  `arrivee-m.webp` (224 × 336, 222 Ko, sous 720 px). `py _proto/planche-arrivee.py` les
+  refait depuis les images de l'accueil ; **le cadrage de chaque univers est dans
+  `CADRES`**. Elles sont écartées de `images-legeres.py`, qui les dupliquait.
+- **Un univers de plus** : son encre dans `BOOT_ENCRES` et le nombre en lettres des
+  phrases (`arrivee.mjs`), son cadre dans `CADRES`, puis relancer la planche. Aucune
+  durée à régler. `cablage.mjs` compte les encres et mesure les planches. Essayé à
+  trente univers : les lames passent à deux étages.
+- **Le nombre d'étages** se calcule à l'arrivée (`corps()`) : cinq lames par étage au
+  téléphone, dix sur un écran large, un seul étage sous 480 px de haut.
+- **Le fond d'encre est un pseudo-élément de `<html>`, écrit dans le `<head>`** : c'est
+  le seul endroit qui paraisse avant le premier rendu. Le reste demande `document.body`.
+- **Pas de `<link rel="preload">`** : la planche descendrait à chaque visite, y compris
+  quand l'écran ne se joue pas.
+- **Le menu garde son logo caché** (`html.boot .brand img`) jusqu'à ce que l'autre
+  arrive dessus ; menu hors de l'écran, le logo s'efface sur place.
+- `prefers-reduced-motion` : les images et la phrase, posées sans mouvement, puis un fondu.
+- **Un défilement des images est écarté** par Niko depuis septembre : une lame découvre
+  son image sur place, elle ne la fait pas glisser.
 
-**Les dix visuels tiennent dans un seul fichier**, `images/boot-univers.webp` :
-empilés en bande verticale, 560 × 315 chacun, fondus au noir sur 22 % de leur
-hauteur en haut et en bas, floutés au rendu et encodés à 58.
-**89 Ko pour les dix**, contre 2,3 Mo pour les originaux, qu'on ne pouvait pas
-demander sur le chemin d'arrivée. Le flou n'est pas qu'un effet : il divise le
-poids par trois, et l'image passe de toute façon sous un voile à 56 %. C'est le
-seul endroit du site où une planche vaut mieux que des fichiers séparés.
+**Le splash de l'application installée n'est pas celui-ci, et ne peut pas l'être.**
+Android, Windows et iOS le dessinent à partir du manifeste, avant la première ligne de
+la page. `background_color` et `theme_color` valent `#131215`, la couleur du fond de
+l'écran d'arrivée : les deux s'enchaînent sans rupture.
 
-`max(100vw,177.8vh)` donne à chaque vignette de quoi couvrir l'écran quelle que
-soit sa forme — c'est le `cover` qu'une planche ne sait pas demander seule — et
-le décalage d'une couche à l'autre vaut exactement la hauteur d'une vignette,
-`max(56.25vw,100vh)`. Une planche au ratio différent oblige à changer les deux.
-
-**Le voile attend deux choses, et c'est la plus tardive qui décide** : les deux
-images, et le **document prêt**. La seconde a été ajoutée le 6 septembre 2026,
-après que Niko a vu passer, **dans l'application installée seulement**, un fond
-noir avec le pied de page et la barre de progression — une page vide, dont les
-deux seuls éléments déjà en place remontent en haut de l'écran. Au navigateur
-ça ne se voyait pas : le document y est prêt bien avant trois secondes. Le
-plafond de 5,2 s reste au-dessus des deux, et il joue : mesuré à 400 kbps avec
-un processeur ralenti huit fois, le document n'était toujours pas prêt et le
-voile s'est levé quand même. Une page qui ne se construit pas ne doit pas
-retenir l'écran d'arrivée pour autant.
-
-**Les trois durées se règlent ensemble** : le pas de 0,25 s (couches et cases),
-les dix fois ce pas plus le dernier fondu, et les 2,95 s que le voile tient
-une fois les images arrivées — **trois secondes en tout**, réglées par Niko le
-6 septembre 2026. Changer l'une seule fait finir l'écran avant ou après
-lui-même. Le plafond de 5,2 s est le filet, pas la durée : sur un réseau très
-lent il coupe le fondu, et c'est le bon arbitrage.
-
-**Le splash de l'application installée n'est pas celui-ci, et ne peut pas
-l'être.** Android, Windows et iOS le dessinent eux-mêmes à partir du manifeste
-— l'icône sur `background_color` —, **avant que la moindre ligne de la page
-soit lue** : aucun HTML ne peut s'y substituer. Ce qui est fait, et c'est tout
-ce qui était faisable : `background_color` et `theme_color` valent `#131215`
-(l'encre du site ; `#08080f` jusqu'au 22 décembre 2026),
-la couleur exacte du voile, donc le splash système enchaîne sur l'écran
-d'arrivée sans rupture de fond ; et celui-ci se joue bien à chaque lancement de
-l'app, une app qui démarre ouvrant une session neuve, donc un `sessionStorage`
-vide. La seule chose qui pourrait s'ajouter est `apple-touch-startup-image` sur
-iOS : une image figée par résolution d'écran, une quinzaine de fichiers pour
-remplacer un fond uni par un logo, sur la seule plateforme qui l'accepte.
-
-Sept choses à savoir :
-
-- **Il est dessiné par deux pseudo-éléments de `<html>`**, jamais par un
-  `<div>` : dans le `<head>`, `document.body` n'existe pas encore, et c'est
-  pourtant le seul endroit qui garantisse qu'il paraisse **avant le premier
-  rendu**. Écrit dans `e-app.js`, en fin de corps, on aurait vu l'accueil
-  puis un voile lui tomber dessus.
-- **Il ne fait qu'attendre le logo, jamais la page.** Première version : il se
-  levait au document prêt, et sur un réseau lent **le plus grand affichage
-  passait de 0,8 s à 5,8 s** — mesuré en Slow 4G, cache vide. Google
-  chronomètre ce que le visiteur voit, et ce qu'il voyait était le voile. Il
-  part maintenant 400 ms après l'arrivée du logo, 620 ms au moins depuis le
-  début, **1 500 ms au plus quoi qu'il arrive** ; le contenu se construit
-  dessous pendant ce temps. Coût mesuré : +300 ms de plus grand affichage sur
-  l'accueil, une fois par session, et **zéro décalage** — 0,0675 avec ou sans
-  lui, celui du h1 et de la grille d'univers, qui préexiste.
-- **Le compte part à l'arrivée des deux images, pas au chargement de la
-  page.** Le logo arrive après 300 ms en Slow 4G, la planche après 900 : le
-  voile s'ouvrait et se fermait sur un aplat noir vide, l'effet exactement à
-  l'envers. `onerror` lève le voile comme `onload`, et le plafond de 3 000 ms
-  est le filet si un fichier a disparu.
-- **Le défilé ne part qu'avec la planche**, par la classe `boot-img` : posée
-  au parse du CSS, l'animation aurait couru sur un fond vide et se serait
-  terminée avant que l'image arrive. Sa durée (1,42 s) et le délai des cases
-  (neuf fois 0,15 s) sont réglés sur le temps qui reste après le chargement —
-  changer l'un demande de revoir les autres.
-- **Pas de `<link rel="preload">`, et c'est voulu.** Il est inconditionnel :
-  les 85 Ko de la planche seraient descendus à chaque visite de l'accueil, y
-  compris les neuf sur dix où le voile ne se joue pas. Les deux `new Image()`
-  du script font le même travail au même endroit du `<head>`, et seulement
-  quand il se joue. Le CSS ne charge rien non plus : un fond n'est demandé
-  que si un élément le porte.
-- **Les propriétés de fond s'écrivent une par une**, jamais dans le raccourci
-  `background` : un `min()` dans sa partie `taille` invalide la déclaration
-  entière, et le voile sortait sans logo — sans une ligne dans la console.
-  Même famille de piège que le `.cx-cpt[hidden]` du dialogue.
-- **La rangée de cases se centre par `translateX(-50%)`**, pas par une marge
-  négative : sa largeur dépend du nombre de cases et d'un `min()`, donc la
-  moitié à retrancher n'est pas connue à l'écriture. La première version, une
-  jauge dorée, partait 22 px trop à gauche sur un téléphone pour cette raison.
-- **Un univers de plus se pose à trois endroits** : `BOOT_ENCRES` dans
-  `publier.mjs`, la planche, et `BOOT_PAS` — le décompte des cases se
-  déduit de la table. Au dixième, le 11 septembre 2026, le pas est passé de
-  0,28 à 0,25 s pour que la dernière couche parte au même instant (2,25 s
-  contre 2,24) : la durée réglée par Niko ne bouge pas. Un onzième demandera
-  0,225. La planche n'a pas été refaite depuis les originaux, dont la
-  recette n'est pas versionnée : la dixième vignette a été ajoutée au bas
-  de l'ancienne, au même traitement — recadrage `cover` à 560 × 315, flou
-  gaussien de rayon 2 (mesuré contre la vignette de DC Animation), fondu
-  linéaire vers `#08080f` sur 22 % en haut et en bas, WebP à 58.
-
-**Une phrase au hasard sous les cases**, posée le 6 septembre 2026 : vingt par
-langue, tirées à chaque arrivée. Les trois premières sont de Niko, mot pour mot
-— « Restoring the multiverse », « Erasing the chronological anomalies »,
-« Reseting the time loop », **sa graphie comprise** ; les dix-sept autres
-suivent son ton. Le français n'est pas la traduction ligne à ligne de l'anglais,
-c'est la même idée dans sa langue.
-
-Trois choses à savoir :
-
-- **Seules les vingt de la page sont injectées.** `publier.mjs` connaît la
-  langue de chaque route : `BOOT_CORPS` est une fonction qui la reçoit, et il
-  n'y a aucune raison d'envoyer les quarante. Attention en l'appelant —
-  `${BOOT_CORPS}` sans parenthèses injecte le **code source de la fonction**
-  dans la page, ce qui se voit au `langue =>` qui traîne dans le HTML et rien
-  d'autre : la publication ne dit rien.
-- **`animation:none` en plus de l'opacité à la sortie.** Une animation
-  `forwards` fige sa dernière image et bat la règle qui suit : sans ça, la
-  phrase restait à l'écran pendant que tout le reste s'effaçait. Les cases
-  n'ont pas ce défaut, c'est leur parent qui s'efface.
-- **`textContent`, jamais une concaténation de HTML.** Les phrases françaises
-  portent des apostrophes typographiques et des ligatures (« cœur »).
-
-
-`prefers-reduced-motion` retire le défilé, le remplissage des cases et les
-fondus ; la durée, elle, ne bouge pas — il n'y a plus rien qui remue.
+**Une phrase au hasard sous le logo** : vingt par langue, dont trois de Niko mot pour
+mot. Seules celles de la langue de la page sont injectées. `BOOT_CORPS` est une
+fonction : l'appeler sans parenthèses injecterait son code source, sans message. Les
+lettres tombent une à une comme les palettes d'un panneau, et `--n`, la longueur de la
+phrase, borne sa taille pour qu'elle tienne sur une ligne au téléphone.
 
 Le script sort en erreur au moindre doute — `noindex` resté, lien de maquette non
 recâblé, entrée manquante de `seo.json`. Trois pièges rencontrés valent d'être

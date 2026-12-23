@@ -92,6 +92,7 @@ const note = (u, quoi, ok) => { if (!ok) manques.push(`${u.cle.padEnd(16)} ${quo
 /* ── les fichiers lus une fois ────────────────────────────────────── */
 const F = {
   publier: lire('_proto/publier.mjs'),
+  arrivee: lire('_proto/arrivee.mjs'),
   jsonld: lire('_proto/jsonld.mjs'),
   sync: lire('sync.py'),
   sw: lire('sw.js'),
@@ -173,25 +174,20 @@ for (const u of univers) {
 }
 
 /* ── l'écran d'arrivée : une encre et une vignette par univers ─────── */
-const encres = (F.publier.match(/const BOOT_ENCRES = \[([\s\S]*?)\];/) || [, ''])[1]
+const encres = (F.arrivee.match(/const BOOT_ENCRES = \[([\s\S]*?)\];/) || [, ''])[1]
   .match(/#[0-9a-f]{6}/gi) || [];
 if (encres.length !== univers.length) {
   manques.push(`BOOT_ENCRES : ${encres.length} encres pour ${univers.length} univers`);
 }
-const planche = path.join(RACINE, 'images/boot-univers.webp');
-if (fs.existsSync(planche)) {
-  // la hauteur d'une bande vaut 315 px par vignette ; on la lit dans l'en-tête WebP
-  const buf = fs.readFileSync(planche);
-  /* En-tête WebP : un morceau « VP8X » porte la taille de la toile en
-     24 bits — largeur puis hauteur, moins un ; un « VP8 » simple la porte
-     après sa signature de trois octets. */
-  let hauteur = 0;
+for (const [nom, pas] of [['arrivee', 320], ['arrivee-m', 224]]) {
+  const buf = fs.readFileSync(path.join(RACINE, `images/${nom}.webp`));
+  /* En-tête WebP : « VP8X » porte la largeur moins un en 24 bits, un « VP8 » simple
+     la porte après sa signature de trois octets. */
   const x = buf.indexOf('VP8X'), v = buf.indexOf('VP8 ');
-  if (x >= 0) hauteur = 1 + (buf[x + 15] | (buf[x + 16] << 8) | (buf[x + 17] << 16));
-  else if (v >= 0) hauteur = buf.readUInt16LE(v + 16) & 0x3fff;   // +14 est la largeur
-  const attendu = univers.length * 315;
-  if (hauteur && hauteur !== attendu) {
-    manques.push(`boot-univers.webp : ${hauteur} px de haut, ${attendu} attendus (${univers.length} × 315)`);
+  const largeur = x >= 0 ? 1 + (buf[x + 12] | (buf[x + 13] << 8) | (buf[x + 14] << 16))
+    : v >= 0 ? buf.readUInt16LE(v + 14) & 0x3fff : 0;
+  if (largeur !== univers.length * pas) {
+    manques.push(`${nom}.webp : ${largeur} px de large, ${univers.length * pas} attendus (${univers.length} × ${pas}) — py _proto/planche-arrivee.py`);
   }
 }
 
