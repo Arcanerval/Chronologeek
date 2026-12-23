@@ -94,7 +94,11 @@ P* .rc-b:hover{background:#fffdf7}
 P* :is(.rc-b,.duo .go):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 
 /* ── LA BARRE DU BAS : un tronçon par univers, qui y mène ; aucune couleur tant que rien n'est coché ── */
-P*[data-g=accueil] .ticket-row{margin:26px auto 0}
+/* le billet est à cheval sur le bord du décor, entre la recherche et « Toutes les lignes » */
+P*[data-g=accueil] .ticket-row{margin:30px auto -46px}
+P*[data-g=accueil] .ticket-row+.lines{margin-top:0}
+P*[data-g=accueil] .ticket-row:not([hidden])+.lines>.wrap{padding-top:104px}
+P*[data-g=accueil] .ticket-row[hidden]+.lines{margin-top:32px}
 P*[data-g=accueil] .hud{padding:0 20px;padding-bottom:env(safe-area-inset-bottom,0px)}
 P*[data-g=accueil] .hud .in{flex-wrap:nowrap;gap:22px;max-width:1280px;min-height:54px}
 P*[data-g=accueil] .hud .in>b{font:900 24px/1 var(--bs)}

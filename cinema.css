@@ -1452,7 +1452,10 @@ html[lang][lang]:not(#z#y#x#w#v) .rc-n b.pl{gap:.12em!important;padding-bottom:5
 html[lang][lang]:not(#z#y#x#w#v) .rc-b{justify-self:end!important;min-height:50px!important;padding:0 24px!important;border:0!important;border-radius:3px!important;background:var(--hot)!important;color:#0e0e10!important;font:900 20px/1 var(--bs)!important;letter-spacing:.02em!important}
 @media(hover:hover) and (pointer:fine){html[lang][lang]:not(#z#y#x#w#v) .rc-b:hover{background:#fffdf7!important}}
 html[lang][lang]:not(#z#y#x#w#v) :is(.rc-b,.duo .go):focus-visible{outline:3px solid var(--hot)!important;outline-offset:3px!important}
-html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .ticket-row{margin:26px auto 0!important}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .ticket-row{margin:30px auto -46px!important}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .ticket-row+.lines{margin-top:0!important}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .ticket-row:not([hidden])+.lines>.wrap{padding-top:104px!important}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .ticket-row[hidden]+.lines{margin-top:32px!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .hud{padding:0 20px!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .hud .in{flex-wrap:nowrap!important;gap:22px!important;max-width:1280px!important;min-height:54px!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=accueil] .hud .in>b{font:900 24px/1 var(--bs)!important}
