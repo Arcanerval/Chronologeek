@@ -59,8 +59,8 @@ import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './regla
 import { flux } from './flux.mjs';
 import { oeuvres, habillage } from './oeuvres.mjs';
 import { confidentialite } from './confidentialite.mjs';
-import { avant, banniere, BANNIERE_CSS, SORTIES } from './avant.mjs';
-import { faqAccueil, FAQ_CSS, FAQ_ANCRE } from './faq-accueil.mjs';
+import { avant, banniere, SORTIES } from './avant.mjs';
+import { faqAccueil, FAQ_ANCRE } from './faq-accueil.mjs';
 import { decomptes, appliquer, accorderBande } from './decomptes.mjs';
 import { feuille, script, habiller, universDe } from './cinema.mjs';
 
@@ -1617,8 +1617,7 @@ const AVANT_PLAN = [];
       const ancre = '<section class="lines" id="uni">';
       if (!h.includes(ancre)) { problemes.push(`${acc.url} : ancre du bandeau « ${s.cle} » introuvable`); continue; }
       if (h.includes(`id="av-ban-${s.cle}"`)) continue;
-      h = h.replace(ancre, () => banniere(s, langue, r.chiffres) + '\n' + ancre);
-      if (!h.includes('.av-ban{')) h = h.replace(/<\/head>/i, () => repli(BANNIERE_CSS).out + '\n</head>');
+      h = h.replace(ancre, () => banniere(s, langue, r.trajets) + '\n' + ancre);
       if (!CHECK) writeFileSync(fa, h);
     }
     AVANT_PLAN.push(plan);
@@ -1634,7 +1633,7 @@ const AVANT_PLAN = [];
     if (!h.includes(FAQ_ANCRE)) { problemes.push(`${acc.url} : ancre de la FAQ introuvable`); continue; }
     const f = faqAccueil(langue);
     h = h.replace(FAQ_ANCRE, () => f.html + FAQ_ANCRE);
-    h = h.replace(/<\/head>/i, () => repli(FAQ_CSS).out + '\n' + f.ld + '\n</head>');
+    h = h.replace(/<\/head>/i, () => f.ld + '\n</head>');
     if (!CHECK) writeFileSync(fa, h);
   }
 }

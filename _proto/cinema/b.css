@@ -75,13 +75,6 @@ html[data-da=b] .m-hd h1 .tag{color:var(--paper);font:600 16px/1.4 var(--ch);let
 html[data-da=b] .m-dek b{color:inherit}
 html[data-da=b] .metro .m-line{stroke-width:9}
 html[data-da=b] .m-sc .b{fill:var(--paper)}
-html[data-da=b] .av-ban-in{border-radius:0;background:#e23636}
-html[data-da=b] .av-ban-in *{color:var(--paper)}
-html[data-da=b] .av-ban-k{background:none;padding:0;text-transform:none;letter-spacing:0;font:600 15px/1.4 var(--ch)}
-html[data-da=b] .av-ban h2{font-size:clamp(32px,4.8vw,60px);line-height:.9}
-html[data-da=b] .av-ban-cd{background:none;border:0}
-html[data-da=b] .av-ban-cd a{background:var(--paper);color:var(--ink)}
-html[data-da=b] .av-ban-r span{border:0;background:rgba(18,17,20,.9)}
 html[data-da=b] .l-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 html[data-da=b] .l-grid .slot{border-radius:0;background:var(--c);overflow:hidden}
 html[data-da=b] .l-grid a.slot:hover{transform:none;box-shadow:none}
@@ -110,8 +103,6 @@ html[data-da=b] .bu .bu-title{font-size:21px}
 }
 html[data-da=b] .stn-txt{gap:18px}
 html[data-da=b] .metro .m-line{stroke-width:7}
-html[data-da=b] .av-ban-in{background:#cf2b2b}
-html[data-da=b] .av-ban h2 em{display:block}
 @media(min-width:721px){
 html[data-da=b] .m-hd h1{font-size:clamp(46px,9.2vw,130px);line-height:.86}
 html[data-da=b] .ln-head h1{font-size:clamp(70px,min(16vw,calc(150vw / var(--nb,9))),240px)}

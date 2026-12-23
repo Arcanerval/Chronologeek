@@ -32,7 +32,7 @@ const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
 
 /* ── La feuille ─────────────────────────────────────────────────────────── */
 
-const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'pages', 'reglages'];
+const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'pages', 'accueil', 'reglages'];
 
 function regles(css) {
   return css.replace(/\{([^{}]*)\}/g, (_, b) => '{' + b.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean)
@@ -108,7 +108,7 @@ const elaguer = css => css.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel, corps) => {
 
 export function feuille(repli) {
   const etapes = { socle: scoper, c: scoper, h: variantes, ultime: variantes, epure: variantes,
-    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, pages: tetes, reglages: tetes };
+    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, pages: tetes, accueil: tetes, reglages: tetes };
   const css = ORDRE.map(f => {
     const nu = lire(f + '.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ');
     return important((etapes[f] || (x => x))(nu));
@@ -230,7 +230,7 @@ export const attributs = genre => ` data-da="${genre === 'accueil' ? 'h' : 'c'}"
 // la feuille ne sert qu'à l'écran : à l'impression, ce que cinema.js a ajouté s'efface,
 // et les titres d'ère, estompés par le défilement, reviennent pleins
 export const LIEN = '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
-  '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv{display:none!important}' +
+  '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}' +
   '.stn,.stn-txt{opacity:1!important;transform:none!important}</style>';
 export const FIN = '<script src="/cinema.js"></script>';
 

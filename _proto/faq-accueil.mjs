@@ -152,25 +152,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 export const FAQ_ANCRE = '<section class="duo">';
 
-export const FAQ_CSS = `<style>
-.cg-faq .faq-l{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.cg-faq details{background:var(--plaque,#1c1b20);border-radius:3px;border-left:4px solid transparent}
-.cg-faq details[open]{border-left-color:var(--hot,#f0c97c)}
-.cg-faq summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,21px);line-height:1.2;text-transform:uppercase;letter-spacing:.02em;color:var(--paper,#fffdf7)}
-.cg-faq summary::-webkit-details-marker{display:none}
-.cg-faq summary::after{content:"+";flex:none;font-size:26px;line-height:1;color:var(--hot,#f0c97c)}
-.cg-faq details[open] summary::after{content:"\\2212"}
-.cg-faq summary:hover{color:var(--hot,#f0c97c)}
-.cg-faq details p{margin:0;padding:0 18px 18px;font-size:15.5px;line-height:1.65;color:rgba(255,253,247,.86);max-width:760px}
-</style>`;
-
+// Le dessin est dans `_proto/cinema/accueil.css`.
 export function faqAccueil(langue) {
   const t = TEXTE[langue];
   const html = `<section class="lines cg-faq" id="faq"><div class="wrap">
   <h2>${esc(t.titre)}</h2>
   <p class="sub">${esc(t.sub)}</p>
   <div class="faq-l">
-${t.qr.map(([q, r]) => `    <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+${t.qr.map(([q, r]) => `    <details><summary>${esc(q).replace(/ ([:?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')}</summary><p>${esc(r)}</p></details>`).join('\n')}
   </div>
 </div></section>
 `;

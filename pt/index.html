@@ -330,22 +330,9 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
 .hud .bar{flex:1;min-width:120px;height:10px;border:2px solid var(--paper);position:relative}
 .hud .bar i{position:absolute;inset:0;background:var(--cleared);transform:scaleX(0);
   transform-origin:left center;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-/* le rail global, celui des Dossiers, d'« À venir » et des Nouveautés :
-   la jauge arrondie, le train devant, une station par univers. Chaque
-   tronçon a la longueur de son univers et se remplit à son encre. */
-.hud-trn{flex:none;width:30px;height:16px}
-.hud-trn svg{display:block;width:100%;height:100%;overflow:visible;}
-.hud-trn .body{fill:var(--hot);stroke:var(--ink);stroke-width:2.2}
-.hud-trn .win{fill:var(--ink)}
-.hud .bar{border:0;border-radius:3px;background:color-mix(in srgb,var(--hot) 22%,#1c1a26);overflow:visible}
-.hud .bar i{display:none}
-.hud .bar u{position:absolute;top:0;bottom:0;width:0;background:var(--c);transition:width .45s cubic-bezier(.16,1,.3,1)}
-.hud .bar u.a{border-radius:3px 0 0 3px}
-.hud .bar u.z{border-radius:0 3px 3px 0}
-.hud .bar s{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--paper);
-  border:2px solid var(--ink);transform:translate(-50%,-50%);box-sizing:content-box;z-index:1}
-.hud .bar s.v{background:var(--c)}
-@media(max-width:720px){.hud .bar s{width:5px;height:5px;border-width:1.5px}}
+/* un tronçon par univers, tous de la même largeur : son code, et sa voie qui se
+   remplit à son encre. Le dessin est dans `_proto/cinema/accueil.css`. */
+.hud .bar{border:0;height:auto;display:flex}
 
 
 @media(max-width:1080px){
@@ -942,38 +929,8 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Chronologeek","inLanguage":"pt-BR","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":19,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CollectionPage","name":"Star Wars","url":"https://chronologeek.app/pt/starwars","image":"https://chronologeek.app/images/starwars-banner.webp"}},{"@type":"ListItem","position":2,"item":{"@type":"CollectionPage","name":"Marvel Cinematic Universe","url":"https://chronologeek.app/pt/marvel","image":"https://chronologeek.app/images/mcu.webp"}},{"@type":"ListItem","position":3,"item":{"@type":"CollectionPage","name":"DC — Guia do Multiverso","url":"https://chronologeek.app/pt/dc","image":"https://chronologeek.app/images/dcmultivers.webp"}},{"@type":"ListItem","position":4,"item":{"@type":"CollectionPage","name":"Avatar Legends","url":"https://chronologeek.app/pt/avatar","image":"https://chronologeek.app/images/avatar.webp"}},{"@type":"ListItem","position":5,"item":{"@type":"CollectionPage","name":"Star Trek","url":"https://chronologeek.app/pt/startrek","image":"https://chronologeek.app/images/startrek.webp"}},{"@type":"ListItem","position":6,"item":{"@type":"CollectionPage","name":"The Walking Dead","url":"https://chronologeek.app/pt/walkingdead","image":"https://chronologeek.app/images/twd.webp"}},{"@type":"ListItem","position":7,"item":{"@type":"CollectionPage","name":"Dragon Age","url":"https://chronologeek.app/pt/dragonage","image":"https://chronologeek.app/images/dragonage.webp"}},{"@type":"ListItem","position":8,"item":{"@type":"CollectionPage","name":"Assassin’s Creed","url":"https://chronologeek.app/pt/assassinscreed","image":"https://chronologeek.app/images/acuniverse.webp"}},{"@type":"ListItem","position":9,"item":{"@type":"CollectionPage","name":"DC Animation","url":"https://chronologeek.app/pt/dcanimation","image":"https://chronologeek.app/images/dcanimation.webp"}},{"@type":"ListItem","position":10,"item":{"@type":"CollectionPage","name":"Jurassic World","url":"https://chronologeek.app/pt/jurassicworld","image":"https://chronologeek.app/images/jurassicworld.webp"}},{"@type":"ListItem","position":11,"item":{"@type":"CollectionPage","name":"The Witcher","url":"https://chronologeek.app/pt/witcher","image":"https://chronologeek.app/images/witcher.webp"}},{"@type":"ListItem","position":12,"item":{"@type":"CollectionPage","name":"Resident Evil","url":"https://chronologeek.app/pt/residentevil","image":"https://chronologeek.app/images/residentevil.webp"}},{"@type":"ListItem","position":13,"item":{"@type":"CollectionPage","name":"Blade Runner","url":"https://chronologeek.app/pt/bladerunner","image":"https://chronologeek.app/images/bladerunnertimeline.webp"}},{"@type":"ListItem","position":14,"item":{"@type":"CollectionPage","name":"Monsterverse","url":"https://chronologeek.app/pt/monsterverse","image":"https://chronologeek.app/images/monsterverse.webp"}},{"@type":"ListItem","position":15,"item":{"@type":"CollectionPage","name":"Borderlands","url":"https://chronologeek.app/pt/borderlands","image":"https://chronologeek.app/images/borderlands.webp"}},{"@type":"ListItem","position":16,"item":{"@type":"CollectionPage","name":"The Legend of Zelda","url":"https://chronologeek.app/pt/zelda","image":"https://chronologeek.app/images/zelda.webp"}},{"@type":"ListItem","position":17,"item":{"@type":"CollectionPage","name":"God of War","url":"https://chronologeek.app/pt/godofwar","image":"https://chronologeek.app/images/gowtimeline.webp"}},{"@type":"ListItem","position":18,"item":{"@type":"CollectionPage","name":"Alien / Predator","url":"https://chronologeek.app/pt/alienpredator","image":"https://chronologeek.app/images/alienpredatortimeline.webp"}},{"@type":"ListItem","position":19,"item":{"@type":"CollectionPage","name":"Pokémon","url":"https://chronologeek.app/pt/pokemon","image":"https://chronologeek.app/images/pokemontimeline.webp"}}]}</script>
 <script>(function(){var R=/^\/images\/([\w.-]+)\.webp$/,S="|Flight462|actop1|actop2|alienannual2022|alienannual2023|alienicarus|alienkingmaker|aliennightshift|alienore|aliensdeadorbit|aliensdefiance|aliensfireandstone|aliensfireteamelite2|alienslifeanddeath|aliensresistance|animiprogram|appa1|appa2|aquaman|aquamanlostkingdom|arkhamaflipofacoin|arnold|ascendance|asunder|avpfireandstone|avplifeanddeath|avptop1|avptop2|batgirlmatteroffamily|batmanvsuperman|batsignal|batwoman|birdsofprey|blackadam|blacklightning|bladerunner2049|bloodlines|bltop1|bltop2|bluebeetle|borderlandsthepresequel|brtop1|brtop2|captainscarlett|claptraprevolution|clayface|constantine|creaturecommandos|da1|da2|daryldixon|deadcity|deadinthewater|deepspacenine|enterprise|escaperoom|fcbd2020bladerunner|feartwd|firstcontact|generations|golems|gowtop1|gowtop2|grogu|grogumouseover|insurrection|intodarkness|jacktheripper|jurassic1|jurassic2|kongsurvivalinstinct|lanterns|lasplagas|legendsoftomorrow|lostarchive|lowerdecks|madmoxxisunderdome|manofsteel|maskedempire|matcha|miss-minutes|miss-minutes-overclick|mrtorguecampaign|mvtop1|mvtop2|nemesis|nextgeneration|ostagar|outbreak2|outlaws|pavinisha|peacemaker|picard|pokemonscarletdlc|pokemontop1|pokemontop2|predatorfireandstone|predatorlifeanddeath|predatorthelasthunt|predatorturnabout|prodigy|prometheusfireandstone|prometheusfireandstoneomega|prometheuslifeanddeath|reasonsofstate|redmachete|retop1|retop2|rokuera|secretarmoryofgeneralknoxx|section31|shadowtwilightera|shazam|shazamfuryofthegods|shorttreks|sideeffects|sirhammerlockbiggamehunt|starfleetacademy|stargirl|startrek2|startrek2009|startrek3|startrek4|startrek5|startrek6|startrekanimated|startrekbeyond|startrekdiscovery|startrekmouseover|startrekmouseover2|startrekmovie|startrekoriginalseries|stoneprisoner|strangenewworlds|suicidesquad|supergirlfilm|supergirlseries|superman|supermanlois|thebatman|theflashfilm|theflashseries|thelastairbender|theoneswholive|thepenguin|thesuicidesquad|tinytinaassault|tornapart|twd1|twd2|twdseries|visionquest|voyager|wardensfall|witop1|witop2|wonderwoman|wonderwoman84|worldbeyond|zacksnyderjusticeleague|zltop1|zltop2|zombieisland|",M="",H="|starwars-banner|mcu|dcmultivers|avatar|startrek|twd|dragonage|acuniverse|dcanimation|jurassicworld|witcher|residentevil|bladerunnertimeline|monsterverse|borderlands|zelda|gowtimeline|alienpredatortimeline|pokemontimeline|";function n(u,l){var m=R.exec(u||"");return m&&l.indexOf("|"+m[1]+"|")>-1?m[1]:""}window.CG_P=function(u){var m=R.exec(u||"");return m&&!n(u,S)?' srcset="/images/p/'+m[1]+'.webp 400w, '+u+' 760w" sizes="(max-width:720px) 110px, 190px"':""};window.CG_M=function(u){var k=n(u,M);return k?"/images/m/"+k+".webp":u};window.CG_H=function(u){var k=n(u,H);return k&&matchMedia("(max-width:480px) and (orientation:portrait)").matches?"/images/h/"+k+".webp":u}})()</script>
 <link rel="stylesheet" href="/cinema.css" media="screen"/>
-<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv{display:none!important}.stn,.stn-txt{opacity:1!important;transform:none!important}</style>
+<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}.stn,.stn-txt{opacity:1!important;transform:none!important}</style>
 <script>window.CIN_T=function(){var q=function(s){return document.querySelector(s)},pc=matchMedia("(min-width:721px)").matches,n=q(".ln-head .nm"),W,h,r,w,H=innerHeight;if(n){h=n.parentNode;W=h.closest(".wrap").clientWidth-(pc?120:44);h.style.setProperty("--tf","100px");r=document.createRange();r.selectNodeContents(n);w=r.getBoundingClientRect().width;if(w)h.style.setProperty("--tf",Math.min(100*W/w,H*(pc?H<821?.17:.2:.17)).toFixed(1)+"px");else h.style.removeProperty("--tf")}n=q(".m-hd h1 .nm");var e=n&&n.querySelector("em");if(e){h=n.parentNode;h.style.removeProperty("--l1");h.style.removeProperty("--l2");if(!pc){var L=function(a){r=document.createRange();r.selectNodeContents(a);return r.getBoundingClientRect().width},f=function(x){return parseFloat(getComputedStyle(x).fontSize)};W=h.getBoundingClientRect().width;var a=L(n.firstChild),b=L(e),fh=f(h),fe=f(e);if(a&&b){h.style.setProperty("--l1",(fh*W/a).toFixed(2)+"px");h.style.setProperty("--l2",(fe*W/b).toFixed(2)+"px")}}}}</script>
-<style>
-.av-ban{margin:34px auto 6px}
-.av-ban-in{display:grid;grid-template-columns:150px 1fr auto;background:#1c1b20;border-radius:3px;overflow:hidden;border-bottom:5px solid var(--avr)}
-.av-ban-po{width:150px;height:100%;min-height:200px;object-fit:cover;display:block}
-.av-ban-tx{padding:22px 26px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-.av-ban-k{align-self:flex-start;background:var(--avr);color:#fff;font:800 13px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px}
-.av-ban-tx h2{font:900 clamp(28px,3.6vw,42px)/.95 'Big Shoulders Display','BSD repli',sans-serif;text-transform:uppercase;color:#f3efe6;margin:0}
-.av-ban-tx h2 em{font-style:normal;color:var(--avr)}
-.av-ban-tx p{color:#d9d5cc;font-size:15px;margin:0;max-width:560px}
-.av-ban-r{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.av-ban-r span{font:700 14px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid #3b3a41;border-radius:3px;padding:3px 9px;color:#f3efe6}
-.av-ban-r b{color:#f0c97c}
-.av-ban-cd{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:22px 26px;background:#26252b;min-width:190px}
-.av-ban-cd b{font:900 72px/1 'Big Shoulders Display','BSD repli',sans-serif;color:#f0c97c}
-.av-ban-cd small{font:700 14px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a19fa8;margin-top:-8px}
-.av-ban-cd a{font:800 17px 'Big Shoulders Display','BSD repli',sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;background:#f0c97c;color:#131215;padding:10px 16px;border-radius:3px;white-space:nowrap}
-@media(max-width:760px){.av-ban-in{grid-template-columns:96px 1fr}.av-ban-po{width:96px;min-height:0}.av-ban-cd{grid-column:1/-1;flex-direction:row;justify-content:space-between;min-width:0;padding:14px 18px}.av-ban-cd b{font-size:44px}.av-ban-cd small{margin:0}.av-ban-tx{padding:16px 18px}}
-@media(max-width:420px){.av-ban-r{display:none}}
-</style>
-<style>
-.cg-faq .faq-l{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.cg-faq details{background:var(--plaque,#1c1b20);border-radius:3px;border-left:4px solid transparent}
-.cg-faq details[open]{border-left-color:var(--hot,#f0c97c)}
-.cg-faq summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px;font-family:'Big Shoulders Display','BSD repli',sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,21px);line-height:1.2;text-transform:uppercase;letter-spacing:.02em;color:var(--paper,#fffdf7)}
-.cg-faq summary::-webkit-details-marker{display:none}
-.cg-faq summary::after{content:"+";flex:none;font-size:26px;line-height:1;color:var(--hot,#f0c97c)}
-.cg-faq details[open] summary::after{content:"\2212"}
-@media(hover:hover) and (pointer:fine){.cg-faq summary:hover{color:var(--hot,#f0c97c)}}
-.cg-faq details p{margin:0;padding:0 18px 18px;font-size:15.5px;line-height:1.65;color:rgba(255,253,247,.86);max-width:760px}
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual é a diferença entre a linha de primeira vez e a de revisão?","acceptedAnswer":{"@type":"Answer","text":"A primeira vez segue a ordem que melhor serve à descoberta: uma obra que conta o passado mas estragaria uma surpresa se vista cedo demais é colocada mais tarde, como flashback, onde pode ser aproveitada sem revelar nada. A revisão coloca tudo de volta no seu lugar na história, na ordem estrita dos acontecimentos, para quem já conhece a saga. Você escolhe sua rota ao abrir uma linha e pode trocar quando quiser, sob o mapa da linha: seu progresso acompanha."}},{"@type":"Question","name":"Qual é a diferença entre FLASHBACK e EM PARALELO?","acceptedAnswer":{"@type":"Answer","text":"Um FLASHBACK é uma obra que se passa antes na história, mas que eu coloco mais adiante de propósito: ela é mais bem entendida, ou revela menos, quando você já conhece o que vem depois. Uma obra EM PARALELO se passa ao mesmo tempo que outra colocada antes, nem sempre a imediatamente anterior: como você não pode assistir às duas ao mesmo tempo, o guia as coloca uma depois da outra, e a nota dela diz junto de qual ela acontece (“Durante Revenge of the Sith”). Eu só indico isso quando ajuda: uma história do outro lado da galáxia, sem impacto no resto, não recebe a marca, mesmo acontecendo no mesmo momento. Uma obra pode ser as duas coisas, como Star Wars Zero Company."}},{"@type":"Question","name":"O que significa exatamente “cânone”?","acceptedAnswer":{"@type":"Answer","text":"Uma obra canônica faz parte oficialmente da história, como reconhecem os donos da franquia: o que acontece nela conta para o que vem depois. O resto (versões alternativas, paródias, histórias de antes de um reboot) pode ser excelente, mas não conta. Em Star Wars, por exemplo, é o cânone definido pela Lucasfilm desde 2014, sem as antigas histórias “Legends”. Quando a canonicidade de uma obra não é confirmada, como Agents of S.H.I.E.L.D. na Marvel, o card dela avisa."}},{"@type":"Question","name":"Faltam algumas mídias. Por quê?","acceptedAnswer":{"@type":"Answer","text":"Cada linha segue um escopo escolhido, explicado no quadro “O que ficou de fora” da sua página: obras fora do cânone, adaptações de uma obra que já está no guia (novelizações, mangás), LEGO, curtas sem história. Em Star Wars, os livros e quadrinhos têm sua própria página, o Dossiê. Se algo realmente faltar, o botão “Sugerir uma obra”, no fim desse quadro, envia para mim."}},{"@type":"Question","name":"Não gostei do que ficou de fora de uma linha. Como resolver?","acceptedAnswer":{"@type":"Answer","text":"De dois jeitos, no fim do quadro “O que ficou de fora”. “Adicionar uma obra” coloca a obra na sua própria linha, logo depois da obra que você escolher: ela pode ser marcada e conta como as outras, fica no seu aparelho e vai junto na sua exportação. “Sugerir uma obra” me envia uma mensagem, assim como o link Contato no rodapé de cada página: eu leio cada sugestão, e uma obra que tem seu lugar entra na linha de todo mundo."}},{"@type":"Question","name":"Para que serve a ordem de lançamento?","acceptedAnswer":{"@type":"Answer","text":"Para ver as obras na ordem em que o público as descobriu, sabendo só o que ele sabia a cada lançamento. Todas as linhas oferecem essa ordem, exceto DC e DC Animation, que em vez disso deixam você seguir só uma das suas linhas."}},{"@type":"Question","name":"O que querem dizer “essencial”, “importante” e “opcional”?","acceptedAnswer":{"@type":"Answer","text":"O nível diz o que o guia considera indispensável para acompanhar a saga. Essencial: o coração da história. Importante: o que realmente a enriquece. Opcional: para quem quer ver tudo. Os filtros de cada página, e as configurações (a engrenagem no topo), permitem mostrar só o essencial."}},{"@type":"Question","name":"As linhas têm spoilers?","acceptedAnswer":{"@type":"Answer","text":"Não: resumos e notas são feitos para serem lidos antes de ver a obra, e as raras passagens que contam mais ficam recolhidas atrás de um aviso que você mesmo precisa abrir. A opção antispoiler das configurações esconde até o resumo enquanto a obra não for marcada."}},{"@type":"Question","name":"Onde meu progresso fica salvo? Posso perdê-lo?","acceptedAnswer":{"@type":"Answer","text":"No seu navegador, no seu aparelho: sem conta, nada é enviado para mim. O outro lado é que um navegador pode apagá-lo; o Safari faz isso após sete dias sem visita. Para não perder nada, instale o site como um app (no iPhone, é o que o protege) ou exporte seu progresso regularmente pelo bloco logo abaixo."}},{"@type":"Question","name":"Como recupero meu progresso em outro aparelho?","acceptedAnswer":{"@type":"Answer","text":"Pelo bloco “Todas as suas cronologias, em um arquivo”, logo abaixo: um arquivo para exportar e importar, um link (ou o QR code dele) que leva seu progresso sem passar por um servidor, ou a sincronização com o seu próprio Google Drive."}},{"@type":"Question","name":"Posso importar o que já assisti?","acceptedAnswer":{"@type":"Answer","text":"Sim, do Letterboxd para os filmes e do Trakt para filmes e séries, episódio por episódio. Solte sua exportação no bloco abaixo, confira a lista reconhecida e confirme: nada é marcado sem a sua aprovação."}},{"@type":"Question","name":"Como sugiro uma nova linha?","acceptedAnswer":{"@type":"Answer","text":"Vote na próxima linha entre as candidatas, ou sugira outra, pelo card das linhas em obras, no fim da lista acima."}},{"@type":"Question","name":"Posso usar o Chronologeek offline?","acceptedAnswer":{"@type":"Answer","text":"Sim. Instale pelo navegador (“Adicionar à tela inicial” no celular): as linhas continuam disponíveis sem conexão."}},{"@type":"Question","name":"Quem faz o Chronologeek?","acceptedAnswer":{"@type":"Answer","text":"Um fã, sozinho, sem anúncios e sem venda de dados. O site é gratuito; se quiser apoiar, há um botão do Ko-fi no rodapé de cada página."}}]}</script>
 </head>
 <body>
@@ -1036,18 +993,15 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
 </div>
 
 <!-- ══ TOUTES LES LIGNES ══════════════════════════════════════════ -->
-<section class="av-ban" id="av-ban-doomsday" style="--avr:#e23636"><div class="wrap"><div class="av-ban-in">
-<img class="av-ban-po" src="https://image.tmdb.org/t/p/w342/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg" alt="Vingadores: Doomsday" width="150" height="225" loading="lazy">
-<div class="av-ban-tx"><span class="av-ban-k">Próxima parada · 16 de dezembro</span>
-<h2>O que assistir antes de <em>Vingadores: Doomsday</em></h2><p>A lista oficial da Marvel na ordem da história, ou minhas três rotas. Escolha seu ritmo: você chega a tempo?</p>
-<div class="av-ban-r"><span><b>15</b> oficiais</span><span><b>26</b> paradas da saga</span><span><b>53</b> essenciais</span></div></div>
-<div class="av-ban-cd"><b id="av-ban-j-doomsday"></b><small id="av-ban-l-doomsday"></small><a href="/pt/o-que-assistir-antes-de-vingadores-doomsday">Minha rota</a></div>
-</div></div></section>
-<script>(function(){var a=new Date();a.setHours(0,0,0,0);var j=Math.round((new Date('2026-12-16T00:00:00')-a)/864e5);
-if(a>new Date('2027-01-15T00:00:00')){document.getElementById('av-ban-doomsday').remove();return;}
-var b=document.getElementById('av-ban-j-doomsday'),l=document.getElementById('av-ban-l-doomsday');
-if(j>0){b.textContent=j;l.textContent="dias";if(j===1)l.textContent="dia";}
-else{b.remove();l.textContent="Já nos cinemas";}})();</script>
+<section class="av-ban" id="av-ban-doomsday"><img class="av-ban-bg" src="https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg" srcset="https://image.tmdb.org/t/p/w780/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg 780w, https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"><div class="wrap">
+<span class="av-ban-k">Já nos cinemas</span>
+<h2><a href="/pt/o-que-assistir-antes-de-vingadores-doomsday">O que assistir antes de <em>Vingadores: Doomsday</em></a></h2>
+<div class="av-ban-v"><a href="/pt/o-que-assistir-antes-de-vingadores-doomsday#officiel"><span class="vn">Via<b>1</b></span><span class="vt"><span class="nm">A lista oficial da Marvel</span><span class="num">15 paradas · 37 h</span></span></a><a href="/pt/o-que-assistir-antes-de-vingadores-doomsday#chronologeek"><span class="vn">Via<b>2</b></span><span class="vt"><span class="nm">A especial Chronologeek</span><span class="num">33 paradas · 79 h</span></span></a><a href="/pt/o-que-assistir-antes-de-vingadores-doomsday#saga"><span class="vn">Via<b>3</b></span><span class="vt"><span class="nm">A Multiverse Saga</span><span class="num">26 paradas · 69 h</span></span></a><a href="/pt/o-que-assistir-antes-de-vingadores-doomsday#tout"><span class="vn">Via<b>4</b></span><span class="vt"><span class="nm">Todo o essencial</span><span class="num">53 paradas · 119 h</span></span></a></div>
+</div></section>
+<script>(function(){var a=new Date(),b=document.getElementById('av-ban-doomsday'),k=b.querySelector('.av-ban-k');a.setHours(0,0,0,0);
+if(a>new Date('2027-01-15T00:00:00')){b.remove();return;}
+var j=Math.round((new Date('2026-12-16T00:00:00')-a)/864e5);
+if(j>0)k.textContent+=' · '+j+' '+(j===1?"dia":"dias");else k.textContent="Já nos cinemas";})();</script>
 <section class="lines" id="uni"><div class="wrap">
   <h2>Todas as linhas</h2>
   <p class="sub">Dezenove cronologias sempre atualizadas, em português, inglês, francês e espanhol.</p>
@@ -1255,8 +1209,7 @@ else{b.remove();l.textContent="Já nos cinemas";}})();</script>
        `data-total`, corrigé du même coup. -->
   <b><em id="k-on">0</em> / 1325</b>
   <span class="lbl">obras concluídas</span>
-  <span class="hud-trn" aria-hidden="true"><svg viewBox="0 0 38 20"><rect class="body" x="1" y="1" width="36" height="18" rx="8"/><rect class="win" x="8" y="6" width="5" height="5" rx="1"/><rect class="win" x="16.5" y="6" width="5" height="5" rx="1"/><rect class="win" x="25" y="6" width="5" height="5" rx="1"/></svg></span>
-  <div class="bar" id="k-bar"><i id="k-fill"></i></div>
+  <div class="bar" id="k-bar"></div>
   <span class="lbl">19 universos · 550 no Dossiê</span>
 </div></div>
 
@@ -1588,25 +1541,22 @@ else{b.remove();l.textContent="Já nos cinemas";}})();</script>
       if(p.done>0&&p.done<x.total) running.push({x:x,p:p});
     });
     document.getElementById('k-on').textContent=doneAll;
-    /* le rail du bas : un tronçon par univers, rempli à son encre, et une
-       station à son départ, pleine quand la ligne est terminée */
-    var kb=document.getElementById('k-bar'), cum=0, rh='<i id="k-fill"></i>';
-    if(kb&&totalAll){
-      U.forEach(function(x,i){
-        var d=progress(x).done, g=cum/totalAll*100;
-        rh+='<u class="'+(i?'':'a')+(i===U.length-1&&d>=x.total?' z':'')+'" style="--c:var('+x.c+');left:'+g.toFixed(2)+'%;width:'+(d/totalAll*100).toFixed(2)+'%"></u>'+
-          '<s class="'+(x.total&&d>=x.total?'v':'')+'" style="--c:var('+x.c+');left:'+g.toFixed(2)+'%" title="'+esc(x.name)+'"></s>';
-        cum+=x.total;
-      });
-      kb.innerHTML=rh+'<s class="'+(doneAll>=totalAll?'v':'')+'" style="--c:var(--hot);left:100%"></s>';
-    }
-
-    var r=document.getElementById('resume');
-    if(!running.length){ r.hidden=true; return; }
     var last=null;
     try{ last=JSON.parse(localStorage.getItem('cg_last')||'null'); }catch(e){}
     var head=(last&&running.filter(function(o){return o.x.u===last.u;})[0])||
       running.slice().sort(function(a,b){return b.p.done-a.p.done;})[0];
+    /* la barre du bas : un tronçon par univers, qui y mène ; le train est sur
+       la ligne en cours, au départ de la première sinon */
+    var kb=document.getElementById('k-bar'), moi=head?head.x:U[0];
+    if(kb) kb.innerHTML=U.map(function(x){
+      var d=progress(x).done, q=x.total?d/x.total*100:0;
+      return '<a href="'+x.href+'" class="'+(d?'on':'')+(d&&d>=x.total?' fin':'')+'" style="--c:var('+x.c+');--q:'+q.toFixed(1)+'%"'+
+        ' title="'+esc(x.name)+' · '+d+' / '+x.total+'" aria-label="'+esc(x.name)+', '+d+' / '+x.total+'">'+
+        '<span>'+x.code+'</span><i></i>'+(x===moi?'<em aria-hidden="true">'+WAGON+'</em>':'')+'</a>';
+    }).join('');
+
+    var r=document.getElementById('resume');
+    if(!running.length){ r.hidden=true; return; }
     var x=head.x, era=E[x.u][head.p.era];
     r.hidden=false;
     var a=document.getElementById('resume-link');

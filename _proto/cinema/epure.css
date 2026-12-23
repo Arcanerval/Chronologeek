@@ -100,14 +100,6 @@ H4 .m-dek .m-l:not(:first-child){display:none}
 H4 .m-hd h1 .tag{margin-bottom:12px}
 H4 .m-dek{font-size:18px}
 H4 .metro .vide{display:none}
-H4 .av-ban{margin:26px auto 0}
-H4 .av-ban-in{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;background:none;border:0;border-radius:0;overflow:visible}
-H4 .av-ban-po{width:64px;height:88px;min-height:0;border-radius:2px}
-H4 .av-ban-tx{padding:0 22px;gap:0}
-H4 .av-ban-k,H4 .av-ban-tx p,H4 .av-ban-r,H4 .av-ban-cd>small{display:none}
-H4 .av-ban-tx h2{font-size:clamp(26px,3vw,38px)}
-H4 .av-ban-tx h2 em{display:inline-block}
-H4 .av-ban-cd{background:none;padding:0;min-width:0}
 H4 .lines .sub{display:none}
 H4 .lines h2{margin-bottom:34px}
 H4 body:has(.plan) .hud .in>.lbl{display:none}
@@ -134,12 +126,6 @@ H4 footer .f-more ul{gap:2px 22px}
 H4 .m-hd h1{font-size:15vw;line-height:.9}
 H4 .m-hd h1 .nm em{display:block;font-size:2.12em;line-height:.86}
 H4 .m-dek{font-size:16px}
-H4 .av-ban-in{grid-template-columns:64px minmax(0,1fr)}
-H4 .av-ban-po{grid-row:1/3}
-H4 .av-ban-tx{padding:0 0 0 16px;align-self:end}
-H4 .av-ban-tx h2{font-size:25px}
-H4 .av-ban-cd{grid-column:2;justify-content:flex-start;padding:8px 0 0 16px;align-self:start}
-H4 .av-ban-cd a{background:none;color:var(--hot);padding:4px 0;font-size:17px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 H4 .lines h2{margin-bottom:24px}
 }
 @media(max-width:350px){H4 .ln-hero .gui .par-b button{font-size:15px}H4 .hud-bar .lbl{display:none}}

@@ -38,6 +38,22 @@ pages existantes : données, moteur, URL et clés du navigateur n'ont pas bougé
 - Marvel, les autres univers : `terre()` retire la lettre finale. **10005, 10005A, 10005A/B et
   10005B sont la même Terre** pour les panneaux (demandé par Niko) ; le badge garde le texte exact.
 
+### Le bandeau et le bas de l'accueil (23 décembre 2026)
+
+- **Le menu se cache selon le sens du défilement, et rien d'autre.** Il attendait que le focus
+  quitte le `<header>` : après un clic sur « Univers », la loupe ou la langue, il ne partait plus
+  tant qu'on n'avait pas cliqué ailleurs. Il revient au clavier par `focusin`, et il faut remonter
+  de 24 px pour le rappeler.
+- **`accueil.css`** tient la grosse sortie, la FAQ, les trois blocs (Dossiers, sauvegarde, récap de
+  l'année) et la barre du bas. Le récap ne paraît que s'il y a une coche datée : le poser en essai
+  avec `cg-dates` pour le voir.
+- **La grosse sortie** : `fond`, `fondBandeau` et `arret` de `SORTIES` (`avant.mjs`) portent les
+  décors. Les quatre voies du bandeau mènent à la page par `#officiel`, `#chronologeek`, `#saga`,
+  `#tout`. Film sorti : le tag passe à « Au cinéma », l'accroche à `dekS`, et les voies n'annoncent
+  plus que la date de fin.
+- **La barre du bas** : un tronçon par univers, de largeur égale (elle tient à trente), qui mène à
+  sa page. Au téléphone, les codes disparaissent et elle ne se touche plus.
+
 ### L'écran d'arrivée
 
 Il ne s'ouvre de lui-même que sur les pages qui proposent découvrir **et** revoir (ou rejouer) :

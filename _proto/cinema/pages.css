@@ -45,7 +45,6 @@ P*[data-g=fiche] .f-bouts{font:700 14px/1 var(--bs);letter-spacing:.05em;color:#
 /* confidentialité et « avant » : le bandeau est posé par-dessus la page */
 P*[data-g=texte] main.cf{padding-top:120px}
 P*[data-g=texte] .cf .tag{color:#0e0e10}
-P*[data-g=avant] .av-hero .in{padding-top:116px}
 
 /* le Dossier : ses livres n'ont pas d'image, le texte prend toute la place */
 @media(max-width:720px){
@@ -66,7 +65,6 @@ P*[data-g=fiche] .ln-board{display:flex;flex-wrap:wrap;justify-content:center;ga
 P*[data-g=fiche] .ln-board .s{padding:0}
 P*[data-g=fiche] .ln-board b{font-size:28px}
 P*[data-g=texte] main.cf{padding-top:92px}
-P*[data-g=avant] .av-hero .in{padding-top:88px}
 }
 
 /* DC Animation : « DCAMU » a cinq lettres, l'étiquette des départs en attend quatre */

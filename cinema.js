@@ -107,11 +107,18 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden){fermer();par.focus()}});
     hd.addEventListener('focusout',function(e){if(!d.hidden&&e.relatedTarget&&!hd.contains(e.relatedTarget))fermer()});
     pc.addEventListener('change',fermer);
-    // en descendant, on ne garde que la timeline ; tant que le premier écran est là, le bandeau du bas attend
-    var der=scrollY,hero=$('.ln-hero')||$('.plan');
+    // en descendant, on ne garde que la timeline ; tant que le premier écran est là, le bandeau du bas attend.
+    // Seul le sens du défilement décide : un clic laissait le focus dans le bandeau, et il ne partait plus.
+    // `der` suit le point le plus haut (bandeau montré) ou le plus bas (caché) : un sursaut de 24 px ne le rappelle pas.
+    var der=scrollY,cache=false,hero=$('.ln-hero')||$('.plan')||$('.av-hero');
+    function cacher(o){cache=o;der=Math.max(0,scrollY);H.classList.toggle('bas',o);if(o)$$('.lang-pick[open]',hd).forEach(function(l){l.removeAttribute('open')})}
+    // au clavier, il revient dès qu'on y entre
+    hd.addEventListener('focusin',function(){if(cache)cacher(false)});
     auDefil.push(function(){
-      var y=Math.max(0,scrollY),p=y-der;
-      if(Math.abs(p)>6){H.classList.toggle('bas',p>0&&y>160&&d.hidden&&!$('header:focus-within'));der=y}
+      var y=Math.max(0,scrollY);
+      if(!d.hidden){der=y;if(cache)cacher(false)}
+      else if(cache){der=Math.max(der,y);if(y<der-24||y<90)cacher(false)}
+      else{der=Math.min(der,y);if(y>der+8&&y>160)cacher(true)}
       if(hero)H.classList.toggle('haut',hero.getBoundingClientRect().bottom>innerHeight*.45)});
   })();
 
@@ -171,6 +178,8 @@
   function palettes(n){if(n.classList.contains('pl')&&$('.w',n))return;var t=n.textContent.trim(),i=0;if(!t)return;n.setAttribute('aria-label',t);n.classList.add('pl');n.textContent='';
     t.split(/\s+/).forEach(function(m,k){if(k)n.appendChild(document.createTextNode(' '));var w=fait('span','w');Array.from(m).forEach(function(c){var e=fait('i');e.textContent=c;if(/['’.:!,\-\u2011\/–~]/.test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';e.style.setProperty('--i',i++);w.appendChild(e)});n.appendChild(w)});if(!calme&&io)io.observe(n)}
   if(TL)suite.push(function(){$$('.bu-time>.d,.bu-meta>.dur').forEach(palettes)});
+  // le récap de l'année arrive après coup, sous le duo de l'accueil
+  if(accueil&&id('main')){var rc=function(){$$('#recap .rc-n b').forEach(palettes)};rc();new MutationObserver(rc).observe(id('main'),{childList:true})}
 
   /* ── LE HAUT DE PAGE ── */
   if(window.CIN_T){document.fonts&&document.fonts.ready.then(CIN_T);addEventListener('resize',CIN_T)}

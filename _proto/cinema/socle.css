@@ -40,7 +40,6 @@ html:not([data-da="0"]) .lines h2{text-transform:none;letter-spacing:0;font-size
 html:not([data-da="0"]) .field i{opacity:0}
 html:not([data-da="0"]) .duo .deep,html:not([data-da="0"]) .duo .sy{border-top:0}
 html:not([data-da="0"]) .duo .sy .sy-txt::before,html:not([data-da="0"]) .k-lab{display:none}
-html:not([data-da="0"]) .av-ban-in{border:0}
 /* accents et jambages entiers sur le billet */
 html:not([data-da="0"]) .t-nm{line-height:1.2;padding:2px 0 0;margin:-2px 0 -1px}
 html:not([data-da="0"]) .ticket .start.t-go{text-transform:none;letter-spacing:.01em;font-size:20px}
