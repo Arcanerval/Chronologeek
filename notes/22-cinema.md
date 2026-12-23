@@ -51,8 +51,11 @@ pages existantes : données, moteur, URL et clés du navigateur n'ont pas bougé
   décors. Les quatre voies du bandeau mènent à la page par `#officiel`, `#chronologeek`, `#saga`,
   `#tout`. Film sorti : le tag passe à « Au cinéma », l'accroche à `dekS`, et les voies n'annoncent
   plus que la date de fin.
+- **Le billet « Prochain départ »** est entre la recherche et les timelines (Niko, 23 décembre 2026) :
+  le bandeau de `publier.mjs` et la recherche du moteur se posent tous deux avant `#resume`.
 - **La barre du bas** : un tronçon par univers, de largeur égale (elle tient à trente), qui mène à
-  sa page. Au téléphone, les codes disparaissent et elle ne se touche plus.
+  sa page. Au téléphone, les codes disparaissent et elle ne se touche plus. Pas de véhicule dessus :
+  Niko l'a fait retirer le 23 décembre 2026, « c'est bizarre ».
 
 ### L'écran d'arrivée
 

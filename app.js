@@ -6338,7 +6338,8 @@ window.CG_KO = function(box, relance){
       if (!bloc.contains(ev.target)) ferme();
     });
 
-    ancre.parentNode.insertBefore(bloc, ancre);
+    /* le billet « Prochain départ » reste entre le champ et les timelines */
+    ancre.parentNode.insertBefore(bloc, document.getElementById('resume') || ancre);
     CG_RES('sr', bloc.getBoundingClientRect().height);
   }
 

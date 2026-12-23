@@ -1510,14 +1510,13 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
     try{ last=JSON.parse(localStorage.getItem('cg_last')||'null'); }catch(e){}
     var head=(last&&running.filter(function(o){return o.x.u===last.u;})[0])||
       running.slice().sort(function(a,b){return b.p.done-a.p.done;})[0];
-    /* la barre du bas : un tronçon par univers, qui y mène ; le train est sur
-       la ligne en cours, au départ de la première sinon */
-    var kb=document.getElementById('k-bar'), moi=head?head.x:U[0];
+    /* la barre du bas : un tronçon par univers, qui y mène */
+    var kb=document.getElementById('k-bar');
     if(kb) kb.innerHTML=U.map(function(x){
       var d=progress(x).done, q=x.total?d/x.total*100:0;
       return '<a href="'+x.href+'" class="'+(d?'on':'')+(d&&d>=x.total?' fin':'')+'" style="--c:var('+x.c+');--q:'+q.toFixed(1)+'%"'+
         ' title="'+esc(x.name)+' · '+d+' / '+x.total+'" aria-label="'+esc(x.name)+', '+d+' / '+x.total+'">'+
-        '<span>'+x.code+'</span><i></i>'+(x===moi?'<em aria-hidden="true">'+WAGON+'</em>':'')+'</a>';
+        '<span>'+x.code+'</span><i></i></a>';
     }).join('');
 
     var r=document.getElementById('resume');

@@ -1614,7 +1614,7 @@ const AVANT_PLAN = [];
       const acc = ROUTES.find(x => x.cle === 'accueil')[langue];
       const fa = join(RACINE, acc.sortie);
       let h = readFileSync(fa, 'utf8');
-      const ancre = '<section class="lines" id="uni">';
+      const ancre = '<div class="wrap ticket-row" id="resume" hidden>'; // le billet reste sous la recherche, contre les timelines
       if (!h.includes(ancre)) { problemes.push(`${acc.url} : ancre du bandeau « ${s.cle} » introuvable`); continue; }
       if (h.includes(`id="av-ban-${s.cle}"`)) continue;
       h = h.replace(ancre, () => banniere(s, langue, r.trajets) + '\n' + ancre);

@@ -983,6 +983,15 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
 </section>
 
 <!-- ══ LE BILLET ══════════════════════════════════════════════════ -->
+<section class="av-ban" id="av-ban-doomsday"><img class="av-ban-bg" src="https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg" srcset="https://image.tmdb.org/t/p/w780/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg 780w, https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"><div class="wrap">
+<span class="av-ban-k">Au cinéma</span>
+<h2><a href="/fr/que-regarder-avant-avengers-doomsday">Que regarder avant <em>Avengers : Doomsday</em></a></h2>
+<div class="av-ban-v"><a href="/fr/que-regarder-avant-avengers-doomsday#officiel"><span class="vn">Voie<b>1</b></span><span class="vt"><span class="nm">La liste officielle de Marvel</span><span class="num">15 arrêts · 37 h</span></span></a><a href="/fr/que-regarder-avant-avengers-doomsday#chronologeek"><span class="vn">Voie<b>2</b></span><span class="vt"><span class="nm">La spéciale Chronologeek</span><span class="num">33 arrêts · 79 h</span></span></a><a href="/fr/que-regarder-avant-avengers-doomsday#saga"><span class="vn">Voie<b>3</b></span><span class="vt"><span class="nm">La Saga du Multivers</span><span class="num">26 arrêts · 69 h</span></span></a><a href="/fr/que-regarder-avant-avengers-doomsday#tout"><span class="vn">Voie<b>4</b></span><span class="vt"><span class="nm">Tous les essentiels</span><span class="num">53 arrêts · 119 h</span></span></a></div>
+</div></section>
+<script>(function(){var a=new Date(),b=document.getElementById('av-ban-doomsday'),k=b.querySelector('.av-ban-k');a.setHours(0,0,0,0);
+if(a>new Date('2027-01-15T00:00:00')){b.remove();return;}
+var j=Math.round((new Date('2026-12-16T00:00:00')-a)/864e5);
+if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au cinéma";})();</script>
 <div class="wrap ticket-row" id="resume" hidden>
   <a class="ticket" id="resume-link" href="#">
     <span class="t-stub" id="t-stub"><span>SW</span></span>
@@ -993,15 +1002,6 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
 </div>
 
 <!-- ══ TOUTES LES LIGNES ══════════════════════════════════════════ -->
-<section class="av-ban" id="av-ban-doomsday"><img class="av-ban-bg" src="https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg" srcset="https://image.tmdb.org/t/p/w780/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg 780w, https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"><div class="wrap">
-<span class="av-ban-k">Au cinéma</span>
-<h2><a href="/fr/que-regarder-avant-avengers-doomsday">Que regarder avant <em>Avengers : Doomsday</em></a></h2>
-<div class="av-ban-v"><a href="/fr/que-regarder-avant-avengers-doomsday#officiel"><span class="vn">Voie<b>1</b></span><span class="vt"><span class="nm">La liste officielle de Marvel</span><span class="num">15 arrêts · 37 h</span></span></a><a href="/fr/que-regarder-avant-avengers-doomsday#chronologeek"><span class="vn">Voie<b>2</b></span><span class="vt"><span class="nm">La spéciale Chronologeek</span><span class="num">33 arrêts · 79 h</span></span></a><a href="/fr/que-regarder-avant-avengers-doomsday#saga"><span class="vn">Voie<b>3</b></span><span class="vt"><span class="nm">La Saga du Multivers</span><span class="num">26 arrêts · 69 h</span></span></a><a href="/fr/que-regarder-avant-avengers-doomsday#tout"><span class="vn">Voie<b>4</b></span><span class="vt"><span class="nm">Tous les essentiels</span><span class="num">53 arrêts · 119 h</span></span></a></div>
-</div></section>
-<script>(function(){var a=new Date(),b=document.getElementById('av-ban-doomsday'),k=b.querySelector('.av-ban-k');a.setHours(0,0,0,0);
-if(a>new Date('2027-01-15T00:00:00')){b.remove();return;}
-var j=Math.round((new Date('2026-12-16T00:00:00')-a)/864e5);
-if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au cinéma";})();</script>
 <section class="lines" id="uni"><div class="wrap">
   <h2>Toutes les lignes</h2>
   <p class="sub">Dix-neuf chronologies tenues à jour, en français, anglais, espagnol et portugais.</p>
@@ -1545,14 +1545,13 @@ if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au
     try{ last=JSON.parse(localStorage.getItem('cg_last')||'null'); }catch(e){}
     var head=(last&&running.filter(function(o){return o.x.u===last.u;})[0])||
       running.slice().sort(function(a,b){return b.p.done-a.p.done;})[0];
-    /* la barre du bas : un tronçon par univers, qui y mène ; le train est sur
-       la ligne en cours, au départ de la première sinon */
-    var kb=document.getElementById('k-bar'), moi=head?head.x:U[0];
+    /* la barre du bas : un tronçon par univers, qui y mène */
+    var kb=document.getElementById('k-bar');
     if(kb) kb.innerHTML=U.map(function(x){
       var d=progress(x).done, q=x.total?d/x.total*100:0;
       return '<a href="'+x.href+'" class="'+(d?'on':'')+(d&&d>=x.total?' fin':'')+'" style="--c:var('+x.c+');--q:'+q.toFixed(1)+'%"'+
         ' title="'+esc(x.name)+' · '+d+' / '+x.total+'" aria-label="'+esc(x.name)+', '+d+' / '+x.total+'">'+
-        '<span>'+x.code+'</span><i></i>'+(x===moi?'<em aria-hidden="true">'+WAGON+'</em>':'')+'</a>';
+        '<span>'+x.code+'</span><i></i></a>';
     }).join('');
 
     var r=document.getElementById('resume');

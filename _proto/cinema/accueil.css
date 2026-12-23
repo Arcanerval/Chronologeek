@@ -94,6 +94,7 @@ P* .rc-b:hover{background:#fffdf7}
 P* :is(.rc-b,.duo .go):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 
 /* ── LA BARRE DU BAS : un tronçon par univers, qui y mène ; aucune couleur tant que rien n'est coché ── */
+P*[data-g=accueil] .ticket-row{margin:26px auto 0}
 P*[data-g=accueil] .hud{padding:0 20px;padding-bottom:env(safe-area-inset-bottom,0px)}
 P*[data-g=accueil] .hud .in{flex-wrap:nowrap;gap:22px;max-width:1280px;min-height:54px}
 P*[data-g=accueil] .hud .in>b{font:900 24px/1 var(--bs)}
@@ -102,10 +103,6 @@ P*[data-g=accueil] .hud .bar a{position:relative;flex:1 1 0;min-width:0;text-dec
 P*[data-g=accueil] .hud .bar span{position:absolute;left:0;right:0;top:12px;text-align:center;font:800 15px/1 var(--bs);letter-spacing:.02em}
 P*[data-g=accueil] .hud .bar i{display:block;position:absolute;inset:auto 0 13px;height:6px;transform:none;background:linear-gradient(var(--c),var(--c)) 0 0/var(--q) 100% no-repeat #45444b;transition:none}
 P*[data-g=accueil] .hud .bar a.on{color:#fffdf7}
-P*[data-g=accueil] .hud .bar em{position:absolute;bottom:8px;left:clamp(0px,calc(var(--q) - 13px),calc(100% - 26px));width:26px;height:16px}
-P*[data-g=accueil] .hud .bar em svg{display:block;width:100%;height:100%;overflow:visible}
-P*[data-g=accueil] .hud .bar em .wb{fill:var(--hot);stroke:#0e0e10;stroke-width:3}
-P*[data-g=accueil] .hud .bar em .ww{fill:#0e0e10}
 P*[data-g=accueil] .hud .bar a:focus-visible{outline:3px solid var(--hot);outline-offset:-2px}
 @media(hover:hover) and (pointer:fine){P*[data-g=accueil] .hud .bar a:hover{color:var(--c)}P*[data-g=accueil] .hud .bar a:hover i{background-color:var(--c)}}
 
@@ -158,7 +155,5 @@ P*[data-g=accueil] .hud .in>b{font-size:21px}
 P*[data-g=accueil] .hud .bar{height:46px;gap:2px;pointer-events:none}
 P*[data-g=accueil] .hud .bar span{display:none}
 P*[data-g=accueil] .hud .bar i{inset:19px 0 auto;height:8px}
-P*[data-g=accueil] .hud .bar em{bottom:auto;top:15px;left:calc(var(--q) - 13px);z-index:1}
-P*[data-g=accueil] .hud .bar a:first-child em{left:max(0px,calc(var(--q) - 13px))}
 }
 @media(prefers-reduced-motion:reduce){P* .cg-faq summary::after,P* .cg-faq details::details-content{transition:none}}
