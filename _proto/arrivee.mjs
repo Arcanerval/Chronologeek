@@ -1,5 +1,5 @@
 // L'écran d'arrivée des accueils, « les lignes s'ouvrent » (refait le 23 décembre 2026).
-// Tout le détail, et ce qui a mordu, est dans notes/10-publication.md, point 11.
+// Tout le détail, et ce qui a mordu, est dans notes/10-publication.md, « Écran d’arrivée ».
 //
 //   0 s      les lignes des univers jaillissent du Nexus, en faisceau, vers le haut et le bas
 //   0,4 s    elles s'écartent et s'élargissent en lames
