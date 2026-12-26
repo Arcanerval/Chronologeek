@@ -64,11 +64,28 @@
   function net(){
     if(!pc.matches){
       $$('.bu-fig img[srcset]').forEach(function(i){var z=i.closest('.bu').querySelector('.lv.must')?'88vw':'40vw';if(i.sizes!==z)apres(i,function(){i.sizes=z})});
-      $$('.stn-img img[src*="/images/m/"]').forEach(function(i){i.src=i.getAttribute('src').replace('/images/m/','/images/')});return}
-    $$('.bu-fig img,.stn-img img,.slot .tl-img img').forEach(function(i){apres(i,grande)})}
+      return}
+    $$('.bu-fig img').forEach(function(i){apres(i,grande)})}
   function grande(i){
       var u=i.getAttribute('src'),o=u&&u.replace(/\/images\/[pm]\//,'/images/');if(i.hasAttribute('srcset'))i.removeAttribute('srcset');
       if(o&&o!==u){i.onerror=function(){i.onerror=null;i.src=u};i.src=o}}
+
+  /* ── LES IMAGES D'AVANCE : la page chargée, celles du menu, puis six écrans de timeline, trois à la fois.
+        Le navigateur n'attend sinon que l'approche de l'image : en connexion moyenne, le texte arrivait seul. ── */
+  (function(){
+    var cx=navigator.connection||{};if(cx.saveData||/2g/.test(cx.effectiveType||''))return;
+    var file=$$('#ndx img'),vol=0,pret=false,att=0;
+    function lance(){while(vol<3&&file.length)(function(i){
+      if(i.loading!=='lazy'||i.complete&&i.naturalWidth)return;
+      var fini=false,fin=function(){if(!fini){fini=true;vol--;lance()}};vol++;
+      i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true});i.fetchPriority='low';i.loading='eager'})(file.shift())}
+    function plus(){att=0;if(!pret)return;var h=innerHeight;
+      $$('.bu-fig img[loading=lazy],.stn-img img[loading=lazy],.tl-img img[loading=lazy]').forEach(function(i){
+        if(file.indexOf(i)>-1||!i.offsetParent)return;var t=i.getBoundingClientRect().top;if(t>-h&&t<h*6)file.push(i)});lance()}
+    function demande(){if(!att)att=setTimeout(plus,250)}
+    auDefil.push(demande);suite.push(demande);
+    var go=function(){setTimeout(function(){pret=true;plus()},300)};document.readyState==='complete'?go():addEventListener('load',go)
+  })();
 
   /* ── LE MENU : il descend du bandeau, qui reste en place ── */
   (function(){
@@ -113,7 +130,7 @@
     var icone=function(k){return SV(ICO[k],'rg-i')};
     function ranger(dlg){
       var co=$('.rg-corps',dlg),h2=$('h2',dlg),titre=h2.textContent.trim();
-      var ban=fait('div','rg-ban');ban.setAttribute('aria-hidden','true');ban.style.setProperty('--im','url("'+moi.img.replace('/images/m/','/images/')+'")');$('.rg-in',dlg).insertBefore(ban,$('.rg-in',dlg).firstChild);
+      var ban=fait('div','rg-ban');ban.setAttribute('aria-hidden','true');ban.style.setProperty('--im','url("'+moi.img.replace(/\/images\/[mn]\//,'/images/')+'")');$('.rg-in',dlg).insertBefore(ban,$('.rg-in',dlg).firstChild);
       var ret=fait('button','rg-ret',SV('<path d="m15 6-6 6 6 6"/>'));ret.type='button';ret.setAttribute('aria-label',T.retour);h2.parentNode.insertBefore(ret,h2);
       var vue=function(k){var a=dlg.dataset.vue;if(k)dlg.dataset.vue=k;else delete dlg.dataset.vue;ret.hidden=!k;h2.textContent=k?T.vues[k]:titre;$$('.rg-v',co).forEach(function(v){v.hidden=v.dataset.v!==(k||'0')});dlg.scrollTop=0;
         if(k)ret.focus({preventScroll:true});else if(a&&$('[data-ouvre="'+a+'"]',co))$('[data-ouvre="'+a+'"]',co).focus({preventScroll:true})};

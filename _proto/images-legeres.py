@@ -8,6 +8,7 @@ Une image posée dans images/ reste l'original. Pour chacune que le site nomme :
 
     images/p/   400 px de large   vignette d'œuvre (affichée 82 à 200 px)
     images/m/  1000 px de large   plaque d'ère, case d'accueil (290 à 520 px)
+    images/n/   360 px de large   case du menu Univers (116 à 171 px)
     images/h/  le carré central   bannière du haut sur téléphone : l'écran est
                en hauteur, il n'en montre que le milieu
 
@@ -29,7 +30,7 @@ FOND = re.compile(r'\.ln-bg\{[^}]*url\(/images/([A-Za-z0-9_.-]+)\.webp\)')
 
 
 def nommees():
-    toutes, fonds = set(), set()
+    toutes, fonds, menu = set(), set(), set()
     for f in [*ICI.glob('e-*.html'), *ICI.glob('data*.js'), *ICI.glob('*.mjs')]:
         t = f.read_text(encoding='utf-8', errors='ignore')
         toutes.update(NOM.findall(t))
@@ -38,23 +39,26 @@ def nommees():
             for ligne in t.splitlines():
                 if ligne.lstrip().startswith('var U=['):
                     fonds.update(NOM.findall(ligne))
+                    menu.update(NOM.findall(ligne))
     # les deux planches de l'écran d'arrivée ont déjà leur version de téléphone
-    return toutes - {'arrivee', 'arrivee-m'}, fonds
+    return toutes - {'arrivee', 'arrivee-m'}, fonds, menu
 
 
-def plan(w, h, fond):
+def plan(w, h, fond, menu=False):
     """Les versions utiles à une image de w × h."""
     out = {}
     if w > 500:
         out['p'] = 400
     if w > 1100:
         out['m'] = 1000
+    if menu and w > 400:
+        out['n'] = 360
     if fond and w > h * 1.15:
         out['h'] = min(w, h)
     return out
 
 
-def traite(nom, fond, avant, verifie):
+def traite(nom, fond, menu, avant, verifie):
     from PIL import Image
     src = IMAGES / f'{nom}.webp'
     if not src.exists():
@@ -65,7 +69,7 @@ def traite(nom, fond, avant, verifie):
         w, h = im.size
         if getattr(im, 'is_animated', False):
             return nom, None, 0
-        voulu = plan(w, h, fond)
+        voulu = plan(w, h, fond, menu)
         if not voulu:
             return nom, None, 0
         a_jour = avant and avant.get('de') == marque and set(avant['v']) == set(voulu) \
@@ -86,7 +90,7 @@ def traite(nom, fond, avant, verifie):
                 v = im.resize((large, round(h * large / w)), Image.LANCZOS)
             dest = IMAGES / k / f'{nom}.webp'
             dest.parent.mkdir(exist_ok=True)
-            q = 72 if k == 'h' else 78
+            q = 72 if k in 'hn' else 78
             v.save(dest, 'WEBP', quality=q, method=6)
             # la bannière est ce qu'un téléphone attend : 130 Ko au plus
             while k == 'h' and dest.stat().st_size > 130_000 and q > 50:
@@ -98,10 +102,10 @@ def traite(nom, fond, avant, verifie):
 
 def main():
     verifie = '--verifie' in sys.argv
-    toutes, fonds = nommees()
+    toutes, fonds, menu = nommees()
     avant = json.loads(REGISTRE.read_text(encoding='utf-8')) if REGISTRE.exists() else {}
     with ThreadPoolExecutor(6) as pool:
-        r = list(pool.map(lambda n: traite(n, n in fonds, avant.get(n), verifie), sorted(toutes)))
+        r = list(pool.map(lambda n: traite(n, n in fonds, n in menu, avant.get(n), verifie), sorted(toutes)))
     n = sum(x[2] for x in r)
     if verifie:
         print(f'{n} image(s) sans version légère à jour')

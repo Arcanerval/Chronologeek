@@ -27,7 +27,8 @@ export const version = (u, v) => a(u, v) ? `/images/${v}/${nomDe(u)}.webp` : u;
 export const srcset = (u, tailles) => a(u, 'p')
   ? ` srcset="${version(u, 'p')} 400w, ${u} 760w" sizes="${tailles}"` : '';
 
-export const TAILLES = '(max-width:720px) 110px, 190px';
+// la taille vraiment affichée : plus petite, la vignette partait d'abord, puis `net()` (cinema.js) reprenait l'original
+export const TAILLES = '(max-width:720px) 40vw, 500px';
 
 /* Dans la page, les mêmes choix, pour ce que le script écrit. Ne voyagent que
    les plaques qui ont une version (89, les données d'une page en nomment aussi), les
@@ -43,7 +44,8 @@ function aide(html) {
     'window.CG_H=function(u){var k=n(u,H);return k&&matchMedia("(max-width:480px) and (orientation:portrait)").matches?"/images/h/"+k+".webp":u}})()</script>';
 }
 
-const PLAQUE = (cond, url) => `'<span class="stn-img" aria-hidden="true">'+${cond}'<img src="'+CG_M(${url})+'" alt="" loading="lazy" decoding="async"/>'`;
+// plein écran, donc l'original d'emblée : la version `m` partait pour rien avant lui
+const PLAQUE = (cond, url) => `'<span class="stn-img" aria-hidden="true">'+${cond}'<img src="'+${url}+'" alt="" loading="lazy" decoding="async"/>'`;
 const GABARITS = [
   // la vignette d'une œuvre
   [`'<img src="'+e.img+'" alt="'`, `'<img src="'+e.img+'"'+CG_P(e.img)+' alt="'`],
@@ -66,7 +68,7 @@ export function alleger(html) {
   // la bannière : c'est la dernière règle écrite qui vaut
   const fonds = [...html.matchAll(/\.ln-bg\{[^}]*url\((\/images\/[^)]+)\)/g)].map(m => m[1]);
   const fond = fonds.length ? fonds[fonds.length - 1] : '', h = fond && version(fond, 'h');
-  let css = html.includes('CG_M(') ? PLAQUE_CSS : '';
+  let css = html.includes('<span class="stn-img" aria-hidden="true">') ? PLAQUE_CSS : '';
   if (h && h !== fond) css += `@media(max-width:480px) and (orientation:portrait){.ln-bg{background-image:url(${h})}}`;
   // les pages préchargent déjà leur bannière : chaque écran ne doit prendre que la sienne
   if (h && h !== fond) {

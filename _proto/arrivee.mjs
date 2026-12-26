@@ -158,6 +158,7 @@ html.boot-out #cgt{opacity:0;transition:opacity .16s}
 // Dans le <head> : décider si l'écran se joue, charger les deux images, fixer l'heure de sortie.
 // Les fonctions ci-dessous partent telles quelles dans la page : pas de commentaire dedans.
 //  · la sortie attend 1,7 s d'images à l'écran et le document prêt, 5,2 s au plus ;
+//  · `screen.width` : ce script passe avant `<meta viewport>`, où un téléphone se dit large de 980 px et prenait les deux planches ;
 //  · `r.cg0` est l'instant où les lignes sont parties, posé par le corps ;
 //  · un clic, un toucher ou une touche passent l'écran.
 function tete(PETIT) {
@@ -188,7 +189,7 @@ function tete(PETIT) {
       setTimeout(function () { r.classList.add('boot-img'); img = now(); pret() }, Math.max(0, (r.cg0 || now()) + 950 - now()));
     };
     logo.src = '/images/logo-chronologeek.webp';
-    pl.src = matchMedia(PETIT).matches ? '/images/arrivee-m.webp' : '/images/arrivee.webp';
+    pl.src = screen.width <= 720 || matchMedia(PETIT).matches ? '/images/arrivee-m.webp' : '/images/arrivee.webp';
     setTimeout(sortir, 5200);
   } catch (e) {}
 }

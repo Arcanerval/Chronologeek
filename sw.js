@@ -1,6 +1,6 @@
 // Chronologeek Service Worker — zéro maintenance
 // Stratégie : réseau d'abord pour tout le code (toujours frais en ligne),
-// cache = filet de sécurité hors-ligne uniquement. Rien à bumper.
+// cache = filet de sécurité hors-ligne. Images et polices : la copie d'abord. Rien à bumper.
 const CACHE = 'cg-app';
 const IMG_CACHE = 'cg-img';
 // `addAll` est tout ou rien : un seul 404 fait echouer l'installation entiere
@@ -115,7 +115,22 @@ self.addEventListener('fetch', e => {
   // APIs de données : réseau pur, on ne touche pas
   if (url.hostname.includes('themoviedb.org') || url.hostname.includes('openlibrary.org')) return;
 
-  // Images du site : réseau d'abord aussi (si tu remplaces une image, elle suit)
+  // Images et polices du site : la copie tout de suite. Passé un jour, elle se rafraîchit derrière :
+  // une image remplacée sous le même nom se voit donc à la visite d'après.
+  if (url.origin === location.origin && /\.(webp|avif|png|jpe?g|gif|svg|woff2)$/.test(url.pathname)) {
+    e.respondWith(
+      caches.open(CACHE).then(c => c.match(e.request).then(r => {
+        if (r && Date.now() - new Date(r.headers.get('date') || 0) < 864e5) return r;
+        const net = fetch(e.request).then(fr => { if (fr.ok) c.put(e.request, fr.clone()); return fr; });
+        if (!r) return net;
+        e.waitUntil(net.catch(() => {}));
+        return r;
+      }))
+    );
+    return;
+  }
+
+  // Le reste du site (feuilles de style, flux) : réseau d'abord
   if (url.origin === location.origin) {
     e.respondWith(
       fetch(e.request).then(r => {

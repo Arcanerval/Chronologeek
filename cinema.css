@@ -567,9 +567,9 @@ html[lang][lang]:not(#z#y#x#w) .ln-hero .par-b button[aria-pressed=true]{backgro
 html[lang][lang]:not(#z#y#x#w) .ln-hero .par-b button[aria-pressed=true] .vn{background:#0e0e10!important;color:var(--hot)!important}
  @media(hover:hover) and (pointer:fine){html[lang][lang]:not(#z#y#x#w) .ln-hero .par-b button[aria-pressed=false]:hover{border-color:var(--hot)!important;color:var(--hot)!important}
 html[lang][lang]:not(#z#y#x#w) .ln-hero .par-b button[aria-pressed=false]:hover .vn{background:var(--hot)!important}}
-html[lang][lang]:not(#z#y#x#w) .ln-hero .iti-b{display:block!important;border:0!important;background:none!important;padding:8px 10px!important;margin:0!important;min-height:0!important;font:800 18px/1.1 var(--bs)!important;letter-spacing:.03em!important;color:#fffdf7!important;text-decoration:underline!important;text-decoration-color:rgba(255,253,247,.6)!important;text-decoration-thickness:2px!important;text-underline-offset:6px!important}
+html[lang][lang]:not(#z#y#x#w) .ln-hero .iti-b{display:block!important;border:0!important;background:none!important;padding:8px 10px!important;margin:0!important;min-height:0!important;font:800 18px/1.1 var(--bs)!important;letter-spacing:.03em!important;text-transform:uppercase!important;cursor:pointer!important;color:#fffdf7!important;text-decoration:underline!important;text-decoration-color:rgba(255,253,247,.6)!important;text-decoration-thickness:2px!important;text-underline-offset:6px!important}
 @media(hover:hover) and (pointer:fine){html[lang][lang]:not(#z#y#x#w) .ln-hero .iti-b:hover{text-decoration-color:var(--hot)!important}}
-html[lang][lang]:not(#z#y#x) .iti-d{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:0 18px!important}
+html[lang][lang]:not(#z#y#x) .iti-2{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:0 18px!important}
 html[lang][lang]:not(#z#y#x) .ticket-row{margin:8px auto 0!important;padding:6px 20px!important}
 html[lang][lang]:not(#z#y#x) .ticket{width:min(100%,560px)!important;box-sizing:border-box!important;min-height:74px!important;margin:0 auto!important;padding:9px 14px 9px 0!important;gap:16px!important;border-radius:0!important;box-shadow:none!important;transform:rotate(-1.2deg)!important;transition:transform .15s cubic-bezier(.2,.9,.3,1)!important;-webkit-mask:radial-gradient(var(--poi) at var(--sou) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(var(--poi) at var(--sou) 100%,transparent 98%,#000) bottom/100% 51% no-repeat!important;mask:radial-gradient(var(--poi) at var(--sou) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(var(--poi) at var(--sou) 100%,transparent 98%,#000) bottom/100% 51% no-repeat!important}
 html[lang][lang]:not(#z#y#x) .ticket .t-stub{width:var(--sou)!important;box-sizing:border-box!important;margin:-9px 0!important}
@@ -773,7 +773,7 @@ html[lang][lang]:not(#z#y#x#w) .ln-hero .par-b .vt{padding:4px 3px 5px!important
 html:is([lang=es],[lang=pt])[lang][lang]:not(#z#y#x#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:15px!important}
 html:is([lang=es],[lang=pt])[data-g=witcher][lang][lang]:not(#z#y#x#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:13.5px!important}
 html[lang][lang]:not(#z#y#x#w) .ln-hero .iti-b{padding:13px 5px!important;font-size:15.5px!important}
-html[lang][lang]:not(#z#y#x) .iti-d{gap:0 8px!important}
+html[lang][lang]:not(#z#y#x) .iti-2{gap:0 8px!important}
 html[lang][lang]:not(#z#y#x) .ticket-row{margin-top:0!important;padding:4px 14px!important}
 html[lang][lang]:not(#z#y#x) .ticket{min-height:70px!important;padding:8px 10px 8px 0!important;gap:11px!important}
 html[lang][lang]:not(#z#y#x) .ticket .t-stub{margin:-8px 0!important}

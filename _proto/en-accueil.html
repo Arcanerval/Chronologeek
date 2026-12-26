@@ -1471,6 +1471,8 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
     l.style.backgroundImage='url('+U[i].img+')';
     l.classList.add('on'); layers[1-flip].classList.remove('on');
     document.documentElement.style.setProperty('--ici','var('+U[i].c+')');
+    // la suivante se charge d'avance, sinon le fondu part sur du vide
+    var v=U[(i+1)%U.length].img; setTimeout(function(){ new Image().src=window.CG_H?CG_H(v):v; },1200);
   }
   function lit(i){
     [].forEach.call(box.querySelectorAll('.m-row'),function(a){ a.classList.toggle('lit',+a.dataset.i===i&&!held); });

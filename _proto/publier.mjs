@@ -564,13 +564,12 @@ const RES_RADAR = {
 };
 const RES_NX = { d: 84.2, m: 141.15 };
 const RES_SR = { d: 76.08, m: 65.35 };
-const RES_AG = { d: 83.75, m: 210.65 };
+const RES_AG = { d: 114.8, m: 223.05 };
 const RES_FX = { d: 30.85, m: 30.85 };
 
-// La place du bouton « Calculer mon itinéraire », que `e-app.js` pose dans `.ln-go`
-// après le premier rendu : +0,015 de décalage sur téléphone sans elle. Star Trek
-// l'a aussi depuis ses niveaux (13 novembre 2026).
-const RES_ITI = "<style>.ln-go:not(:has(.iti-b))::after{content:'';display:block;height:26px}</style>";
+// Le plan se dessine avec un train de série, que `e-app.js` remplace par le véhicule de l'univers :
+// il se cache d'ici là, sinon on voit l'un puis l'autre.
+const RES_VEH = "<style>.lm-train:not(:has(.veh))>svg{visibility:hidden}</style>";
 
 // La place du plan de ligne (`#ln-map`) et de celui de l'accueil (`#metro`), que
 // les scripts de page dessinent en fin de corps : sur une connexion lente la page
@@ -588,7 +587,9 @@ function reservePlan(url) {
   if (!h) return '';
   const sel = '.js #ln-map:empty,.js #metro:not(:has(svg))';
   return '\n<style>' + h.map((v, i) => i && v === h[i - 1] ? '' :
-    PALIERS[i] ? `@media${PALIERS[i]}{${sel}{min-height:${v}px}}` : `${sel}{min-height:${v}px}`).join('') + '</style>';
+    PALIERS[i] ? `@media${PALIERS[i]}{${sel}{min-height:${v}px}}` : `${sel}{min-height:${v}px}`).join('') +
+    // écran bas : `tops.css` y retire 4 px au-dessus et 4 px au-dessous du plan ; la mesure se fait à 844 px de haut
+    h.map((v, i) => i < 2 || (i > 2 && v === h[i - 1]) ? '' : `@media${PALIERS[i]} and (max-height:820px){.js #ln-map:empty{min-height:${(v - 8).toFixed(2)}px}}`).join('') + '</style>';
 }
 
 function reservations(cle, langue) {
@@ -631,7 +632,7 @@ function reservations(cle, langue) {
     '@media(max-width:560px){:root{--res-nx:var(--res-nx-m);--res-sr:var(--res-sr-m);--res-ag:var(--res-ag-m);--res-fx:var(--res-fx-m)}}' +
     '.res-nx main::before{content:"";display:block;height:var(--res-nx)}' +
     '.res-sr #uni{margin-top:var(--res-sr)}' +
-    '.res-ag .attract .wrap::after{content:"";display:block;height:var(--res-ag)}' +
+    '.res-ag .attract .wrap::after{content:"";display:block;order:5;height:var(--res-ag)}' +
     '.res-fx .attract .wrap::after{content:"";display:block;height:var(--res-fx)}' +
     // Le calendrier d'« À venir » est écrit quand `radar.json` revient, le
     // journal des Nouveautés depuis ses données : vides au premier rendu, ils
@@ -847,7 +848,7 @@ function publier(route, langue) {
                 `$1\n${PWA}\n${LIEN_FLUX(langue)}\n${PRERENDU_CSS}` +
                 (reservations(route.cle, langue) ? `\n${reservations(route.cle, langue)}` : '') +
                 (SOURCES[route.cle] ? `
-${RES_ITI}` : '') +
+${RES_VEH}` : '') +
                 reservePlan(c.url) +
                 (route.cle === 'accueil' ? `\n${BOOT}` : ''));
   // La roue dentée des réglages, juste avant le drapeau de langue (voir reglages.mjs).

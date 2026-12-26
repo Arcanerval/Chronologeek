@@ -21,11 +21,12 @@
    sources, celui qu'`e-app.js` écrit au chargement compris, sans qu'on y touche. Un
    réglage du visiteur qui doit gagner sur lui s'écrit donc dans `cinema/reglages.css`. */
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { survolCss } from './tactile.mjs';
 import { decode } from './jsonld.mjs';
+import { version } from './images-legeres.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
@@ -121,13 +122,13 @@ export const script = () => lire('cinema.js');
 /* ── Les textes du bandeau, du pied et du haut de page ──────────────────── */
 
 const T = {
-  fr: { univers: 'Univers', menu: 'Menu', nav: 'Navigation', actu: 'Actualités', pages: 'Pages', reglages: 'Réglages', pied: 'Pied de page', voie: 'Voie',
+  fr: { iti: 'Calculer mon itinéraire', partage: 'Partager la timeline', univers: 'Univers', menu: 'Menu', nav: 'Navigation', actu: 'Actualités', pages: 'Pages', reglages: 'Réglages', pied: 'Pied de page', voie: 'Voie',
     kofi: 'Soutenez-moi sur Ko-fi', filtres: 'Filtres et recherche', sources: ['Films et séries\u00a0:', 'Streaming\u00a0:', 'Jeux\u00a0:', 'Livres\u00a0:'] },
-  en: { univers: 'Universes', menu: 'Menu', nav: 'Navigation', actu: 'News', pages: 'Pages', reglages: 'Settings', pied: 'Footer', voie: 'Track',
+  en: { iti: 'Plan my route', partage: 'Share this timeline', univers: 'Universes', menu: 'Menu', nav: 'Navigation', actu: 'News', pages: 'Pages', reglages: 'Settings', pied: 'Footer', voie: 'Track',
     kofi: 'Support me on Ko-fi', filtres: 'Filters and search', sources: ['Movies and series:', 'Streaming:', 'Games:', 'Books:'] },
-  es: { univers: 'Universos', menu: 'Menú', nav: 'Navegación', actu: 'Actualidad', pages: 'Páginas', reglages: 'Ajustes', pied: 'Pie de página', voie: 'Vía',
+  es: { iti: 'Calcular mi itinerario', partage: 'Compartir la cronología', univers: 'Universos', menu: 'Menú', nav: 'Navegación', actu: 'Actualidad', pages: 'Páginas', reglages: 'Ajustes', pied: 'Pie de página', voie: 'Vía',
     kofi: 'Apóyame en Ko-fi', filtres: 'Filtros y búsqueda', sources: ['Películas y series:', 'Streaming:', 'Juegos:', 'Libros:'] },
-  pt: { univers: 'Universos', menu: 'Menu', nav: 'Navegação', actu: 'Atualidades', pages: 'Páginas', reglages: 'Configurações', pied: 'Rodapé', voie: 'Via',
+  pt: { iti: 'Calcular meu itinerário', partage: 'Compartilhar a cronologia', univers: 'Universos', menu: 'Menu', nav: 'Navegação', actu: 'Atualidades', pages: 'Páginas', reglages: 'Configurações', pied: 'Rodapé', voie: 'Via',
     kofi: 'Me apoie no Ko-fi', filtres: 'Filtros e busca', sources: ['Filmes e séries:', 'Streaming:', 'Jogos:', 'Livros:'] },
 };
 const SV = (d, c = '') => `<svg${c ? ` class="${c}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -171,7 +172,7 @@ const colorer = b => b.replace(/<div class="s"([^>]*)>(\s*<b[^>]*>[^<]*<\/b>\s*<
 });
 const CHIFFRES = "(function(){var s=document.currentScript,B=s.previousElementSibling,g=0,D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');" +
   "addEventListener('click',function(){g=1},{capture:true,once:true});" +
-  "[].forEach.call(B.querySelectorAll('.s>b'),function(b){Object.defineProperty(b,'textContent',{configurable:true,get:function(){return D.get.call(b)},set:function(v){" +
+  "[].forEach.call(B.querySelectorAll('.s>b'),function(b){Object.defineProperty(b,'textContent',{configurable:true,get:function(){return D.get.call(b)},set:function(v){b.cgEcrit=1;" +
   "v=String(v).trim();if(!v||v===b.getAttribute('aria-label'))return;var i=0;b.setAttribute('aria-label',v);D.set.call(b,'');" +
   "v.split(/\\s+/).forEach(function(m,k){if(k)b.appendChild(document.createTextNode(' '));var w=document.createElement('span');w.className='w';" +
   "Array.from(m).forEach(function(c){var e=document.createElement('i');e.textContent=c;if(" + PT + ".test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';" +
@@ -201,7 +202,7 @@ function chiffresDe(genre, langue, h) {
 export function universDe(src, liens) {
   const U = JSON.parse(src.match(/var U=(\[\{[\s\S]*?\}\]);/)[1]);
   return U.map(u => ({ nom: u.name, href: liens[u.href] || u.href, encre: u.c, u: u.u,
-    img: existsSync(join(ICI, '..', u.img.replace('/images/', '/images/m/'))) ? u.img.replace('/images/', '/images/m/') : u.img }));
+    img: version(u.img, 'n') }));
 }
 
 function bandeau(h, langue, U, moi, univ) {
@@ -330,7 +331,9 @@ ${ASK_JS(cle[1], [...modes[1].matchAll(/(\w+) *:/g)].map(m => m[1]).join('|'))}`
 /* `genre` : `accueil`, la clé de l'univers, `dossier-sw`, `dossiers`, `a-venir`,
    `nouveautes`. Les fiches, la confidentialité et « avant » prennent leur menu et leur
    pied à la page Star Wars : elles n'appellent que `tete()`. */
-export const attributs = genre => ` data-da="${genre === 'accueil' ? 'h' : 'c'}" data-g="${genre}"`;
+// `sommet` (bandeau sans fond) et `haut` (barre du bas rentrée) sont vrais à l'arrivée : posés par cinema.js seul,
+// le bandeau noir et la barre se montraient jusqu'à la fin du chargement. `SUIVRE` les tient d'ici là.
+export const attributs = genre => ` class="sommet haut" data-da="${genre === 'accueil' ? 'h' : 'c'}" data-g="${genre}"`;
 // la feuille ne sert qu'à l'écran : à l'impression, ce que cinema.js a ajouté s'efface,
 // et les titres d'ère, estompés par le défilement, reviennent pleins
 // les couleurs de type viennent d'`e-app.js`, qui ne les posait qu'à son arrivée : l'ancienne teinte se voyait avant
@@ -339,7 +342,9 @@ const TYPES = (() => {
   if (t.length < 12) throw new Error('cinema : couleurs de type illisibles dans e-app.js');
   return `<style>:root{${[...new Set(t)].join(';')}}</style>\n`;
 })();
-export const LIEN = TYPES + '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
+const SUIVRE = '<script>(function(H){var q=function(s){return document.querySelector(s)},f=function(){H.classList.toggle("sommet",scrollY<90);var h=q(".ln-hero")||q(".plan")||q(".av-hero");' +
+  'if(h)H.classList.toggle("haut",h.getBoundingClientRect().bottom>innerHeight*.45)};addEventListener("scroll",f,{passive:true});addEventListener("load",function(){removeEventListener("scroll",f)})})(document.documentElement)</script>\n';
+export const LIEN = TYPES + SUIVRE + '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
   '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}' +
   '.stn,.stn-txt{opacity:1!important;transform:none!important}</style>';
 export const FIN = '<script src="/cinema.js"></script>';
@@ -381,6 +386,9 @@ export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
   let n = 0, groupe = 0;
   pose(/<div class="par-b"[\s\S]*?<\/div>/g, b => { groupe++; return b.replace(/(<button[^>]*>)([\s\S]*?)(<\/button>)/g,
     (_, a, x, z) => `${a}${groupe > 1 ? '' : `<span class="vn">${T[langue].voie}<b>${++n}</b></span>`}<span class="vt">${x}</span>${z}`); }, 'voies', false);
+  // les deux liens sous les voies : `e-app.js` les anime, il ne les crée plus (le Dossier n'a pas d'itinéraire)
+  if (genre !== 'dossier-sw') pose(/(<div class="ln-go">[\s\S]*?)(\n    <\/div>\s*<\/div>\s*<\/section>)/, (_, a, z) => `${a}
+      <div class="iti-2"><button type="button" class="iti-b">${T[langue].iti}</button><button type="button" id="partage-l" class="iti-b">${T[langue].partage}</button></div>${z}`, 'liens sous les voies', /class="ln-go"/.test(h));
   const { fixes = {}, script = '' } = chiffresDe(genre, langue, h);
   pose(/<div class="ln-board[^>]*>(?:\s*(?:<!--[\s\S]*?-->\s*)?<div class="s"[^>]*>[\s\S]*?<\/div>)+\s*<\/div>/, b => colorer(b).replace(/<b([^>]*)>([^<]+)<\/b>/g, (_, a, x0) => {
     const x = String(fixes[(a.match(/id="([^"]+)"/) || [])[1]] ?? x0);

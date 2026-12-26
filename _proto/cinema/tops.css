@@ -49,9 +49,9 @@ T1 .ln-hero .par-b .vt{display:grid;place-items:center;text-align:center;padding
 T1 .ln-hero .par-b button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#0e0e10}
 T1 .ln-hero .par-b button[aria-pressed=true] .vn{background:#0e0e10;color:var(--hot)}
 @media(hover:hover) and (pointer:fine){T1 .ln-hero .par-b button[aria-pressed=false]:hover{border-color:var(--hot);color:var(--hot)}T1 .ln-hero .par-b button[aria-pressed=false]:hover .vn{background:var(--hot)}}
-T1 .ln-hero .iti-b{display:block;border:0;background:none;padding:8px 10px;margin:0;min-height:0;font:800 18px/1.1 var(--bs);letter-spacing:.03em;color:#fffdf7;text-decoration:underline;text-decoration-color:rgba(255,253,247,.6);text-decoration-thickness:2px;text-underline-offset:6px}
+T1 .ln-hero .iti-b{display:block;border:0;background:none;padding:8px 10px;margin:0;min-height:0;font:800 18px/1.1 var(--bs);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;color:#fffdf7;text-decoration:underline;text-decoration-color:rgba(255,253,247,.6);text-decoration-thickness:2px;text-underline-offset:6px}
 T1 .ln-hero .iti-b:hover{text-decoration-color:var(--hot)}
-T* .iti-d{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+T* .iti-2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 
 /* ── LE BILLET : celui du site, penché et poinçonné, revenu à sa taille ── */
 T* .ticket-row{margin:8px auto 0;padding:6px 20px}
@@ -271,7 +271,7 @@ T1 .ln-hero .par-b .vt{padding:4px 3px 5px}
 html:is([lang=es],[lang=pt])[data-t][data-h]:not(#z):not(#y):not(#x):not(#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:15px}
 html:is([lang=es],[lang=pt])[data-g=witcher][data-t][data-h]:not(#z):not(#y):not(#x):not(#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:13.5px}
 T1 .ln-hero .iti-b{padding:13px 5px;font-size:15.5px}
-T* .iti-d{gap:0 8px}
+T* .iti-2{gap:0 8px}
 
 T* .ticket-row{margin-top:0;padding:4px 14px}
 T* .ticket{min-height:70px;padding:8px 10px 8px 0;gap:11px}

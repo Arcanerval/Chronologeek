@@ -5871,19 +5871,17 @@ window.CG_KO = function(box, relance){
     return location.origin + page + (p && !L[p] && !/^(first|avp|all)$/.test(p) ? '#' + p : '');
   }
   function pose(){
-    if (!document.getElementById('timeline') || (window.CG_OPT && window.CG_OPT.iti) || document.getElementById('partage-l')) return;
-    var iti = document.querySelector('.ln-go .iti-b'), pan = document.querySelector('.pacts');
-    if (!iti && !pan) return;
-    var b = document.createElement('button'), mot = document.createElement('span');
-    b.type = 'button'; b.id = 'partage-l'; mot.textContent = T.btn;
-    if (iti) {
-      var d = document.createElement('div');
-      d.className = 'iti-d';
-      b.className = 'iti-b';
-      iti.parentNode.insertBefore(d, iti);
-      d.appendChild(iti); d.appendChild(b);
-    } else {
-      b.className = 'btn';
+    if (!document.getElementById('timeline')) return;
+    /* en tête de page, le bouton est déjà dans le HTML (`LIENS`, cinema.mjs) */
+    var b = document.getElementById('partage-l'), pan = document.querySelector('.pacts');
+    var mot = document.createElement('span');
+    if (window.CG_OPT && window.CG_OPT.iti) { if (b) b.remove(); return; }
+    if (!b && !pan) return;
+    mot.textContent = T.btn;
+    if (b) b.textContent = '';
+    else {
+      b = document.createElement('button');
+      b.type = 'button'; b.id = 'partage-l'; b.className = 'btn';
       b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> ';
       pan.insertBefore(b, pan.firstChild);
     }
@@ -5906,9 +5904,7 @@ window.CG_KO = function(box, relance){
       else repli();
     });
   }
-  /* après le bouton de l'itinéraire, posé plus bas dans ce fichier */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pose);
-  else setTimeout(pose, 0);
+  pose();
 })();
 
 /* ═══ INTÉGRER LA LIGNE AILLEURS ═══════════════════════════════════════
@@ -7977,10 +7973,11 @@ window.CG_N = function(s){
 
   var goBtn = document.querySelector('.ln-go');
   if (goBtn) {
-    var b = document.createElement('button');
+    /* déjà dans le HTML (`LIENS`, cinema.mjs) : créé ici, il arrivait après coup */
+    var b = goBtn.querySelector('.iti-b') || document.createElement('button');
     b.type = 'button'; b.className = 'iti-b'; b.textContent = IT ? T.modifier + ' · ' + T.titre.toLowerCase() : T.btn;
     b.addEventListener('click', function(){ if (IT) modifier(); else ouvre(); });
-    goBtn.appendChild(b);
+    if (!b.parentNode) goBtn.appendChild(b);
   }
 
   if (IT) {
@@ -8335,11 +8332,18 @@ window.CG_N = function(s){
 
   /* La bande du premier écran compte les films, les séries, les jeux sur la
      page entière, écrits à la publication : avec des médias masqués, ces
-     cases mentiraient. Seules restent celles que la page recalcule (arrêts,
-     trajet), qui portent un identifiant. */
+     cases mentiraient. Seules restent celles que la page a recomptées : le
+     tableau note chaque écriture (`cgEcrit`, posé par `CHIFFRES`, cinema.mjs).
+     Un identifiant ne suffisait pas : `#s-film` en a un et n'est pas recompté
+     sur Star Wars, Marvel et DC. */
+  var FAM = { film: ['film', 'filmanim', 'short', 'special'], serie: ['serie', 'anime', 'web'],
+    anime: ['anime', 'serie', 'filmanim'], jeu: ['jeu', 'dlc', 'video'] };
   if (O.iti || (O.stat && !O.stat.suspendu && O.stat.reste < O.stat.total))
     [].forEach.call(document.querySelectorAll('.ln-board.stats .s'), function(s){
-      if (!s.querySelector('[id]')) s.style.display = 'none';
+      /* seuls des types sont masqués : la case d'un autre type reste juste, sa couleur dit lequel */
+      var f = !O.iti && !O.stat.lv && !O.stat.vf && FAM[(/--t-(\w+)/.exec(s.style.getPropertyValue('--k')) || [])[1]];
+      var b = s.querySelector('b');
+      if (b.cgEcrit ? b.textContent === '0' && b.id !== 's-tot' : !(f && !f.some(function(k){ return O.stat.t[k]; }))) s.hidden = true;
     });
 
   /* ── le rappel ───────────────────────────────────────────────────────
