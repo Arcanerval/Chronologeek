@@ -1024,7 +1024,7 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
       '<span class="lm-cnt"><b id="lm-n">'+total+'</b> '+(total>1?'changements':'changement')+'</span>'+
       '<p class="lm-now">Dernière station : <em>'+esc(newest?newest.label:'')+'</em></p>';
     etage(map);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if(!map.dataset.vu&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
       requestAnimationFrame(function(){ map.classList.add('go'); });
   }
 

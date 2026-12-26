@@ -53,3 +53,5 @@ Il ne s'ouvre seul que sur les pages qui proposent découvrir **et** revoir ; `#
 - Des boutons de filtre peuvent arriver après la mise en page (À venir, le radar) : le rangement les suit par un `MutationObserver`.
 - Hauteur du haut de page changée : `node _proto/mesurer-plans.mjs`, puis republier.
 - Le texte légal entier est au bas de la page Confidentialité, relevé dans le pied **des sources** : le corriger là. Les sources de données restent citées au pied.
+- **L'empreinte** (`_proto/empreinte.mjs`) : le billet, le plan, la barre du bas et la prochaine sortie dépendent des coches ; la page garde leur état fini (`cg-vue:<adresse>`) et le repose avant le premier affichage. Changer le balisage de ces blocs = augmenter `V`. Un contrôle de chargement se fait **avec des œuvres cochées**, sinon il ne voit rien.
+- Accueil : le script du plan est dans le `<head>` (`CG_PLAN`, `CG_BILLET`, `CG_TUILES`), joué sous chaque bloc.

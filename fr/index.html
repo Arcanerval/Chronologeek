@@ -924,6 +924,411 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
   .l-grid .lock .tl-img{width:auto;aspect-ratio:16/9;min-height:0}
 }
 </style>
+<script>/* i18n-off */if(window.CG_OPT&&CG_OPT.masque)document.write('<script src="/reglages.js"><\/script>');/* i18n-on */</script>
+<script>
+(function(){
+  'use strict';
+  document.documentElement.className+=' js';
+
+  /* Les douze lignes, dans l'ordre des cases. `e` : les ères de la
+     découverte — [titre, nombre d'œuvres, première date] — relevées dans
+     les data-*.js par la maquette. En vrai, publier.mjs les poserait. */
+  /* i18n-off — les deux langues côte à côte, choisies à l'exécution :
+     [titre français, titre anglais, nombre d'œuvres, première date]. */
+  var EN=document.documentElement.lang==='en';
+  var U=[{"href":"/fr/starwars","c":"--sw","u":"sw","total":78,"img":"/images/starwars-banner.webp","name":"Star Wars","code":"SW"},{"href":"/fr/marvel","c":"--mcu","u":"mcu","total":124,"img":"/images/mcu.webp","name":"Marvel","code":"MCU"},{"href":"/fr/dc","c":"--dc","u":"dc","total":148,"img":"/images/dcmultivers.webp","name":"DC Multivers","code":"DC","nameEn":"DC Multiverse"},{"href":"/fr/avatar","c":"--av","u":"avatar","total":73,"img":"/images/avatar.webp","name":"Avatar Legends","code":"AV"},{"href":"/fr/startrek","c":"--st","u":"startrek","total":248,"img":"/images/startrek.webp","name":"Star Trek","code":"ST"},{"href":"/fr/walkingdead","c":"--twd","u":"twd","total":45,"img":"/images/twd.webp","name":"The Walking Dead","code":"TWD"},{"href":"/fr/dragonage","c":"--da","u":"dragonage","total":44,"img":"/images/dragonage.webp","name":"Dragon Age","code":"DA"},{"href":"/fr/assassinscreed","c":"--ac","u":"assassinscreed","total":112,"img":"/images/acuniverse.webp","name":"Assassin’s Creed","code":"AC"},{"href":"/fr/dcanimation","c":"--dca","u":"dcanimation","total":80,"img":"/images/dcanimation.webp","name":"DC Animation","code":"DCA"},{"href":"/fr/jurassicworld","c":"--jw","u":"jurassic","total":13,"img":"/images/jurassicworld.webp","name":"Jurassic World","code":"JW"},{"href":"/fr/witcher","c":"--wi","u":"witcher","total":55,"img":"/images/witcher.webp","name":"The Witcher","code":"TW"},{"href":"/fr/residentevil","c":"--re","u":"residentevil","total":30,"img":"/images/residentevil.webp","name":"Resident Evil","code":"RE"},{"href":"/fr/bladerunner","c":"--br","u":"bladerunner","total":18,"img":"/images/bladerunnertimeline.webp","name":"Blade Runner","code":"BR"},{"href":"/fr/monsterverse","c":"--mv","u":"monsterverse","total":18,"img":"/images/monsterverse.webp","name":"Monsterverse","code":"MV"},{"href":"/fr/borderlands","c":"--bl","u":"borderlands","total":36,"img":"/images/borderlands.webp","name":"Borderlands","code":"BL"},{"href":"/fr/zelda","c":"--zl","u":"zelda","total":24,"img":"/images/zelda.webp","name":"The Legend of Zelda","code":"ZL"},{"href":"/fr/godofwar","c":"--gow","u":"godofwar","total":17,"img":"/images/gowtimeline.webp","name":"God of War","code":"GOW"},{"href":"/fr/alienpredator","c":"--avp","u":"avp","total":114,"img":"/images/alienpredatortimeline.webp","name":"Alien / Predator","code":"AVP"},{"href":"/fr/pokemon","c":"--pkm","u":"pokemon","total":48,"img":"/images/pokemontimeline.webp","name":"Pokémon","code":"PKM"}];
+  var E={"sw":[["L'ÈRE DE LA RÉPUBLIQUE","THE REPUBLIC ERA",5,"32 BBY"],["LA GUERRE DES CLONES","THE CLONE WARS",15,"22 BBY"],["L'ÈRE DE L'EMPIRE","THE IMPERIAL ERA",12,"19 BBY"],["L'ÈRE DE LA RÉBELLION","THE REBELLION ERA",27,"5 BBY"],["L'ÈRE DE LA NOUVELLE RÉPUBLIQUE","THE NEW REPUBLIC ERA",12,"9 ABY"],["L'ÈRE DU PREMIER ORDRE","THE FIRST ORDER ERA",7,"34 ABY"]],"mcu":[["PHASE I — Saga de l'Infini","PHASE I — The Infinity Saga",11,"1942–1945"],["PHASE II — Saga de l'Infini","PHASE II — The Infinity Saga",21,"2013"],["PHASE III — Saga de l'Infini","PHASE III — The Infinity Saga",27,"2016"],["PHASE IV — Saga du Multivers","PHASE IV — The Multiverse Saga",7,""],["SEGMENT SPIDER-VERSE — avant Spider-Man : No Way Home","SPIDER-VERSE SEGMENT — before Spider-Man: No Way Home",8,"2002"],["SUITE PHASE IV — Saga du Multivers","PHASE IV CONTINUED — The Multiverse Saga",8,"2024"],["PHASE V — Saga du Multivers","PHASE V — The Multiverse Saga",13,"2025"],["SEGMENT FOX — avant Deadpool & Wolverine et Avengers : Doomsday","FOX SEGMENT — before Deadpool & Wolverine and Avengers: Doomsday",12,"1962"],["SUITE PHASE V — Saga du Multivers","PHASE V CONTINUED — The Multiverse Saga",8,"2024"],["PHASE VI — Saga du Multivers (en cours)","PHASE VI — The Multiverse Saga (ongoing)",9,"2022"]],"dc":[["Origines de Superman","Superman origins",3,"2001–2011"],["Origines de Batman","Batman origins",8,"1989"],["Arrowverse","Arrowverse",88,"2012–2014"],["DCEU","DCEU",16,"2013"],["Événement Majeur","Major Event",0,""],["Arrowverse — Après l'événement","Arrowverse — After the event",16,"2019–2020"],["Elseworlds post-événement","Post-event Elseworlds",8,"2020"],["DCU — Nouvel Univers","DCU — New Universe",9,"2016"]],"avatar":[["LIVRE 1 : L'EAU","BOOK ONE: WATER",4,"99 AG"],["LIVRE 2 : LA TERRE","BOOK TWO: EARTH",12,"100 AG"],["LIVRE 3 : LE FEU","BOOK THREE: FIRE",14,"100 AG"],["ÈRE DE AANG","THE AANG ERA",18,"100 AG"],["ÈRE DE YANGCHEN","THE YANGCHEN ERA",2,"483 BG"],["ÈRE DE KYOSHI","THE KYOSHI ERA",3,"296 BG"],["ÈRE DE ROKU","THE ROKU ERA",2,"66 BG"],["ÈRE DE KORRA","THE KORRA ERA",17,"170 AG"],["ÈRE DE PAVI & NISHA","THE PAVI & NISHA ERA",1,"399 AG"]],"startrek":[["21E SIÈCLE","21ST CENTURY",0,"2063"],["22E SIÈCLE","22ND CENTURY",8,"2151"],["23E SIÈCLE","23RD CENTURY",27,"~2230"],["24E SIÈCLE","24TH CENTURY",204,"~2324"],["25E SIÈCLE","25TH CENTURY",1,"2401"],["31E SIÈCLE","31ST CENTURY",1,"~3074"],["32E SIÈCLE","32ND CENTURY",6,"3188"],["43E SIÈCLE","43RD CENTURY",1,"???"]],"twd":[["Épidémie à Los Angeles et au Mexique","Los Angeles & Mexico Outbreak",6,"2010"],["Épidémie à Atlanta","Atlanta Outbreak",6,"2010"],["Géorgie","Georgia",4,"2011"],["Virginie","Virginia",4,"2012"],["Texas","Texas",4,"2012"],["Retour en Virginie","Back to Virginia",2,"2014"],["Retour au Texas","Back to Texas",3,"2010"],["Sur la route","Roadtrip",3,"2020"],["Retour en Virginie","Back to Virginia",5,"2020"],["Retour en Géorgie","Back to Georgia",1,"2022"],["Retour en Virginie","Back to Virginia",1,"2022"],["CRM","CRM",1,"2022"],["De l'autre côté de l'océan","Across the ocean",1,"2023"],["New York","New York",4,"2025"]],"dragonage":[["Le Cinquième Enclin","The Fifth Blight",14,"9:30"],["Le Champion de Kirkwall","The Champion of Kirkwall",9,"9:30-9:31"],["La Guerre des Mages et des Templiers","The Mage-Templar War",6,"9:38"],["L'Inquisition","The Inquisition",6,"9:41"],["L'Ascension du Loup Implacable","The Dread Wolf Rises",9,"~9:41"]],"assassinscreed":[["Saga d'Altaïr","Altaïr Saga",3,"1191"],["Saga d'Ezio","Ezio Saga",17,"1476"],["Saga des Kenway","Kenway Saga",16,"1754-1778"],["Saga Helix & Abstergo","Helix & Abstergo Saga",26,"1789-1794"],["Saga de Layla Hassan","Layla Hassan Saga",39,"70-56 BC"],["Saga de l'Animus Hub","Animus Hub Saga",7,"1724-1725"],["Saga des Assassins à travers l'Histoire","Assassins Through History Saga",4,"751-758"]],"dcanimation":[["DCAU","DCAU",26,"1992–1993"],["DCAMU","DCAMU",32,"2013"],["Arkhamverse","Arkhamverse",22,"YEAR 0"]],"jurassic":[["LES ÎLES D’INGEN","THE INGEN ISLANDS",3,"1993"],["LE PARC ROUVRE","THE PARK REOPENS",3,"2015"],["UN MONDE DE DINOSAURES","A WORLD OF DINOSAURS",6,"2018"],["LES DERNIERS DINOSAURES","THE LAST DINOSAURS",1,"2027"]],"witcher":[["La chronologie de Sapkowski","Sapkowski's Timeline",21,"~1210"],["La chronologie de CD Projekt RED","CD Projekt Red's Timeline",34,"~1235 p.R."]],"residentevil":[["Raccoon City","Raccoon City",9,"1998"],["Après Umbrella","After Umbrella",5,"2004"],["Bioterrorisme mondial","Global Bioterrorism",9,"2009"],["Retour à l’horreur","Back to Horror",7,"2017"]],"bladerunner":[["L’ère Tyrell","The Tyrell Era",6,"2009"],["Le Blackout","The Blackout",4,"2022"],["L’ère Wallace","The Wallace Era",7,"2032"],["L’ère des réplicants","The Replicants Era",1,"2099"]],"monsterverse":[["Skull Island","Skull Island",5,"1973"],["Le Retour de Godzilla","Godzilla Returns",4,"2014"],["L’Éveil des Titans","The Titans Awaken",4,"2019"],["La Terre creuse","Hollow Earth",5,"2024"]],"borderlands":[["Bienvenue sur Pandore","Welcome to Pandora",5,""],["Le Beau Jack","Handsome Jack",13,""],["Descendants de l’Arche","Children of the Vault",8,""],["Kairos","Kairos",10,""]],"zelda":[["Ère céleste","Sky Era",1,""],["Ère de la Force","Force Era",2,""],["Ère du Héros du Temps","Era of the Hero of Time",1,""],["Timeline de la Défaite","Fallen Hero Timeline",9,""],["Timeline de l’enfance","Child Timeline",3,""],["Timeline de l’âge adulte","Adult Timeline",3,""],["Ère des Terres sauvages","Era of the Wilds",5,""]],"godofwar":[["Ère grecque","Greek Era",11,""],["Ère nordique","North Era",6,""]],"avp":[["La Terre, terrain de chasse","Earth, the Hunting Ground",16,"1719"],["L’Âge de Weyland","The Age of Weyland",15,"2023"],["L’Organisme parfait","The Perfect Organism",18,"~2119"],["Colonial Marines","Colonial Marines",46,"~2153"],["Le Futur lointain","The Distant Future",19,"2295"]],"pokemon":[["Timeline classique","Classic Timeline",23,"1996"],["Timeline moderne","Modern Timeline",28,"1996"],["Timeline des remakes","Remake Timeline",21,"~1860-1870"]]};
+  U.forEach(function(x){ if(EN&&x.nameEn) x.name=x.nameEn; });
+  Object.keys(E).forEach(function(k){ E[k]=E[k].map(function(e){ return [EN?e[1]:e[0],e[2],e[3]]; }); });
+  var BOUTS=EN?['Departure','Terminus','Terminus reached','Network','independent lines']:['Départ','Terminus','Terminus atteint','Réseau','lignes indépendantes'];
+  var INDEP={dcanimation:3,witcher:2,pokemon:3};
+  /* i18n-on */
+  /* ── les réglages ──────────────────────────────────────────────────
+     Les univers masqués quittent l'accueil, les favoris passent devant.
+     Quand une option masque des médias, les totaux se recomptent sur ce qui
+     reste à l'écran des pages, depuis `/reglages.js` — sans quoi une ligne
+     plafonnerait sous 100 % pour toujours. Le train lit `cg-train`, que la
+     page pose déjà sur ce qu'elle affiche. */
+  /* Ce script est dans le <head>, pour que rien n'arrive après le premier
+     affichage : `CG_PLAN` se joue sous le plan, `CG_BILLET` sous le billet,
+     `CG_TUILES` quand les cases et la barre du bas sont lues. */
+  var tard=[];
+  var VIS={};
+  (function(){
+    var O=window.CG_OPT; if(!O) return;
+    var uo=O.o.u||{}, off=0;
+    U=U.filter(function(x){
+      if(uo[x.u]!=='off') return true;
+      off++;
+      tard.push(function(){ var el=document.querySelector('.slot[data-u="'+x.u+'"]'); if(el) el.remove(); });
+      return false;
+    });
+    U=U.filter(function(x){ return uo[x.u]==='fav'; }).concat(U.filter(function(x){ return uo[x.u]!=='fav'; }));
+    tard.push(function(){
+      var un=document.querySelector('.slot[data-u]'), grille=un&&un.parentNode; if(!grille) return;
+      var lock=grille.querySelector('.slot.lock');
+      U.forEach(function(x){ var el=grille.querySelector('.slot[data-u="'+x.u+'"]'); if(el) grille.insertBefore(el,lock); });
+    });
+    O.accueil={off:off};
+    var Tb=O.masque&&window.CG_TABLE&&CG_TABLE.u;
+    U.forEach(function(x){
+      var rows=Tb&&Tb[x.u]&&Tb[x.u].e; if(!rows) return;
+      var sans=!rows.some(function(e){ return e.some(function(r){ return r[2]==='must'; }); });
+      var vis={}, n=0, c=rows.map(function(e){
+        var k=0; e.forEach(function(r){ if(O.voit(r[1],r[2],r[3],sans)){ vis[r[0]]=1; k++; } }); n+=k; return k; });
+      if(!n) return;                    /* tout masqué : la page s'ouvre entière */
+      VIS[x.u]=vis; x.total=n;
+      if(E[x.u]&&c.length===E[x.u].length)
+        E[x.u]=E[x.u].map(function(e,j){ return [e[0],c[j],e[2]]; }).filter(function(e,j){ return c[j]>0||!rows[j].length; });
+      tard.push(function(){
+      var el=document.querySelector('.slot[data-u="'+x.u+'"]'), b=el&&el.querySelector('.tl-meta .d-n');
+      if(el) el.dataset.total=n;
+      if(b&&b.nextSibling) b.nextSibling.textContent=b.nextSibling.textContent
+        .replace(/\/\s*[\d\s\u202f\u00a0,]+/,'/ '+n+' ').replace(/\d+(\s+stations)/,E[x.u].length+'$1');
+      });
+    });
+    tard.push(function(){
+      var k=document.getElementById('k-on'), tot=U.reduce(function(s,x){ return s+x.total; },0);
+      if(k&&k.nextSibling) k.nextSibling.textContent=' / '+tot;
+    });
+  })();
+  var NAMES={}; U.forEach(function(x){ NAMES[x.u]=x.name; });
+
+  var PARCOURS=/^p-/;
+  function read(u){
+    try{ return Object.keys(JSON.parse(localStorage.getItem('cg-proto-'+(u==='startrek'?'st':u==='dcanimation'?'dcanim':u==='residentevil'?'re':u))||'{}'))
+      .filter(function(k){ return !PARCOURS.test(k)&&(!VIS[u]||VIS[u][k]); }).length; }
+    catch(e){ return 0; }
+  }
+  var WHITE={mcu:1,residentevil:1};
+  var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var SVGNS='http://www.w3.org/2000/svg';
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function nice(t){
+    /* les titres d'ère sont en capitales dans certaines données :
+       on les rend en casse de phrase pour l'infobulle */
+    if(t===t.toUpperCase()){ t=t.toLowerCase(); t=t.charAt(0).toUpperCase()+t.slice(1); }
+    return t.replace(/\s+—\s+.*$/,'');
+  }
+
+  /* ── où en est-on sur une ligne : l'avancée en « unités de station » ── */
+  function progress(x){
+    var eras=E[x.u], sum=0, i;
+    for(i=0;i<eras.length;i++) sum+=eras[i][1];
+    var done=Math.min(read(x.u),x.total);
+    /* le train à la dernière case cochée, comme sur la page (cg-train,
+       posé par e-app.js) ; le décompte ne sert qu'à défaut */
+    var r=null;
+    try{ r=JSON.parse(localStorage.getItem('cg-train')||'{}')[(x.href.split('/').pop()||'').replace(/\.html$/,'').replace(/^en?-/,'')]; }catch(e){}
+    var d=x.total?(typeof r==='number'?r:done/x.total)*sum:0, cum=0;
+    if(done<=0) return {done:0,pos:0,era:-1};
+    for(i=0;i<eras.length;i++){
+      var n=eras[i][1];
+      if(d<=cum+n||i===eras.length-1){
+        var f=n?Math.min(1,(d-cum)/n):1;
+        return {done:done,pos:i+f,era:i};
+      }
+      cum+=n;
+    }
+    return {done:done,pos:eras.length,era:eras.length-1};
+  }
+
+  /* la station où mène « Reprendre » (cg-arret, posé par e-app.js) : le billet
+     annonce l'arrivée, pas le train. À défaut, celle du train. */
+  function arret(x,defaut){
+    var r=null, eras=E[x.u], sum=0, cum=0, i;
+    try{ r=JSON.parse(localStorage.getItem('cg-arret')||'{}')[(x.href.split('/').pop()||'').replace(/\.html$/,'').replace(/^en?-/,'')]; }catch(e){}
+    if(typeof r!=='number') return defaut;
+    for(i=0;i<eras.length;i++) sum+=eras[i][1];
+    for(i=0;i<eras.length;i++){ cum+=eras[i][1]; if(r*sum<=cum) return i; }
+    return defaut;
+  }
+
+  /* ── le plan ─────────────────────────────────────────────────────── */
+  window.CG_PLAN=function(){
+  var box=document.getElementById('metro'), tip=document.getElementById('m-tip');
+  /* le tracé ne s'anime qu'une fois par visite : ensuite le plan est là d'emblée */
+  var geo=[], first=true;
+  try{ first=!sessionStorage.getItem('cg-plan'); sessionStorage.setItem('cg-plan','1'); }catch(e){}
+
+  /* ── le plan : le Nexus en haut, au centre ; les douze lignes en
+       descendent en faisceau, puis chacune tourne à gauche ou à droite ──
+     Trois choses sont vraies sur ce plan :
+     - la LONGUEUR d'une ligne suit le nombre d'œuvres de l'univers ;
+     - l'ÉCART entre deux stations suit la taille des ères ;
+     - le NOMBRE de stations est le nombre d'ères.
+     Sur téléphone, la moitié de la largeur ne suffit pas : les lignes
+     partent toutes à droite d'un faisceau posé à gauche. */
+  var MAXT=Math.max.apply(null,U.map(function(x){ return x.total; }));
+
+  function len(P){ var s=0; for(var i=1;i<P.length;i++) s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]); return s; }
+  function ptAt(P,s){
+    for(var i=1;i<P.length;i++){
+      var a=P[i-1], b=P[i], l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(s<=l||i===P.length-1){ var f=l?Math.min(1,Math.max(0,s/l)):0;
+        return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, Math.atan2(b[1]-a[1],b[0]-a[0])]; }
+      s-=l;
+    }
+  }
+  function sub(P,s1,s2){
+    var out=[ptAt(P,s1)], acc=0;
+    for(var i=1;i<P.length;i++){
+      acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+      if(acc>s1&&acc<s2) out.push(P[i]);
+    }
+    out.push(ptAt(P,s2));
+    return 'M'+out.map(function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' L');
+  }
+  function d(P){ return 'M'+P.map(function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' L'); }
+  /* une ligne : elle descend du Nexus, prend son virage arrondi, puis
+     file à l'horizontale — le virage est découpé en petits segments pour
+     que le train et les impulsions le suivent */
+  function route(x,y0,y,r,dir,xe){
+    var P=[[x,y0],[x,y-r]];
+    for(var t=.2;t<1;t+=.2){ var a=t*Math.PI/2; P.push([x+dir*r*(1-Math.cos(a)),y-r*(1-Math.sin(a))]); }
+    P.push([x+dir*r,y]); P.push([xe,y]);
+    return P;
+  }
+
+  /* où poser les stations : chacune au milieu de la part de ligne que
+     son ère occupe (en œuvres), puis on les écarte juste assez pour
+     qu'elles ne se chevauchent pas */
+  function stations(eras,Lv,k){
+    var tot=0; eras.forEach(function(e){ tot+=e[1]; });
+    var rad=eras.map(function(e){ return Math.max(3.8,Math.min(9.5,3.3+Math.sqrt(e[1])*.72))*k; });
+    var cum=0, p=eras.map(function(e){ var c=(cum+e[1]/2)/(tot||1)*Lv; cum+=e[1]; return c; });
+    var lo=rad[0]+4, hi=Lv-rad[rad.length-1]-6, n=p.length, need=0, i;
+    for(i=1;i<n;i++) need+=rad[i]+rad[i-1]+2;
+    var sq=need>hi-lo?(hi-lo)/need:1;
+    for(i=0;i<n;i++){ var gmin=i?(rad[i]+rad[i-1]+2)*sq:0; p[i]=Math.max(p[i],i?p[i-1]+gmin:lo); }
+    for(i=n-1;i>=0;i--){ var gm=i<n-1?(rad[i]+rad[i+1]+2)*sq:0; p[i]=Math.min(p[i],i<n-1?p[i+1]-gm:hi); }
+    return {p:p,rad:rad};
+  }
+
+  /* le train : trois fenêtres et un nez plus clair, dans le sens de la marche */
+  /* le petit wagon des tuiles : celui du plan, à plat */
+  var WAGON='<svg viewBox="0 0 38 20" aria-hidden="true"><rect class="wb" x="1" y="1" width="36" height="18" rx="8"/>'+
+    '<rect class="ww" x="8" y="6" width="5" height="5" rx="1"/><rect class="ww" x="16.5" y="6" width="5" height="5" rx="1"/>'+
+    '<rect class="ww" x="25" y="6" width="5" height="5" rx="1"/></svg>';
+  function train(x,y,ang,k){
+    var w=28*k, h=12*k;
+    return '<g class="m-train" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(ang*180/Math.PI).toFixed(1)+')">'+
+      '<circle class="m-ping" r="'+(10*k)+'"/>'+
+      '<rect class="m-you" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'"/>'+
+      '<rect class="m-win" x="'+(-w*.3)+'" y="'+(-h*.2)+'" width="'+(w*.16)+'" height="'+(h*.4)+'" rx="1"/>'+
+      '<rect class="m-win" x="'+(-w*.06)+'" y="'+(-h*.2)+'" width="'+(w*.16)+'" height="'+(h*.4)+'" rx="1"/>'+
+      '<rect class="m-nose" x="'+(w*.2)+'" y="'+(-h*.3)+'" width="'+(w*.18)+'" height="'+(h*.6)+'" rx="2"/></g>';
+  }
+
+  function build(){
+    var W=box.clientWidth; if(!W) return;
+    var mob=W<700, n=U.length, k=mob?.85:1;
+    var lw=mob?5:7, gap=mob?5:9, r=mob?10:18, bw=mob?0:38, bh=mob?18:22, pd=mob?4:12;
+    var hubH=mob?30:36, hubY=8, hy=hubY+hubH/2;
+    var rowH=mob?46:58, top=hubY+hubH+(mob?40:48);
+    var s='', rows=[], cx, H;
+    geo=[];
+
+    /* le faisceau descend tout droit du Nexus, au centre, sur ordinateur
+       comme sur téléphone. Les univers dans l'ordre du site, un à gauche,
+       un à droite, une paire par rangée ; toutes les lignes ont la même
+       longueur. Dans chaque faisceau, celle qui tourne la première est la
+       plus à l'extérieur. */
+    cx=W/2;
+    var half=[[],[]];
+    U.forEach(function(x,i){ half[i%2].push({x:x,i:i}); });
+    half.forEach(function(side,si){
+      var dir=si?1:-1;
+      side.forEach(function(q,k2){
+        q.dir=dir; q.y=top+k2*rowH;
+        q.tx=cx+dir*(6+(side.length-1-k2)*gap);
+        var xo=cx+dir*(6+(side.length-1)*gap);              /* le plus à l'extérieur */
+        q.bx=dir>0?xo+r+pd:xo-r-pd-bw;
+        q.xs=dir>0?q.bx+bw+pd:q.bx-pd;
+        rows.push(q);
+      });
+    });
+    var nH=half[0].length, Lall=cx-(6+(nH-1)*gap)-r-pd-bw-pd-(mob?8:78);
+    rows.forEach(function(q){ q.Lh=Lall; });
+    H=top+(nH-1)*rowH+(mob?34:28);
+
+    rows.forEach(function(q){
+      var x=q.x, i=q.i, dir=q.dir, y=q.y, eras=E[x.u], m=eras.length;
+      var xe=q.xs+dir*q.Lh;
+      var P=route(q.tx,hy,y,r,dir,xe), Lt=len(P);
+      var sOff=Lt-q.Lh;                                    /* où commence la part à stations */
+      var st=stations(eras,q.Lh,k), p=progress(x);
+      var bd=[0]; for(var j=1;j<m;j++) bd.push((st.p[j-1]+st.p[j])/2); bd.push(q.Lh);
+      var sp=0;
+      if(p.done>0){ var ej=Math.min(m-1,Math.floor(p.pos)), f=Math.min(1,p.pos-ej); sp=p.pos>=m?q.Lh:bd[ej]+(bd[ej+1]-bd[ej])*f; }
+      var spT=sOff+sp;
+      var dl=(i*.06).toFixed(2)+'s';
+      var g='<a class="m-row" href="'+x.href+'" data-i="'+i+'" style="--c:var('+x.c+');--d:'+dl+'"'+
+        ' aria-label="'+esc(x.name+' — '+m+' ères, '+x.total+' œuvres, '+p.done+' vues')+'">';
+      var hx0=Math.max(0,Math.min(q.bx,xe)-10), hx1=Math.min(W,Math.max(q.bx+bw,xe)+10);
+      g+='<rect class="m-hit" x="'+hx0.toFixed(1)+'" y="'+(y-rowH/2)+'" width="'+(hx1-hx0).toFixed(1)+'" height="'+rowH+'"/>';
+      g+='<path class="m-line" pathLength="1" d="'+d(P)+'" stroke-width="'+lw+'"/>';
+      if(p.done>0&&sp<q.Lh) g+='<path class="m-rest m-pop" d="'+sub(P,spT,Lt)+'" stroke-width="'+(lw+1)+'"/>';
+      /* les impulsions ne filent que sur ce qui a été parcouru : elles
+         s'arrêtent là où le train est arrêté */
+      if(p.done>0) g+='<path class="m-flow" d="'+sub(P,hubH/2,spT)+'" stroke-width="'+(lw*.42)+'"/>';
+      g+='<line class="m-end m-pop" x1="'+xe.toFixed(1)+'" y1="'+(y-lw*1.3)+'" x2="'+xe.toFixed(1)+'" y2="'+(y+lw*1.3)+'" stroke-width="'+lw+'"/>';
+      /* le badge sur le tracé, juste après le virage ; le nom au-dessus */
+      if(!mob) g+='<g class="m-pop"><rect class="m-bdg" x="'+q.bx.toFixed(1)+'" y="'+(y-bh/2)+'" width="'+bw+'" height="'+bh+'" rx="'+(mob?4:5)+'" stroke="var(--ink)" stroke-width="2"/>'+
+         '<text class="m-code'+(WHITE[x.u]?' w':'')+'" x="'+(q.bx+bw/2).toFixed(1)+'" y="'+(y+(mob?4.2:5))+'" text-anchor="middle">'+x.code+'</text></g>';
+      var nax=dir>0?q.bx:q.bx+bw, nan=dir>0?'start':'end';
+      var sc='<tspan class="b">'+p.done+'</tspan> / '+x.total;
+      /* sur téléphone, le score passe sous le terminus : la demi-largeur
+         ne tient pas le nom et le score sur une ligne */
+      g+='<text class="m-name" x="'+nax.toFixed(1)+'" y="'+(y-(mob?12:14))+'" text-anchor="'+nan+'">'+esc(x.name)+'</text>';
+      var vide=p.done?'':' vide';
+      if(mob) g+='<text class="m-sc'+vide+'" x="'+xe.toFixed(1)+'" y="'+(y+19)+'" text-anchor="'+(dir>0?'end':'start')+'">'+sc+'</text>';
+      else g+='<text class="m-sc'+vide+'" x="'+(xe+dir*14).toFixed(1)+'" y="'+(y+5)+'" text-anchor="'+(dir>0?'start':'end')+'">'+sc+'</text>';
+      eras.forEach(function(e,j){
+        var cxs=q.xs+dir*st.p[j], v=p.done>0&&st.p[j]<=sp;
+        g+='<circle class="m-st m-pop'+(v?' v':'')+'" data-j="'+j+'" cx="'+cxs.toFixed(1)+'" cy="'+y+'" r="'+st.rad[j].toFixed(1)+'"/>';
+      });
+      if(p.done>0){ var t=ptAt(P,spT); g+='<g class="m-pop">'+train(t[0],t[1],t[2],k)+'</g>'; }
+      g+='</a>';
+      s+=g;
+      geo[i]={x:x,P:P,s0:hubH/2,s1:Lt,k:k};
+    });
+
+    /* le Nexus : l'étiquette de départ, sur le faisceau */
+    var tw=(n/(mob?1:2)-1)*gap*(mob?1:1)+lw, hw=mob?Math.max(n*gap+30,150):Math.max(2*(6+5*gap)+lw+40,220);
+    var hx=cx;
+    s+='<g class="m-hub"><rect x="'+(hx-hw/2).toFixed(1)+'" y="'+hubY+'" width="'+hw+'" height="'+hubH+'" rx="'+(hubH/2)+'"/>'+
+       '<text x="'+hx.toFixed(1)+'" y="'+(hy+(mob?4.3:5))+'" text-anchor="middle">NEXUS · GARE CENTRALE</text></g>';
+
+    box.innerHTML='<svg xmlns="'+SVGNS+'" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="list">'+s+'</svg>';
+    box.appendChild(tip);
+    box.style.minHeight='';
+    if(first&&!REDUCE){ box.classList.add('go'); setTimeout(function(){ box.classList.remove('go'); },2600); }
+    first=false;
+    lit(at);
+  }
+
+  /* ── l'infobulle d'une station ────────────────────────────────────── */
+  box.addEventListener('mouseover',function(ev){
+    var c=ev.target.closest&&ev.target.closest('.m-st');
+    if(!c){ tip.classList.remove('on'); return; }
+    var row=c.closest('.m-row'), x=U[+row.dataset.i], j=+c.dataset.j, e=E[x.u][j];
+    var br=box.getBoundingClientRect(), cr=c.getBoundingClientRect();
+    tip.style.setProperty('--c','var('+x.c+')');
+    tip.innerHTML='<i>'+esc(x.code)+' · station '+(j+1)+' / '+E[x.u].length+'</i>'+
+      '<b>'+esc(nice(e[0]))+'</b><span>'+(e[1]?e[1]+' œuvre'+(e[1]>1?'s':''):'Événement')+(e[2]?' · dès '+esc(e[2]):'')+'</span>';
+    tip.style.left=(cr.left+cr.width/2-br.left)+'px';
+    tip.style.top=(cr.top-br.top)+'px';
+    tip.classList.add('on');
+  });
+  box.addEventListener('mouseleave',function(){ tip.classList.remove('on'); });
+
+  /* ── le fond suit la ligne pointée, et tourne tout seul sinon ─────── */
+  var layers=[].slice.call(document.querySelectorAll('.m-bg i')), flip=0, at=0, held=false, turn=null;
+  function hero(i){
+    var l=layers[flip=1-flip];
+    l.style.backgroundImage='url('+CG_H(U[i].img)+')';
+    l.classList.add('on'); layers[1-flip].classList.remove('on');
+    document.documentElement.style.setProperty('--ici','var('+U[i].c+')');
+    // la suivante se charge d'avance, sinon le fondu part sur du vide
+    var v=U[(i+1)%U.length].img; setTimeout(function(){ new Image().src=window.CG_H?CG_H(v):v; },1200);
+  }
+  function lit(i){
+    [].forEach.call(box.querySelectorAll('.m-row'),function(a){ a.classList.toggle('lit',+a.dataset.i===i&&!held); });
+  }
+  function show(i){ at=i; hero(i); lit(i); }
+  function play(){ if(!turn&&!REDUCE&&!held&&!document.hidden) turn=setInterval(function(){ show((at+1)%U.length); },4200); }
+  function pause(){ clearInterval(turn); turn=null; }
+  function take(ev){
+    var a=ev.target.closest&&ev.target.closest('.m-row'); if(!a) return;
+    held=true; pause(); var i=+a.dataset.i; if(i!==at) show(i); else lit(i);
+  }
+  box.addEventListener('mouseover',take);
+  box.addEventListener('focusin',take);
+  box.addEventListener('mouseleave',function(){ held=false; lit(at); play(); });
+  box.addEventListener('focusout',function(){ held=false; lit(at); play(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else play(); });
+
+  /* ── le billet, les tuiles, la barre du bas ──────────────────────── */
+  function paint(){
+    var doneAll=0,totalAll=0,running=[];
+    U.forEach(function(x){
+      var p=progress(x), el=document.querySelector('.slot[data-u="'+x.u+'"]');
+      totalAll+=x.total; doneAll+=p.done;
+      if(el){
+        el.querySelector('.d-n').textContent=p.done;
+        var eras=E[x.u], m=eras.length, h='<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true">'+
+          '<line x1="0" y1="9" x2="100" y2="9" stroke="var(--c)" stroke-width="5" vector-effect="non-scaling-stroke" opacity=".35"/>'+
+          (p.done?'<line x1="0" y1="9" x2="'+(p.pos/m*100)+'" y2="9" stroke="var(--c)" stroke-width="5" vector-effect="non-scaling-stroke"/>':'')+'</svg>';
+        var dots='';
+        eras.forEach(function(e,j){
+          var v=p.done>0&&(j+.5)<=p.pos;
+          dots+='<i style="left:'+((j+.5)/m*100)+'%" class="'+(v?'v':'')+'"></i>';
+        });
+        var fin=x.total>0&&p.done>=x.total, at=fin?m:p.pos;
+        dots+='<span class="tl-wag'+(p.done?'':' zero')+(fin?' end':'')+'" style="left:clamp(11px,'+(at/m*100)+'%,calc(100% - 11px))">'+WAGON+'</span>';
+        el.querySelector('.tl-line').innerHTML=h+dots;
+        el.classList.toggle('fin',fin);
+        var a=eras[0], z=eras[m-1], te=el.querySelector('.tl-ends');
+        /* DC Animation et The Witcher sont des univers indépendants, pas une
+           ligne qui irait de l'un à l'autre : pas de départ ni de terminus */
+        if(te&&INDEP[x.u]) te.innerHTML='<span><i>'+BOUTS[3]+'</i><b>'+INDEP[x.u]+' '+BOUTS[4]+'</b></span>';
+        else if(te) te.innerHTML='<span><i>'+BOUTS[0]+'</i><b>'+esc(nice(a[0]))+'</b>'+(/\d/.test(a[2])?'<small>'+esc(a[2])+'</small>':'')+'</span>'+
+          '<span><i>'+(fin?BOUTS[2]:BOUTS[1])+'</i><b>'+esc(nice(z[0]))+'</b>'+(/\d/.test(z[2])?'<small>'+esc(z[2])+'</small>':'')+'</span>';
+      }
+      if(p.done>0&&p.done<x.total) running.push({x:x,p:p});
+    });
+    var kon=document.getElementById('k-on'); if(kon) kon.textContent=doneAll;
+    var last=null;
+    try{ last=JSON.parse(localStorage.getItem('cg_last')||'null'); }catch(e){}
+    var head=(last&&running.filter(function(o){return o.x.u===last.u;})[0])||
+      running.slice().sort(function(a,b){return b.p.done-a.p.done;})[0];
+    /* la barre du bas : un tronçon par univers, qui y mène */
+    var kb=document.getElementById('k-bar');
+    if(kb) kb.innerHTML=U.map(function(x){
+      var d=progress(x).done, q=x.total?d/x.total*100:0;
+      return '<a href="'+x.href+'" class="'+(d?'on':'')+(d&&d>=x.total?' fin':'')+'" style="--c:var('+x.c+');--q:'+q.toFixed(1)+'%"'+
+        ' title="'+esc(x.name)+' · '+d+' / '+x.total+'" aria-label="'+esc(x.name)+', '+d+' / '+x.total+'">'+
+        '<span>'+x.code+'</span><i></i></a>';
+    }).join('');
+
+    var r=document.getElementById('resume');
+    if(!running.length){ if(r) r.hidden=true; return; }
+    at=U.indexOf(head.x);
+    if(!r) return;
+    var x=head.x, st_=arret(x,head.p.era), era=E[x.u][st_];
+    r.hidden=false;
+    var a=document.getElementById('resume-link');
+    a.href=x.href+'#reprendre';
+    a.style.setProperty('--c','var('+x.c+')');
+    var st=document.getElementById('t-stub');
+    st.className='t-stub'+(WHITE[x.u]?' w':'');
+    st.firstChild.textContent=x.code;
+    document.getElementById('t-nm').textContent=x.name;
+    document.getElementById('t-st').textContent='Station '+(st_+1)+' · '+nice(era[0]);
+    document.getElementById('t-pc').textContent=Math.round(head.p.done/x.total*100)+' %';
+  }
+  window.CG_BILLET=paint;
+
+  window.CG_TUILES=function(){
+    tard.forEach(function(f){ f(); });
+    paint();
+  /* ── menu replié ───────────────────────────────────────────────── */
+
+
+  };
+
+  paint();
+  hero(at);
+  build();
+  var rz=null;
+  window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(build,120); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(build);
+  function launch(){ setTimeout(play,2500); }
+  if(document.readyState==='complete') launch(); else window.addEventListener('load',launch);
+  };
+})();
+</script>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,summary,label,select{touch-action:manipulation}button:not(.bu-head){-webkit-user-select:none;user-select:none}a:active,button:active,summary:active{filter:brightness(.8)}a:active,button:not(.bu-head):active{scale:.97}svg a:active{scale:none}#totop.monte{opacity:1;transform:none}#totop:active .nl,#totop.monte .nl{opacity:0}#totop:active .hv,#totop.monte .hv{opacity:1}#totop:active{filter:none}@media(pointer:coarse){input,select,textarea{font-size:16px!important}.brand,.iti-b,.nx-a,.cg-filt,.xg,.av-go,.fl-go,.fl-next,.ztabs button,.sgroup button,.srow button{position:relative}.bu-chk::before{content:"";position:absolute;inset:-13px}.iti li button::before{content:"";position:absolute;inset:-12px}.iti-g button{min-height:36px}.lm-st::before{content:"";position:absolute;inset:-13px -2px}.brand::before{content:"";position:absolute;inset:-13px 0}.iti-b::before,.nx-a::before,.fl-next::before{content:"";position:absolute;inset:-10px -6px}.cg-filt::before{content:"";position:absolute;inset:-9px 0}.ztabs button::before{content:"";position:absolute;inset:-8px -2px}.fl-go::before,.av-go::before,.xg::before{content:"";position:absolute;inset:-4px -2px}.sgroup button::before,.srow button::before{content:"";position:absolute;inset:-4px -3px}.bu-link::before{content:"";position:absolute;inset:-9px -9px -9px -1px}.bu-buy::before{content:"";position:absolute;inset:-9px -2px -9px -16px}}@media not all and (hover:hover) and (pointer:fine){.rng-h{display:none}}@media not all and (hover:hover) and (pointer:fine){.bu-card:has(.bu-head[aria-expanded=true]) .bu-link,.bu-card:not(:has(.bu-head[aria-expanded])) .bu-link{opacity:1}.bu-card:has(.bu-head[aria-expanded=false]) .bu-link{pointer-events:none}}</style><script>addEventListener("touchstart",function(){},{passive:true});(function(){var t,m;function fin(){clearTimeout(m);m=setTimeout(function(){t.classList.remove("monte");t=0},700)}addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#totop");if(b){t=b;b.classList.add("monte");fin()}},true);addEventListener("scroll",function(){if(t)fin()},{passive:true})})()</script><style>.stn-txt .stn-k,.stn-cx .lab{color:#fffdf7}.stn-txt .stn-saga{color:color-mix(in srgb,var(--hot) 60%,#fffdf7)}.cx:not([data-w]){background:color-mix(in srgb,var(--k) 93%,#fffdf7)}.cx b{color:color-mix(in srgb,var(--k) 70%,#fffdf7)}.ztabs .zt-n,.fl-go .zt-n{opacity:.9}.ztabs button[aria-selected=true] .zt-n b,.dep-n b{color:color-mix(in srgb,var(--k) 65%,#fffdf7)}.ln-code,a.nt-code{background-image:linear-gradient(rgba(255,253,247,.08),rgba(255,253,247,.08))}.f-uni i.w,.code.w,.tl-code.w,.cx[data-w],.av-k,.av-ban-k,.av-term .av-dot{background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.05))}:is([style*="--c:var(--re)"],[style*="--c:var(--mcu)"],[style*="--c:var(--mv)"],[style*="--c:var(--da)"]) :is(.cta,.u),.rel:is([style*="--c:var(--re)"],[style*="--c:var(--mcu)"],[style*="--c:var(--mv)"],[style*="--c:var(--da)"]) .bu-time .dn,.rel:is([style*="--c:var(--re)"],[style*="--c:var(--mcu)"],[style*="--c:var(--mv)"],[style*="--c:var(--da)"]) .cd:not(.soonest){color:color-mix(in srgb,var(--c) 58%,#fffdf7)}.f-card .f-hor{color:color-mix(in srgb,var(--uni) 72%,#fffdf7)}.nx{--nx-c:color-mix(in srgb,var(--uni) 68%,#fffdf7)!important}.bu-time .mem,.bu-time .mem i{color:color-mix(in srgb,var(--memory) 72%,#fffdf7)}.cg-niv .bu:has(.bu-tags .lv.must) .bu-time :is(.mem,.mem i){color:color-mix(in srgb,var(--memory) 72%,#131215)}.bu[id]{scroll-margin-top:118px}</style><style>.ln-board .s[hidden]{display:none}@media(max-width:720px){div.ln-board .s{min-width:min-content;padding-inline:5px}}@media(max-width:400px){div.ln-board .s{padding-inline:3px}div.ln-board span{letter-spacing:0}}@media(max-width:340px){div.ln-board span{font-size:7.7px}}.lang-pick{position:relative}.lang-pick>summary{list-style:none;cursor:pointer}.lang-pick>summary::-webkit-details-marker{display:none}.lang-pick .lp-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:170px;background:#1c1b20;border:2px solid #3b3a41;border-radius:3px;padding:6px;display:grid;gap:2px}.lp-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:2px;color:#f4efe6;text-decoration:none;font:700 15px/1 'Chivo','Chivo repli',sans-serif}.lp-i svg{width:30px;height:auto;flex:none;box-shadow:0 0 0 2px rgba(13,11,18,.6)}a.lp-i:focus-visible{background:#26252b}@media(hover:hover) and (pointer:fine){a.lp-i:hover{background:#26252b}}.lp-i[aria-current]{color:#f0c97c}</style><script>addEventListener("click",function(e){document.querySelectorAll("details.lang-pick[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang-pick[open]").forEach(function(d){d.removeAttribute("open")})})</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Chronologeek","url":"https://chronologeek.app/fr/","inLanguage":"fr-FR"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Chronologeek","inLanguage":"fr-FR","itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":19,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CollectionPage","name":"Star Wars","url":"https://chronologeek.app/fr/starwars","image":"https://chronologeek.app/images/starwars-banner.webp"}},{"@type":"ListItem","position":2,"item":{"@type":"CollectionPage","name":"Marvel Cinematic Universe","url":"https://chronologeek.app/fr/marvel","image":"https://chronologeek.app/images/mcu.webp"}},{"@type":"ListItem","position":3,"item":{"@type":"CollectionPage","name":"DC — Guide du Multivers","url":"https://chronologeek.app/fr/dc","image":"https://chronologeek.app/images/dcmultivers.webp"}},{"@type":"ListItem","position":4,"item":{"@type":"CollectionPage","name":"Avatar Legends","url":"https://chronologeek.app/fr/avatar","image":"https://chronologeek.app/images/avatar.webp"}},{"@type":"ListItem","position":5,"item":{"@type":"CollectionPage","name":"Star Trek","url":"https://chronologeek.app/fr/startrek","image":"https://chronologeek.app/images/startrek.webp"}},{"@type":"ListItem","position":6,"item":{"@type":"CollectionPage","name":"The Walking Dead","url":"https://chronologeek.app/fr/walkingdead","image":"https://chronologeek.app/images/twd.webp"}},{"@type":"ListItem","position":7,"item":{"@type":"CollectionPage","name":"Dragon Age","url":"https://chronologeek.app/fr/dragonage","image":"https://chronologeek.app/images/dragonage.webp"}},{"@type":"ListItem","position":8,"item":{"@type":"CollectionPage","name":"Assassin’s Creed","url":"https://chronologeek.app/fr/assassinscreed","image":"https://chronologeek.app/images/acuniverse.webp"}},{"@type":"ListItem","position":9,"item":{"@type":"CollectionPage","name":"DC Animation","url":"https://chronologeek.app/fr/dcanimation","image":"https://chronologeek.app/images/dcanimation.webp"}},{"@type":"ListItem","position":10,"item":{"@type":"CollectionPage","name":"Jurassic World","url":"https://chronologeek.app/fr/jurassicworld","image":"https://chronologeek.app/images/jurassicworld.webp"}},{"@type":"ListItem","position":11,"item":{"@type":"CollectionPage","name":"The Witcher","url":"https://chronologeek.app/fr/witcher","image":"https://chronologeek.app/images/witcher.webp"}},{"@type":"ListItem","position":12,"item":{"@type":"CollectionPage","name":"Resident Evil","url":"https://chronologeek.app/fr/residentevil","image":"https://chronologeek.app/images/residentevil.webp"}},{"@type":"ListItem","position":13,"item":{"@type":"CollectionPage","name":"Blade Runner","url":"https://chronologeek.app/fr/bladerunner","image":"https://chronologeek.app/images/bladerunnertimeline.webp"}},{"@type":"ListItem","position":14,"item":{"@type":"CollectionPage","name":"Monsterverse","url":"https://chronologeek.app/fr/monsterverse","image":"https://chronologeek.app/images/monsterverse.webp"}},{"@type":"ListItem","position":15,"item":{"@type":"CollectionPage","name":"Borderlands","url":"https://chronologeek.app/fr/borderlands","image":"https://chronologeek.app/images/borderlands.webp"}},{"@type":"ListItem","position":16,"item":{"@type":"CollectionPage","name":"The Legend of Zelda","url":"https://chronologeek.app/fr/zelda","image":"https://chronologeek.app/images/zelda.webp"}},{"@type":"ListItem","position":17,"item":{"@type":"CollectionPage","name":"God of War","url":"https://chronologeek.app/fr/godofwar","image":"https://chronologeek.app/images/gowtimeline.webp"}},{"@type":"ListItem","position":18,"item":{"@type":"CollectionPage","name":"Alien / Predator","url":"https://chronologeek.app/fr/alienpredator","image":"https://chronologeek.app/images/alienpredatortimeline.webp"}},{"@type":"ListItem","position":19,"item":{"@type":"CollectionPage","name":"Pokémon","url":"https://chronologeek.app/fr/pokemon","image":"https://chronologeek.app/images/pokemontimeline.webp"}}]}</script>
@@ -933,6 +1338,7 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
 <link rel="stylesheet" href="/cinema.css" media="screen"/>
 <style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}.stn,.stn-txt{opacity:1!important;transform:none!important}</style>
 <script>window.CIN_T=function(){var q=function(s){return document.querySelector(s)},pc=matchMedia("(min-width:721px)").matches,n=q(".ln-head .nm"),W,h,r,w,H=innerHeight;if(n){h=n.parentNode;W=h.closest(".wrap").clientWidth-(pc?120:44);h.style.setProperty("--tf","100px");r=document.createRange();r.selectNodeContents(n);w=r.getBoundingClientRect().width;if(w)h.style.setProperty("--tf",Math.min(100*W/w,H*(pc?H<821?.17:.2:.17)).toFixed(1)+"px");else h.style.removeProperty("--tf")}n=q(".m-hd h1 .nm");var e=n&&n.querySelector("em");if(e){h=n.parentNode;h.style.removeProperty("--l1");h.style.removeProperty("--l2");if(!pc){var L=function(a){r=document.createRange();r.selectNodeContents(a);return r.getBoundingClientRect().width},f=function(x){return parseFloat(getComputedStyle(x).fontSize)};W=h.getBoundingClientRect().width;var a=L(n.firstChild),b=L(e),fh=f(h),fe=f(e);if(a&&b){h.style.setProperty("--l1",(fh*W/a).toFixed(2)+"px");h.style.setProperty("--l2",(fe*W/b).toFixed(2)+"px")}}}}</script>
+<link rel="expect" href="#pret" blocking="render"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la différence entre la timeline de premier visionnage et celle de revisionnage ?","acceptedAnswer":{"@type":"Answer","text":"Le premier visionnage suit l’ordre qui sert le mieux la découverte : une œuvre qui raconte le passé mais gâcherait une surprise vue trop tôt est placée plus tard, en flashback, là où elle s’apprécie sans rien dévoiler. Le revisionnage remet tout à sa place dans l’histoire, dans l’ordre strict des événements, pour qui connaît déjà la saga. Vous choisissez votre parcours en arrivant sur une timeline et pouvez en changer à tout moment sous le plan de la ligne : votre progression suit."}},{"@type":"Question","name":"Quelle est la différence entre FLASHBACK et EN PARALLÈLE ?","acceptedAnswer":{"@type":"Answer","text":"Un FLASHBACK est une œuvre qui se passe plus tôt dans l’histoire, mais que je place plus loin exprès : elle se comprend mieux, ou dévoile moins, quand on connaît ce qui vient après. Une œuvre EN PARALLÈLE se passe en même temps qu’une autre placée avant elle, pas toujours celle juste avant : comme on ne peut pas regarder les deux à la fois, le guide les met l’une après l’autre, et sa note nomme celle avec laquelle elle se déroule (« Pendant La Revanche des Sith »). Je ne le précise que quand ça sert : une histoire à l’autre bout de la galaxie, sans incidence sur le reste, n’a pas le repère, même si elle se passe au même moment. Une œuvre peut être les deux, comme Star Wars Zero Company."}},{"@type":"Question","name":"Que signifie exactement « canon » ?","acceptedAnswer":{"@type":"Answer","text":"Une œuvre canon fait officiellement partie de l’histoire, telle que la reconnaissent ceux qui détiennent la franchise : ce qui s’y passe compte pour la suite. Le reste (versions alternatives, parodies, histoires d’avant un redémarrage) peut être excellent, mais ne compte pas. Chez Star Wars, par exemple, c’est le canon fixé par Lucasfilm depuis 2014, sans les anciennes histoires « Legends ». Quand la canonicité d’une œuvre n’est pas confirmée, comme pour Les Agents du S.H.I.E.L.D. chez Marvel, sa carte le signale."}},{"@type":"Question","name":"Il manque certains médias, pourquoi ?","acceptedAnswer":{"@type":"Answer","text":"Chaque timeline suit un périmètre choisi, expliqué dans l’encadré « Ce qui est écarté » de sa page : œuvres hors canon, adaptations d’une œuvre déjà au guide (novélisations, mangas), LEGO, courts sans histoire. Chez Star Wars, les romans et comics ont leur propre page, le Dossier. Si une œuvre manque vraiment, le bouton « Suggérer une œuvre », au bas de cet encadré, me l’envoie."}},{"@type":"Question","name":"Ce qui est écarté d’une timeline ne me convient pas : comment y remédier ?","acceptedAnswer":{"@type":"Answer","text":"De deux façons, au bas de l’encadré « Ce qui est écarté ». « Ajouter une œuvre » la pose dans votre propre timeline, juste après l’œuvre de votre choix : elle se coche et se compte comme les autres, reste sur votre appareil et part avec votre export. « Suggérer une œuvre » m’envoie un message, comme le lien Contact en bas de chaque page : je lis chaque proposition, et une œuvre qui a sa place rejoint la timeline de tout le monde."}},{"@type":"Question","name":"À quoi sert l’ordre de sortie ?","acceptedAnswer":{"@type":"Answer","text":"À voir les œuvres dans l’ordre où le public les a découvertes, avec ce qu’il savait à chaque sortie. Toutes les timelines le proposent, sauf DC et DC Animation, qui permettent à la place de ne suivre qu’une de leurs lignes."}},{"@type":"Question","name":"Que veulent dire « essentiel », « important » et « optionnel » ?","acceptedAnswer":{"@type":"Answer","text":"Le niveau dit ce que le guide juge indispensable pour suivre la saga. Essentiel : le cœur de l’histoire. Important : ce qui l’enrichit vraiment. Optionnel : pour qui veut tout voir. Les filtres de chaque page, et les réglages (la roue dentée en haut), permettent de n’afficher que les essentiels."}},{"@type":"Question","name":"Les timelines contiennent-elles des spoilers ?","acceptedAnswer":{"@type":"Answer","text":"Non : résumés et notes sont faits pour être lus avant de voir l’œuvre, et les rares passages qui en disent plus sont repliés derrière un bandeau qu’il faut ouvrir soi-même. L’option anti-spoil des réglages cache même le résumé tant que l’œuvre n’est pas cochée."}},{"@type":"Question","name":"Où est gardée ma progression ? Puis-je la perdre ?","acceptedAnswer":{"@type":"Answer","text":"Dans votre navigateur, sur votre appareil : pas de compte, rien ne m’est envoyé. Le revers, c’est qu’un navigateur peut l’effacer ; Safari le fait après sept jours sans visite. Pour ne rien perdre, installez le site comme une application (sur iPhone, c’est ce qui la protège) ou exportez régulièrement votre progression depuis le bloc juste en dessous."}},{"@type":"Question","name":"Comment retrouver ma progression sur un autre appareil ?","acceptedAnswer":{"@type":"Answer","text":"Depuis le bloc « Toutes vos timelines, en un fichier », juste en dessous : un fichier à exporter puis importer, un lien (ou son QR code) qui transporte votre progression sans passer par un serveur, ou la synchro avec votre propre Google Drive."}},{"@type":"Question","name":"Puis-je importer ce que j’ai déjà vu ?","acceptedAnswer":{"@type":"Answer","text":"Oui, depuis Letterboxd pour les films et depuis Trakt pour les films et les séries, épisode par épisode. Déposez votre export dans le bloc en dessous, vérifiez la liste reconnue et validez : rien n’est coché sans votre accord."}},{"@type":"Question","name":"Comment proposer une nouvelle timeline ?","acceptedAnswer":{"@type":"Answer","text":"Votez pour la prochaine ligne parmi les candidates, ou suggérez-en une autre, depuis la case des lignes en chantier, à la fin de la liste plus haut."}},{"@type":"Question","name":"Peut-on utiliser Chronologeek hors ligne ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Installez-le depuis votre navigateur (« Ajouter à l’écran d’accueil » sur téléphone) : les timelines restent consultables sans connexion."}},{"@type":"Question","name":"Qui fait Chronologeek ?","acceptedAnswer":{"@type":"Answer","text":"Un fan, seul, sans publicité ni revente de données. Le site est gratuit ; pour le soutenir, un bouton Ko-fi vous attend en bas de chaque page."}}]}</script>
 </head>
 <body>
@@ -974,7 +1380,7 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
         <span class="m-l">Chaque station est une ère, chaque arrêt une œuvre — dans l’ordre chronologique, tous supports confondus.</span>
         <span class="m-l">Quatorze lignes se parcourent aussi dans l’ordre de sortie des œuvres.</span></p>
     </div>
-    <div class="metro" id="metro"><div class="m-tip" id="m-tip" role="tooltip"></div></div>
+    <div class="metro" id="metro"><div class="m-tip" id="m-tip" role="tooltip"></div></div><script>CG_PLAN();</script>
     <div class="m-foot">
       <div class="m-leg">
         <span><svg width="26" height="14" aria-hidden="true"><line x1="1" y1="7" x2="25" y2="7" stroke="#f0c97c" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="7" r="5" fill="#fffdf7" stroke="#0d0b12" stroke-width="2.4"/></svg>une station = une ère, sa taille = son nombre d'œuvres</span>
@@ -1002,6 +1408,7 @@ if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au
     <span class="t-go">Reprendre ▸</span>
   </a>
 </div>
+<script>CG_BILLET();</script><i id="pret" hidden></i>
 
 <!-- ══ TOUTES LES LIGNES ══════════════════════════════════════════ -->
 <section class="lines" id="uni"><div class="wrap">
@@ -1215,390 +1622,7 @@ if(j>0)k.textContent+=' · '+j+' '+(j===1?"jour":"jours");else k.textContent="Au
   <span class="lbl">19 univers · 550 au dossier</span>
 </div></div>
 
-<script>/* i18n-off */if(window.CG_OPT&&CG_OPT.masque)document.write('<script src="/reglages.js"><\/script>');/* i18n-on */</script>
-<script>
-(function(){
-  'use strict';
-  document.documentElement.className+=' js';
-
-  /* Les douze lignes, dans l'ordre des cases. `e` : les ères de la
-     découverte — [titre, nombre d'œuvres, première date] — relevées dans
-     les data-*.js par la maquette. En vrai, publier.mjs les poserait. */
-  /* i18n-off — les deux langues côte à côte, choisies à l'exécution :
-     [titre français, titre anglais, nombre d'œuvres, première date]. */
-  var EN=document.documentElement.lang==='en';
-  var U=[{"href":"/fr/starwars","c":"--sw","u":"sw","total":78,"img":"/images/starwars-banner.webp","name":"Star Wars","code":"SW"},{"href":"/fr/marvel","c":"--mcu","u":"mcu","total":124,"img":"/images/mcu.webp","name":"Marvel","code":"MCU"},{"href":"/fr/dc","c":"--dc","u":"dc","total":148,"img":"/images/dcmultivers.webp","name":"DC Multivers","code":"DC","nameEn":"DC Multiverse"},{"href":"/fr/avatar","c":"--av","u":"avatar","total":73,"img":"/images/avatar.webp","name":"Avatar Legends","code":"AV"},{"href":"/fr/startrek","c":"--st","u":"startrek","total":248,"img":"/images/startrek.webp","name":"Star Trek","code":"ST"},{"href":"/fr/walkingdead","c":"--twd","u":"twd","total":45,"img":"/images/twd.webp","name":"The Walking Dead","code":"TWD"},{"href":"/fr/dragonage","c":"--da","u":"dragonage","total":44,"img":"/images/dragonage.webp","name":"Dragon Age","code":"DA"},{"href":"/fr/assassinscreed","c":"--ac","u":"assassinscreed","total":112,"img":"/images/acuniverse.webp","name":"Assassin’s Creed","code":"AC"},{"href":"/fr/dcanimation","c":"--dca","u":"dcanimation","total":80,"img":"/images/dcanimation.webp","name":"DC Animation","code":"DCA"},{"href":"/fr/jurassicworld","c":"--jw","u":"jurassic","total":13,"img":"/images/jurassicworld.webp","name":"Jurassic World","code":"JW"},{"href":"/fr/witcher","c":"--wi","u":"witcher","total":55,"img":"/images/witcher.webp","name":"The Witcher","code":"TW"},{"href":"/fr/residentevil","c":"--re","u":"residentevil","total":30,"img":"/images/residentevil.webp","name":"Resident Evil","code":"RE"},{"href":"/fr/bladerunner","c":"--br","u":"bladerunner","total":18,"img":"/images/bladerunnertimeline.webp","name":"Blade Runner","code":"BR"},{"href":"/fr/monsterverse","c":"--mv","u":"monsterverse","total":18,"img":"/images/monsterverse.webp","name":"Monsterverse","code":"MV"},{"href":"/fr/borderlands","c":"--bl","u":"borderlands","total":36,"img":"/images/borderlands.webp","name":"Borderlands","code":"BL"},{"href":"/fr/zelda","c":"--zl","u":"zelda","total":24,"img":"/images/zelda.webp","name":"The Legend of Zelda","code":"ZL"},{"href":"/fr/godofwar","c":"--gow","u":"godofwar","total":17,"img":"/images/gowtimeline.webp","name":"God of War","code":"GOW"},{"href":"/fr/alienpredator","c":"--avp","u":"avp","total":114,"img":"/images/alienpredatortimeline.webp","name":"Alien / Predator","code":"AVP"},{"href":"/fr/pokemon","c":"--pkm","u":"pokemon","total":48,"img":"/images/pokemontimeline.webp","name":"Pokémon","code":"PKM"}];
-  var E={"sw":[["L'ÈRE DE LA RÉPUBLIQUE","THE REPUBLIC ERA",5,"32 BBY"],["LA GUERRE DES CLONES","THE CLONE WARS",15,"22 BBY"],["L'ÈRE DE L'EMPIRE","THE IMPERIAL ERA",12,"19 BBY"],["L'ÈRE DE LA RÉBELLION","THE REBELLION ERA",27,"5 BBY"],["L'ÈRE DE LA NOUVELLE RÉPUBLIQUE","THE NEW REPUBLIC ERA",12,"9 ABY"],["L'ÈRE DU PREMIER ORDRE","THE FIRST ORDER ERA",7,"34 ABY"]],"mcu":[["PHASE I — Saga de l'Infini","PHASE I — The Infinity Saga",11,"1942–1945"],["PHASE II — Saga de l'Infini","PHASE II — The Infinity Saga",21,"2013"],["PHASE III — Saga de l'Infini","PHASE III — The Infinity Saga",27,"2016"],["PHASE IV — Saga du Multivers","PHASE IV — The Multiverse Saga",7,""],["SEGMENT SPIDER-VERSE — avant Spider-Man : No Way Home","SPIDER-VERSE SEGMENT — before Spider-Man: No Way Home",8,"2002"],["SUITE PHASE IV — Saga du Multivers","PHASE IV CONTINUED — The Multiverse Saga",8,"2024"],["PHASE V — Saga du Multivers","PHASE V — The Multiverse Saga",13,"2025"],["SEGMENT FOX — avant Deadpool & Wolverine et Avengers : Doomsday","FOX SEGMENT — before Deadpool & Wolverine and Avengers: Doomsday",12,"1962"],["SUITE PHASE V — Saga du Multivers","PHASE V CONTINUED — The Multiverse Saga",8,"2024"],["PHASE VI — Saga du Multivers (en cours)","PHASE VI — The Multiverse Saga (ongoing)",9,"2022"]],"dc":[["Origines de Superman","Superman origins",3,"2001–2011"],["Origines de Batman","Batman origins",8,"1989"],["Arrowverse","Arrowverse",88,"2012–2014"],["DCEU","DCEU",16,"2013"],["Événement Majeur","Major Event",0,""],["Arrowverse — Après l'événement","Arrowverse — After the event",16,"2019–2020"],["Elseworlds post-événement","Post-event Elseworlds",8,"2020"],["DCU — Nouvel Univers","DCU — New Universe",9,"2016"]],"avatar":[["LIVRE 1 : L'EAU","BOOK ONE: WATER",4,"99 AG"],["LIVRE 2 : LA TERRE","BOOK TWO: EARTH",12,"100 AG"],["LIVRE 3 : LE FEU","BOOK THREE: FIRE",14,"100 AG"],["ÈRE DE AANG","THE AANG ERA",18,"100 AG"],["ÈRE DE YANGCHEN","THE YANGCHEN ERA",2,"483 BG"],["ÈRE DE KYOSHI","THE KYOSHI ERA",3,"296 BG"],["ÈRE DE ROKU","THE ROKU ERA",2,"66 BG"],["ÈRE DE KORRA","THE KORRA ERA",17,"170 AG"],["ÈRE DE PAVI & NISHA","THE PAVI & NISHA ERA",1,"399 AG"]],"startrek":[["21E SIÈCLE","21ST CENTURY",0,"2063"],["22E SIÈCLE","22ND CENTURY",8,"2151"],["23E SIÈCLE","23RD CENTURY",27,"~2230"],["24E SIÈCLE","24TH CENTURY",204,"~2324"],["25E SIÈCLE","25TH CENTURY",1,"2401"],["31E SIÈCLE","31ST CENTURY",1,"~3074"],["32E SIÈCLE","32ND CENTURY",6,"3188"],["43E SIÈCLE","43RD CENTURY",1,"???"]],"twd":[["Épidémie à Los Angeles et au Mexique","Los Angeles & Mexico Outbreak",6,"2010"],["Épidémie à Atlanta","Atlanta Outbreak",6,"2010"],["Géorgie","Georgia",4,"2011"],["Virginie","Virginia",4,"2012"],["Texas","Texas",4,"2012"],["Retour en Virginie","Back to Virginia",2,"2014"],["Retour au Texas","Back to Texas",3,"2010"],["Sur la route","Roadtrip",3,"2020"],["Retour en Virginie","Back to Virginia",5,"2020"],["Retour en Géorgie","Back to Georgia",1,"2022"],["Retour en Virginie","Back to Virginia",1,"2022"],["CRM","CRM",1,"2022"],["De l'autre côté de l'océan","Across the ocean",1,"2023"],["New York","New York",4,"2025"]],"dragonage":[["Le Cinquième Enclin","The Fifth Blight",14,"9:30"],["Le Champion de Kirkwall","The Champion of Kirkwall",9,"9:30-9:31"],["La Guerre des Mages et des Templiers","The Mage-Templar War",6,"9:38"],["L'Inquisition","The Inquisition",6,"9:41"],["L'Ascension du Loup Implacable","The Dread Wolf Rises",9,"~9:41"]],"assassinscreed":[["Saga d'Altaïr","Altaïr Saga",3,"1191"],["Saga d'Ezio","Ezio Saga",17,"1476"],["Saga des Kenway","Kenway Saga",16,"1754-1778"],["Saga Helix & Abstergo","Helix & Abstergo Saga",26,"1789-1794"],["Saga de Layla Hassan","Layla Hassan Saga",39,"70-56 BC"],["Saga de l'Animus Hub","Animus Hub Saga",7,"1724-1725"],["Saga des Assassins à travers l'Histoire","Assassins Through History Saga",4,"751-758"]],"dcanimation":[["DCAU","DCAU",26,"1992–1993"],["DCAMU","DCAMU",32,"2013"],["Arkhamverse","Arkhamverse",22,"YEAR 0"]],"jurassic":[["LES ÎLES D’INGEN","THE INGEN ISLANDS",3,"1993"],["LE PARC ROUVRE","THE PARK REOPENS",3,"2015"],["UN MONDE DE DINOSAURES","A WORLD OF DINOSAURS",6,"2018"],["LES DERNIERS DINOSAURES","THE LAST DINOSAURS",1,"2027"]],"witcher":[["La chronologie de Sapkowski","Sapkowski's Timeline",21,"~1210"],["La chronologie de CD Projekt RED","CD Projekt Red's Timeline",34,"~1235 p.R."]],"residentevil":[["Raccoon City","Raccoon City",9,"1998"],["Après Umbrella","After Umbrella",5,"2004"],["Bioterrorisme mondial","Global Bioterrorism",9,"2009"],["Retour à l’horreur","Back to Horror",7,"2017"]],"bladerunner":[["L’ère Tyrell","The Tyrell Era",6,"2009"],["Le Blackout","The Blackout",4,"2022"],["L’ère Wallace","The Wallace Era",7,"2032"],["L’ère des réplicants","The Replicants Era",1,"2099"]],"monsterverse":[["Skull Island","Skull Island",5,"1973"],["Le Retour de Godzilla","Godzilla Returns",4,"2014"],["L’Éveil des Titans","The Titans Awaken",4,"2019"],["La Terre creuse","Hollow Earth",5,"2024"]],"borderlands":[["Bienvenue sur Pandore","Welcome to Pandora",5,""],["Le Beau Jack","Handsome Jack",13,""],["Descendants de l’Arche","Children of the Vault",8,""],["Kairos","Kairos",10,""]],"zelda":[["Ère céleste","Sky Era",1,""],["Ère de la Force","Force Era",2,""],["Ère du Héros du Temps","Era of the Hero of Time",1,""],["Timeline de la Défaite","Fallen Hero Timeline",9,""],["Timeline de l’enfance","Child Timeline",3,""],["Timeline de l’âge adulte","Adult Timeline",3,""],["Ère des Terres sauvages","Era of the Wilds",5,""]],"godofwar":[["Ère grecque","Greek Era",11,""],["Ère nordique","North Era",6,""]],"avp":[["La Terre, terrain de chasse","Earth, the Hunting Ground",16,"1719"],["L’Âge de Weyland","The Age of Weyland",15,"2023"],["L’Organisme parfait","The Perfect Organism",18,"~2119"],["Colonial Marines","Colonial Marines",46,"~2153"],["Le Futur lointain","The Distant Future",19,"2295"]],"pokemon":[["Timeline classique","Classic Timeline",23,"1996"],["Timeline moderne","Modern Timeline",28,"1996"],["Timeline des remakes","Remake Timeline",21,"~1860-1870"]]};
-  U.forEach(function(x){ if(EN&&x.nameEn) x.name=x.nameEn; });
-  Object.keys(E).forEach(function(k){ E[k]=E[k].map(function(e){ return [EN?e[1]:e[0],e[2],e[3]]; }); });
-  var BOUTS=EN?['Departure','Terminus','Terminus reached','Network','independent lines']:['Départ','Terminus','Terminus atteint','Réseau','lignes indépendantes'];
-  var INDEP={dcanimation:3,witcher:2,pokemon:3};
-  /* i18n-on */
-  /* ── les réglages ──────────────────────────────────────────────────
-     Les univers masqués quittent l'accueil, les favoris passent devant.
-     Quand une option masque des médias, les totaux se recomptent sur ce qui
-     reste à l'écran des pages, depuis `/reglages.js` — sans quoi une ligne
-     plafonnerait sous 100 % pour toujours. Le train lit `cg-train`, que la
-     page pose déjà sur ce qu'elle affiche. */
-  var VIS={};
-  (function(){
-    var O=window.CG_OPT; if(!O) return;
-    var uo=O.o.u||{}, off=0, un=document.querySelector('.slot[data-u]'), grille=un&&un.parentNode;
-    U=U.filter(function(x){
-      if(uo[x.u]!=='off') return true;
-      off++;
-      var el=document.querySelector('.slot[data-u="'+x.u+'"]'); if(el) el.remove();
-      return false;
-    });
-    U=U.filter(function(x){ return uo[x.u]==='fav'; }).concat(U.filter(function(x){ return uo[x.u]!=='fav'; }));
-    if(grille){
-      var lock=grille.querySelector('.slot.lock');
-      U.forEach(function(x){ var el=grille.querySelector('.slot[data-u="'+x.u+'"]'); if(el) grille.insertBefore(el,lock); });
-    }
-    O.accueil={off:off};
-    var Tb=O.masque&&window.CG_TABLE&&CG_TABLE.u;
-    U.forEach(function(x){
-      var rows=Tb&&Tb[x.u]&&Tb[x.u].e; if(!rows) return;
-      var sans=!rows.some(function(e){ return e.some(function(r){ return r[2]==='must'; }); });
-      var vis={}, n=0, c=rows.map(function(e){
-        var k=0; e.forEach(function(r){ if(O.voit(r[1],r[2],r[3],sans)){ vis[r[0]]=1; k++; } }); n+=k; return k; });
-      if(!n) return;                    /* tout masqué : la page s'ouvre entière */
-      VIS[x.u]=vis; x.total=n;
-      if(E[x.u]&&c.length===E[x.u].length)
-        E[x.u]=E[x.u].map(function(e,j){ return [e[0],c[j],e[2]]; }).filter(function(e,j){ return c[j]>0||!rows[j].length; });
-      var el=document.querySelector('.slot[data-u="'+x.u+'"]'), b=el&&el.querySelector('.tl-meta .d-n');
-      if(el) el.dataset.total=n;
-      if(b&&b.nextSibling) b.nextSibling.textContent=b.nextSibling.textContent
-        .replace(/\/\s*[\d\s\u202f\u00a0,]+/,'/ '+n+' ').replace(/\d+(\s+stations)/,E[x.u].length+'$1');
-    });
-    var k=document.getElementById('k-on'), tot=U.reduce(function(s,x){ return s+x.total; },0);
-    if(k&&k.nextSibling) k.nextSibling.textContent=' / '+tot;
-  })();
-  var NAMES={}; U.forEach(function(x){ NAMES[x.u]=x.name; });
-
-  var PARCOURS=/^p-/;
-  function read(u){
-    try{ return Object.keys(JSON.parse(localStorage.getItem('cg-proto-'+(u==='startrek'?'st':u==='dcanimation'?'dcanim':u==='residentevil'?'re':u))||'{}'))
-      .filter(function(k){ return !PARCOURS.test(k)&&(!VIS[u]||VIS[u][k]); }).length; }
-    catch(e){ return 0; }
-  }
-  var WHITE={mcu:1,residentevil:1};
-  var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var SVGNS='http://www.w3.org/2000/svg';
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function nice(t){
-    /* les titres d'ère sont en capitales dans certaines données :
-       on les rend en casse de phrase pour l'infobulle */
-    if(t===t.toUpperCase()){ t=t.toLowerCase(); t=t.charAt(0).toUpperCase()+t.slice(1); }
-    return t.replace(/\s+—\s+.*$/,'');
-  }
-
-  /* ── où en est-on sur une ligne : l'avancée en « unités de station » ── */
-  function progress(x){
-    var eras=E[x.u], sum=0, i;
-    for(i=0;i<eras.length;i++) sum+=eras[i][1];
-    var done=Math.min(read(x.u),x.total);
-    /* le train à la dernière case cochée, comme sur la page (cg-train,
-       posé par e-app.js) ; le décompte ne sert qu'à défaut */
-    var r=null;
-    try{ r=JSON.parse(localStorage.getItem('cg-train')||'{}')[(x.href.split('/').pop()||'').replace(/\.html$/,'').replace(/^en?-/,'')]; }catch(e){}
-    var d=x.total?(typeof r==='number'?r:done/x.total)*sum:0, cum=0;
-    if(done<=0) return {done:0,pos:0,era:-1};
-    for(i=0;i<eras.length;i++){
-      var n=eras[i][1];
-      if(d<=cum+n||i===eras.length-1){
-        var f=n?Math.min(1,(d-cum)/n):1;
-        return {done:done,pos:i+f,era:i};
-      }
-      cum+=n;
-    }
-    return {done:done,pos:eras.length,era:eras.length-1};
-  }
-
-  /* la station où mène « Reprendre » (cg-arret, posé par e-app.js) : le billet
-     annonce l'arrivée, pas le train. À défaut, celle du train. */
-  function arret(x,defaut){
-    var r=null, eras=E[x.u], sum=0, cum=0, i;
-    try{ r=JSON.parse(localStorage.getItem('cg-arret')||'{}')[(x.href.split('/').pop()||'').replace(/\.html$/,'').replace(/^en?-/,'')]; }catch(e){}
-    if(typeof r!=='number') return defaut;
-    for(i=0;i<eras.length;i++) sum+=eras[i][1];
-    for(i=0;i<eras.length;i++){ cum+=eras[i][1]; if(r*sum<=cum) return i; }
-    return defaut;
-  }
-
-  /* ── le plan ─────────────────────────────────────────────────────── */
-  var box=document.getElementById('metro'), tip=document.getElementById('m-tip');
-  var geo=[], first=true;
-
-  /* ── le plan : le Nexus en haut, au centre ; les douze lignes en
-       descendent en faisceau, puis chacune tourne à gauche ou à droite ──
-     Trois choses sont vraies sur ce plan :
-     - la LONGUEUR d'une ligne suit le nombre d'œuvres de l'univers ;
-     - l'ÉCART entre deux stations suit la taille des ères ;
-     - le NOMBRE de stations est le nombre d'ères.
-     Sur téléphone, la moitié de la largeur ne suffit pas : les lignes
-     partent toutes à droite d'un faisceau posé à gauche. */
-  var MAXT=Math.max.apply(null,U.map(function(x){ return x.total; }));
-
-  function len(P){ var s=0; for(var i=1;i<P.length;i++) s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]); return s; }
-  function ptAt(P,s){
-    for(var i=1;i<P.length;i++){
-      var a=P[i-1], b=P[i], l=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      if(s<=l||i===P.length-1){ var f=l?Math.min(1,Math.max(0,s/l)):0;
-        return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, Math.atan2(b[1]-a[1],b[0]-a[0])]; }
-      s-=l;
-    }
-  }
-  function sub(P,s1,s2){
-    var out=[ptAt(P,s1)], acc=0;
-    for(var i=1;i<P.length;i++){
-      acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
-      if(acc>s1&&acc<s2) out.push(P[i]);
-    }
-    out.push(ptAt(P,s2));
-    return 'M'+out.map(function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' L');
-  }
-  function d(P){ return 'M'+P.map(function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' L'); }
-  /* une ligne : elle descend du Nexus, prend son virage arrondi, puis
-     file à l'horizontale — le virage est découpé en petits segments pour
-     que le train et les impulsions le suivent */
-  function route(x,y0,y,r,dir,xe){
-    var P=[[x,y0],[x,y-r]];
-    for(var t=.2;t<1;t+=.2){ var a=t*Math.PI/2; P.push([x+dir*r*(1-Math.cos(a)),y-r*(1-Math.sin(a))]); }
-    P.push([x+dir*r,y]); P.push([xe,y]);
-    return P;
-  }
-
-  /* où poser les stations : chacune au milieu de la part de ligne que
-     son ère occupe (en œuvres), puis on les écarte juste assez pour
-     qu'elles ne se chevauchent pas */
-  function stations(eras,Lv,k){
-    var tot=0; eras.forEach(function(e){ tot+=e[1]; });
-    var rad=eras.map(function(e){ return Math.max(3.8,Math.min(9.5,3.3+Math.sqrt(e[1])*.72))*k; });
-    var cum=0, p=eras.map(function(e){ var c=(cum+e[1]/2)/(tot||1)*Lv; cum+=e[1]; return c; });
-    var lo=rad[0]+4, hi=Lv-rad[rad.length-1]-6, n=p.length, need=0, i;
-    for(i=1;i<n;i++) need+=rad[i]+rad[i-1]+2;
-    var sq=need>hi-lo?(hi-lo)/need:1;
-    for(i=0;i<n;i++){ var gmin=i?(rad[i]+rad[i-1]+2)*sq:0; p[i]=Math.max(p[i],i?p[i-1]+gmin:lo); }
-    for(i=n-1;i>=0;i--){ var gm=i<n-1?(rad[i]+rad[i+1]+2)*sq:0; p[i]=Math.min(p[i],i<n-1?p[i+1]-gm:hi); }
-    return {p:p,rad:rad};
-  }
-
-  /* le train : trois fenêtres et un nez plus clair, dans le sens de la marche */
-  /* le petit wagon des tuiles : celui du plan, à plat */
-  var WAGON='<svg viewBox="0 0 38 20" aria-hidden="true"><rect class="wb" x="1" y="1" width="36" height="18" rx="8"/>'+
-    '<rect class="ww" x="8" y="6" width="5" height="5" rx="1"/><rect class="ww" x="16.5" y="6" width="5" height="5" rx="1"/>'+
-    '<rect class="ww" x="25" y="6" width="5" height="5" rx="1"/></svg>';
-  function train(x,y,ang,k){
-    var w=28*k, h=12*k;
-    return '<g class="m-train" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(ang*180/Math.PI).toFixed(1)+')">'+
-      '<circle class="m-ping" r="'+(10*k)+'"/>'+
-      '<rect class="m-you" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'"/>'+
-      '<rect class="m-win" x="'+(-w*.3)+'" y="'+(-h*.2)+'" width="'+(w*.16)+'" height="'+(h*.4)+'" rx="1"/>'+
-      '<rect class="m-win" x="'+(-w*.06)+'" y="'+(-h*.2)+'" width="'+(w*.16)+'" height="'+(h*.4)+'" rx="1"/>'+
-      '<rect class="m-nose" x="'+(w*.2)+'" y="'+(-h*.3)+'" width="'+(w*.18)+'" height="'+(h*.6)+'" rx="2"/></g>';
-  }
-
-  function build(){
-    var W=box.clientWidth; if(!W) return;
-    var mob=W<700, n=U.length, k=mob?.85:1;
-    var lw=mob?5:7, gap=mob?5:9, r=mob?10:18, bw=mob?0:38, bh=mob?18:22, pd=mob?4:12;
-    var hubH=mob?30:36, hubY=8, hy=hubY+hubH/2;
-    var rowH=mob?46:58, top=hubY+hubH+(mob?40:48);
-    var s='', rows=[], cx, H;
-    geo=[];
-
-    /* le faisceau descend tout droit du Nexus, au centre, sur ordinateur
-       comme sur téléphone. Les univers dans l'ordre du site, un à gauche,
-       un à droite, une paire par rangée ; toutes les lignes ont la même
-       longueur. Dans chaque faisceau, celle qui tourne la première est la
-       plus à l'extérieur. */
-    cx=W/2;
-    var half=[[],[]];
-    U.forEach(function(x,i){ half[i%2].push({x:x,i:i}); });
-    half.forEach(function(side,si){
-      var dir=si?1:-1;
-      side.forEach(function(q,k2){
-        q.dir=dir; q.y=top+k2*rowH;
-        q.tx=cx+dir*(6+(side.length-1-k2)*gap);
-        var xo=cx+dir*(6+(side.length-1)*gap);              /* le plus à l'extérieur */
-        q.bx=dir>0?xo+r+pd:xo-r-pd-bw;
-        q.xs=dir>0?q.bx+bw+pd:q.bx-pd;
-        rows.push(q);
-      });
-    });
-    var nH=half[0].length, Lall=cx-(6+(nH-1)*gap)-r-pd-bw-pd-(mob?8:78);
-    rows.forEach(function(q){ q.Lh=Lall; });
-    H=top+(nH-1)*rowH+(mob?34:28);
-
-    rows.forEach(function(q){
-      var x=q.x, i=q.i, dir=q.dir, y=q.y, eras=E[x.u], m=eras.length;
-      var xe=q.xs+dir*q.Lh;
-      var P=route(q.tx,hy,y,r,dir,xe), Lt=len(P);
-      var sOff=Lt-q.Lh;                                    /* où commence la part à stations */
-      var st=stations(eras,q.Lh,k), p=progress(x);
-      var bd=[0]; for(var j=1;j<m;j++) bd.push((st.p[j-1]+st.p[j])/2); bd.push(q.Lh);
-      var sp=0;
-      if(p.done>0){ var ej=Math.min(m-1,Math.floor(p.pos)), f=Math.min(1,p.pos-ej); sp=p.pos>=m?q.Lh:bd[ej]+(bd[ej+1]-bd[ej])*f; }
-      var spT=sOff+sp;
-      var dl=(i*.06).toFixed(2)+'s';
-      var g='<a class="m-row" href="'+x.href+'" data-i="'+i+'" style="--c:var('+x.c+');--d:'+dl+'"'+
-        ' aria-label="'+esc(x.name+' — '+m+' ères, '+x.total+' œuvres, '+p.done+' vues')+'">';
-      var hx0=Math.max(0,Math.min(q.bx,xe)-10), hx1=Math.min(W,Math.max(q.bx+bw,xe)+10);
-      g+='<rect class="m-hit" x="'+hx0.toFixed(1)+'" y="'+(y-rowH/2)+'" width="'+(hx1-hx0).toFixed(1)+'" height="'+rowH+'"/>';
-      g+='<path class="m-line" pathLength="1" d="'+d(P)+'" stroke-width="'+lw+'"/>';
-      if(p.done>0&&sp<q.Lh) g+='<path class="m-rest m-pop" d="'+sub(P,spT,Lt)+'" stroke-width="'+(lw+1)+'"/>';
-      /* les impulsions ne filent que sur ce qui a été parcouru : elles
-         s'arrêtent là où le train est arrêté */
-      if(p.done>0) g+='<path class="m-flow" d="'+sub(P,hubH/2,spT)+'" stroke-width="'+(lw*.42)+'"/>';
-      g+='<line class="m-end m-pop" x1="'+xe.toFixed(1)+'" y1="'+(y-lw*1.3)+'" x2="'+xe.toFixed(1)+'" y2="'+(y+lw*1.3)+'" stroke-width="'+lw+'"/>';
-      /* le badge sur le tracé, juste après le virage ; le nom au-dessus */
-      if(!mob) g+='<g class="m-pop"><rect class="m-bdg" x="'+q.bx.toFixed(1)+'" y="'+(y-bh/2)+'" width="'+bw+'" height="'+bh+'" rx="'+(mob?4:5)+'" stroke="var(--ink)" stroke-width="2"/>'+
-         '<text class="m-code'+(WHITE[x.u]?' w':'')+'" x="'+(q.bx+bw/2).toFixed(1)+'" y="'+(y+(mob?4.2:5))+'" text-anchor="middle">'+x.code+'</text></g>';
-      var nax=dir>0?q.bx:q.bx+bw, nan=dir>0?'start':'end';
-      var sc='<tspan class="b">'+p.done+'</tspan> / '+x.total;
-      /* sur téléphone, le score passe sous le terminus : la demi-largeur
-         ne tient pas le nom et le score sur une ligne */
-      g+='<text class="m-name" x="'+nax.toFixed(1)+'" y="'+(y-(mob?12:14))+'" text-anchor="'+nan+'">'+esc(x.name)+'</text>';
-      if(mob) g+='<text class="m-sc" x="'+xe.toFixed(1)+'" y="'+(y+19)+'" text-anchor="'+(dir>0?'end':'start')+'">'+sc+'</text>';
-      else g+='<text class="m-sc" x="'+(xe+dir*14).toFixed(1)+'" y="'+(y+5)+'" text-anchor="'+(dir>0?'start':'end')+'">'+sc+'</text>';
-      eras.forEach(function(e,j){
-        var cxs=q.xs+dir*st.p[j], v=p.done>0&&st.p[j]<=sp;
-        g+='<circle class="m-st m-pop'+(v?' v':'')+'" data-j="'+j+'" cx="'+cxs.toFixed(1)+'" cy="'+y+'" r="'+st.rad[j].toFixed(1)+'"/>';
-      });
-      if(p.done>0){ var t=ptAt(P,spT); g+='<g class="m-pop">'+train(t[0],t[1],t[2],k)+'</g>'; }
-      g+='</a>';
-      s+=g;
-      geo[i]={x:x,P:P,s0:hubH/2,s1:Lt,k:k};
-    });
-
-    /* le Nexus : l'étiquette de départ, sur le faisceau */
-    var tw=(n/(mob?1:2)-1)*gap*(mob?1:1)+lw, hw=mob?Math.max(n*gap+30,150):Math.max(2*(6+5*gap)+lw+40,220);
-    var hx=cx;
-    s+='<g class="m-hub"><rect x="'+(hx-hw/2).toFixed(1)+'" y="'+hubY+'" width="'+hw+'" height="'+hubH+'" rx="'+(hubH/2)+'"/>'+
-       '<text x="'+hx.toFixed(1)+'" y="'+(hy+(mob?4.3:5))+'" text-anchor="middle">NEXUS · GARE CENTRALE</text></g>';
-
-    box.innerHTML='<svg xmlns="'+SVGNS+'" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="list">'+s+'</svg>';
-    box.appendChild(tip);
-    box.style.minHeight='';
-    if(first&&!REDUCE){ box.classList.add('go'); setTimeout(function(){ box.classList.remove('go'); },2600); }
-    first=false;
-    lit(at);
-  }
-
-  /* ── l'infobulle d'une station ────────────────────────────────────── */
-  box.addEventListener('mouseover',function(ev){
-    var c=ev.target.closest&&ev.target.closest('.m-st');
-    if(!c){ tip.classList.remove('on'); return; }
-    var row=c.closest('.m-row'), x=U[+row.dataset.i], j=+c.dataset.j, e=E[x.u][j];
-    var br=box.getBoundingClientRect(), cr=c.getBoundingClientRect();
-    tip.style.setProperty('--c','var('+x.c+')');
-    tip.innerHTML='<i>'+esc(x.code)+' · station '+(j+1)+' / '+E[x.u].length+'</i>'+
-      '<b>'+esc(nice(e[0]))+'</b><span>'+(e[1]?e[1]+' œuvre'+(e[1]>1?'s':''):'Événement')+(e[2]?' · dès '+esc(e[2]):'')+'</span>';
-    tip.style.left=(cr.left+cr.width/2-br.left)+'px';
-    tip.style.top=(cr.top-br.top)+'px';
-    tip.classList.add('on');
-  });
-  box.addEventListener('mouseleave',function(){ tip.classList.remove('on'); });
-
-  /* ── le fond suit la ligne pointée, et tourne tout seul sinon ─────── */
-  var layers=[].slice.call(document.querySelectorAll('.m-bg i')), flip=0, at=0, held=false, turn=null;
-  function hero(i){
-    var l=layers[flip=1-flip];
-    l.style.backgroundImage='url('+CG_H(U[i].img)+')';
-    l.classList.add('on'); layers[1-flip].classList.remove('on');
-    document.documentElement.style.setProperty('--ici','var('+U[i].c+')');
-    // la suivante se charge d'avance, sinon le fondu part sur du vide
-    var v=U[(i+1)%U.length].img; setTimeout(function(){ new Image().src=window.CG_H?CG_H(v):v; },1200);
-  }
-  function lit(i){
-    [].forEach.call(box.querySelectorAll('.m-row'),function(a){ a.classList.toggle('lit',+a.dataset.i===i&&!held); });
-  }
-  function show(i){ at=i; hero(i); lit(i); }
-  function play(){ if(!turn&&!REDUCE&&!held&&!document.hidden) turn=setInterval(function(){ show((at+1)%U.length); },4200); }
-  function pause(){ clearInterval(turn); turn=null; }
-  function take(ev){
-    var a=ev.target.closest&&ev.target.closest('.m-row'); if(!a) return;
-    held=true; pause(); var i=+a.dataset.i; if(i!==at) show(i); else lit(i);
-  }
-  box.addEventListener('mouseover',take);
-  box.addEventListener('focusin',take);
-  box.addEventListener('mouseleave',function(){ held=false; lit(at); play(); });
-  box.addEventListener('focusout',function(){ held=false; lit(at); play(); });
-  document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(); else play(); });
-
-  /* ── le billet, les tuiles, la barre du bas ──────────────────────── */
-  function paint(){
-    var doneAll=0,totalAll=0,running=[];
-    U.forEach(function(x){
-      var p=progress(x), el=document.querySelector('.slot[data-u="'+x.u+'"]');
-      totalAll+=x.total; doneAll+=p.done;
-      if(el){
-        el.querySelector('.d-n').textContent=p.done;
-        var eras=E[x.u], m=eras.length, h='<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true">'+
-          '<line x1="0" y1="9" x2="100" y2="9" stroke="var(--c)" stroke-width="5" vector-effect="non-scaling-stroke" opacity=".35"/>'+
-          (p.done?'<line x1="0" y1="9" x2="'+(p.pos/m*100)+'" y2="9" stroke="var(--c)" stroke-width="5" vector-effect="non-scaling-stroke"/>':'')+'</svg>';
-        var dots='';
-        eras.forEach(function(e,j){
-          var v=p.done>0&&(j+.5)<=p.pos;
-          dots+='<i style="left:'+((j+.5)/m*100)+'%" class="'+(v?'v':'')+'"></i>';
-        });
-        var fin=x.total>0&&p.done>=x.total, at=fin?m:p.pos;
-        dots+='<span class="tl-wag'+(p.done?'':' zero')+(fin?' end':'')+'" style="left:clamp(11px,'+(at/m*100)+'%,calc(100% - 11px))">'+WAGON+'</span>';
-        el.querySelector('.tl-line').innerHTML=h+dots;
-        el.classList.toggle('fin',fin);
-        var a=eras[0], z=eras[m-1], te=el.querySelector('.tl-ends');
-        /* DC Animation et The Witcher sont des univers indépendants, pas une
-           ligne qui irait de l'un à l'autre : pas de départ ni de terminus */
-        if(te&&INDEP[x.u]) te.innerHTML='<span><i>'+BOUTS[3]+'</i><b>'+INDEP[x.u]+' '+BOUTS[4]+'</b></span>';
-        else if(te) te.innerHTML='<span><i>'+BOUTS[0]+'</i><b>'+esc(nice(a[0]))+'</b>'+(/\d/.test(a[2])?'<small>'+esc(a[2])+'</small>':'')+'</span>'+
-          '<span><i>'+(fin?BOUTS[2]:BOUTS[1])+'</i><b>'+esc(nice(z[0]))+'</b>'+(/\d/.test(z[2])?'<small>'+esc(z[2])+'</small>':'')+'</span>';
-      }
-      if(p.done>0&&p.done<x.total) running.push({x:x,p:p});
-    });
-    document.getElementById('k-on').textContent=doneAll;
-    var last=null;
-    try{ last=JSON.parse(localStorage.getItem('cg_last')||'null'); }catch(e){}
-    var head=(last&&running.filter(function(o){return o.x.u===last.u;})[0])||
-      running.slice().sort(function(a,b){return b.p.done-a.p.done;})[0];
-    /* la barre du bas : un tronçon par univers, qui y mène */
-    var kb=document.getElementById('k-bar');
-    if(kb) kb.innerHTML=U.map(function(x){
-      var d=progress(x).done, q=x.total?d/x.total*100:0;
-      return '<a href="'+x.href+'" class="'+(d?'on':'')+(d&&d>=x.total?' fin':'')+'" style="--c:var('+x.c+');--q:'+q.toFixed(1)+'%"'+
-        ' title="'+esc(x.name)+' · '+d+' / '+x.total+'" aria-label="'+esc(x.name)+', '+d+' / '+x.total+'">'+
-        '<span>'+x.code+'</span><i></i></a>';
-    }).join('');
-
-    var r=document.getElementById('resume');
-    if(!running.length){ r.hidden=true; return; }
-    var x=head.x, st_=arret(x,head.p.era), era=E[x.u][st_];
-    r.hidden=false;
-    var a=document.getElementById('resume-link');
-    a.href=x.href+'#reprendre';
-    a.style.setProperty('--c','var('+x.c+')');
-    var st=document.getElementById('t-stub');
-    st.className='t-stub'+(WHITE[x.u]?' w':'');
-    st.firstChild.textContent=x.code;
-    document.getElementById('t-nm').textContent=x.name;
-    document.getElementById('t-st').textContent='Station '+(st_+1)+' · '+nice(era[0]);
-    document.getElementById('t-pc').textContent=Math.round(head.p.done/x.total*100)+' %';
-    at=U.indexOf(x);
-  }
-
-  /* ── menu replié ───────────────────────────────────────────────── */
-
-
-  paint();
-  hero(at);
-  build();
-  var rz=null;
-  window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(build,120); });
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(build);
-  function launch(){ setTimeout(play,2500); }
-  if(document.readyState==='complete') launch(); else window.addEventListener('load',launch);
-})();
-</script>
+<script>CG_TUILES();</script>
 <script src="/app.js"></script>
 <script src="/pwa.js"></script>
 <script data-goatcounter="https://arcanerval.goatcounter.com/count"

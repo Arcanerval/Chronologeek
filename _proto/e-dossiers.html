@@ -879,7 +879,7 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
       '<span class="lm-cnt"><b>'+TOTAL+'</b> '+T.cnt+'</span>'+
       '<p class="lm-now">'+(done?T.now+T.lb+(p.j+1)+' · <em>'+esc(E[p.j][0])+'</em>':T.start+'<em>'+esc(E[0][0])+'</em>')+'</p>';
     etage(map);
-    if(first&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if(first&&!map.dataset.vu&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
       requestAnimationFrame(function(){ map.classList.add('go'); });
     first=false;
   }

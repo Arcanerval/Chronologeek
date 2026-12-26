@@ -786,6 +786,9 @@ details[open] .chevd{transform:rotate(180deg)}
 <link rel="stylesheet" href="/cinema.css" media="screen"/>
 <style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}.stn,.stn-txt{opacity:1!important;transform:none!important}</style>
 <script>window.CIN_T=function(){var q=function(s){return document.querySelector(s)},pc=matchMedia("(min-width:721px)").matches,n=q(".ln-head .nm"),W,h,r,w,H=innerHeight;if(n){h=n.parentNode;W=h.closest(".wrap").clientWidth-(pc?120:44);h.style.setProperty("--tf","100px");r=document.createRange();r.selectNodeContents(n);w=r.getBoundingClientRect().width;if(w)h.style.setProperty("--tf",Math.min(100*W/w,H*(pc?H<821?.17:.2:.17)).toFixed(1)+"px");else h.style.removeProperty("--tf")}n=q(".m-hd h1 .nm");var e=n&&n.querySelector("em");if(e){h=n.parentNode;h.style.removeProperty("--l1");h.style.removeProperty("--l2");if(!pc){var L=function(a){r=document.createRange();r.selectNodeContents(a);return r.getBoundingClientRect().width},f=function(x){return parseFloat(getComputedStyle(x).fontSize)};W=h.getBoundingClientRect().width;var a=L(n.firstChild),b=L(e),fh=f(h),fe=f(e);if(a&&b){h.style.setProperty("--l1",(fh*W/a).toFixed(2)+"px");h.style.setProperty("--l2",(fe*W/b).toFixed(2)+"px")}}}}</script>
+<style>.cg-att .ticket>*,.cg-att #hud-btn>*{visibility:hidden}</style>
+<script>window.CG_VUE=(function vue(K, V) { var H = document.documentElement, P = location.pathname.replace(/\.html$/, ''), C = 'cg-vue:' + P, L = null, v = null, bon = false, ecrits = {}, pret = false; var cle = new RegExp('^(' + K + '(-|$)|cg-perso|cg-titres|cg-options|cg-filtres)'); var hors = /[?&](de|a|embed|integre)=/.test(location.search); function h(s) { for (var n = 5381, i = 0; i < s.length; i++) n = n * 33 ^ s.charCodeAt(i) | 0; return n + '.' + s.length } function sig() { for (var t = [], i = 0; i < L.length; i++) { var k = L.key(i); if (cle.test(k)) t.push(k + '=' + L.getItem(k)) } return h(t.sort().join('|') + (/^#(rewatch|replay|release)$/.test(location.hash) ? location.hash : '')); } function id(i) { return document.getElementById(i) } try { L = localStorage; if (!hors) v = JSON.parse(L.getItem(C) || 'null'); bon = !!v && v.v === V && v.s === sig(); if (!bon && !hors && (L.getItem(K) || '').length > 2) { H.classList.add('cg-att'); setTimeout(function () { H.classList.remove('cg-att') }, 7000) } if (bon && v.f) H.classList.add('cg-fini'); } catch (e) { bon = false } function garder(e, prop, base, nom) { if (!e) return; var D = Object.getOwnPropertyDescriptor(base, prop), der = null, deja = bon && v.b[nom] || []; ecrits[nom] = []; Object.defineProperty(e, prop, { configurable: true, get: D.get, set: function (x) { var m = h(String(x)); if (ecrits[nom].indexOf(m) < 0) ecrits[nom].push(m); if (ecrits[nom].length > 4) ecrits[nom].shift(); if (!pret && deja.indexOf(m) > -1) return; if (m === der && prop === 'innerHTML') return; der = m; D.set.call(this, x); } }); } var F = { poser: function (i) { var e = id(i); try { if (i === 'nx') { var x = bon && v.n; if (!x) return; document.currentScript.insertAdjacentHTML('afterend', x); H.classList.remove('res-nx'); return; } if (i === 'stats') { var B = document.querySelectorAll('.ln-board .s'); if (!bon || !v.t || B.length !== v.t.length) return; v.t.forEach(function (y, j) { var b = B[j].querySelector('b'); if (b && y[0] != null && b.textContent !== y[0] && b.getAttribute('aria-label') !== y[0]) b.textContent = y[0]; if (y[1]) B[j].hidden = true }); return; } if (bon && v.h[i] && (i !== 'ln-map' || v.w === innerWidth)) { e.innerHTML = v.h[i]; if (i === 'ln-map') { e.dataset.vu = '1'; e.style.cssText = v.p || '' } } else if (bon && i === 'ln-map') v.b.map = []; } catch (z) { bon = false } if (i === 'ln-map') garder(e, 'innerHTML', Element.prototype, 'map'); if (i === 'ticket') { ['t-k', 't-nm', 't-st'].forEach(function (k) { garder(id(k), 'textContent', Node.prototype, k) }); garder(id('start'), 'innerHTML', Element.prototype, 'start'); } }, fini: function () { pret = true; H.classList.remove('cg-att') }, photo: function () { if (!L || hors || !pret || H.classList.contains('cg-fini-go')) return; var o = { v: V, s: sig(), t: [], w: innerWidth, d: Date.now(), h: {}, b: ecrits, f: H.classList.contains('cg-fini') }, m = id('ln-map'), n = document.querySelector('.nx'); ['ln-map', 'ticket', 'hud-btn'].forEach(function (i) { var e = id(i); if (e && e.firstChild) o.h[i] = e.innerHTML }); if (m) o.p = m.style.cssText; if (n) o.n = n.outerHTML; [].forEach.call(document.querySelectorAll('.ln-board .s'), function (s) { var b = s.querySelector('b'); o.t.push([b && (b.getAttribute('aria-label') || b.textContent), s.hidden]) }); try { for (var A = [], i = 0; i < L.length; i++) { var k = L.key(i); if (k.indexOf('cg-vue:') === 0 && k !== C) A.push(k) } if (A.length > 23) { A.map(function (k) { return [(/"d":(\d+)/.exec(L.getItem(k)) || [])[1] || 0, k] }).sort(function (a, b) { return a[0] - b[0] }).slice(0, A.length - 23).forEach(function (a) { L.removeItem(a[1]) }) } L.setItem(C, JSON.stringify(o)); } catch (e) { try { L.removeItem(C) } catch (z) {} } } }; return F; })("cg-proto-dossier-sw",1)</script>
+<link rel="expect" href="#pret" blocking="render"/>
 </head>
 <body>
 
@@ -826,7 +829,7 @@ details[open] .chevd{transform:rotate(180deg)}
     </div><script>CIN_T()</script>
     <p class="dek">Every upcoming Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, DC Animation, Jurassic World, The Witcher,
       Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War and Alien / Predator release — updated every single day.</p>
-    <div class="ln-map" id="ln-map" aria-label="Map of the timeline"></div>
+    <div class="ln-map" id="ln-map" aria-label="Map of the timeline"></div><script>CG_VUE.poser("ln-map")</script>
     <div class="ln-board" id="ln-board">
       <div class="s"><b id="b-n" class="pl" aria-label="…"><span class="w"><i style="--i:0">…</i></span></b><span>upcoming releases</span></div>
       <div class="s"><b id="b-u" class="pl" aria-label="…"><span class="w"><i style="--i:0">…</i></span></b><span>universes departing</span></div>
@@ -836,7 +839,7 @@ details[open] .chevd{transform:rotate(180deg)}
     if(n<=0) return 'TODAY';
     if(n===1) return 'TOMORROW';
     return 'D‑'+n;
-  };L.forEach(function(e){U[e[1]]=1;M[e[0].slice(0,7)]=1});if(L.length&&L[0][0]){P('b-n',L.length);P('b-u',Object.keys(U).length);P('b-p',cd(Math.round((new Date(L[0][0]+'T00:00:00')-T)/864e5)));P('b-m',Object.keys(M).length)}})()</script>
+  };L.forEach(function(e){U[e[1]]=1;M[e[0].slice(0,7)]=1});if(L.length&&L[0][0]){P('b-n',L.length);P('b-u',Object.keys(U).length);P('b-p',cd(Math.round((new Date(L[0][0]+'T00:00:00')-T)/864e5)));P('b-m',Object.keys(M).length)}})()</script><script>CG_VUE.poser("stats")</script>
     <!-- l'agenda de e-app.js se pose juste après ce repère, en bas du premier
          écran, sous le tableau des départs -->
     <span class="fx" hidden></span>
@@ -876,7 +879,122 @@ details[open] .chevd{transform:rotate(180deg)}
   </div>
 </div>
 
-<div id="cal"></div>
+<div id="cal"></div><script>window.CG_RES=function(c){document.documentElement.classList.remove('res-'+c)};
+(function(){
+  var FR = document.documentElement.lang !== 'en';
+  var UNIS = [
+    ['',               FR ? 'Tous les univers' : 'All universes'],
+    ['starwars',       'Star Wars'],
+    ['marvel',         'Marvel'],
+    ['dc',             'DC'],
+    ['avatar',         'Avatar Legends'],
+    ['startrek',       'Star Trek'],
+    ['twd',            'The Walking Dead'],
+    ['assassinscreed', 'Assassin’s Creed'],
+    ['witcher',        'The Witcher'],
+    ['bladerunner',    'Blade Runner'],
+    ['monsterverse',   'Monsterverse'],
+    ['jurassic',       'Jurassic World'],
+    ['borderlands',    'Borderlands'],
+    ['zelda',          'The Legend of Zelda'],
+    ['godofwar',       'God of War'],
+    ['avp',            'Alien / Predator'],
+    ['residentevil',   'Resident Evil']
+  ];
+  var T = FR ? {
+    titre: 'Les sorties dans votre agenda',
+    dek:   'Un abonnement, et chaque sortie datée arrive toute seule dans votre calendrier — épisodes compris, mis à jour chaque jour.',
+    uni:   'Univers',
+    apple: 'Apple · Outlook',
+    goog:  'Google Agenda',
+    copie: 'Copier l’adresse',
+    ok:    'Adresse copiée'
+  } : {
+    titre: 'Releases in your calendar',
+    dek:   'Subscribe once, and every dated release lands in your calendar on its own, episodes included, updated daily.',
+    uni:   'Universe',
+    apple: 'Apple · Outlook',
+    goog:  'Google Calendar',
+    copie: 'Copy address',
+    ok:    'Address copied'
+  };
+  var CSS = [
+    '.ag{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;',
+    '  justify-content:center;gap:10px 12px}',
+    '.ag-t{flex:1 1 100%;font-size:13.5px;line-height:1.5;color:rgba(255,253,247,.72)}',
+    '.ag-t b{color:var(--paper);font-weight:700;margin-right:6px}',
+    '.ag select{font:inherit;font-size:13px;background:var(--ink);color:var(--paper);',
+    '  border:1px solid var(--line);padding:7px 10px;border-radius:0}',
+    '.ag a,.ag button{font-family:\'Big Shoulders Display\',sans-serif;font-weight:800;',
+    '  font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;',
+    '  padding:7px 14px;border:2px solid var(--hot);color:var(--hot);background:none;',
+    '  text-decoration:none;display:inline-flex;align-items:center;gap:7px}',
+    '@media(hover:hover) and (pointer:fine){.ag a:hover,.ag button:hover{background:var(--hot);color:var(--ink)}}',
+    '.ag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}',
+    '.ag button.ok{border-color:#81c784;color:#81c784}',
+    '@media(hover:hover) and (pointer:fine){.ag button.ok:hover{background:none}}',
+    '@media(max-width:560px){.ag select{flex:1 1 100%}.ag a,.ag button{flex:1 1 auto;justify-content:center}}'
+  ].join('');
+  function pose(){
+    var dek = document.querySelector('.attract .dek');
+    if (!dek || !document.getElementById('cal') || document.querySelector('.ag')) { CG_RES('ag', null); return; }
+    var st = document.createElement('style');
+    st.textContent = CSS;
+    document.head.appendChild(st);
+    var box = document.createElement('div');
+    box.className = 'ag';
+    box.id = 'agenda';
+    box.innerHTML =
+      '<p class="ag-t"><b></b><span></span></p>' +
+      '<label class="skip" for="ag-u"></label><select id="ag-u"></select>' +
+      '<a id="ag-a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span></span></a>' +
+      '<a id="ag-g" target="_blank" rel="noopener"><span></span></a>' +
+      '<button type="button" id="ag-c"><span></span></button>';
+    var q = function(s){ return box.querySelector(s); };
+    q('.ag-t b').textContent = T.titre;
+    q('.ag-t span').textContent = T.dek;
+    q('label').textContent = T.uni;
+    q('#ag-a span').textContent = T.apple;
+    q('#ag-g span').textContent = T.goog;
+    q('#ag-c span').textContent = T.copie;
+    var sel = q('#ag-u');
+    UNIS.forEach(function(u){
+      var o = document.createElement('option');
+      o.value = u[0]; o.textContent = u[1];
+      sel.appendChild(o);
+    });
+    function adresse(){
+      return location.host + '/agenda/' + (FR ? 'fr' : 'en') +
+             (sel.value ? '-' + sel.value : '') + '.ics';
+    }
+    function maj(){
+      var w = 'webcal://' + adresse();
+      q('#ag-a').href = w;
+      q('#ag-g').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(w);
+      var b = q('#ag-c');
+      b.classList.remove('ok');
+      b.firstChild.textContent = T.copie;
+    }
+    sel.addEventListener('change', maj);
+    q('#ag-c').addEventListener('click', function(){
+      var b = this, url = 'https://' + adresse();
+      var fait = function(){ b.classList.add('ok'); b.firstChild.textContent = T.ok; };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(fait, function(){ prompt('', url); });
+      else prompt('', url);
+    });
+    maj();
+    var fx = document.querySelector('.fx');
+    var ref = fx || dek;
+    var pere = ref.parentNode;
+    document.documentElement.classList.remove('res-ag');
+    var avant = pere.getBoundingClientRect().height;
+    pere.insertBefore(box, ref.nextSibling);
+    CG_RES('ag', pere.getBoundingClientRect().height - avant);
+  }
+  if (false)
+    document.addEventListener('DOMContentLoaded', pose);
+  else pose();
+})();</script><i id="pret" hidden></i>
 
 <div class="wrap">
   <p class="empty" id="empty" hidden>Nothing matches. Try another spelling, or turn
@@ -1222,7 +1340,7 @@ details[open] .chevd{transform:rotate(180deg)}
       '<span class="lm-cnt"><b id="lm-n">'+total+'</b> '+(total>1?'releases':'release')+'</span>'+
       '<p class="lm-now">Next station: <em>'+esc(MOIS[parseInt(months[0].slice(5),10)-1]+' '+months[0].slice(0,4))+'</em></p>';
     etage(map);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if(!map.dataset.vu&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
       requestAnimationFrame(function(){ map.classList.add('go'); });
   }
 

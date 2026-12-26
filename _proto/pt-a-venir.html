@@ -1209,7 +1209,7 @@ details[open] .chevd{transform:rotate(180deg)}
       '<span class="lm-cnt"><b id="lm-n">'+total+'</b> '+(total>1?'lançamentos':'lançamento')+'</span>'+
       '<p class="lm-now">Próxima estação: <em>'+esc(MOIS[parseInt(months[0].slice(5),10)-1]+' '+months[0].slice(0,4))+'</em></p>';
     etage(map);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if(!map.dataset.vu&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
       requestAnimationFrame(function(){ map.classList.add('go'); });
   }
 

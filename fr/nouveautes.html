@@ -745,6 +745,9 @@ a.card:focus-visible{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--c
 <link rel="stylesheet" href="/cinema.css" media="screen"/>
 <style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}.stn,.stn-txt{opacity:1!important;transform:none!important}</style>
 <script>window.CIN_T=function(){var q=function(s){return document.querySelector(s)},pc=matchMedia("(min-width:721px)").matches,n=q(".ln-head .nm"),W,h,r,w,H=innerHeight;if(n){h=n.parentNode;W=h.closest(".wrap").clientWidth-(pc?120:44);h.style.setProperty("--tf","100px");r=document.createRange();r.selectNodeContents(n);w=r.getBoundingClientRect().width;if(w)h.style.setProperty("--tf",Math.min(100*W/w,H*(pc?H<821?.17:.2:.17)).toFixed(1)+"px");else h.style.removeProperty("--tf")}n=q(".m-hd h1 .nm");var e=n&&n.querySelector("em");if(e){h=n.parentNode;h.style.removeProperty("--l1");h.style.removeProperty("--l2");if(!pc){var L=function(a){r=document.createRange();r.selectNodeContents(a);return r.getBoundingClientRect().width},f=function(x){return parseFloat(getComputedStyle(x).fontSize)};W=h.getBoundingClientRect().width;var a=L(n.firstChild),b=L(e),fh=f(h),fe=f(e);if(a&&b){h.style.setProperty("--l1",(fh*W/a).toFixed(2)+"px");h.style.setProperty("--l2",(fe*W/b).toFixed(2)+"px")}}}}</script>
+<style>.cg-att .ticket>*,.cg-att #hud-btn>*{visibility:hidden}</style>
+<script>window.CG_VUE=(function vue(K, V) { var H = document.documentElement, P = location.pathname.replace(/\.html$/, ''), C = 'cg-vue:' + P, L = null, v = null, bon = false, ecrits = {}, pret = false; var cle = new RegExp('^(' + K + '(-|$)|cg-perso|cg-titres|cg-options|cg-filtres)'); var hors = /[?&](de|a|embed|integre)=/.test(location.search); function h(s) { for (var n = 5381, i = 0; i < s.length; i++) n = n * 33 ^ s.charCodeAt(i) | 0; return n + '.' + s.length } function sig() { for (var t = [], i = 0; i < L.length; i++) { var k = L.key(i); if (cle.test(k)) t.push(k + '=' + L.getItem(k)) } return h(t.sort().join('|') + (/^#(rewatch|replay|release)$/.test(location.hash) ? location.hash : '')); } function id(i) { return document.getElementById(i) } try { L = localStorage; if (!hors) v = JSON.parse(L.getItem(C) || 'null'); bon = !!v && v.v === V && v.s === sig(); if (!bon && !hors && (L.getItem(K) || '').length > 2) { H.classList.add('cg-att'); setTimeout(function () { H.classList.remove('cg-att') }, 7000) } if (bon && v.f) H.classList.add('cg-fini'); } catch (e) { bon = false } function garder(e, prop, base, nom) { if (!e) return; var D = Object.getOwnPropertyDescriptor(base, prop), der = null, deja = bon && v.b[nom] || []; ecrits[nom] = []; Object.defineProperty(e, prop, { configurable: true, get: D.get, set: function (x) { var m = h(String(x)); if (ecrits[nom].indexOf(m) < 0) ecrits[nom].push(m); if (ecrits[nom].length > 4) ecrits[nom].shift(); if (!pret && deja.indexOf(m) > -1) return; if (m === der && prop === 'innerHTML') return; der = m; D.set.call(this, x); } }); } var F = { poser: function (i) { var e = id(i); try { if (i === 'nx') { var x = bon && v.n; if (!x) return; document.currentScript.insertAdjacentHTML('afterend', x); H.classList.remove('res-nx'); return; } if (i === 'stats') { var B = document.querySelectorAll('.ln-board .s'); if (!bon || !v.t || B.length !== v.t.length) return; v.t.forEach(function (y, j) { var b = B[j].querySelector('b'); if (b && y[0] != null && b.textContent !== y[0] && b.getAttribute('aria-label') !== y[0]) b.textContent = y[0]; if (y[1]) B[j].hidden = true }); return; } if (bon && v.h[i] && (i !== 'ln-map' || v.w === innerWidth)) { e.innerHTML = v.h[i]; if (i === 'ln-map') { e.dataset.vu = '1'; e.style.cssText = v.p || '' } } else if (bon && i === 'ln-map') v.b.map = []; } catch (z) { bon = false } if (i === 'ln-map') garder(e, 'innerHTML', Element.prototype, 'map'); if (i === 'ticket') { ['t-k', 't-nm', 't-st'].forEach(function (k) { garder(id(k), 'textContent', Node.prototype, k) }); garder(id('start'), 'innerHTML', Element.prototype, 'start'); } }, fini: function () { pret = true; H.classList.remove('cg-att') }, photo: function () { if (!L || hors || !pret || H.classList.contains('cg-fini-go')) return; var o = { v: V, s: sig(), t: [], w: innerWidth, d: Date.now(), h: {}, b: ecrits, f: H.classList.contains('cg-fini') }, m = id('ln-map'), n = document.querySelector('.nx'); ['ln-map', 'ticket', 'hud-btn'].forEach(function (i) { var e = id(i); if (e && e.firstChild) o.h[i] = e.innerHTML }); if (m) o.p = m.style.cssText; if (n) o.n = n.outerHTML; [].forEach.call(document.querySelectorAll('.ln-board .s'), function (s) { var b = s.querySelector('b'); o.t.push([b && (b.getAttribute('aria-label') || b.textContent), s.hidden]) }); try { for (var A = [], i = 0; i < L.length; i++) { var k = L.key(i); if (k.indexOf('cg-vue:') === 0 && k !== C) A.push(k) } if (A.length > 23) { A.map(function (k) { return [(/"d":(\d+)/.exec(L.getItem(k)) || [])[1] || 0, k] }).sort(function (a, b) { return a[0] - b[0] }).slice(0, A.length - 23).forEach(function (a) { L.removeItem(a[1]) }) } L.setItem(C, JSON.stringify(o)); } catch (e) { try { L.removeItem(C) } catch (z) {} } } }; return F; })("cg-proto-dossier-sw",1)</script>
+<link rel="expect" href="#pret" blocking="render"/>
 </head>
 <body>
 
@@ -784,13 +787,13 @@ a.card:focus-visible{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--c
       <span class="tag" id="tag"><em>▸</em> <span id="tag-t"></span></span>
     </div><script>CIN_T()</script>
     <p class="dek">Tout ce qui bouge sur Chronologeek — le site est vivant, et voici la preuve.</p>
-    <div class="ln-map" id="ln-map" aria-label="Plan du journal"></div>
+    <div class="ln-map" id="ln-map" aria-label="Plan du journal"></div><script>CG_VUE.poser("ln-map")</script>
     <div class="ln-board" id="ln-board">
       <div class="s"><b id="b-n" class="pl" aria-label="42"><span class="w"><i style="--i:0">4</i><i style="--i:1">2</i></span></b><span>changements</span></div>
       <div class="s"><b id="b-l" class="pl" aria-label="20"><span class="w"><i style="--i:0">2</i><i style="--i:1">0</i></span></b><span>ouvertures</span></div>
       <div class="s" style="--k:var(--uni)"><b id="b-a" class="pl" aria-label="22"><span class="w"><i style="--i:0">2</i><i style="--i:1">2</i></span></b><span>arrêts ajoutés</span></div>
       <div class="s"><b id="b-m" class="pl" aria-label="7"><span class="w"><i style="--i:0">7</i></span></b><span>mois au journal</span></div>
-    </div><script>(function(){var s=document.currentScript,B=s.previousElementSibling,g=0,D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');addEventListener('click',function(){g=1},{capture:true,once:true});[].forEach.call(B.querySelectorAll('.s>b'),function(b){Object.defineProperty(b,'textContent',{configurable:true,get:function(){return D.get.call(b)},set:function(v){b.cgEcrit=1;v=String(v).trim();if(!v||v===b.getAttribute('aria-label'))return;var i=0;b.setAttribute('aria-label',v);D.set.call(b,'');v.split(/\s+/).forEach(function(m,k){if(k)b.appendChild(document.createTextNode(' '));var w=document.createElement('span');w.className='w';Array.from(m).forEach(function(c){var e=document.createElement('i');e.textContent=c;if(/['’.:!,\-\u2011/–~]/.test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';e.style.setProperty('--i',i++);w.appendChild(e)});b.appendChild(w)});b.classList.toggle('vif',!!g)}})});})()</script>
+    </div><script>(function(){var s=document.currentScript,B=s.previousElementSibling,g=0,D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');addEventListener('click',function(){g=1},{capture:true,once:true});[].forEach.call(B.querySelectorAll('.s>b'),function(b){Object.defineProperty(b,'textContent',{configurable:true,get:function(){return D.get.call(b)},set:function(v){b.cgEcrit=1;v=String(v).trim();if(!v||v===b.getAttribute('aria-label'))return;var i=0;b.setAttribute('aria-label',v);D.set.call(b,'');v.split(/\s+/).forEach(function(m,k){if(k)b.appendChild(document.createTextNode(' '));var w=document.createElement('span');w.className='w';Array.from(m).forEach(function(c){var e=document.createElement('i');e.textContent=c;if(/['’.:!,\-\u2011/–~]/.test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';e.style.setProperty('--i',i++);w.appendChild(e)});b.appendChild(w)});b.classList.toggle('vif',!!g)}})});})()</script><script>CG_VUE.poser("stats")</script>
   </div>
 </section>
 
@@ -818,7 +821,39 @@ a.card:focus-visible{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--c
   </div>
 </div>
 
-<div id="log"></div>
+<div id="log"></div><script>window.CG_RES=function(c){document.documentElement.classList.remove('res-'+c)};
+(function(){
+  var FR = document.documentElement.lang !== 'en';
+  function pose(){
+    var lien = document.querySelector('link[type="application/atom+xml"]');
+    var dek  = document.querySelector('.attract .dek');
+    if (!lien || !dek || document.querySelector('.fx')) { CG_RES('fx', null); return; }
+    if (!document.getElementById('tag-t')) { CG_RES('fx', null); return; }
+    var st = document.createElement('style');
+    st.textContent =
+      '.fx{margin-top:12px;font-size:13px}' +
+      '.fx a{color:var(--hot);text-decoration:none;' +
+        'border-bottom:1px solid color-mix(in srgb,var(--hot) 40%,transparent);padding-bottom:1px}' +
+      '@media(hover:hover) and (pointer:fine){.fx a:hover{border-bottom-color:var(--hot)}}' +
+      '.fx span{color:rgba(255,253,247,.55);margin-left:7px}';
+    document.head.appendChild(st);
+    var p = document.createElement('p');
+    p.className = 'fx';
+    p.innerHTML = '<a></a><span></span>';
+    p.firstChild.href = lien.getAttribute('href');
+    p.firstChild.textContent = FR ? 'Suivre par flux RSS' : 'Follow by RSS';
+    p.lastChild.textContent  = FR ? 'sans compte, sans algorithme'
+                                  : 'no account, no algorithm';
+    var pere = dek.parentNode;
+    document.documentElement.classList.remove('res-fx');
+    var avant = pere.getBoundingClientRect().height;
+    pere.insertBefore(p, dek.nextSibling);
+    CG_RES('fx', pere.getBoundingClientRect().height - avant);
+  }
+  if (false)
+    document.addEventListener('DOMContentLoaded', pose);
+  else pose();
+})();</script><i id="pret" hidden></i>
 
 <div class="wrap">
   <p class="empty" id="empty" hidden>Rien ne correspond. Rallumez les filtres que vous avez éteints.</p>
@@ -1034,7 +1069,7 @@ a.card:focus-visible{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--c
       '<span class="lm-cnt"><b id="lm-n">'+total+'</b> '+(total>1?'changements':'changement')+'</span>'+
       '<p class="lm-now">Dernière station : <em>'+esc(newest?newest.label:'')+'</em></p>';
     etage(map);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if(!map.dataset.vu&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
       requestAnimationFrame(function(){ map.classList.add('go'); });
   }
 

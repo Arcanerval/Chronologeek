@@ -4678,7 +4678,7 @@ window.CG_KO = function(box, relance){
        après. `#intro` est dans un `.wrap`, lui-même dans le `<main>`. */
     var intro = document.getElementById('intro');
     var hote  = intro && intro.parentNode;
-    if (!hote || !hote.parentNode || document.querySelector('.nx')) { CG_RES('nx', null); return; }
+    if (!hote || !hote.parentNode) { CG_RES('nx', null); return; }
 
     var st = document.createElement('style');
     st.textContent = CSS;
@@ -4719,7 +4719,12 @@ window.CG_KO = function(box, relance){
     q('.nx-d').textContent = dateDe(entree);
     q('.nx-a').textContent = T.tout;
 
-    hote.parentNode.insertBefore(box, hote);
+    /* l'empreinte de la visite d'avant (empreinte.mjs) est déjà là : on ne la
+       remplace que si l'annonce a changé */
+    box.dataset.dit = q('.nx-in').textContent + '|' + (entree.poster || '');
+    var vieux = document.querySelector('.nx');
+    if (vieux && vieux.dataset.dit === box.dataset.dit) box = vieux;
+    else { if (vieux) vieux.remove(); hote.parentNode.insertBefore(box, hote); }
     CG_RES('nx', box.getBoundingClientRect().height);
   }
 
@@ -4755,7 +4760,7 @@ window.CG_KO = function(box, relance){
       }
       /* Rien à venir : la place se libère, et la fois suivante on n'en
          réserve plus. */
-      if (!suite.length) { CG_RES('nx', 0); return; }
+      if (!suite.length) { var fane = document.querySelector('.nx'); if (fane) fane.remove(); CG_RES('nx', 0); return; }
       suite.sort(function(a, b){ return iso(a) < iso(b) ? -1 : iso(a) > iso(b) ? 1 : 0; });
 
       var n = Math.round((new Date(iso(suite[0]) + 'T00:00:00') - jour) / 86400000);
@@ -7509,9 +7514,9 @@ window.CG_N = function(s){
     document.head.appendChild(st);
 
     var stub = tk.querySelector('.t-stub');
-    if (stub) { var ok = document.createElement('span'); ok.className = 'cg-ok'; ok.innerHTML = OK; stub.appendChild(ok); }
+    if (stub && !stub.querySelector('.cg-ok')) { var ok = document.createElement('span'); ok.className = 'cg-ok'; ok.innerHTML = OK; stub.appendChild(ok); }
     var bar = document.querySelector('#hud-btn .bar');
-    if (bar) {
+    if (bar && !bar.parentNode.querySelector('.cg-fin-chip')) {
       var chip = document.createElement('span');
       chip.className = 'cg-fin-chip';
       chip.innerHTML = OK + '<span>' + MOT + '</span>';

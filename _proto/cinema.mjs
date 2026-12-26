@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { survolCss } from './tactile.mjs';
 import { decode } from './jsonld.mjs';
 import { version } from './images-legeres.mjs';
+import { tete as vueTete, poser, vehicule, feuilles, toutDeSuite, ATTENDRE, PRET } from './empreinte.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
@@ -347,6 +348,7 @@ const SUIVRE = '<script>(function(H){var q=function(s){return document.querySele
 export const LIEN = TYPES + SUIVRE + '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
   '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}' +
   '.stn,.stn-txt{opacity:1!important;transform:none!important}</style>';
+const APP = readFileSync(join(ICI, 'e-app.js'), 'utf8').replace(/\r\n/g, '\n');
 export const FIN = '<script src="/cinema.js"></script>';
 
 export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
@@ -370,7 +372,7 @@ export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
     pose(/[ \t]*else if\([^\n]*\) poseAsk\(\);\r?\n/, '', 'ouverture de la question d’entrée');
   voies(h, langue, moi, pose, problemes, ou);
 
-  if (genre === 'accueil') { pose(/(<div class="m-hd">\s*<h1>[\s\S]*?<\/h1>)/, '$1<script>CIN_T()</script>', 'titre'); return h; }
+  if (genre === 'accueil') { pose(/(<div class="m-hd">\s*<h1>[\s\S]*?<\/h1>)/, '$1<script>CIN_T()</script>', 'titre'); pose(/<script>CG_BILLET\(\);<\/script>/, m => m + PRET, 'fin du premier écran'); pose(/<\/head>/i, () => ATTENDRE + '</head>', 'attente'); return h; }
 
   // le haut de page : la première phrase répète le compteur, celle de la progression reste
   pose(/(<div class="ln-head">[\s\S]*?<\/h1>[\s\S]*?<\/div>)/, '$1<script>CIN_T()</script>', 'titre');
@@ -389,11 +391,26 @@ export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
   // les deux liens sous les voies : `e-app.js` les anime, il ne les crée plus (le Dossier n'a pas d'itinéraire)
   if (genre !== 'dossier-sw') pose(/(<div class="ln-go">[\s\S]*?)(\n    <\/div>\s*<\/div>\s*<\/section>)/, (_, a, z) => `${a}
       <div class="iti-2"><button type="button" class="iti-b">${T[langue].iti}</button><button type="button" id="partage-l" class="iti-b">${T[langue].partage}</button></div>${z}`, 'liens sous les voies', /class="ln-go"/.test(h));
+  // l'empreinte : ce qui dépend de la progression reprend son état fini avant le premier affichage
+  const cle = h.match(/\bKEY *= *'(cg-proto-[\w-]+)'/), veh = cle && vehicule(APP, univ);
+  pose(/<\/head>/i, () => `${cle ? `<style>${feuilles(APP)}${veh}</style>\n` : ''}${vueTete(cle ? cle[1] : 'cg-proto-dossier-sw')}\n</head>`, 'empreinte');
+  pose(/<div class="ln-map[^>]*id="ln-map"[^>]*><\/div>/, m => m + poser('ln-map'), 'plan de l’empreinte');
+  if (cle) {
+    pose(/<div class="wrap ticket-row">[\s\S]*?\r?\n<\/div>/, m => m + poser('ticket'), 'billet de l’empreinte');
+    pose(/<button class="hud-bar"[\s\S]*?<\/button>/, m => m + poser('hud-btn'), 'barre de l’empreinte');
+    pose(/<main id="body">/, m => m + poser('nx') + PRET, 'prochaine sortie de l’empreinte');
+    pose(/<\/head>/i, () => ATTENDRE + '</head>', 'attente');
+    // le train de série laissait sa place au véhicule à l'arrivée d'`e-app.js`
+    if (veh) pose(/var TRAIN='[\s\S]*?<\/svg>';/, `var TRAIN='<span class="veh" aria-hidden="true"></span>';`, 'train');
+  }
+  if (genre === 'a-venir') pose(/<div id="cal"><\/div>/, m => m + toutDeSuite(langue, "box.id = 'agenda'") + PRET, 'agenda');
+  if (genre === 'nouveautes') pose(/<div id="log"><\/div>/, m => m + toutDeSuite(langue, "p.className = 'fx'") + PRET, 'ligne RSS');
+  if (genre === 'a-venir' || genre === 'nouveautes') pose(/<\/head>/i, () => ATTENDRE + '</head>', 'attente');
   const { fixes = {}, script = '' } = chiffresDe(genre, langue, h);
   pose(/<div class="ln-board[^>]*>(?:\s*(?:<!--[\s\S]*?-->\s*)?<div class="s"[^>]*>[\s\S]*?<\/div>)+\s*<\/div>/, b => colorer(b).replace(/<b([^>]*)>([^<]+)<\/b>/g, (_, a, x0) => {
     const x = String(fixes[(a.match(/id="([^"]+)"/) || [])[1]] ?? x0);
     return `<b${a} class="pl" aria-label="${x}">${palette(decode(x))}</b>`;
-  }) + `<script>${CHIFFRES}${script}})()</script>`, 'compteur');
+  }) + `<script>${CHIFFRES}${script}})()</script>` + poser('stats'), 'compteur');
   pose(/(<details class="filt">\s*<summary>)[^<]*/, (_, a) => a + SV('<path d="M4 6h16M7 12h10M10 18h4"/>', 'fi') + T[langue].filtres, 'filtres', false);
   return h;
 }

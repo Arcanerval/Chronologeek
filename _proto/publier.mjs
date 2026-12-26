@@ -567,10 +567,6 @@ const RES_SR = { d: 76.08, m: 65.35 };
 const RES_AG = { d: 114.8, m: 223.05 };
 const RES_FX = { d: 30.85, m: 30.85 };
 
-// Le plan se dessine avec un train de série, que `e-app.js` remplace par le véhicule de l'univers :
-// il se cache d'ici là, sinon on voit l'un puis l'autre.
-const RES_VEH = "<style>.lm-train:not(:has(.veh))>svg{visibility:hidden}</style>";
-
 // La place du plan de ligne (`#ln-map`) et de celui de l'accueil (`#metro`), que
 // les scripts de page dessinent en fin de corps : sur une connexion lente la page
 // se peint avant, plan vide, et le dessin poussait le billet « Commencer » de 50 à
@@ -847,8 +843,6 @@ function publier(route, langue) {
   h = h.replace(/(<meta charset="[^"]*"\s*\/?>)/i,
                 `$1\n${PWA}\n${LIEN_FLUX(langue)}\n${PRERENDU_CSS}` +
                 (reservations(route.cle, langue) ? `\n${reservations(route.cle, langue)}` : '') +
-                (SOURCES[route.cle] ? `
-${RES_VEH}` : '') +
                 reservePlan(c.url) +
                 (route.cle === 'accueil' ? `\n${BOOT}` : ''));
   // La roue dentée des réglages, juste avant le drapeau de langue (voir reglages.mjs).
