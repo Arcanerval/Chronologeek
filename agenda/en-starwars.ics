@@ -73,6 +73,22 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:4eaf49c6dbfd5db81915-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Ahsoka — Escape from Thrawn 3
+DESCRIPTION:Ahsoka — Escape from Thrawn 3 is the upcoming third issue of 
+ the 2027 comic miniseries Star Wars: Ahsoka — Escape from Thrawn. It wil
+ l tell the story of Ezra Bridger's escape from the Chimaera during the eve
+ nts of the finale of the first season of the live-action television series
+  Star Wars: Ahsoka. The issue will be written by Rodney Barnes using a sto
+ ry by Dave Filoni\, illustrated by Andrea Di V…\n\nhttps://chronologeek.
+ app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:920da95001af982d6e6b-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270406

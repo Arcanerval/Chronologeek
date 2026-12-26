@@ -22,13 +22,10 @@ DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Ahsoka — Escape from Thrawn 1
-DESCRIPTION:Comic\n\nAhsoka — Escape from Thrawn 1 is the upcoming first 
- issue of the 2027 comic miniseries Star Wars: Ahsoka — Escape from Thraw
- n. It will tell the story of Ezra Bridger's escape from the Chimaera durin
- g the events of the finale of the first season of the live-action televisi
- on series Star Wars: Ahsoka. The issue will be written by Rodney Barnes us
- ing a story by Dave Filoni\, illustrated by Andrea Di V…\n\nhttps://chro
- nologeek.app/fr/a-venir
+DESCRIPTION:Comic\n\nAhsoka — Escape from Thrawn 1 est le premier numéro
+  de la série de bandes dessinées Star Wars: Ahsoka — Escape from Thraw
+ n écrit par Rodney Barnes et Dave Filoni.\n\nhttps://chronologeek.app/fr/
+ a-venir
 URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -48,13 +45,10 @@ DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270225
 SUMMARY:Ahsoka — Escape from Thrawn 2
-DESCRIPTION:Comic\n\nAhsoka — Escape from Thrawn 2 is the upcoming second
-  issue of the 2027 comic miniseries Star Wars: Ahsoka — Escape from Thra
- wn. It will tell the story of Ezra Bridger's escape from the Chimaera duri
- ng the events of the finale of the first season of the live-action televis
- ion series Star Wars: Ahsoka. The issue will be written by Rodney Barnes u
- sing a story by Dave Filoni\, illustrated by Andrea Di …\n\nhttps://chro
- nologeek.app/fr/a-venir
+DESCRIPTION:Comic\n\nAhsoka — Escape from Thrawn 2 est le deuxième numé
+ ro de la série de bandes dessinées Star Wars: Ahsoka — Escape from Thr
+ awn écrit par Rodney Barnes et Dave Filoni.\n\nhttps://chronologeek.app/f
+ r/a-venir
 URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -67,6 +61,19 @@ SUMMARY:Tales from the Outer Rim: The Legend of Beggar's Canyon
 DESCRIPTION:Comic\n\nTales from the Outer Rim: The Legend of Beggar's Canyo
  n est une bande dessinée one-shot écrite par Greg Pak.\n\nhttps://chrono
  logeek.app/fr/a-venir
+URL:https://chronologeek.app/fr/a-venir
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4eaf49c6dbfd5db81915-fr@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Ahsoka — Escape from Thrawn 3
+DESCRIPTION:Comic\n\nAhsoka — Escape from Thrawn 3 est le troisième num
+ éro de la série de bandes dessinées Star Wars: Ahsoka — Escape from T
+ hrawn écrit par Rodney Barnes et Dave Filoni.\n\nhttps://chronologeek.app
+ /fr/a-venir
 URL:https://chronologeek.app/fr/a-venir
 TRANSP:TRANSPARENT
 END:VEVENT
