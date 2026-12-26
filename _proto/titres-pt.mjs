@@ -48,7 +48,7 @@ if (cache.forme !== FORME) cache = { forme: FORME };
 const garde = () => { if (!CHECK) fs.writeFileSync(CACHE_F, JSON.stringify(cache)); };
 
 const ECRAN = new Set(['film', 'filmanim', 'serie', 'anime', 'short', 'special', 'web', 'video']);
-const ECRIT = new Set(['roman', 'comic', 'jeunesse', 'audio']);
+const ECRIT = new Set(['roman', 'comic', 'manga', 'jeunesse', 'audio']);
 
 /* Jamais doublé en portugais : la liste de l'espagnol, plus *Black Lotus*,
    que Crunchyroll ne double qu'en espagnol (sous-titrée en portugais). La

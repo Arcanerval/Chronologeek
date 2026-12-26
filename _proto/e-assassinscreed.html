@@ -71,7 +71,7 @@
      DLC garde la teinte claire du jeu, le film reprend le bleu de la
      charte, et la fiction audio — une seule entrée, « Gold » — prend un
      vert d'eau, la seule encre encore libre à côté du comic. */
-  --t-jeu:#ffb74d; --t-dlc:#ffcc80; --t-roman:#a99cf9; --t-comic:#4dd0e1;
+  --t-jeu:#ffb74d; --t-dlc:#ffcc80; --t-roman:#a99cf9; --t-manga:#f0525a; --t-comic:#4dd0e1;
   --t-film:#64b5f6; --t-video:#f472b6; --t-audio:#80cbc4;
   /* l'encre des souvenirs, celle de l'encadré qui porte la date dans
      l'univers. Elle garde le rouge qu'elle a toujours eu : l'univers étant
@@ -1674,7 +1674,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-board stats">
       <div class="s"><b id="s-jeu">33</b><span>Jeux</span></div>
       <div class="s"><b id="s-dlc">22</b><span>DLC</span></div>
-      <div class="s"><b id="s-roman">25</b><span>Livres</span></div>
+      <div class="s"><b id="s-roman">22</b><span>Livres</span></div>
+      <div class="s"><b id="s-manga">3</b><span>Mangas</span></div>
       <div class="s"><b id="s-comic">24</b><span>Comics</span></div>
       <div class="s"><b id="s-tot">112</b><span>Arrêts</span></div>
     </div>
@@ -2279,7 +2280,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
        document les laissait faux sans rien signaler : « 34 games » pour
        33 jeux. Ils se comptent maintenant dans les données, comme le
        total juste au-dessus. */
-    ['jeu','dlc','roman','comic'].forEach(function(t){
+    ['jeu','dlc','roman','manga','comic'].forEach(function(t){
       var b=$('#s-'+t);
       if(b) b.textContent=ALL.filter(function(e){return e.type===t;}).length;
     });

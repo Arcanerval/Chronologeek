@@ -91,6 +91,9 @@ export const TETE_REGLAGES = TOUJOURS + '<script>(function(){' +
   '?{matches:true,media:q,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}}' +
   ':m.call(window,q)}}' +
   'if(c)document.write("<style>"+c+"</style>");' +
+  // « Toujours vertical » : le verrou tombe à chaque changement de page, il se repose donc ici.
+  // Hors de l'appli installée, le navigateur le refuse, et c'est sans effet.
+  'if(o.droit)try{screen.orientation.lock("portrait").catch(function(){})}catch(e){}' +
   'window.CG_OPT={o:o,en:en,masque:!!((o.t&&o.t.length)||o.n||(o.vf&&!en)),' +
   'ex:function(){return Object.keys(o).length?o:void 0},' +
   'voit:function(t,l,v,sansMust){if(T[t])return false;if(v&&o.vf&&!en)return false;' +
@@ -119,7 +122,7 @@ const PLURIELS = {
   // 14 novembre 2026, la quatrième depuis le 15
   film: ['Films', 'Movies', 'Películas', 'Filmes'], filmanim: ['Films animés', 'Animated movies', 'Películas animadas', 'Filmes animados'], serie: ['Séries', 'Series', 'Series', 'Séries'],
   anime: ['Séries animées', 'Animated series', 'Series animadas', 'Séries animadas'], jeu: ['Jeux vidéo', 'Video games', 'Videojuegos', 'Videogames'], dlc: ['DLC', 'DLC', 'DLC', 'DLC'],
-  comic: ['Comics', 'Comics', 'Cómics', 'Quadrinhos'], roman: ['Romans', 'Novels', 'Novelas', 'Romances'], jeunesse: ['Romans jeune adulte', 'Young adult novels', 'Novelas juveniles', 'Romances juvenis'],
+  comic: ['Comics', 'Comics', 'Cómics', 'Quadrinhos'], manga: ['Mangas', 'Manga', 'Mangas', 'Mangás'], roman: ['Romans', 'Novels', 'Novelas', 'Romances'], jeunesse: ['Romans jeune adulte', 'Young adult novels', 'Novelas juveniles', 'Romances juvenis'],
   audio: ['Livres audio', 'Audiobooks', 'Audiolibros', 'Audiolivros'], short: ['Courts métrages', 'Short films', 'Cortometrajes', 'Curtas-metragens'], video: ['Vidéos', 'Videos', 'Videos', 'Vídeos'],
   web: ['Webséries', 'Web series', 'Webseries', 'Websséries'], special: ['Spéciaux', 'Specials', 'Especiales', 'Especiais'],
 };

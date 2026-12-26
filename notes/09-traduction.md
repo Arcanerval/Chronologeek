@@ -70,6 +70,6 @@ ES et PT : `notes/06-espagnol-portugais.md`.
 
 ## Ce que contient le Dossier
 
-- Un manga : `k:"comic"`, `note:"Manga"`. Titre français : BnF, par le titre anglais de la série.
+- Un manga : `k:"manga"`, `type:"Manga"` (type `manga` sur les timelines, manhua édité en manga compris). Pluriel : « Mangas » en français et en espagnol, « Mangás » en portugais, **« Manga » en anglais**. Titre français : BnF, par le titre anglais de la série.
 - Écartés par Niko, ne pas reproposer : adaptations d'œuvres déjà au guide (*The Book of Boba Fett*, mangas *The Mandalorian* et *Fallen Order*), *Beyond Victory*, one-shots sans histoire (*Life Day*, *Tales from the Rancor Pit*, *Tales from the Death Star*, *Jaxxon*, *Journey to Danger!*).
 - L'ordre est celui de Niko, pas celui de Wookieepedia (*Vague de Terreur* en 23 BBY).

@@ -81,7 +81,7 @@ html[data-v=h] .stn-img::after{content:'';position:absolute;inset:0;background:l
 html[data-v=h] .stn-txt{position:absolute;left:0;right:0;bottom:calc(var(--hud-h,50px) + 44px);margin:0;opacity:calc(1 - 1.6*var(--k,0))}
 html[data-v=h] .stn-k,html[data-v=h] .stn-meta{color:var(--paper)}
 html[data-v=h] .era-sec>.wrap:not(.stn){position:relative;z-index:1}
-html[data-v=h] .rows{position:relative;padding-top:40px;padding-bottom:30svh}
+html[data-v=h] .rows{position:relative;padding-top:40px;padding-bottom:64px}
 html[data-v=h] .rows::before,html[data-v=h] .rows::after{content:'';position:absolute;left:calc(var(--rail)/2 - 3px);width:6px;top:0;background:var(--paper);pointer-events:none}
 html[data-v=h] .rows::before{bottom:0;opacity:.45}
 html[data-v=h] .rows::after{height:var(--f,0px);background:var(--uni)}
@@ -163,6 +163,7 @@ html[data-v=h] .era-sec.seg .rows::before{background:repeating-linear-gradient(v
 html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-card>.bu-head{grid-template-columns:30vw minmax(0,1fr) 24px;column-gap:18px}
 html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-fig{width:30vw}
 html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.must) .bu-card>.bu-sub{padding-left:calc(30vw + 18px)}
+html[data-da=c]:is([data-v=g],[data-v=h]) .bu:has(.lv.imp) .bu-card>.bu-sub{padding-left:calc(24vw + 28px)}
 }
 @media(max-width:720px){
 html[data-da=c] .era-sec.seg{padding-left:0;margin-left:0;--rail:36px}

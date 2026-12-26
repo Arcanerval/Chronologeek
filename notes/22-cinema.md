@@ -27,6 +27,9 @@ Il habille les pages existantes : données, moteur, URL et clés du navigateur n
 - Le menu se cache selon le sens du défilement, et rien d'autre. Il revient au clavier (`focusin`) ou en remontant de 24 px.
 - Grosse sortie : `fond`, `fondBandeau`, `arret` de `SORTIES` (`avant.mjs`), voies `#officiel`, `#chronologeek`, `#saga`, `#tout`.
 - « Prochain départ » entre la recherche et les timelines, avant `#resume`. Barre du bas : un tronçon par univers, de largeur égale, sans véhicule.
+- **Jamais d'`overflow:hidden` sur `<body>`** : il devient une zone de défilement et le bandeau collant part en haut de la page. Le verrou du menu ouvert est sur `<html>`.
+- Ce qui est collé sous le bandeau (`.sieve`, `.ztabs`) monte avec lui, même durée, même courbe, à toutes les largeurs.
+- Le mot « Univers » du titre prend l'encre de l'univers affiché derrière (`--ici`, posé par `hero()`).
 - Récap de l'année : ne paraît qu'avec une coche datée (`cg-dates`).
 
 ## Fiches d'œuvres
@@ -37,10 +40,15 @@ Il habille les pages existantes : données, moteur, URL et clés du navigateur n
 
 ## Écran du parcours
 
+- **Il est écrit et ouvert dans le HTML** (`ASK_JS` de `cinema.mjs`), textes et plan compris : posé après coup par `cinema.js`, il s'habillait sous les yeux du lecteur. `cinema.js` n'y garde que les gestes.
+
 Il ne s'ouvre seul que sur les pages qui proposent découvrir **et** revoir ; `#choix` l'ouvre toujours. Le réglage `arrivee` ne concerne que l'accueil.
 
 ## Pièges
 
 - `<header>` apparaît dans des commentaires CSS : `habiller()` cherche le menu et le pied après `</head>`.
+- La coche se cale sur la tête de la carte (`--tete`), pas sur la carte : une liste d'épisodes l'envoyait dans le vide.
+- Les statistiques du haut ne s'animent qu'après un geste ; au téléphone, six ou plus se rangent par trois.
+- Des boutons de filtre peuvent arriver après la mise en page (À venir, le radar) : le rangement les suit par un `MutationObserver`.
 - Hauteur du haut de page changée : `node _proto/mesurer-plans.mjs`, puis republier.
 - Le texte légal entier est au bas de la page Confidentialité, relevé dans le pied **des sources** : le corriger là. Les sources de données restent citées au pied.

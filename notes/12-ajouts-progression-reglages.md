@@ -47,6 +47,7 @@ Presque tout vit dans `e-app.js` (une copie pour toutes les pages, bilingue par 
 - **Écartés par Niko** : parcours par défaut, thème clair, « À venir » allégé.
 - `reglages.mjs` pose dans le `<head>` `CG_OPT` (`o`, `voit()`, `masque`, `ex()`) et la roue ; sous 440 px la roue passe dans le tiroir (`.dw-rg`). Il écrit `/reglages.js`.
 - **`voit()` est la seule règle de masquage.** `sansMust` pour DC. Les `p-` ne sont jamais masqués.
+- `droit` (« Toujours vertical ») : l'appli tourne avec l'écran (`orientation:any` du manifeste) ; le verrou n'existe que dans l'appli installée sur Android, la case ne paraît que là et le `<head>` le repose à chaque page.
 - **Trier après la résolution des parcours** (`CG_OPT.garde()` sur `ERAS`), sinon les coches des entrées masquées seraient effacées. Une option ne retire jamais rien du stockage.
 - Une ère vidée disparaît, les autres gardent leur rang (`era.rg`, `CG_OPT.rang()`) : encres, `ARTS`, codes. Badges calés sur `PLEIN` et `CG_OPT.voitId`.
 - Un lien vers une œuvre masquée suspend le tri. Le rappel dit ce que la page a retiré (`O.stat`).

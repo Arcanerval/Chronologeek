@@ -147,14 +147,16 @@ export const RE_TRADUCTIONS = [
   ['The Winters Family', 'La Famille Winters'],
   ['Ethan and Rose’s story completed', 'L’histoire d’Ethan et Rose terminée'],
   ['Biohazard Master', 'Maître du Biohazard'],
+  ['Manga', 'Mangas'],
+  ['MANGA', 'MANGA'],
   ['Resident Evil 100% completed', 'Resident Evil terminé à 100 %'],
 
   /* ── le reste du gabarit, propre à cet univers ───────────────────── */
   ['Reset your Resident Evil progress?', 'Réinitialiser votre progression Resident Evil ?'],
-  ['Games · Movies · Show · Books · Comics', 'Jeux · Films · Série · Livres · Comics'],
-  ['Games · Movies · Show · Books · Comics — the whole Resident Evil universe in its most '
+  ['Games · Movies · Show · Manga · Comics', 'Jeux · Films · Série · Mangas · Comics'],
+  ['Games · Movies · Show · Manga · Comics — the whole Resident Evil universe in its most '
    + 'optimized order.',
-   'Jeux · Films · Série · Livres · Comics — tout l’univers Resident Evil dans son ordre le '
+   'Jeux · Films · Série · Mangas · Comics — tout l’univers Resident Evil dans son ordre le '
    + 'plus optimisé.'],
   ['Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
    + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of '

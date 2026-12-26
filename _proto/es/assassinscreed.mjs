@@ -1,6 +1,7 @@
 /* Assassin's Creed en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
   "Chronologeek — Assassin’s Creed (proto E)": "Chronologeek — Assassin’s Creed (proto E)",
+  "Manga": "Mangas",
   "Games · DLC · Books · Comics": "Juegos · DLC · Libros · Cómics",
   "Games · DLC · Books · Comics — the whole Assassin’s Creed universe in its most optimized order.":
     "Juegos · DLC · Libros · Cómics: todo el universo Assassin’s Creed en su orden más optimizado.",

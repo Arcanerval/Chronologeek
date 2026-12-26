@@ -1,9 +1,10 @@
 /* Resident Evil en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
   "Chronologeek — Resident Evil (proto E)": "Chronologeek — Resident Evil (proto E)",
-  "Games · Movies · Show · Books · Comics": "Juegos · Películas · Serie · Libros · Cómics",
-  "Games · Movies · Show · Books · Comics — the whole Resident Evil universe in its most optimized order.":
-    "Juegos · Películas · Serie · Libros · Cómics: todo el universo Resident Evil en su orden más optimizado.",
+  "Manga": "Mangas",
+  "Games · Movies · Show · Manga · Comics": "Juegos · Películas · Serie · Mangas · Cómics",
+  "Games · Movies · Show · Manga · Comics — the whole Resident Evil universe in its most optimized order.":
+    "Juegos · Películas · Serie · Mangas · Cómics: todo el universo Resident Evil en su orden más optimizado.",
   "Resident Evil line map": "Plano de la línea Resident Evil",
   "End of the Resident Evil line ·": "Fin de la línea Resident Evil ·",
   "Resident Evil line complete": "Línea Resident Evil completada",

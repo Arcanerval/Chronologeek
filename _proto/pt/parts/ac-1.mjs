@@ -1,5 +1,6 @@
 /* Assassin's Creed — première partie : page, accroche, sagas, notes, premiers synopsis. */
 export default {
+  "Manga": "Mangás",
   "Games · DLC · Books · Comics": "Jogos · DLC · Livros · Quadrinhos",
   "Games · DLC · Books · Comics — the whole Assassin’s Creed universe in its most optimized order.": "Jogos · DLC · Livros · Quadrinhos: todo o universo Assassin’s Creed na ordem mais otimizada.",
   "Assassin’s Creed line map": "Mapa da linha Assassin’s Creed",

@@ -313,6 +313,9 @@ export default {
   'Full timeline': 'Cronologia completa',
   'Edit': 'Modificar',
   'Show my route': 'Ver meu itinerário',
+  'Share this timeline': 'Compartilhar a cronologia',
+  'Every timeline': 'Todas as cronologias',
+  'Timeline': 'Cronologia',
   'Link copied': 'Link copiado',
 
   /* ── réglages ──────────────────────────────────────────────────────── */
@@ -339,6 +342,7 @@ export default {
   'Default': 'Padrão',
   'My country': 'Meu país',
   'No animations (line and ticks)': 'Sem animações (linha e marcações)',
+  'Keep the screen upright': 'Manter a tela na vertical',
   'No intro screen on the home page': 'Sem tela de abertura no início',
   'Stronger contrast': 'Mais contraste',
   'Larger text': 'Texto maior',
@@ -397,8 +401,8 @@ export const RETOUCHES = [
    "film: ['Filmes', 'Movies'], filmanim: ['Filmes animados', 'Animated movies'], serie: ['Séries', 'Series'],"],
   ["anime: ['Séries animées', 'Animated series'], jeu: ['Jeux vidéo', 'Video games'], dlc: ['DLC', 'DLC'],",
    "anime: ['Séries animadas', 'Animated series'], jeu: ['Videogames', 'Video games'], dlc: ['DLC', 'DLC'],"],
-  ["comic: ['Comics', 'Comics'], roman: ['Romans', 'Novels'], jeunesse: ['Romans jeune adulte', 'Young adult novels'],",
-   "comic: ['Quadrinhos', 'Comics'], roman: ['Romances', 'Novels'], jeunesse: ['Romances juvenis', 'Young adult novels'],"],
+  ["comic: ['Comics', 'Comics'], manga: ['Mangas', 'Manga'], roman: ['Romans', 'Novels'], jeunesse: ['Romans jeune adulte', 'Young adult novels'],",
+   "comic: ['Quadrinhos', 'Comics'], manga: ['Mangás', 'Manga'], roman: ['Romances', 'Novels'], jeunesse: ['Romances juvenis', 'Young adult novels'],"],
   ["audio: ['Livres audio', 'Audiobooks'], short: ['Courts métrages', 'Short films'], video: ['Vidéos', 'Videos'],",
    "audio: ['Audiolivros', 'Audiobooks'], short: ['Curtas-metragens', 'Short films'], video: ['Vídeos', 'Videos'],"],
   ["web: ['Webséries', 'Web series'], special: ['Spéciaux', 'Specials']",

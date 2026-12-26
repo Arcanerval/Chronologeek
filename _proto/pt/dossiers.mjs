@@ -6,6 +6,7 @@ export default {
   ...memes(ES),
   "Chronologeek — Deep Dives (proto E)": "Chronologeek — Dossiês (proto E)",
   "works": "obras",
+  "Manga": "Mangás",
   "stations": "estações",
   "Star Wars Deep Dive": "Dossiê Star Wars",
   "Deep Dive selection": "Seleção de Dossiês",

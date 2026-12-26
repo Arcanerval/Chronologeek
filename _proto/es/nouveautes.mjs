@@ -69,7 +69,7 @@ export default {
   "Added at the end of the Blade Runner timeline, in 2099: the series opens a fourth era, The Replicants Era.": "Añadida al final de la cronología Blade Runner, en 2099: la serie abre una cuarta era, la era de los replicantes.",
   "Added at the end of the Avatar Legends timeline, in 399 AG, in a new era: the Pavi & Nisha Era.": "Añadida al final de la cronología Avatar Legends, en 399 AG, en una nueva era: la era de Pavi y Nisha.",
   "Added to the Star Wars timeline, in 5-10 ABY, just before The Mandalorian.": "Añadida a la cronología Star Wars, en 5-10 ABY, justo antes de The Mandalorian.",
-  "The games, the animated movies and the mangas in chronological order — 30 works, from the Raccoon City outbreak in 1998 to Shadows of Rose in 2037.":
+  "The games, the animated movies and the manga in chronological order — 30 works, from the Raccoon City outbreak in 1998 to Shadows of Rose in 2037.":
     "Los juegos, las películas animadas y los mangas en orden cronológico: 30 obras, del brote de Raccoon City en 1998 a Shadows of Rose en 2037.",
   "Sapkowski's books and CD Projekt RED's games and comics, in two columns side by side — 54 works, from The Road of No Return to Blood Stone.":
     "Los libros de Sapkowski y los juegos y cómics de CD Projekt RED, en dos columnas una al lado de la otra: 54 obras, de The Road of No Return a Blood Stone.",

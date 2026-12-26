@@ -53,7 +53,7 @@ import { erreur404 } from './erreur404.mjs';
 import { recherche } from './recherche.mjs';
 import { films } from './films.mjs';
 import { series } from './series.mjs';
-import { embed } from './embed.mjs';
+import { embed, lignesEmbed } from './embed.mjs';
 import { recap } from './recap.mjs';
 import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './reglages.mjs';
 import { flux } from './flux.mjs';
@@ -603,7 +603,7 @@ function reservations(cle, langue) {
     const auj = new Date().toISOString().slice(0, 10);
     const vient = radar.some(e => {
       if (e.universe !== u) return false;
-      const ecrit = e.kindKey === 'comic' || e.kindKey === 'novel';
+      const ecrit = ['comic', 'novel', 'manga'].includes(e.kindKey);
       if (tri === 'ecran' && ecrit) return false;
       if (tri === 'ecrit' && !ecrit) return false;
       const iso = (langue === 'fr' && e.date_sort_fr) || e.date_sort || '';
@@ -892,6 +892,9 @@ ${RES_ITI}` : '') +
     if (h === avantL || (route.ligne && !h.includes(`<body data-ligne="${route.ligne}">`)))
       problemes.push(`${c.sortie} : ligne ${route.ligne || ''} non posée`);
   }
+  // les timelines que la fenêtre « Intégrer » sait donner seules (embed.mjs)
+  const seules = lignesEmbed({ racine: RACINE, cle: route.cle, langue, lignes: LIGNES });
+  if (seules.length) h = h.replace(/<\/head>/i, () => `<script>window.CG_SEULES=${JSON.stringify(seules).replace(/</g, '\\u003c')}</script>\n</head>`);
   for (const attendu of ['/manifest.json', 'apple-touch-icon', 'theme-color']) {
     if (!h.includes(attendu)) problemes.push(`${c.sortie} : ${attendu} absent`);
   }
@@ -1186,7 +1189,7 @@ try {
 // Les timelines à intégrer (`embed.mjs`) : une page autonome par univers et
 // par langue, relue chaque fois, pour que les widgets déjà collés suivent.
 try {
-  const pe = embed({ racine: RACINE, routes: ROUTES, langues: LANGUES });
+  const pe = embed({ racine: RACINE, routes: ROUTES, langues: LANGUES, lignes: LIGNES });
   if (!CHECK) {
     rmSync(join(RACINE, 'embed'), { recursive: true, force: true });
     for (const p of pe) { mkdirSync(dirname(join(RACINE, p.chemin)), { recursive: true }); writeFileSync(join(RACINE, p.chemin), p.html); }

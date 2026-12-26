@@ -52,6 +52,14 @@ P*[data-g=texte] main.cf{padding-top:92px}
 @media(min-width:721px){P*[data-g=dcanimation] .dep .ln-code{font-size:18px}}
 /* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
 P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
+/* l'arrêt et la date sont à hauteur du titre, pas au milieu de la liste d'épisodes : sur une œuvre à vingt
+   épisodes, la case tombait six cents pixels plus bas, dans le vide avant l'ère suivante. `--tete` vient de cinema.js. */
+@media(min-width:721px){P* .bu{--cy:var(--tete,var(--mid,50%))}P* .bu .bu-card>.bu-time{grid-row:1}}
+/* les chiffres du haut sont là d'emblée ; ils ne basculent que si le visiteur les change */
+P* .ln-board .pl.go i::after{animation:none}
+P* .ln-board .pl.vif i{animation:bascule .2s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i)*22ms);transform-origin:50% 0}
+@keyframes bascule{from{transform:scaleY(.15)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){P* .ln-board .pl.vif i{animation:none}}
 /* le logo se touche sur toute la hauteur du bandeau */
 @media(max-width:720px){P* header .brand{padding-top:14px;padding-bottom:14px}}
 /* The Witcher : le second choix (chronologique ou sortie) n'a pas de numéro de voie */

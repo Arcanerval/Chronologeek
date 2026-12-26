@@ -10,7 +10,7 @@
 //   service worker ni compteur : les arrêts sont posés en JSON dans la page,
 //   et un script d'une trentaine de lignes les dessine selon l'adresse —
 //   `?o=release` (ordre de sortie, s'il existe), `?n=must` ou `?n=important`
-//   (niveau), `?theme=clair`.
+//   (niveau), `?theme=clair`, `?ligne=arrowverse` (une seule timeline d'un réseau).
 // - **`noindex`, et la canonique sur la timeline** : ce sont des doublons.
 // - **Les encres des stations sont relues dans la page publiée** (`--eraN`),
 //   et les branches des réseaux (DC, The Witcher, Zelda, DC Animation)
@@ -20,23 +20,23 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { charge, SOURCES, decode } from './jsonld.mjs';
+import { charge, SOURCES, decode, erasDeLigne } from './jsonld.mjs';
 import { ENCRES } from './recherche.mjs';
 import { CODES } from './reglages.mjs';
 
 const T = {
   fr: { chrono: 'Ordre chronologique', sortie: 'Ordre de sortie', must: 'essentiels seulement', imp: 'sans les bonus',
-        arrets: 'arrêts', arret: 'arrêt', st: 'stations', pied: 'Sans spoil, à jour à chaque sortie.', lien: 'Cocher ma progression →' },
+        arrets: 'arrêts', arret: 'arrêt', st: 'stations', st1: 'station', pied: 'Sans spoil, à jour à chaque sortie.', lien: 'Cocher ma progression →' },
   en: { chrono: 'Chronological order', sortie: 'Release order', must: 'essentials only', imp: 'without bonus content',
-        arrets: 'stops', arret: 'stop', st: 'stations', pied: 'No spoilers, updated with every release.', lien: 'Track your progress →' },
+        arrets: 'stops', arret: 'stop', st: 'stations', st1: 'station', pied: 'No spoilers, updated with every release.', lien: 'Track your progress →' },
   es: { chrono: 'Orden cronológico', sortie: 'Orden de estreno', must: 'solo lo esencial', imp: 'sin el contenido extra',
-        arrets: 'paradas', arret: 'parada', st: 'estaciones', pied: 'Sin spoilers, al día con cada estreno.', lien: 'Marcar mi progreso →' },
+        arrets: 'paradas', arret: 'parada', st: 'estaciones', st1: 'estación', pied: 'Sin spoilers, al día con cada estreno.', lien: 'Marcar mi progreso →' },
   pt: { chrono: 'Ordem cronológica', sortie: 'Ordem de lançamento', must: 'só o essencial', imp: 'sem o conteúdo extra',
-        arrets: 'paradas', arret: 'parada', st: 'estações', pied: 'Sem spoilers, atualizado a cada lançamento.', lien: 'Marcar meu progresso →' },
+        arrets: 'paradas', arret: 'parada', st: 'estações', st1: 'estação', pied: 'Sem spoilers, atualizado a cada lançamento.', lien: 'Marcar meu progresso →' },
 };
 // les couleurs des pastilles de type, celles de la charte
 const KC = { film: '#64b5f6', filmanim: '#90caf9', serie: '#81c784', anime: '#ce93d8', jeu: '#ffb74d', dlc: '#ffb74d',
-  special: '#ffa726', short: '#ffa726', video: '#f472b6', web: '#f472b6', comic: '#4dd0e1', roman: '#bcaaa4',
+  special: '#ffa726', short: '#ffa726', video: '#f472b6', web: '#f472b6', comic: '#4dd0e1', manga: '#f0525a', roman: '#bcaaa4',
   livre: '#bcaaa4', audio: '#b0bec5' };
 const REPLI = ['#0f6d63', '#a8331b', '#2b2f6b', '#8a6a12', '#134a72', '#5c2060', '#3d6b1f', '#7a2944', '#26458f', '#6b4a12'];
 
@@ -72,7 +72,28 @@ function lignes(eras, BYID, CG, encres, sortie) {
   return out;
 }
 
-export function embed({ racine, routes, langues }) {
+/* Les timelines qu'on peut intégrer seules, dans l'ordre de la page. DC, DC Animation,
+   Alien / Predator et The Witcher ont une page par ligne (`LIGNES` de publier.mjs), qui leur
+   donne nom et adresse ; Zelda et Pokémon n'en ont pas, le nom vient de leurs données. */
+const SANS_PAGE = { zelda: ['fallen', 'child', 'adult'], pokemon: ['classic', 'modern', 'remake'] };
+export function lignesEmbed({ racine, cle, langue, lignes: L }) {
+  const avec = L.filter(x => x.cle === cle);
+  if (avec.length) return avec.map(x => {
+    const nom = typeof x.nom === 'string' ? x.nom : x.nom[langue] || x.nom.en;
+    const court = nom.replace(/^[^:]+?\s?: /, '');
+    return { k: x.ligne, court: court.charAt(0).toUpperCase() + court.slice(1), nom, slug: x.slug };
+  });
+  if (!SANS_PAGE[cle]) return [];
+  const [f, g] = SOURCES[cle][langue], w = charge(racine, f, g), D = w[g], G = (w.CG || {}).groups || {};
+  return SANS_PAGE[cle].map(k => {
+    const court = decode((G[k] || {}).label || ((D.eras || []).find(e => e.branch === k) || {}).title || k);
+    return { k, court, nom: `${decode(D.title || '').split(' — ')[0]} : ${court}`.replace(/ : /, langue === 'fr' ? ' : ' : ': '), slug: '',
+      // une timeline Pokémon est un parcours, avec son repère ; une branche de Zelda n'en a pas
+      h: cle === 'pokemon' ? '#' + k : '' };
+  });
+}
+
+export function embed({ racine, routes, langues, lignes: L = [] }) {
   const pages = [];
   for (const r of routes) {
     if (!SOURCES[r.cle] || r.ligne) continue;
@@ -94,6 +115,18 @@ export function embed({ racine, routes, langues }) {
         r: D.erasRelease ? lignes(D.erasRelease, BYID, CG, encres, true) : null,
         k: labels,
       };
+      // une ligne seule : ses ères, et l'ordre de sortie réduit à ses œuvres
+      const encreDe = Object.fromEntries(D.eras.map((e, i) => [decode(e.title || ''), encres[i]]));
+      for (const x of lignesEmbed({ racine, cle: r.cle, langue: l, lignes: L })) {
+        const eras = erasDeLigne(D, x.k), ids = new Set();
+        const cles = y => [y.ref, y.id, ...(y.covers || [])].filter(Boolean);
+        eras.forEach(e => (e.entries || []).forEach(y => cles(y).forEach(i => ids.add(i))));
+        const sortie = (D.erasRelease || []).map(e => ({ ...e, entries: (e.entries || []).filter(y => cles(y).some(i => ids.has(i))) }));
+        const rl = lignes(sortie, BYID, CG, encres, true);
+        (data.l = data.l || {})[x.k] = { n: x.nom, u: x.slug ? v.url.replace(/[^/]*$/, x.slug) : '', h: x.h || '',
+          f: lignes(eras, BYID, CG, eras.map((e, i) => encreDe[decode(e.title || '')] || encres[i]), false),
+          r: rl.length ? rl : null };
+      }
       const slug = v.url.split('/').filter(Boolean).pop();
       const nom = decode(D.title || CG.t && CG.t.nav && CG.t.nav[r.cle] || slug).split(' — ')[0];
       pages.push({ chemin: `embed/${l}/${slug}.html`, url: `/embed/${l}/${slug}`,
@@ -155,13 +188,16 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<header class="hd"><span class="code">${esc(code)}</span><h1><a href="${site}${url}" target="_blank" rel="noopener">${esc(nom)}</a><small id="sous"></small></h1><div class="nb" id="nb"></div></header>
+<header class="hd"><span class="code">${esc(code)}</span><h1><a id="nom" href="${site}${url}" target="_blank" rel="noopener">${esc(nom)}</a><small id="sous"></small></h1><div class="nb" id="nb"></div></header>
 <div class="ln" id="ln"></div>
 <footer class="pd"><a class="lg" href="${site}${url}" target="_blank" rel="noopener" style="background:none;padding:0;margin:0;color:var(--paper)">CHRONOLOGEEK</a><span class="x">${esc(t.pied)}</span><a id="lien" href="${site}${url}" target="_blank" rel="noopener">${esc(t.lien)}</a></footer>
 <script>
 var D=${JSON.stringify(data).replace(/</g, '\\u003c')},T=${JSON.stringify(t)},SITE=${JSON.stringify(site + url)};
 (function(){
-  var Q=new URLSearchParams(location.search),R=Q.get('o')==='release'&&D.r,N=Q.get('n')||'';
+  var Q=new URLSearchParams(location.search),G=(D.l||{})[Q.get('ligne')];
+  if(G){D.f=G.f;D.r=G.r;if(G.u)SITE=${JSON.stringify(site)}+G.u;var q=document.getElementById('nom');q.textContent=G.n;
+    [].forEach.call(document.querySelectorAll('.hd a,.pd a'),function(a){a.href=SITE+G.h})}
+  var R=Q.get('o')==='release'&&D.r,N=Q.get('n')||'';
   if(Q.get('theme')==='clair')document.documentElement.classList.add('clair');
   function e(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var h='',n=0,st=0,KC=${JSON.stringify(KC)};
@@ -180,7 +216,7 @@ var D=${JSON.stringify(data).replace(/</g, '\\u003c')},T=${JSON.stringify(t)},SI
     h+='<div class="st" style="--era:'+era[1]+'"><b>'+e(era[0])+'</b><span>'+k+' '+(k>1?T.arrets:T.arret)+'</span></div>'+rows;
   });
   document.getElementById('ln').innerHTML=h;
-  document.getElementById('nb').innerHTML='<b>'+n+'</b>'+(n>1?T.arrets:T.arret)+' · '+st+' '+T.st;
+  document.getElementById('nb').innerHTML='<b>'+n+'</b>'+(n>1?T.arrets:T.arret)+' · '+st+' '+(st>1?T.st:T.st1);
   document.getElementById('sous').textContent=(R?T.sortie:T.chrono)+(N==='must'?' · '+T.must:N==='important'?' · '+T.imp:'');
   if(R)document.getElementById('lien').href=SITE+'#release';
 })();

@@ -29,7 +29,7 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 ## Intégrer (`embed.mjs`)
 
 - Bouton du panneau de la barre du bas : iframe **et lien en clair** (`CREDIT`), c'est le lien qui sert au référencement. Pas au Dossier.
-- Widgets `/embed/<langue>/<route>`, `noindex`, `?o=release`, `?n=must|important`, `?theme=clair`. Un univers y entre s'il est dans `SOURCES` et `CODES` (`reglages.mjs`).
+- Widgets `/embed/<langue>/<route>`, `noindex`, `?o=release`, `?n=must|important`, `?theme=clair`, `?ligne=<branche ou parcours>` pour une seule timeline (`lignesEmbed()` : `LIGNES` de `publier.mjs`, sinon `SANS_PAGE`). Un univers y entre s'il est dans `SOURCES` et `CODES` (`reglages.mjs`).
 
 ## Récap de l'année
 
@@ -60,5 +60,6 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 
 ## Partager, Affiche, Imprimer (panneau de la barre du bas)
 
+- **« Partager la timeline »** : le lien de la page et de son parcours, à côté de « Calculer mon itinéraire », car l'appli n'a pas de barre d'adresse. Au Dossier, dans le panneau. À ne pas confondre avec « Partager », l'image de la progression.
 - **Carte** (canvas) : lit le HUD, ne recalcule rien. **Affiche** : toute la ligne en JPEG 2 400 px, relue dans la page (`window.CG_CARTE`, `PREFIXE`), parcours affiché en haut à droite. **Impression** : `@media print`, `window.CG_IMPRIME`, tout en `!important`, la règle de masquage en dernier ; un `<button>` ne se met pas en `inline` sous Chrome, d'où le flex.
 - L'affiche du plan général du réseau a été **écartée par Niko**.

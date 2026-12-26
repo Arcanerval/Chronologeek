@@ -62,6 +62,7 @@ const TYPES = {
   video:    ['#f472b6', 'VIDÉO',       'VIDEO'],
   livre:    ['#c5a880', 'ROMAN',       'NOVEL'],
   comic:    ['#c5a880', 'COMIC',       'COMIC'],
+  manga:    ['#f0525a', 'MANGA',       'MANGA'],
   roman:    ['#c5a880', 'ROMAN',       'NOVEL'],
   short:    ['#f472b6', 'COURT MÉTRAGE','SHORT FILM'],
   audio:    ['#80cbc4', 'AUDIO',       'AUDIO'],

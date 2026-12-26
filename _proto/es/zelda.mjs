@@ -52,7 +52,7 @@ export default {
 
   "Zelda CDI, mini-games spin-offs and Japanese only games": "Zelda CDI, spin-offs de minijuegos y juegos solo japoneses",
   "Not canon.": "No canon.",
-  "Comics, mangas, animated show": "Cómics, mangas, serie animada",
+  "Comics, manga, animated show": "Cómics, mangas, serie animada",
   "No story.": "Sin historia.",
   "Not canon or happen in other alternative timelines that I don&#x27;t put here, you can play the first before Breath of the Wild and the second after.":
     "No canon o transcurren en otras cronologías alternativas que no incluyo aquí; puedes jugar el primero antes de Breath of the Wild y el segundo después.",

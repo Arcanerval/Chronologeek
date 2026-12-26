@@ -601,7 +601,7 @@ const TRADUCTIONS = [
      of Rose et les mangas gardent le leur des deux côtés. */
   ['Nouvelle timeline : Resident Evil', 'New timeline: Resident Evil'],
   ["Les jeux, les films d'animation et les mangas dans l'ordre chronologique — 30 œuvres, de l'épidémie de Raccoon City en 1998 à Shadows of Rose en 2037.",
-   'The games, the animated movies and the mangas in chronological order — 30 works, from the Raccoon City outbreak in 1998 to Shadows of Rose in 2037.'],
+   'The games, the animated movies and the manga in chronological order — 30 works, from the Raccoon City outbreak in 1998 to Shadows of Rose in 2037.'],
 
   /* ── la carte The Witcher du 20 septembre 2026 ──────────────────
      « Le Chemin sans retour » est le titre de la nouvelle en français ;
@@ -1854,7 +1854,8 @@ for (const T of TIMELINES) {
     l.push('};');
     /* CGDT reprend les libellés anglais de la page, plus ce que le proto
        ajoute et que la prod ne connaît pas (kindLabels de la refonte). */
-    const cgdt = rejoueRenommages({ ...P.CGDT, ...EN.CG, t: { ...P.CGDT.t, ...EN.CG.t } });
+    const cgdt = rejoueRenommages({ ...P.CGDT, ...EN.CG, t: { ...P.CGDT.t, ...EN.CG.t },
+      kindLabels: { ...P.CGDT.kindLabels, ...EN.CG.kindLabels } });   // « manga » n'existait pas dans la prod
     l.push(`window.CGDT=${js(cgdt)};`);
     fs.writeFileSync(path.join(RACINE, '_proto/data-dossier-sw-en.js'), l.join('\n') + '\n', 'utf8');
   }

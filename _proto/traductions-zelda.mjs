@@ -97,7 +97,7 @@ export const Z_TRADUCTIONS = [
   ['5 entries', '5 entrées'],
   ['Zelda CDI, mini-games spin-offs and Japanese only games', 'Zelda CDI, spin-offs de mini-jeux et jeux sortis seulement au Japon'],
   ['Not canon.', 'Pas canon.'],
-  ['Comics, mangas, animated show', 'Comics, mangas, série animée'],
+  ['Comics, manga, animated show', 'Comics, mangas, série animée'],
   ['No story.', 'Pas d’histoire.'],
   ['Not canon or happen in other alternative timelines that I don&#x27;t put here, you can play the first before Breath of the Wild and the second after.',
     'Pas canon, ou se déroulent dans d’autres chronologies alternatives que je ne mets pas ici : vous pouvez jouer au premier avant Breath of the Wild et au second après.'],

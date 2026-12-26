@@ -67,7 +67,7 @@
   /* badges de type, charte du site. Sept formes, celles du document : le
      DLC garde la teinte claire du jeu, et le film d'animation comme la
      série animée reprennent le bleu clair et le violet de la charte. */
-  --t-jeu:#ffb74d; --t-dlc:#ffcc80; --t-roman:#a99cf9; --t-comic:#4dd0e1;
+  --t-jeu:#ffb74d; --t-dlc:#ffcc80; --t-roman:#a99cf9; --t-manga:#f0525a; --t-comic:#4dd0e1;
   --t-filmanim:#90caf9; --t-anime:#ce93d8; --t-video:#f472b6;
   /* le seul repère du guide : deux jeux récapitulent ce qui a déjà été
      joué. */
@@ -1618,7 +1618,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <h1 class="disp"><span class="tag">Complete canon timeline</span>
         <span class="nm">Resident Evil</span></h1>
     </div>
-    <p class="dek">Games · Movies · Show · Books · Comics — the whole Resident Evil universe in its most optimized order.
+    <p class="dek">Games · Movies · Show · Manga · Comics — the whole Resident Evil universe in its most optimized order.
       <b>Check off what you've completed — your progress is saved.</b></p>
     <p class="upd"><i aria-hidden="true"></i> Updated · September 2026</p>
 
@@ -1630,7 +1630,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <div class="s"><b id="s-jeu">18</b><span>Games</span></div>
       <div class="s"><b id="s-dlc">2</b><span>DLC</span></div>
       <div class="s"><b id="s-filmanim">4</b><span>Movies</span></div>
-      <div class="s"><b id="s-roman">2</b><span>Books</span></div>
+      <div class="s"><b id="s-manga">2</b><span>Manga</span></div>
       <div class="s"><b id="s-tot">30</b><span>Stops</span></div>
     </div>
 
@@ -2230,7 +2230,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
        document les laissait faux sans rien signaler : « 34 games » pour
        33 jeux. Ils se comptent maintenant dans les données, comme le
        total juste au-dessus. */
-    ['jeu','dlc','filmanim','roman'].forEach(function(t){
+    ['jeu','dlc','filmanim','manga'].forEach(function(t){
       var b=$('#s-'+t);
       if(b) b.textContent=ALL.filter(function(e){return e.type===t;}).length;
     });

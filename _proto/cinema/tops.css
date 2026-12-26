@@ -51,6 +51,7 @@ T1 .ln-hero .par-b button[aria-pressed=true] .vn{background:#0e0e10;color:var(--
 @media(hover:hover) and (pointer:fine){T1 .ln-hero .par-b button[aria-pressed=false]:hover{border-color:var(--hot);color:var(--hot)}T1 .ln-hero .par-b button[aria-pressed=false]:hover .vn{background:var(--hot)}}
 T1 .ln-hero .iti-b{display:block;border:0;background:none;padding:8px 10px;margin:0;min-height:0;font:800 18px/1.1 var(--bs);letter-spacing:.03em;color:#fffdf7;text-decoration:underline;text-decoration-color:rgba(255,253,247,.6);text-decoration-thickness:2px;text-underline-offset:6px}
 T1 .ln-hero .iti-b:hover{text-decoration-color:var(--hot)}
+T* .iti-d{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 
 /* ── LE BILLET : celui du site, penché et poinçonné, revenu à sa taille ── */
 T* .ticket-row{margin:8px auto 0;padding:6px 20px}
@@ -248,9 +249,11 @@ T1 .ln-bg{height:calc(100% + 60px);background-position:center top}
 T1 .ln-bg::after{background:linear-gradient(rgba(14,14,16,.34),rgba(14,14,16,.5) 30%,rgba(14,14,16,.56) 72%,#0e0e10 99%)}
 T1 .ln-hero>.wrap{min-height:0;padding:15svh 14px 0}
 T1 .ln-head h1 .tag,T1 .m-hd h1 .tag{font-size:15px;margin-bottom:10px;white-space:nowrap}
-T1 .ln-board{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:4px;width:100%;margin-top:18px}
-T1 .ln-board .s{gap:6px}
-T1 .ln-board:has(.s:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}
+T1 .ln-board{justify-content:space-evenly;gap:4px;width:100%;margin-top:18px}
+T1 .ln-board .s{gap:6px;flex:0 1 auto;min-width:min-content}
+/* au-delà de cinq, des rangées de trois ; ce qui dépasse se met au milieu */
+T1 .ln-board:has(.s:nth-child(6)){flex-wrap:wrap;justify-content:center;gap:14px 4px}
+T1 .ln-board:has(.s:nth-child(6)) .s{flex:0 0 calc((100% - 8px)/3);min-width:0}
 T1 .ln-board b{font-size:28px}
 T1 .ln-board b.pl{flex-wrap:nowrap}
 T1 .ln-board span:not(.w){gap:4px;font-size:13px;letter-spacing:.02em;text-align:center}
@@ -267,7 +270,8 @@ T1 .ln-hero .par-b .vn b{font-size:22px}
 T1 .ln-hero .par-b .vt{padding:4px 3px 5px}
 html:is([lang=es],[lang=pt])[data-t][data-h]:not(#z):not(#y):not(#x):not(#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:15px}
 html:is([lang=es],[lang=pt])[data-g=witcher][data-t][data-h]:not(#z):not(#y):not(#x):not(#w) .ln-hero .par-b:has(button:nth-child(3)) button{font-size:13.5px}
-T1 .ln-hero .iti-b{padding:13px 10px;font-size:17px}
+T1 .ln-hero .iti-b{padding:13px 5px;font-size:15.5px}
+T* .iti-d{gap:0 8px}
 
 T* .ticket-row{margin-top:0;padding:4px 14px}
 T* .ticket{min-height:70px;padding:8px 10px 8px 0;gap:11px}

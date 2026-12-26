@@ -1524,7 +1524,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 .scr-k svg{width:11px;height:11px;fill:currentColor}
 .scr-d{font-family:'Big Shoulders Display';font-weight:900;font-size:17px;color:var(--hot)}
 .scr-t{font-family:'Big Shoulders Display';font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.02em}
-.scr-y{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,247,.55)}.scr-n{font-size:12.5px;font-style:italic;color:rgba(255,253,247,.75)}
+.scr-n{font-size:12.5px;font-style:italic;color:rgba(255,253,247,.75)}
 .stn-cx .scx{border-style:dashed}
 /* la légende des repères, dans le dépliant des filtres */
 .sieve .sc{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:rgba(255,253,247,.78);
@@ -1546,7 +1546,6 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   .xg{min-width:30px;height:22px;font-size:12px}
   .scr-q{padding:6px 10px;gap:2px 10px}
   .scr-t{font-size:16px;flex-basis:100%}
-  .scr-y{display:none}
 }
 /* ══ les aplats, posés le 12 novembre 2026 ══════════════════════════
    Validés par Niko sur la maquette « signalétique » : ni lueur, ni flou,
@@ -1655,7 +1654,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-board stats">
       <div class="s"><b>59</b><span>Novelas</span></div>
       <div class="s"><b>31</b><span>Novelas juveniles</span></div>
-      <div class="s"><b>451</b><span>Cómics</span></div>
+      <div class="s"><b>444</b><span>Cómics</span></div>
+      <div class="s"><b>7</b><span>Mangas</span></div>
       <div class="s"><b>9</b><span>Audiolibros</span></div>
       <div class="s"><b id="s-tot">550</b><span>Obras</span></div>
     </div>
@@ -1899,7 +1899,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
         '<span class="scr-k">'+ICO.play+'En pantalla</span>'+
         '<span class="scr-d">'+att(x.date)+'</span>'+
         '<span class="scr-t">'+x.title+'</span>'+
-        '<span class="scr-y">'+att(x.type==='On screen'?'En pantalla':x.type)+'</span>'+(x.note?'<span class="scr-n">'+x.note+'</span>':'')+
+        (x.note?'<span class="scr-n">'+x.note+'</span>':'')+
       '</span>'+
     '</div>';
   }

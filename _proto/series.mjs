@@ -28,7 +28,7 @@ import { charge, SOURCES, decode } from './jsonld.mjs';
 import { ENCRES } from './recherche.mjs';
 import { UNIVERS, doubles, numGuide } from './ordre-sortie.mjs';
 
-const ECRIT = new Set(['comic', 'roman', 'livre', 'jeu', 'dlc', 'audio', 'separator', 'note']);
+const ECRIT = new Set(['comic', 'manga', 'roman', 'livre', 'jeu', 'dlc', 'audio', 'separator', 'note']);
 const ALIAS = { residentevil: 're' };
 const RE_SOUS = /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+(?:\s*[-–]\s*\d+)*))?\s*(?:\(.*\))?\s*$/i;
 

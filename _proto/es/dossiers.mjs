@@ -2,6 +2,7 @@
 export default {
   "Chronologeek — Deep Dives (proto E)": "Chronologeek — Expedientes (proto E)",
   "works": "obras",
+  "Manga": "Mangas",
   "stations": "estaciones",
   "Star Wars Deep Dive": "Expediente Star Wars",
   "Deep Dive selection": "Selección de Expedientes",

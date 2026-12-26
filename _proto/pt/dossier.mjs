@@ -10,6 +10,7 @@ export default {
   "The complete reading order for canon Star Wars novels, young-reader books and comics, placed within the movie and show chronology.": "A ordem de leitura completa dos romances, livros juvenis e quadrinhos canônicos de Star Wars, situados na cronologia dos filmes e das séries.",
   "Audiobooks": "Audiolivros",
   "Audiobook": "Audiolivro",
+  "Manga": "Mangá",
   "Entries": "Obras",
   "On screen — where the movies and shows fall. Not counted in your progress.": "Na tela: onde caem os filmes e as séries. Não conta no seu progresso.",
   "End of the Star Wars Deep Dive line ·": "Fim da linha do Dossiê Star Wars ·",
@@ -63,7 +64,8 @@ export default {
 };
 
 export const RETOUCHES = [
+  /* l'anglais écrit « Manga » au singulier comme au pluriel : la case du haut est un pluriel */
+  ["<span>Mangá</span></div>", "<span>Mangás</span></div>"],
   ["'' /* pas de badge VO en anglais : voir traduire-pages.mjs */", "(x.vo?'<span class=\"vo\" title=\"'+att(T.voTitle)+'\">VO</span>':'')"],
   ["if(O.o.vo&&!O.en){", "if(O.o.tpt){ D.eras.forEach(function(era){ era.items.forEach(function(x){ if(x.kind==='it'&&x.tpt) x.title=x.tpt; }); }); }\n    if(false){"],
-  ["'<span class=\"scr-y\">'+att(x.type)+'</span>'", "'<span class=\"scr-y\">'+att(x.type==='On screen'?'Na tela':x.type)+'</span>'"],
 ];

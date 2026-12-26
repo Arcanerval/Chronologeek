@@ -452,7 +452,7 @@ const TRADUCTIONS = [
   ['Pokémon', 'Pokémon'],
   ['Jeux · Séries web · Trois timelines', 'Games · Web series · Three timelines'],
   ['Jeux · Films · Mangas · De Raccoon City à Requiem',
-   'Games · Movies · Mangas · From Raccoon City to Requiem'],
+   'Games · Movies · Manga · From Raccoon City to Requiem'],
   ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator et Pokémon sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
    '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.'],
 
@@ -542,6 +542,8 @@ const TRADUCTIONS = [
      1er septembre 2026 avec la carte de Hiding from the Dark. Le
      Dossier écrit déjà « Young adult novel » sur ses 31 entrées. */
   ['Roman jeune adulte', 'Young adult novel'],
+  // l'anglais ne met pas de s : « three manga »
+  ['Mangas', 'Manga'],
   ['Fictions audio', 'Audio dramas'],
   ['Repères écran', 'On-screen markers'],
   ['entrées lues', 'entries read'],

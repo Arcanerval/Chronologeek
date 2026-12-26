@@ -175,7 +175,7 @@ window.CG_RES = function(cle, h){
   st.textContent = [
     /* les badges */
     ':root{--t-film:#1f6bff;--t-filmanim:#00a3d9;--t-serie:#00a65a;--t-anime:#a548e0;--t-jeu:#ff7a00;--t-video:#e8338a;',
-    '--t-dlc:#ffb000;--t-special:#ffb000;--t-short:#ffb000;--t-web:#ffb000;--t-comic:#12b5a5;--t-roman:#7b61ff;--t-audio:#9ccc00}',
+    '--t-dlc:#ffb000;--t-special:#ffb000;--t-short:#ffb000;--t-web:#ffb000;--t-comic:#12b5a5;--t-manga:#e5383b;--t-roman:#7b61ff;--t-audio:#9ccc00}',
     '.bu-tags .b{position:relative;background:var(--paper)!important;color:var(--ink);border:0;border-radius:2px;padding:2px 7px 2px 15px;letter-spacing:.1em}',
     '.bu-tags .b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--k,var(--ink));border-radius:2px 0 0 2px}',
     '.sieve button i{border-radius:0!important;width:10px;height:10px}',
@@ -408,6 +408,8 @@ window.CG_RES = function(cle, h){
   var st = document.createElement('style');
   st.textContent =
     '.lm-train{' + taille(1900, 86, 44) + '}.hud-train{' + taille(1000, 64, 30) + '}' +
+    // au téléphone le plan du haut est court : le véhicule y couvrait deux stations
+    '@media(max-width:720px){.lm-train{' + taille(800, 50, 26) + '}}' +
     '.veh{display:block;width:100%;height:100%;background:' + image +
     (V.dy ? ';transform:translateY(' + (-V.dy * 100) + '%)' : '') + '}' +
     '.rows>.ici::before{' + taille(1700, 80, 42) + ';border:0;border-radius:0;background:' + image +
@@ -5852,6 +5854,63 @@ window.CG_KO = function(box, relance){
   else passe();
 })();
 
+/* ═══ PARTAGER LA TIMELINE ═════════════════════════════════════════════
+   Le lien de la page, avec le parcours ou la ligne affichés : dans l'appli
+   installée, il n'y a pas de barre d'adresse où le copier. Sous « Calculer mon
+   itinéraire » en tête de page ; sans itinéraire (le Dossier), dans « Mon trajet ».
+   Le « Partager » de la barre du bas reste l'image de la progression.
+   ══════════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+  var FR = document.documentElement.lang !== 'en';
+  var T = FR ? { btn: 'Compartir la cronología', copie: 'Enlace copiado' } : { btn: 'Share this timeline', copie: 'Link copied' };
+  function adresse(){
+    var d = document.body.dataset, L = window.CG_LIGNES || {}, p = d.parcours || '', l = d.ligne || '';
+    var page = (l && L[l]) || L[p] || location.pathname;
+    /* le parcours par défaut n'a pas de repère ; une ligne qui a sa page non plus */
+    return location.origin + page + (p && !L[p] && !/^(first|avp|all)$/.test(p) ? '#' + p : '');
+  }
+  function pose(){
+    if (!document.getElementById('timeline') || (window.CG_OPT && window.CG_OPT.iti) || document.getElementById('partage-l')) return;
+    var iti = document.querySelector('.ln-go .iti-b'), pan = document.querySelector('.pacts');
+    if (!iti && !pan) return;
+    var b = document.createElement('button'), mot = document.createElement('span');
+    b.type = 'button'; b.id = 'partage-l'; mot.textContent = T.btn;
+    if (iti) {
+      var d = document.createElement('div');
+      d.className = 'iti-d';
+      b.className = 'iti-b';
+      iti.parentNode.insertBefore(d, iti);
+      d.appendChild(iti); d.appendChild(b);
+    } else {
+      b.className = 'btn';
+      b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> ';
+      pan.insertBefore(b, pan.firstChild);
+    }
+    b.appendChild(mot);
+    b.addEventListener('click', function(){
+      var u = adresse();
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: document.title, url: u }).catch(function(){});
+        return;
+      }
+      function dit(){ mot.textContent = T.copie; setTimeout(function(){ mot.textContent = T.btn; }, 2000); }
+      function repli(){
+        var c = document.createElement('textarea');
+        c.value = u; c.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(c); c.select();
+        try { if (document.execCommand('copy')) dit(); } catch (_) {}
+        c.remove();
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(dit, repli);
+      else repli();
+    });
+  }
+  /* après le bouton de l'itinéraire, posé plus bas dans ce fichier */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pose);
+  else setTimeout(pose, 0);
+})();
+
 /* ═══ INTÉGRER LA LIGNE AILLEURS ═══════════════════════════════════════
    Posé le 28 novembre 2026, demandé par Niko. Le bouton « Intégrer », à
    côté de « Affiche » et « Imprimer » dans le panneau de la barre du bas des
@@ -5876,6 +5935,7 @@ window.CG_KO = function(box, relance){
     btn: 'Insertar', titre: 'Insertar esta línea',
     aide: 'Pega este código en tu blog, tu wiki o tu foro. La línea se mantiene al día: cada obra que se añade a la guía aparece sola.',
     parcours: 'Recorrido', chrono: 'Cronológico', sortie: 'Estreno',
+    ligne: 'Cronología', toutes: 'Todas las cronologías',
     niveau: 'Nivel', tout: 'Todo', sansBonus: 'Sin extras', essentiels: 'Esenciales',
     theme: 'Tema', sombre: 'Oscuro', clair: 'Claro', langue: 'Idioma', code: 'Código',
     copier: 'Copiar el código', copie: 'Copiado', fermer: 'Cerrar', apercu: 'Vista previa'
@@ -5883,6 +5943,7 @@ window.CG_KO = function(box, relance){
     btn: 'Embed', titre: 'Embed this line',
     aide: 'Paste this code on your blog, wiki or forum. The line stays up to date: every work added to the guide shows up on its own.',
     parcours: 'Route', chrono: 'Chronological', sortie: 'Release',
+    ligne: 'Timeline', toutes: 'Every timeline',
     niveau: 'Level', tout: 'All', sansBonus: 'No bonus', essentiels: 'Essentials',
     theme: 'Theme', sombre: 'Dark', clair: 'Light', langue: 'Language', code: 'Code',
     copier: 'Copy the code', copie: 'Copied', fermer: 'Close', apercu: 'Preview'
@@ -5909,6 +5970,8 @@ window.CG_KO = function(box, relance){
     '.ig-s{display:flex;border:2px solid var(--hot,#f0c97c);border-radius:3px;overflow:hidden}',
     '.ig-s button{flex:1;background:none;border:0;color:var(--hot,#f0c97c);font-family:\'Big Shoulders Display\',sans-serif;',
     'font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:8px 4px;cursor:pointer}',
+    '.ig select{display:block;width:100%;min-height:40px;background:#1c1b20;color:#fffdf7;border:2px solid var(--hot,#f0c97c);',
+    'border-radius:3px;padding:6px 10px;font:700 15px \'Chivo\',sans-serif}',
     '.ig-s button+button{border-left:2px solid var(--hot,#f0c97c)}',
     '.ig-s button[aria-pressed=true]{background:var(--hot,#f0c97c);color:#131215}',
     '.ig iframe{display:block;width:100%;height:340px;border:0;border-radius:3px;margin-top:4px;background:#1c1b20}',
@@ -5926,7 +5989,11 @@ window.CG_KO = function(box, relance){
     var n = document.querySelector('h1 .nm') || document.querySelector('h1');
     return n ? n.textContent.trim() : '';
   }
-  var R = { o: '', n: '', theme: '', l: LANG }, dlg = null;
+  var R = { o: '', n: '', theme: '', l: LANG, ligne: '' }, dlg = null;
+  /* Les pages à plusieurs timelines : celle qu'on veut seule (`CG_SEULES`, posé par
+     publier.mjs). Sur la page d'une ligne, ou d'un parcours qui en est une, elle est déjà choisie. */
+  var SEULES = window.CG_SEULES || [];
+  function seule(){ return SEULES.filter(function(x){ return x.k === R.ligne; })[0]; }
 
   function seg(k, opts){
     return '<div><span class="ig-l">' + esc(opts.t) + '</span><div class="ig-s" data-k="' + k + '">' +
@@ -5935,12 +6002,14 @@ window.CG_KO = function(box, relance){
   }
   function maj(){
     var q = [];
+    var S = seule();
+    if (S) q.push('ligne=' + S.k);
     if (R.o) q.push('o=' + R.o);
     if (R.n) q.push('n=' + R.n);
     if (R.theme) q.push('theme=' + R.theme);
     var src = SITE + '/embed/' + R.l + '/' + slug() + (q.length ? '?' + q.join('&') : '');
-    var page = SITE + (R.l === 'en' ? '' : '/' + R.l) + '/' + slug() + (R.o === 'release' ? '#release' : '');
-    var c = CREDIT[R.l], n = nom();
+    var page = SITE + (R.l === 'en' ? '' : '/' + R.l) + '/' + ((S && S.slug) || slug()) + (R.o === 'release' ? '#release' : (S && S.h) || '');
+    var c = CREDIT[R.l], n = S ? S.nom : nom();
     dlg.querySelector('iframe').src = '/embed/' + R.l + '/' + slug() + (q.length ? '?' + q.join('&') : '');
     dlg.querySelector('textarea').value =
       '<iframe src="' + src + '" title="' + esc(n) + ' — Chronologeek" width="100%" height="560" ' +
@@ -5952,12 +6021,16 @@ window.CG_KO = function(box, relance){
       var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
       var p = document.querySelector('[data-parcours="release"][aria-pressed="true"]');
       R.o = p ? 'release' : '';
+      R.ligne = window.CG_LIGNE || document.body.dataset.parcours || '';
+      if (!seule()) R.ligne = '';
       dlg = document.createElement('dialog');
       dlg.className = 'ig';
       dlg.setAttribute('aria-labelledby', 'ig-t');
       var sortie = !!document.querySelector('[data-parcours="release"]');
       dlg.innerHTML = '<div class="ig-h"><h2 id="ig-t"></h2><button type="button" class="ig-x">✕</button></div><p></p>' +
         '<div class="ig-o">' +
+        (SEULES.length ? '<div style="grid-column:1/-1"><label class="ig-l" for="ig-ligne">' + esc(T.ligne) + '</label><select id="ig-ligne"><option value="">' + esc(T.toutes) + '</option>' +
+          SEULES.map(function(x){ return '<option value="' + x.k + '"' + (x.k === R.ligne ? ' selected' : '') + '>' + esc(x.court) + '</option>'; }).join('') + '</select></div>' : '') +
         (sortie ? seg('o', { t: T.parcours, v: [['', T.chrono], ['release', T.sortie]] }) : '') +
         seg('n', { t: T.niveau, v: [['', T.tout], ['important', T.sansBonus], ['must', T.essentiels]] }) +
         seg('theme', { t: T.theme, v: [['', T.sombre], ['clair', T.clair]] }) +
@@ -5971,6 +6044,8 @@ window.CG_KO = function(box, relance){
       dlg.querySelector('iframe').title = T.apercu;
       dlg.querySelector('.ig-c').textContent = T.copier;
       document.body.appendChild(dlg);
+      var choix = dlg.querySelector('#ig-ligne');
+      if (choix) choix.addEventListener('change', function(){ R.ligne = choix.value; maj(); });
       dlg.addEventListener('click', function(ev){
         if (ev.target === dlg || (ev.target.closest && ev.target.closest('.ig-x'))) return dlg.close();
         var b = ev.target.closest && ev.target.closest('.ig-s button');
@@ -8014,6 +8089,10 @@ window.CG_N = function(s){
   if (!O) return;                  /* un proto servi sans publication */
   var EN = document.documentElement.lang === 'en';
   var KEY = 'cg-options';
+  /* bloquer la rotation n'est permis que dans l'appli installée, sur un écran tactile :
+     ailleurs, l'option ne ferait rien, elle ne s'affiche pas */
+  var VERROU = !!(window.screen && screen.orientation && screen.orientation.lock) &&
+    matchMedia('(display-mode: standalone)').matches && matchMedia('(pointer: coarse)').matches;
 
   function lis(){
     try { var o = JSON.parse(localStorage.getItem(KEY)); return o && typeof o === 'object' ? o : {}; }
@@ -8049,7 +8128,7 @@ window.CG_N = function(s){
     univers: 'My universes', uNote: 'On the home page and on Upcoming. A star puts it first.',
     fav: 'Favourite', cacher: 'Hide', spoil: 'Spoilers', sp: 'Hide the synopsis until the box is ticked (the FAQ stays)',
     flou: 'Blur posters until ticked', aff: 'Display', cp: 'Compact cards, no thumbnails', txt: 'Larger text',
-    ctr: 'Stronger contrast', calme: 'No animations (line and ticks)', arrivee: 'No intro screen on the home page',
+    ctr: 'Stronger contrast', calme: 'No animations (line and ticks)', arrivee: 'No intro screen on the home page', droit: 'Keep the screen upright',
     regarder: 'Where to watch', pays: 'My country', defaut: 'Default', pf: 'My platforms',
     pfNote: 'Shown first in “Where to watch”, and marked on the timeline.', pfVide: 'The platform list is unavailable right now.',
     jouer: 'Where to play', cs: 'My consoles', csNote: 'Shown first in “Where to play”.',
@@ -8068,7 +8147,7 @@ window.CG_N = function(s){
     univers: 'Mis universos', uNote: 'En el inicio y en Próximamente. Una estrella lo pone primero.',
     fav: 'Favorito', cacher: 'Ocultar', spoil: 'Spoilers', sp: 'Ocultar la sinopsis hasta marcar la casilla (las preguntas se quedan)',
     flou: 'Difuminar los pósteres hasta marcarlos', aff: 'Visualización', cp: 'Fichas compactas, sin miniaturas', txt: 'Texto más grande',
-    ctr: 'Más contraste', calme: 'Sin animaciones (línea y marcas)', arrivee: 'Sin pantalla de bienvenida en el inicio',
+    ctr: 'Más contraste', calme: 'Sin animaciones (línea y marcas)', arrivee: 'Sin pantalla de bienvenida en el inicio', droit: 'Mantener la pantalla en vertical',
     regarder: 'Dónde verlo', pays: 'Mi país', defaut: 'Por defecto', pf: 'Mis plataformas',
     pfNote: 'Aparecen primero en «Dónde verlo» y se señalan en la cronología.', pfVide: 'La lista de plataformas no está disponible ahora mismo.',
     jouer: 'Dónde jugar', cs: 'Mis consolas', csNote: 'Aparecen primero en «Dónde jugar».',
@@ -8273,7 +8352,7 @@ window.CG_N = function(s){
   var PLUR = {
     film: ['Películas', 'Movies'], filmanim: ['Películas animadas', 'Animated movies'], serie: ['Series', 'Series'],
     anime: ['Series animadas', 'Animated series'], jeu: ['Videojuegos', 'Video games'], dlc: ['DLC', 'DLC'],
-    comic: ['Cómics', 'Comics'], roman: ['Novelas', 'Novels'], jeunesse: ['Novelas juveniles', 'Young adult novels'],
+    comic: ['Cómics', 'Comics'], manga: ['Mangas', 'Manga'], roman: ['Novelas', 'Novels'], jeunesse: ['Novelas juveniles', 'Young adult novels'],
     audio: ['Audiolibros', 'Audiobooks'], short: ['Cortometrajes', 'Short films'], video: ['Videos', 'Videos'],
     web: ['Webseries', 'Web series'], special: ['Especiales', 'Specials']
   };
@@ -8481,7 +8560,7 @@ window.CG_N = function(s){
     h += section(2, T.univers, c + '</div><p class="rg-n">' + T.uNote + '</p>');
 
     h += section(3, T.spoil, sw('sp', T.sp, o.sp) + sw('flou', T.flou, o.flou));
-    h += section(4, T.aff, sw('cp', T.cp, o.cp) + sw('txt', T.txt, o.txt) + sw('ctr', T.ctr, o.ctr) + sw('arrivee', T.arrivee, o.arrivee) + sw('calme', T.calme, o.calme));
+    h += section(4, T.aff, sw('cp', T.cp, o.cp) + sw('txt', T.txt, o.txt) + sw('ctr', T.ctr, o.ctr) + sw('arrivee', T.arrivee, o.arrivee) + sw('calme', T.calme, o.calme) + (VERROU ? sw('droit', T.droit, o.droit) : ''));
 
     h += section(5, T.regarder, '<p class="rg-l"><label for="rg-pays">' + T.pays + '</label></p><select id="rg-pays">' +
       '<option value="">' + T.defaut + ' (' + esc(nomPays(EN ? 'US' : (function(m){ m = (/^es-(\w+)$/i.exec(navigator.language || '') || [0, 'ES'])[1].toUpperCase(); return m === '419' ? 'MX' : m; })())) + ')</option>' +

@@ -260,7 +260,7 @@ const CSS_FICHE2 = `
 /* les filtres : la barre repliée des timelines (.sieve, .filt), sans le collage */
 .sieve.f-sieve{position:relative;top:auto;z-index:auto;margin-top:18px;padding:0 12px;
   --t-film:#64b5f6;--t-filmanim:#90caf9;--t-serie:#81c784;--t-anime:#ce93d8;--t-jeu:#ffb74d;--t-dlc:#ffcc80;
-  --t-video:#f472b6;--t-special:#ffa726;--t-short:#ffa726;--t-web:#ffa726;--t-roman:#a99cf9;--t-comic:#4dd0e1;--t-audio:#80cbc4}
+  --t-video:#f472b6;--t-special:#ffa726;--t-short:#ffa726;--t-web:#ffa726;--t-roman:#a99cf9;--t-comic:#4dd0e1;--t-manga:#f0525a;--t-audio:#80cbc4}
 .f-sieve .opts .obr,.f-sieve .opts .onc{display:contents}
 .f-sieve .srow{flex-direction:row;justify-content:center}
 .f-vue{margin-top:14px;padding:10px 14px;border-left:6px solid var(--hot);border-radius:3px;background:var(--plaque);font-size:14px;line-height:1.45;color:rgba(255,253,247,.86)}

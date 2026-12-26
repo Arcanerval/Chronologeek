@@ -80,7 +80,7 @@ const ic = {
 
 const ECARTES = [
   ['Zelda CDI, mini-games spin-offs and Japanese only games', 'Not canon.'],
-  ['Comics, mangas, animated show', 'Not canon.'],
+  ['Comics, manga, animated show', 'Not canon.'],
   ['Cadence of Hyrule', 'Not canon.'],
   ['Link\'s Crossbow Training', 'No story.'],
   ['Hyrule Warriors 1 & 2', 'Not canon or happen in other alternative timelines that I don\'t put here, you can play the first before Breath of the Wild and the second after.']

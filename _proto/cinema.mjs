@@ -221,6 +221,72 @@ function pied(h, langue) {
 </footer>`;
 }
 
+/* ── L'écran du parcours, là où l'on choisit entre découvrir et revoir ───── */
+
+/* Il est complet dans le HTML et s'ouvre dès que le navigateur le lit, avant la timeline. Il était
+   habillé par `cinema.js`, au bout de la page : une tablette montrait d'abord une boîte nue, et le
+   vrai écran deux à quatre secondes plus tard. */
+const ASK = {
+  fr: { first:['Sans spoil','Pour une première fois : l’ordre garde les surprises intactes.'],
+    rewatch:['Spoile si c’est la première fois','Vous avez déjà tout vu : chaque œuvre revient à sa date.'],
+    replay:['Spoile si c’est la première fois','Vous avez déjà tout fait : chaque œuvre revient à sa date.'],
+    release:['Année après année','Tout dans l’ordre où le public l’a découvert.'],
+    plusTard:'Vous pourrez changer de voie à tout moment, en haut de la page.' },
+  en: { first:['Spoiler-free','For a first time: this order keeps every surprise intact.'],
+    rewatch:['Spoils if it’s your first time','You have seen it all: every entry goes back to its own date.'],
+    replay:['Spoils if it’s your first time','You have played it all: every entry goes back to its own date.'],
+    release:['Year after year','Everything in the order audiences discovered it.'],
+    plusTard:'You can switch tracks at any time, at the top of the page.' },
+  es: { first:['Sin spoilers','Para una primera vez: este orden mantiene intactas las sorpresas.'],
+    rewatch:['Tiene spoilers si es tu primera vez','Ya lo has visto todo: cada obra vuelve a su fecha.'],
+    replay:['Tiene spoilers si es tu primera vez','Ya lo has jugado todo: cada obra vuelve a su fecha.'],
+    release:['Año tras año','Todo en el orden en que el público lo descubrió.'],
+    plusTard:'Puedes cambiar de vía cuando quieras, en la parte superior de la página.' },
+  pt: { first:['Sem spoilers','Para uma primeira vez: esta ordem mantém as surpresas intactas.'],
+    rewatch:['Tem spoilers se for a sua primeira vez','Você já viu tudo: cada obra volta à sua data.'],
+    replay:['Tem spoilers se for a sua primeira vez','Você já jogou tudo: cada obra volta à sua data.'],
+    release:['Ano após ano','Tudo na ordem em que o público descobriu.'],
+    plusTard:'Você pode trocar de via quando quiser, no topo da página.' },
+};
+const VEHICULES = (() => {
+  const src = readFileSync(join(ICI, 'e-app.js'), 'utf8'), out = {};
+  const bloc = src.slice(src.indexOf('var VEHICULES = {'), src.indexOf('};', src.indexOf('var VEHICULES = {')));
+  for (const [, k, nom] of bloc.matchAll(/(\w+): v\('([^']+)'/g)) out[k] = `/images/vehicules/${nom}.webp`;
+  if (!out.starwars) throw new Error('cinema : VEHICULES illisible dans e-app.js');
+  return out;
+})();
+// le tronc se sépare en autant de voies que de boutons ; au téléphone elles s'empilent, sans tracé
+const ASK_JS = (cle, modes) => '<script>(function(){var a=document.getElementById("ask"),q=function(s){return a.querySelector(s)},pl=q(".ask-pl"),B=[].slice.call(a.querySelectorAll(".ask-b button")),c=null,h=location.hash.slice(1);' +
+  'q(".ask-im").style.setProperty("--im",getComputedStyle(document.querySelector(".ln-bg")).backgroundImage);' +
+  'window.CIN_A=function(){if(!a.open)return;var r=pl.getBoundingClientRect(),W=r.width,H=r.height,m=H*.5,k=16,c=W/2;if(!W)return;' +
+  'var D=B.map(function(b){var z=b.getBoundingClientRect(),x=z.left+z.width/2-r.left,s=x<c-2?-1:x>c+2?1:0;return s?"M"+c+" 0 V"+(m-k)+" L"+(c+s*k)+" "+m+" H"+(x-s*k)+" L"+x+" "+(m+k)+" V"+H:"M"+c+" 0 V"+H});' +
+  'q(".ask-pl svg").innerHTML=D.map(function(d){return \'<path d="\'+d+\'"/>\'}).join("")+\'<path class="on" d=""/>\';q(".ask-tr").style.setProperty("--d",\'path("\'+(D[1]||D[0])+\'")\')};' +
+  `try{c=localStorage.getItem("${cle}-mode")}catch(_){}` +
+  `if(a.showModal&&(h==="choix"||!document.body.dataset.mode&&!c&&!/^(${modes})$/.test(h))){a.showModal();a.focus();CIN_A()}})()</script>`;
+function voies(h, langue, moi, pose, problemes, ou) {
+  const ask = h.match(/<dialog class="ask"[\s\S]*?<\/dialog>/);
+  if (!ask || !/data-parcours="(rewatch|replay)"/.test(ask[0])) return;
+  const t = ASK[langue], cle = h.match(/\bKEY *= *'([^']+)'/), modes = h.match(/\bMODES *= *\{([^}]*)\}/), nm = h.match(/<h1[^>]*>[\s\S]*?<span class="nm">([\s\S]*?)<\/span>/);
+  const q = ask[0].match(/<b id="ask-t">[\s\S]*?<\/b>/), img = VEHICULES[moi.split('/').pop()];
+  const B = [...ask[0].matchAll(/<button type="button" data-parcours="(\w+)">([^<]*)<\/button>/g)];
+  if (!cle || !modes || !nm || !q || !img || B.length < 2) { problemes.push(`${ou} : Cinéma, écran du parcours illisible`); return; }
+  const boutons = B.map(([, k, n], i) => `<button type="button" data-parcours="${k}"><span class="vn">${T[langue].voie}<b>${i + 1}</b></span><span class="vt"><span class="v1">${n}</span>` +
+    (t[k] ? `<span class="v2">${t[k][1]}</span><span class="v3">${t[k][0]}</span>` : '') + '</span></button>').join('\n    ');
+  pose(ask[0], () => `<dialog class="ask" id="ask" aria-labelledby="ask-t" tabindex="-1">
+  <div class="ask-im" aria-hidden="true"></div>
+  <div class="ask-in">
+    <span class="ask-u">${nm[1].replace(/<[^>]+>/g, '').trim()}</span>
+    ${q[0]}
+    <div class="ask-pl" aria-hidden="true"><svg></svg><span class="ask-tr"><span style="--im:url(${img})"></span></span></div>
+    <div class="ask-b">
+    ${boutons}
+    </div>
+    <p class="ask-n">${t.plusTard}</p>
+  </div>
+</dialog>
+${ASK_JS(cle[1], [...modes[1].matchAll(/(\w+) *:/g)].map(m => m[1]).join('|'))}`, 'écran du parcours');
+}
+
 /* ── Une page ───────────────────────────────────────────────────────────── */
 
 /* `genre` : `accueil`, la clé de l'univers, `dossier-sw`, `dossiers`, `a-venir`,
@@ -253,6 +319,7 @@ export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
   const ask = h.match(/<dialog class="ask"[\s\S]*?<\/dialog>/);
   if (ask && !/data-parcours="(rewatch|replay)"/.test(ask[0]))
     pose(/[ \t]*else if\([^\n]*\) poseAsk\(\);\r?\n/, '', 'ouverture de la question d’entrée');
+  voies(h, langue, moi, pose, problemes, ou);
 
   if (genre === 'accueil') { pose(/(<div class="m-hd">\s*<h1>[\s\S]*?<\/h1>)/, '$1<script>CIN_T()</script>', 'titre'); return h; }
 

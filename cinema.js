@@ -10,45 +10,25 @@
   var H=document.documentElement;
   var L={
     fr:{affichage:'Affichage',tout:'Tout réafficher',trajet:'Mon trajet',sauver:'Sauvegarder',iti:'Itinéraire',
-      court:{vf:'Seulement en français',vus:'Masquer mes terminés',vo:'Titres originaux',sp:'Cacher les synopsis',flou:'Flouter les affiches',cp:'Sans vignettes',txt:'Texte plus grand',ctr:'Contraste renforcé',arrivee:'Sans intro à l’accueil',calme:'Sans animations'},
+      court:{vf:'Seulement en français',vus:'Masquer mes terminés',vo:'Titres originaux',sp:'Cacher les synopsis',flou:'Flouter les affiches',cp:'Sans vignettes',txt:'Texte plus grand',ctr:'Contraste renforcé',arrivee:'Sans intro à l’accueil',calme:'Sans animations',droit:'Toujours vertical'},
       vues:{u:'Mes univers',pf:'Mes plateformes',cs:'Mes consoles'},pays:'Mon pays',retour:'Retour aux réglages',tous:'Tous',choisir:'Choisir',masquer:'masquer',
       favori:['favori','favoris'],masque:['masqué','masqués'],medias:'Médias affichés',niveau:'Niveau',contenu:'Contenu',spoil:'Anti-spoil',
-      va:'Vous quittez la Terre-616',reste:'Toujours hors de la Terre-616',change:'Changement d’univers',revient:'Vous revenez sur la',t616:'Terre-616',hors:'Hors de la Terre-616',
-      ask:{first:['Sans spoil','Pour une première fois : l’ordre garde les surprises intactes.'],
-        rewatch:['Spoile si c’est la première fois','Vous avez déjà tout vu : chaque œuvre revient à sa date.'],
-        replay:['Spoile si c’est la première fois','Vous avez déjà tout fait : chaque œuvre revient à sa date.'],
-        release:['Année après année','Tout dans l’ordre où le public l’a découvert.']},
-      voie:'Voie',plusTard:'Vous pourrez changer de voie à tout moment, en haut de la page.'},
+      va:'Vous quittez la Terre-616',reste:'Toujours hors de la Terre-616',change:'Changement d’univers',revient:'Vous revenez sur la',t616:'Terre-616',hors:'Hors de la Terre-616'},
     en:{affichage:'Display',tout:'Show everything',trajet:'My journey',sauver:'Save',iti:'Itinerary',
-      court:{vf:'In French only',vus:'Hide what I finished',vo:'Original titles',sp:'Hide synopses',flou:'Blur posters',cp:'No thumbnails',txt:'Larger text',ctr:'High contrast',arrivee:'No home intro',calme:'No animations'},
+      court:{vf:'In French only',vus:'Hide what I finished',vo:'Original titles',sp:'Hide synopses',flou:'Blur posters',cp:'No thumbnails',txt:'Larger text',ctr:'High contrast',arrivee:'No home intro',calme:'No animations',droit:'Always portrait'},
       vues:{u:'My universes',pf:'My platforms',cs:'My consoles'},pays:'My country',retour:'Back to settings',tous:'All',choisir:'Choose',masquer:'hide',
       favori:['favorite','favorites'],masque:['hidden','hidden'],medias:'Media shown',niveau:'Level',contenu:'Content',spoil:'Anti-spoiler',
-      va:'You are leaving Earth-616',reste:'Still away from Earth-616',change:'Change of universe',revient:'You are back on',t616:'Earth-616',hors:'Away from Earth-616',
-      ask:{first:['Spoiler-free','For a first time: this order keeps every surprise intact.'],
-        rewatch:['Spoils if it’s your first time','You have seen it all: every entry goes back to its own date.'],
-        replay:['Spoils if it’s your first time','You have played it all: every entry goes back to its own date.'],
-        release:['Year after year','Everything in the order audiences discovered it.']},
-      voie:'Track',plusTard:'You can switch tracks at any time, at the top of the page.'},
+      va:'You are leaving Earth-616',reste:'Still away from Earth-616',change:'Change of universe',revient:'You are back on',t616:'Earth-616',hors:'Away from Earth-616'},
     es:{affichage:'Vista',tout:'Mostrar todo',trajet:'Mi trayecto',sauver:'Guardar',iti:'Itinerario',
-      court:{vf:'Solo en español',vus:'Ocultar lo terminado',vo:'Títulos en español',sp:'Ocultar sinopsis',flou:'Difuminar pósteres',cp:'Sin miniaturas',txt:'Texto más grande',ctr:'Alto contraste',arrivee:'Sin intro en el inicio',calme:'Sin animaciones'},
+      court:{vf:'Solo en español',vus:'Ocultar lo terminado',vo:'Títulos en español',sp:'Ocultar sinopsis',flou:'Difuminar pósteres',cp:'Sin miniaturas',txt:'Texto más grande',ctr:'Alto contraste',arrivee:'Sin intro en el inicio',calme:'Sin animaciones',droit:'Siempre en vertical'},
       vues:{u:'Mis universos',pf:'Mis plataformas',cs:'Mis consolas'},pays:'Mi país',retour:'Volver a los ajustes',tous:'Todos',choisir:'Elegir',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras mostradas',niveau:'Nivel',contenu:'Contenido',spoil:'Antispoilers',
-      va:'Sales de la Tierra-616',reste:'Sigues fuera de la Tierra-616',change:'Cambio de universo',revient:'Vuelves a la',t616:'Tierra-616',hors:'Fuera de la Tierra-616',
-      ask:{first:['Sin spoilers','Para una primera vez: este orden mantiene intactas las sorpresas.'],
-        rewatch:['Tiene spoilers si es tu primera vez','Ya lo has visto todo: cada obra vuelve a su fecha.'],
-        replay:['Tiene spoilers si es tu primera vez','Ya lo has jugado todo: cada obra vuelve a su fecha.'],
-        release:['Año tras año','Todo en el orden en que el público lo descubrió.']},
-      voie:'Vía',plusTard:'Puedes cambiar de vía cuando quieras, en la parte superior de la página.'},
+      va:'Sales de la Tierra-616',reste:'Sigues fuera de la Tierra-616',change:'Cambio de universo',revient:'Vuelves a la',t616:'Tierra-616',hors:'Fuera de la Tierra-616'},
     pt:{affichage:'Exibição',tout:'Mostrar tudo',trajet:'Meu trajeto',sauver:'Salvar',iti:'Itinerário',
-      court:{vf:'Só em português',vus:'Ocultar o que concluí',vo:'Títulos em português',sp:'Ocultar sinopses',flou:'Desfocar pôsteres',cp:'Sem miniaturas',txt:'Texto maior',ctr:'Alto contraste',arrivee:'Sem intro no início',calme:'Sem animações'},
+      court:{vf:'Só em português',vus:'Ocultar o que concluí',vo:'Títulos em português',sp:'Ocultar sinopses',flou:'Desfocar pôsteres',cp:'Sem miniaturas',txt:'Texto maior',ctr:'Alto contraste',arrivee:'Sem intro no início',calme:'Sem animações',droit:'Sempre na vertical'},
       vues:{u:'Meus universos',pf:'Minhas plataformas',cs:'Meus consoles'},pays:'Meu país',retour:'Voltar às configurações',tous:'Todos',choisir:'Escolher',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras exibidas',niveau:'Nível',contenu:'Conteúdo',spoil:'Antispoiler',
-      va:'Você está saindo da Terra-616',reste:'Ainda fora da Terra-616',change:'Mudança de universo',revient:'Você está de volta à',t616:'Terra-616',hors:'Fora da Terra-616',
-      ask:{first:['Sem spoilers','Para uma primeira vez: esta ordem mantém as surpresas intactas.'],
-        rewatch:['Tem spoilers se for a sua primeira vez','Você já viu tudo: cada obra volta à sua data.'],
-        replay:['Tem spoilers se for a sua primeira vez','Você já jogou tudo: cada obra volta à sua data.'],
-        release:['Ano após ano','Tudo na ordem em que o público descobriu.']},
-      voie:'Via',plusTard:'Você pode trocar de via quando quiser, no topo da página.'}
+      va:'Você está saindo da Terra-616',reste:'Ainda fora da Terra-616',change:'Mudança de universo',revient:'Você está de volta à',t616:'Terra-616',hors:'Fora da Terra-616'}
   };
   var T=L[H.lang]||L.en,FR=H.lang==='fr';
   var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
@@ -162,7 +142,7 @@
         $$('#rg-t button',co).forEach(function(b){var c={film:1,filmanim:1,serie:1,anime:1,jeu:1,video:1}[b.dataset.t];b.insertBefore(fait('i'),b.firstChild);if(c)b.style.setProperty('--k','var(--t-'+b.dataset.t+',#8a8894)');b.setAttribute('aria-label',b.textContent+', '+T.masquer)});
         // les types qu'on croise partout d'abord, les autres ensuite
         ['video','jeu','anime','serie','filmanim','film'].forEach(function(k){var b=$('#rg-t [data-t="'+k+'"]',co);if(b)b.parentNode.insertBefore(b,b.parentNode.firstChild)});
-        rang(T.medias,'t',[ch('t')]);rang(T.niveau,'n',[ch('n')]);rang(T.contenu,'c',sw(['vf','vus','vo']));rang(T.spoil,'sp',sw(['sp','flou']));rang(T.affichage,'a',sw(['cp','txt','ctr','arrivee','calme']));
+        rang(T.medias,'t',[ch('t')]);rang(T.niveau,'n',[ch('n')]);rang(T.contenu,'c',sw(['vf','vus','vo']));rang(T.spoil,'sp',sw(['sp','flou']));rang(T.affichage,'a',sw(['cp','txt','ctr','arrivee','calme','droit']));
         $$('.rg-uc',co).concat.apply([],vues.map(function(v){return $$('.rg-uc',v)})).forEach(function(c){var u=U.filter(function(x){return x.u===c.dataset.u})[0];if(!u||$('img',c))return;var im=fait('img');im.alt='';im.width=16;im.height=9;im.loading='lazy';im.src=u.img;c.insertBefore(im,c.firstChild)});
         n0.appendChild(cases);n0.appendChild(tab);
         // une option qui n'aurait pas sa place ici reste sous le tableau : rien ne se perd
@@ -175,8 +155,8 @@
 
   /* ── LES PALETTES : les dates, les durées, le compteur du haut ── */
   var io='IntersectionObserver' in window&&new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('go');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
-  function palettes(n){if(n.classList.contains('pl')&&$('.w',n))return;var t=n.textContent.trim(),i=0;if(!t)return;n.setAttribute('aria-label',t);n.classList.add('pl');n.textContent='';
-    t.split(/\s+/).forEach(function(m,k){if(k)n.appendChild(document.createTextNode(' '));var w=fait('span','w');Array.from(m).forEach(function(c){var e=fait('i');e.textContent=c;if(/['’.:!,\-\u2011\/–~]/.test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';e.style.setProperty('--i',i++);w.appendChild(e)});n.appendChild(w)});if(!calme&&io)io.observe(n)}
+  function palettes(n,fixe){if(n.classList.contains('pl')&&$('.w',n))return;var t=n.textContent.trim(),i=0;if(!t)return;n.setAttribute('aria-label',t);n.classList.add('pl');n.textContent='';
+    t.split(/\s+/).forEach(function(m,k){if(k)n.appendChild(document.createTextNode(' '));var w=fait('span','w');Array.from(m).forEach(function(c){var e=fait('i');e.textContent=c;if(/['’.:!,\-\u2011\/–~]/.test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';e.style.setProperty('--i',i++);w.appendChild(e)});n.appendChild(w)});if(!fixe&&!calme&&io)io.observe(n)}
   if(TL)suite.push(function(){$$('.bu-time>.d,.bu-meta>.dur').forEach(palettes)});
   // le récap de l'année arrive après coup, sous le duo de l'accueil
   if(accueil&&id('main')){var rc=function(){$$('#recap .rc-n b').forEach(palettes)};rc();new MutationObserver(rc).observe(id('main'),{childList:true})}
@@ -189,7 +169,9 @@
     $$('.ln-board .s').forEach(function(s){var t=$('span',s).textContent,c=C.filter(function(x){return x[0].test(t)})[0];if(c)s.style.setProperty('--k',c[1])});
     suite.push(function(){$$('.bu').forEach(function(b){var t=$('.bu-tags .b',b);if(t)b.style.setProperty('--kt',t.style.getPropertyValue('--k'))})});
     // des palettes qui se reposent quand le site réécrit le nombre
-    if(H.dataset.g!=='fiche')$$('.ln-board b').forEach(function(n){palettes(n);if(io)io.observe(n);new MutationObserver(function(){if(!$('.w',n)){n.classList.remove('pl','go');palettes(n)}}).observe(n,{childList:true})});
+    // au chargement le nombre est déjà le bon : rien ne bouge. Il ne bascule qu'après un geste du visiteur
+    if(H.dataset.g!=='fiche'){var geste=false;addEventListener('click',function(){geste=true},{capture:true,once:true});
+      $$('.ln-board b').forEach(function(n){palettes(n,1);new MutationObserver(function(){if($('.w',n))return;var a=n.getAttribute('aria-label');n.classList.remove('pl','vif');palettes(n,1);if(geste&&a!==n.getAttribute('aria-label'))n.classList.add('vif')}).observe(n,{childList:true})})}
     // la prochaine sortie : l'affiche du radar, la date et le compte à rebours en palettes
     var nh=$('#body');
     var quai=function(){$$('.nx-d,.nx-cd').forEach(palettes);var x=$('.nx-in');if(!x||x.dataset.pose)return;x.dataset.pose=1;
@@ -205,7 +187,9 @@
     var fb=$('.filt-body');if(!fb)return;
     var ligne=function(nom,els,avant){var l=fait('div','fl'),c=fait('div','cs');l.appendChild(fait('span','lab')).textContent=nom;els.forEach(function(e){c.appendChild(e)});l.appendChild(c);l.dataset.n=els.length;fb.insertBefore(l,avant);return l};
     var sr=$('.srow',fb);
-    $$('.sgroup',fb).forEach(function(g){var c=fait('div','cs'),b=$$('button',g);b.forEach(function(x){c.appendChild(x)});g.appendChild(c);g.classList.add('fl');g.dataset.n=b.length;if(sr&&sr.contains(g))fb.insertBefore(g,sr)});
+    $$('.sgroup',fb).forEach(function(g){var c=fait('div','cs');g.appendChild(c);g.classList.add('fl');
+      // À venir pose ses boutons à l'arrivée du radar, après ce rangement
+      var range=function(){[].slice.call(g.children).forEach(function(x){if(x.tagName==='BUTTON')c.appendChild(x)});g.dataset.n=c.children.length};range();new MutationObserver(range).observe(g,{childList:true});if(sr&&sr.contains(g))fb.insertBefore(g,sr)});
     var mk=sr&&$('.marks',sr);if(mk){var nm=mk.firstElementChild;nm.remove();ligne(nm.textContent,[mk],sr)}
     var fin=$('#hide-done');
     if(fin&&sr&&sr.contains(fin)){
@@ -261,6 +245,14 @@
     // un compteur à zéro n'apprend rien, le total suffit
     var mt=$('#metro'),zero=function(){$$('text',mt).forEach(function(t){var b=$('tspan.b',t);if(b)t.classList.toggle('vide',b.textContent.trim()==='0')})};
     if(mt){new MutationObserver(zero).observe(mt,{childList:true,subtree:true});zero()}
+  })();
+
+  /* ── LA CASE À HAUTEUR DU TITRE : une œuvre à sous-liste est haute, son arrêt reste en face de son titre ── */
+  if(TL&&!accueil&&'ResizeObserver' in window)(function(){
+    var ro=new ResizeObserver(function(l){l.forEach(function(e){caler(e.target)});colorer()});
+    function caler(h){var b=h.closest('.bu'),c=b&&$('.bu-card',b),s=b&&$('.bu-side',b);if(!c||!s||!h.offsetHeight)return;
+      b.style.setProperty('--tete',(c.offsetTop-s.offsetTop+h.offsetTop+h.offsetHeight/2)+'px')}
+    suite.push(function(){$$('.bu-card>.bu-sub',TL).forEach(function(s){var h=$('.bu-head',s.parentNode);if(h)ro.observe(h)})});
   })();
 
   /* ── LA COULEUR DE LA LIGNE : la voie se colore entre deux œuvres cochées qui se suivent, et nulle part
@@ -439,44 +431,23 @@
     var prevu=0;new MutationObserver(function(l){if(!prevu&&l.some(function(m){return m.target.classList.contains('bu')||m.target.classList.contains('era-sec')}))prevu=requestAnimationFrame(function(){prevu=0;aiguiller()})}).observe(TL,{subtree:true,attributes:true,attributeFilter:['hidden']});
   })();
 
-  // L'écran d'arrivée : seulement là où l'on choisit entre découvrir et revoir, parce que ce choix-là évite un spoil.
+  // L'écran du parcours : son HTML, son image et son tracé sont dans la page (`voies()` de cinema.mjs), prêts avant
+  // la timeline. Ici, seulement ce qu'il fait : la voie visée s'allume, et le train la prend au clic.
   (function(){
-    var ask=id('ask');if(!ask||!$('[data-parcours=rewatch],[data-parcours=replay]',ask))return;
-    var DIT=T.ask;
-    var nm=$('.ln-head .nm'),bg=$('.ln-bg'),ab=$('.ask-b',ask),q=$('#ask-t',ask),B=$$('button',ab);
-    var im=fait('div','ask-im'),dans=fait('div','ask-in');im.setAttribute('aria-hidden','true');
-    var src=bg&&getComputedStyle(bg).backgroundImage;if(!src||src==='none'){var i0=bg&&$('img',bg);src=i0?'url("'+(i0.currentSrc||i0.src)+'")':'none'}
-    im.style.setProperty('--im',src);
-    if(nm){var tg=fait('span','ask-u');tg.textContent=nm.textContent.trim();dans.appendChild(tg)}
-    dans.appendChild(q);
-    var pl=fait('div','ask-pl');pl.setAttribute('aria-hidden','true');dans.appendChild(pl);
-    B.forEach(function(b,i){var n=b.textContent.trim(),d=DIT[b.dataset.parcours];b.textContent='';
-      b.appendChild(fait('span','vn',T.voie+'<b>'+(i+1)+'</b>'));var t=fait('span','vt');t.appendChild(fait('span','v1')).textContent=n;
-      if(d){t.appendChild(fait('span','v2')).textContent=d[1];var s=fait('span','v3');s.textContent=d[0];t.appendChild(s)}b.appendChild(t)});
-    dans.appendChild(ab);
-    dans.appendChild(fait('p','ask-n')).textContent=T.plusTard;
-    ask.textContent='';ask.appendChild(im);ask.appendChild(dans);
-
-    // le tronc se sépare en autant de voies ; celle qu'on vise s'allume, le train la prend au clic
-    var NS='http://www.w3.org/2000/svg',W=0,D=[];
-    function plan(){
-      if(!ask.open)return;var r=pl.getBoundingClientRect();if(!r.width){W=0;return}W=r.width;var H=r.height,c=W/2;
-      D=B.map(function(b){var z=b.getBoundingClientRect(),x=z.left+z.width/2-r.left,s=x<c-2?-1:x>c+2?1:0,k=16,m=H*.5;return s?'M'+c+' 0 V'+(m-k)+' L'+(c+s*k)+' '+m+' H'+(x-s*k)+' L'+x+' '+(m+k)+' V'+H:'M'+c+' 0 V'+H});
-      pl.innerHTML='<svg width="'+W+'" height="'+H+'">'+D.map(function(d){return '<path d="'+d+'"/>'}).join('')+'<path class="on" d=""/></svg><span class="ask-tr"><span></span></span>';
-      var h=$('.hud .veh'),v=h&&getComputedStyle(h).backgroundImage;if(v&&v!=='none')$('.ask-tr span',pl).style.setProperty('--im',v);
-      $('.ask-tr',pl).style.setProperty('--d','path("'+(D[1]||D[0])+'")')}
-    function viser(b){var o=$('.on',pl);if(o)o.setAttribute('d',b?D[B.indexOf(b)]:'')}
+    var ask=id('ask'),pl=ask&&$('.ask-pl',ask);if(!pl||!window.CIN_A)return;
+    var B=$$('.ask-b button',ask),D=function(b){var p=$$('path',pl)[B.indexOf(b)];return p?p.getAttribute('d'):''};
+    function viser(b){var o=$('.on',pl);if(o)o.setAttribute('d',b?D(b):'')}
     B.forEach(function(b){b.addEventListener('pointerenter',function(){viser(b)});b.addEventListener('focus',function(){viser(b)});b.addEventListener('pointerleave',function(){viser(null)});b.addEventListener('blur',function(){viser(null)})});
     var part=0;
     ask.addEventListener('click',function(e){var b=e.target.closest('[data-parcours]');if(!b)return;
-      if(part||calme||!W){part=0;return}
-      e.stopPropagation();e.preventDefault();viser(b);var t=$('.ask-tr',pl);t.style.setProperty('--d','path("'+D[B.indexOf(b)]+'")');ask.classList.add('part');
+      var t=$('.ask-tr',pl);
+      if(part||calme||!t||!t.offsetWidth){part=0;return}
+      e.stopPropagation();e.preventDefault();viser(b);t.style.setProperty('--d','path("'+D(b)+'")');ask.classList.add('part');
       // un second clic part tout de suite
-      part=1;setTimeout(function(){if(part&&ask.open)b.click()},520)});
+      part=1;setTimeout(function(){if(part&&ask.open)b.click()},340)});
     ask.addEventListener('close',function(){part=0;ask.classList.remove('part')});
-    new MutationObserver(function(){if(ask.open)requestAnimationFrame(plan)}).observe(ask,{attributes:true,attributeFilter:['open']});
-    addEventListener('resize',plan);document.fonts&&document.fonts.ready.then(plan);
-    plan();
+    new MutationObserver(function(){if(ask.open)requestAnimationFrame(CIN_A)}).observe(ask,{attributes:true,attributeFilter:['open']});
+    addEventListener('resize',CIN_A);document.fonts&&document.fonts.ready.then(CIN_A);
   })();
 
   refaire();

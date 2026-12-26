@@ -41,7 +41,7 @@ export const AC_IDENTIQUES = [
      des libellés — la page les rend par `CG.t`, qui est traduit. */
   'assassinscreed', 'cg-proto-assassinscreed', 'chronologeek-assassinscreed.json',
   '/images/acuniverse.webp', '#6fd0e8', '#s-',
-  'jeu', 'dlc', 'roman', 'comic', 'bau', 'AUDIO',
+  'jeu', 'dlc', 'roman', 'manga', 'comic', 'bau', 'AUDIO', 'bm',
 
   /* Le nom de la franchise, tel qu'il s'écrit partout. */
   'Assassin’s Creed',
@@ -319,6 +319,8 @@ export const AC_TRADUCTIONS = [
      quel. */
   /* « Livres », pas « Romans » : c'est le mot des cinq autres univers,
      et la timeline compte aussi des artbooks et un livre-jeu. */
+  ['Manga', 'Mangas'],
+  ['MANGA', 'MANGA'],
   ['Games · DLC · Books · Comics', 'Jeux · DLC · Livres · Comics'],
   ['If you&#x27;re here it&#x27;s either because you did some of the games and want to discover the lore of Assassin&#x27;s Creed or you&#x27;re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important). This guide is spoiler free like the others.',
     'Si vous êtes ici, c\'est soit parce que vous avez fait quelques-uns des jeux et que vous voulez découvrir le lore d\'Assassin\'s Creed, soit parce que vous êtes absolument sûr d\'aimer cet univers avant même de l\'essayer. Si vous voulez seulement découvrir les jeux dans l\'ordre chronologique, décochez le reste : tous les autres médias sont du contenu bonus (certains très importants). Ce guide est sans spoiler, comme les autres.'],

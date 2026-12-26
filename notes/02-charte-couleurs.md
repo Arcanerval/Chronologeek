@@ -25,5 +25,5 @@
 - Accent du site : or `#f0c97c`. Une encre d'univers proche de l'or doit rester nettement plus sombre.
 - Changer une encre : `grep` du code couleur dans `_proto/`, `radar.py` et `radar.html`.
 - **« Avatar Legends »** est le libellé (pas « Avatar », réservé aux films de Cameron) ; fichier, clé et URL restent `avatar`. Les titres d'œuvres et le badge « Avatar Accompli » ne changent pas.
-- **Badges de type** : film `#1f6bff`, film animé `#00a3d9`, série `#00a65a`, série animée `#a548e0`, jeu `#ff7a00`, vidéo `#e8338a`, DLC / spécial / court / web `#ffb000`, comic `#12b5a5`, roman `#7b61ff`, audio `#9ccc00`. Ils se changent **dans `e-app.js`** (bloc « Badges, coche, véhicule, filtres en bas ») : les `--t-*` des sources sont écrasés.
+- **Badges de type** : film `#1f6bff`, film animé `#00a3d9`, série `#00a65a`, série animée `#a548e0`, jeu `#ff7a00`, vidéo `#e8338a`, DLC / spécial / court / web `#ffb000`, comic `#12b5a5`, manga `#e5383b`, roman `#7b61ff`, audio `#9ccc00`. Ils se changent **dans `e-app.js`** (bloc « Badges, coche, véhicule, filtres en bas ») : les `--t-*` des sources sont écrasés.
 - **Contraste** : `contrastes.mjs` garde les petits textes à 4,5:1 sans toucher aux couleurs d'univers. Un univers neuf à encre sombre s'ajoute à ses listes `--c:var(--xx)`. Les boutons désactivés restent pâles exprès.

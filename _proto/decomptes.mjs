@@ -150,6 +150,8 @@ function dossiers(html, langue, V, nom) {
   r.sub('bande', /(<div class="s"><b>)\d+(<\/b><span>(?:œuvres|works|obras))/, (_, a, b) => a + D.total + b);
   r.sub('HUD', /(<em id="k-on">0<\/em> \/ )\d+/, (_, a) => a + D.total);
   r.sub('TOTAL', /(var TOTAL=)\d+/, (_, a) => a + D.total);
+  // la rame : écrite à la main, elle en était restée à 436 comics pour 451
+  r.sub('rame', /(--kc:var\(--k-(comic|manga|roman|jeunesse|audio)\)(?:;flex:|"><b>))\d+/g, (_, a, t) => a + (D.natures[t] || 0));
   // `E` : les noms courts sont écrits pour le plan, on ne touche qu'aux comptes.
   r.sub('table E', /(var E=)(\[[\s\S]*?\]\])(\.map)/, (_, a, corps, b) => {
     let i = 0;
@@ -165,8 +167,8 @@ function dossier(html, langue, V, nom) {
   const n = V.dossier.total;
   r.sub('s-tot', /(id="s-tot">)\d+/, (_, a) => a + n);
   const k = V.dossier.natures;
-  r.sub('bande', /(class="ln-board stats">\s*<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+/,
-    (_, a, b, c, d) => a + k.roman + b + k.jeunesse + c + k.comic + d + k.audio);
+  r.sub('bande', /(class="ln-board stats">\s*<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+(<\/b>[\s\S]*?<div class="s"><b>)\d+/,
+    (_, a, b, c, d, e) => a + k.roman + b + k.jeunesse + c + k.comic + d + k.manga + e + k.audio);
   r.sub('fcount', /(id="fcount">)\d+ \/ \d+/, (_, a) => `${a}${n} / ${n}`);
   r.sub('k-tot', /(id="k-tot">)\d+/, (_, a) => a + n);
   r.sub('k-left', /(id="k-left">)\d+/, (_, a) => a + n);

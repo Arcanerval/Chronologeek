@@ -133,7 +133,7 @@ const FIL = {
 // `important` : les vocabulaires ne sont pas alignés d'une page à l'autre).
 export function typeSchema(it) {
   switch (it.type) {
-    case 'roman': case 'jeunesse': return 'Book';
+    case 'roman': case 'jeunesse': case 'manga': return 'Book';
     case 'comic':                  return 'ComicStory';
     case 'audio':                  return 'Audiobook';
     // `jeu` et `dlc` pour la même raison que l'écrit : les quinze DLC de Dragon

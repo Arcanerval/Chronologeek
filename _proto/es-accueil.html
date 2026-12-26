@@ -1470,6 +1470,7 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
     var l=layers[flip=1-flip];
     l.style.backgroundImage='url('+U[i].img+')';
     l.classList.add('on'); layers[1-flip].classList.remove('on');
+    document.documentElement.style.setProperty('--ici','var('+U[i].c+')');
   }
   function lit(i){
     [].forEach.call(box.querySelectorAll('.m-row'),function(a){ a.classList.toggle('lit',+a.dataset.i===i&&!held); });
