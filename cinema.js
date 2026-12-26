@@ -263,24 +263,46 @@
     if(mt){new MutationObserver(zero).observe(mt,{childList:true,subtree:true});zero()}
   })();
 
-  /* ── LA COULEUR DE LA LIGNE : une œuvre cochée colore la voie jusqu'à ses deux voisines, et le véhicule
-     n'y change rien. Entre deux œuvres non cochées, la voie reste grise. Chaque œuvre a son rectangle dans
-     la découpe, réduit à rien quand elle n'est pas cochée : leur nombre ne bouge pas, et la couleur pousse
-     donc de l'arrêt vers ses voisins quand on coche. ── */
-  function colorer(r,anime){
-    var s=r._voie?$(':scope>.v-on',r):$(':scope>.fil',r);
-    if(!s){if(r._voie)return;s=fait('i','fil');s.setAttribute('aria-hidden','true');r.insertBefore(s,r.firstChild)}
-    var q=r.getBoundingClientRect();if(!q.height)return;
-    var z=zoom(r),bas=q.height/z,L=$$('[data-check]',r).map(function(c){var k=c.getBoundingClientRect();return k.height?{y:(k.top+k.height/2-q.top)/z,on:c.getAttribute('aria-checked')==='true'}:null}).filter(Boolean);
-    s.classList.toggle('va',!!anime&&!calme);
-    s.style.clipPath='polygon('+(L.map(function(o,i){
-      var a=o.on?(i?L[i-1].y:0):o.y,b=o.on?(L[i+1]?L[i+1].y:bas):o.y;a=a.toFixed(1)+'px';b=b.toFixed(1)+'px';
-      return '0 '+a+',100% '+a+',100% '+b+',0 '+b+',0 '+a}).join(',')||'0 0,0 0,0 0')+')'}
+  /* ── LA COULEUR DE LA LIGNE : la voie se colore entre deux œuvres cochées qui se suivent, et nulle part
+     ailleurs ; une coche isolée ne colore que son arrêt. Deux ères de suite se rejoignent de la même façon,
+     et le véhicule n'y change rien. Chaque intervalle a son rectangle dans la découpe, réduit à rien quand
+     il est gris : leur nombre ne bouge pas, et la couleur pousse de l'arrêt déjà coché vers le nouveau. ── */
+  function colorer(anime){
+    if(!TL||accueil)return;
+    var R=[];
+    $$('.rows',TL).forEach(function(r){
+      var s=r._voie?$(':scope>.v-on',r):$(':scope>.fil',r);
+      if(!s){if(r._voie)return;s=fait('i','fil');s.setAttribute('aria-hidden','true');r.insertBefore(s,r.firstChild)}
+      var q=r.getBoundingClientRect();if(!q.height)return;
+      var z=zoom(r),L=$$('[data-check]',r).map(function(c){var k=c.getBoundingClientRect();return k.height?{y:(k.top+k.height/2-q.top)/z,on:c.getAttribute('aria-checked')==='true'}:null}).filter(Boolean);
+      R.push({s:s,l:L,bas:q.height/z,sec:r.closest('.era-sec')})});
+    var P=R.filter(function(x){return x.l.length}),fini=P.every(function(x){return x.l.every(function(o){return o.on})});
+    R.forEach(function(x){
+      var L=x.l,k=P.indexOf(x),av=P[k-1],ap=P[k+1],n=L.length,t=[];
+      if(n){
+        // avant la première et après la dernière : l'ère voisine, et les deux bouts de la ligne quand tout est vu
+        var ha=av?av.sec!==x.sec&&av.l[av.l.length-1].on:fini,hb=ap?ap.sec!==x.sec&&ap.l[0].on:fini;
+        t.push(ha&&L[0].on?[0,L[0].y]:ha?[0,0]:[L[0].y,L[0].y]);
+        for(var i=0;i+1<n;i++){var o=L[i],p=L[i+1];t.push(o.on&&p.on?[o.y,p.y]:p.on?[p.y,p.y]:[o.y,o.y])}
+        t.push(hb&&L[n-1].on?[L[n-1].y,x.bas]:hb?[x.bas,x.bas]:[L[n-1].y,L[n-1].y])}
+      x.s.classList.toggle('va',!!anime&&!calme);
+      x.s.style.clipPath='polygon('+(t.map(function(e){var a=e[0].toFixed(1)+'px',b=e[1].toFixed(1)+'px';
+        return '0 '+a+',100% '+a+',100% '+b+',0 '+b+',0 '+a}).join(',')||'0 0,0 0,0 0')+')'});
+    jauges()}
+  /* La barre du bas et le plan du haut : une case par œuvre, colorée si elle est cochée. Trois pixels au
+     moins, sans quoi une coche du Dossier (550 œuvres) ne se verrait pas. */
+  function jauges(){
+    var B=$$('.era-sec .bu',TL).map(function(b){var c=$('[data-check]',b);return !!c&&c.getAttribute('aria-checked')==='true'}),n=B.length,t=[];
+    for(var i=0;i<n;i++)if(B[i]){var d=i;while(B[i+1])i++;t.push([d,i+1])}
+    var p='polygon('+(t.map(function(e){var a=(e[0]/n*100).toFixed(3)+'%',b='max('+(e[1]/n*100).toFixed(3)+'%,'+a+' + 3px)';
+      return a+' 0,'+b+' 0,'+b+' 100%,'+a+' 100%,'+a+' 0'}).join(',')||'0 0,0 0,0 0')+')';
+    $$('.hud #k-fill,#ln-map .lm-fill').forEach(function(e){e.style.clipPath=p})}
   if(TL&&!accueil)(function(){
-    var ro=new ResizeObserver(function(l){l.forEach(function(e){colorer(e.target)})}),att=0,R=[];
-    suite.push(function(){$$('.rows',TL).forEach(function(r){ro.observe(r);colorer(r)})});
-    new MutationObserver(function(l){l.forEach(function(m){var r=m.target.closest('.rows');if(r&&R.indexOf(r)<0)R.push(r)});
-      if(!att)att=requestAnimationFrame(function(){att=0;R.splice(0).forEach(function(r){colorer(r,1)})})}).observe(TL,{subtree:true,attributes:true,attributeFilter:['aria-checked']});
+    var ro=new ResizeObserver(function(){colorer()}),att=0,pl=id('ln-map');
+    suite.push(function(){$$('.rows',TL).forEach(function(r){ro.observe(r)});colorer()});
+    new MutationObserver(function(){if(!att)att=requestAnimationFrame(function(){att=0;colorer(1)})}).observe(TL,{subtree:true,attributes:true,attributeFilter:['aria-checked']});
+    // la page redessine son plan à chaque clic
+    if(pl)new MutationObserver(jauges).observe(pl,{childList:true});
   })();
 
   /* ── LA LIGNE : le décor de l'ère reste, les œuvres passent dessus, le train ne bouge pas ── */
@@ -389,11 +411,11 @@
         // une ère qui finit ailleurs ne rejoint la ligne que si la suivante y roule
         if(av&&!(R[i+1]&&terre(R[i+1].v[0]))){x.v[x.v.length-1].after(panneau('retour',T.t616));av=''}
         var aig=!!(debut||$('.aig-p',x.r));x.r.classList.toggle('aig',aig);
-        if(!aig){x.r._voie=null;$$('.v-tr',x.r).forEach(function(n){n.remove()});colorer(x.r)}
+        if(!aig){x.r._voie=null;$$('.v-tr',x.r).forEach(function(n){n.remove()})}
         else{var f=$(':scope>.fil',x.r);if(f)f.remove();tracer(x.r);ro.observe(x.r)}});
-      defil();
+      colorer();defil();
     }
-    var ro=new ResizeObserver(function(l){l.forEach(function(e){if(e.target.classList.contains('aig'))tracer(e.target)});defil()});
+    var ro=new ResizeObserver(function(l){l.forEach(function(e){if(e.target.classList.contains('aig'))tracer(e.target)});colorer();defil()});
 
     // le tracé d'une ère : [x, y, hors de la ligne]
     function tracer(r){
@@ -412,7 +434,6 @@
         var k=1,yy=Math.min(H,Math.max(0,y));while(k<P.length-1&&P[k][1]<yy)k++;
         var a=P[k-1],b=P[k],u=b[1]>a[1]?(yy-a[1])/(b[1]-a[1]):0;
         return {x:a[0]+(b[0]-a[0])*u,a:b[0]>a[0]?-45:b[0]<a[0]?45:0}};
-      colorer(r);
     }
     suite.push(aiguiller);
     var prevu=0;new MutationObserver(function(l){if(!prevu&&l.some(function(m){return m.target.classList.contains('bu')||m.target.classList.contains('era-sec')}))prevu=requestAnimationFrame(function(){prevu=0;aiguiller()})}).observe(TL,{subtree:true,attributes:true,attributeFilter:['hidden']});

@@ -1307,6 +1307,8 @@ html[lang][lang]:not(#z#y#x) .ask-tr{display:none!important}}
 html[lang][lang]:not(#z#y#x) .ask .v1{font-size:30px!important}
 html[lang][lang]:not(#z#y#x) .ask .vt{padding:16px 12px 18px!important}
 html[lang][lang]:not(#z#y#x) .ask .v2{font-size:15px!important}}
+html[lang][lang]:not(#z#y#x) .hud span.bar>#k-fill{transform:none!important;transition:none!important;clip-path:inset(0 100% 0 0)}
+html[lang][lang]:not(#z#y#x):not([data-g=dossiers]) .ln-map .lm-fill{width:100%!important;transition:none!important;clip-path:inset(0 100% 0 0)}
 html[lang][lang]:not(#z#y#x#w#v):is([data-g=a-venir],[data-g=nouveautes]) .stn{position:relative!important;top:auto!important;height:auto!important;display:grid!important;overflow:visible!important;padding:86px 0 0!important;z-index:auto!important}
 html[lang][lang]:not(#z#y#x#w#v):is([data-g=a-venir],[data-g=nouveautes]) .mon-sec:first-of-type .stn{padding-top:40px!important}
 html[lang][lang]:not(#z#y#x#w#v):is([data-g=a-venir],[data-g=nouveautes]) .stn-rail{display:grid!important;place-items:center!important;visibility:visible!important;position:relative!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important}

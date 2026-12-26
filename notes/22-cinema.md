@@ -37,10 +37,14 @@ pages existantes : données, moteur, URL et clés du navigateur n'ont pas bougé
   `zoom()` avant de redevenir un style, sinon le train quitte la ligne.
 - Marvel, les autres univers : `terre()` retire la lettre finale. **10005, 10005A, 10005A/B et
   10005B sont la même Terre** pour les panneaux (demandé par Niko) ; le badge garde le texte exact.
-- **Seules les coches colorent la ligne, jamais le véhicule** (Niko, 23 décembre 2026) :
-  `colorer()` peint la voie d'une œuvre cochée jusqu'à ses deux voisines ; entre deux œuvres non
-  cochées, elle reste grise. C'est une découpe (`clip-path`) sur `.fil`, ou sur `.v-on` là où la
-  ligne quitte la Terre-616. Le véhicule, lui, suit toujours le défilement.
+- **Seules les coches colorent la ligne, jamais le véhicule** (Niko, 23 et 26 décembre 2026) :
+  `colorer()` peint la voie **entre deux œuvres cochées qui se suivent**, et nulle part ailleurs.
+  Une coche isolée ne colore que son arrêt : Resident Evil 0 coché, le rouge s'arrête là, pas au
+  suivant. Deux ères de suite se rejoignent de la même façon. C'est une découpe (`clip-path`) sur
+  `.fil`, ou sur `.v-on` là où la ligne quitte la Terre-616. Le véhicule suit le défilement.
+- **La barre du bas et le plan du haut** : une case par œuvre, colorée si elle est cochée
+  (`jauges()`). Le véhicule y reste à la dernière coche. Les plans en réseau (DC, Zelda, Pokémon,
+  The Witcher, DC Animation) gardent une jauge par tronçon.
 
 ### Le bandeau et le bas de l'accueil (23 décembre 2026)
 
