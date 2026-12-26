@@ -48,7 +48,7 @@ Il ne s'ouvre seul que sur les pages qui proposent découvrir **et** revoir ; `#
 
 - `<header>` apparaît dans des commentaires CSS : `habiller()` cherche le menu et le pied après `</head>`.
 - La coche se cale sur la tête de la carte (`--tete`), pas sur la carte : une liste d'épisodes l'envoyait dans le vide.
-- Les statistiques du haut ne s'animent qu'après un geste ; au téléphone, six ou plus se rangent par trois.
+- **Les statistiques du haut sont finies dans le HTML** (couleur, palettes, et chiffres d'À venir et des Nouveautés) : `CHIFFRES` (`cinema.mjs`) reprend `textContent`, sinon le script de la page les réécrit en texte nu et blanc jusqu'à `cinema.js`. Les couleurs `--t-*` d'`e-app.js` sont recopiées dans le `<head>`. Elles ne s'animent qu'après un geste ; au téléphone, six ou plus se rangent par trois.
 - Des boutons de filtre peuvent arriver après la mise en page (À venir, le radar) : le rangement les suit par un `MutationObserver`.
 - Hauteur du haut de page changée : `node _proto/mesurer-plans.mjs`, puis republier.
 - Le texte légal entier est au bas de la page Confidentialité, relevé dans le pied **des sources** : le corriger là. Les sources de données restent citées au pied.

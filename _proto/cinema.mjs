@@ -159,6 +159,44 @@ const palette = t => {
     `<i${PT.test(c) ? ' class="pt"' : /[mw]/i.test(c) ? ' class="lg"' : ''} style="--i:${i++}">${c}</i>`).join('') + '</span>').join(' ');
 };
 
+/* Le tableau des chiffres. La page les recompte à son démarrage et les réécrivait en texte nu : blancs, sans
+   leurs palettes ni leur couleur jusqu'à cinema.js, soit deux ou trois secondes au téléphone. La couleur est donc
+   écrite ici, et `CHIFFRES` reprend `textContent` : un nombre inchangé ne touche à rien, un nombre neuf naît en
+   palettes. */
+const COULEUR = [[/anim/i, '--t-anime'], [/film|movie|feature|métrage|metraje|metrage|pel[ií]cul|courts|shorts|cortos|curtas/i, '--t-film'],
+  [/s[ée]rie|show/i, '--t-serie'], [/jeu|game|juego|jogo/i, '--t-jeu'], [/arrêt|stop|parada/i, '--uni']];
+const colorer = b => b.replace(/<div class="s"([^>]*)>(\s*<b[^>]*>[^<]*<\/b>\s*<span>([^<]*)<\/span>)/g, (tout, a, x, nom) => {
+  const c = COULEUR.find(([re]) => re.test(decode(nom)));
+  return c && !/style=/.test(a) ? `<div class="s"${a} style="--k:var(${c[1]})">${x}` : tout;
+});
+const CHIFFRES = "(function(){var s=document.currentScript,B=s.previousElementSibling,g=0,D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');" +
+  "addEventListener('click',function(){g=1},{capture:true,once:true});" +
+  "[].forEach.call(B.querySelectorAll('.s>b'),function(b){Object.defineProperty(b,'textContent',{configurable:true,get:function(){return D.get.call(b)},set:function(v){" +
+  "v=String(v).trim();if(!v||v===b.getAttribute('aria-label'))return;var i=0;b.setAttribute('aria-label',v);D.set.call(b,'');" +
+  "v.split(/\\s+/).forEach(function(m,k){if(k)b.appendChild(document.createTextNode(' '));var w=document.createElement('span');w.className='w';" +
+  "Array.from(m).forEach(function(c){var e=document.createElement('i');e.textContent=c;if(" + PT + ".test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';" +
+  "e.style.setProperty('--i',i++);w.appendChild(e)});b.appendChild(w)});b.classList.toggle('vif',!!g)}})});";
+
+/* « À venir » et « Nouveautés » comptent à l'arrivée de leurs données et montraient « … » en attendant : leurs
+   chiffres sont écrits à la publication. Le radar change sans republier : ses dates partent dans la page, qui
+   compte elle-même au jour du visiteur ; la page complète corrige ensuite s'il y a eu du neuf. */
+function chiffresDe(genre, langue, h) {
+  if (genre === 'nouveautes') {
+    const w = {}; new Function('window', readFileSync(join(ICI, 'data-news.js'), 'utf8'))(w);
+    const mois = w.CG_NEWS.months, tout = mois.flatMap(m => m.items), site = tout.filter(e => e.nat === 'site').length;
+    return { fixes: { 'b-n': tout.length, 'b-l': site, 'b-a': tout.length - site, 'b-m': mois.filter(m => m.key && m.items.length).length } };
+  }
+  if (genre === 'a-venir') {
+    const cd = (h.match(/function cd\(n\)\{[\s\S]*?\n  \}/) || [])[0];
+    const L = JSON.parse(readFileSync(join(ICI, '..', 'radar.json'), 'utf8'))
+      .map(e => [(langue === 'fr' && e.date_sort_fr) || e.date_sort || '', e.universe]).sort((a, b) => a[0].localeCompare(b[0]));
+    if (cd) return { script: `var T=new Date();T.setHours(0,0,0,0);var J=new Date(T.getTime()-T.getTimezoneOffset()*60000).toISOString().slice(0,10),L=${JSON.stringify(L)}.filter(function(e){return !e[0]||e[0]>=J}),` +
+      `U={},M={},P=function(k,v){var b=document.getElementById(k);if(b)b.textContent=v};${cd};L.forEach(function(e){U[e[1]]=1;M[e[0].slice(0,7)]=1});` +
+      "if(L.length&&L[0][0]){P('b-n',L.length);P('b-u',Object.keys(U).length);P('b-p',cd(Math.round((new Date(L[0][0]+'T00:00:00')-T)/864e5)));P('b-m',Object.keys(M).length)}" };
+  }
+  return {};
+}
+
 /* Les dix-neuf univers, dans l'ordre de l'accueil : `var U` de sa source, une par langue. */
 export function universDe(src, liens) {
   const U = JSON.parse(src.match(/var U=(\[\{[\s\S]*?\}\]);/)[1]);
@@ -295,7 +333,13 @@ ${ASK_JS(cle[1], [...modes[1].matchAll(/(\w+) *:/g)].map(m => m[1]).join('|'))}`
 export const attributs = genre => ` data-da="${genre === 'accueil' ? 'h' : 'c'}" data-g="${genre}"`;
 // la feuille ne sert qu'à l'écran : à l'impression, ce que cinema.js a ajouté s'efface,
 // et les titres d'ère, estompés par le défilement, reviennent pleins
-export const LIEN = '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
+// les couleurs de type viennent d'`e-app.js`, qui ne les posait qu'à son arrivée : l'ancienne teinte se voyait avant
+const TYPES = (() => {
+  const t = [...readFileSync(join(ICI, 'e-app.js'), 'utf8').matchAll(/--t-([a-z]+):(#[0-9a-f]{6})\b/g)].map(m => m[0]);
+  if (t.length < 12) throw new Error('cinema : couleurs de type illisibles dans e-app.js');
+  return `<style>:root{${[...new Set(t)].join(';')}}</style>\n`;
+})();
+export const LIEN = TYPES + '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
   '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}' +
   '.stn,.stn-txt{opacity:1!important;transform:none!important}</style>';
 export const FIN = '<script src="/cinema.js"></script>';
@@ -337,8 +381,11 @@ export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
   let n = 0, groupe = 0;
   pose(/<div class="par-b"[\s\S]*?<\/div>/g, b => { groupe++; return b.replace(/(<button[^>]*>)([\s\S]*?)(<\/button>)/g,
     (_, a, x, z) => `${a}${groupe > 1 ? '' : `<span class="vn">${T[langue].voie}<b>${++n}</b></span>`}<span class="vt">${x}</span>${z}`); }, 'voies', false);
-  pose(/<div class="ln-board[\s\S]*?(?=<div class="ln-go|<\/section>)/, b => b.replace(/<b([^>]*)>([^<]+)<\/b>/g,
-    (_, a, x) => `<b${a} class="pl" aria-label="${x}">${palette(decode(x))}</b>`), 'compteur', false);
+  const { fixes = {}, script = '' } = chiffresDe(genre, langue, h);
+  pose(/<div class="ln-board[^>]*>(?:\s*(?:<!--[\s\S]*?-->\s*)?<div class="s"[^>]*>[\s\S]*?<\/div>)+\s*<\/div>/, b => colorer(b).replace(/<b([^>]*)>([^<]+)<\/b>/g, (_, a, x0) => {
+    const x = String(fixes[(a.match(/id="([^"]+)"/) || [])[1]] ?? x0);
+    return `<b${a} class="pl" aria-label="${x}">${palette(decode(x))}</b>`;
+  }) + `<script>${CHIFFRES}${script}})()</script>`, 'compteur');
   pose(/(<details class="filt">\s*<summary>)[^<]*/, (_, a) => a + SV('<path d="M4 6h16M7 12h10M10 18h4"/>', 'fi') + T[langue].filtres, 'filtres', false);
   return h;
 }

@@ -164,14 +164,8 @@
   /* ── LE HAUT DE PAGE ── */
   if(window.CIN_T){document.fonts&&document.fonts.ready.then(CIN_T);addEventListener('resize',CIN_T)}
   (function(){
-    // chaque chiffre du tableau prend la couleur de son type, chaque œuvre celle de son badge
-    var C=[[/anim/i,'var(--t-anime)'],[/film|movie|feature|métrage|metraje|metrage|pel[ií]cul|courts|shorts|cortos|curtas/i,'var(--t-film)'],[/s[ée]rie|show/i,'var(--t-serie)'],[/jeu|game|juego|jogo/i,'var(--t-jeu)'],[/arrêt|stop|parada/i,'var(--uni)']];
-    $$('.ln-board .s').forEach(function(s){var t=$('span',s).textContent,c=C.filter(function(x){return x[0].test(t)})[0];if(c)s.style.setProperty('--k',c[1])});
+    // chaque œuvre prend la couleur de son badge ; les chiffres du tableau ont la leur dans le HTML (`CHIFFRES`, cinema.mjs)
     suite.push(function(){$$('.bu').forEach(function(b){var t=$('.bu-tags .b',b);if(t)b.style.setProperty('--kt',t.style.getPropertyValue('--k'))})});
-    // des palettes qui se reposent quand le site réécrit le nombre
-    // au chargement le nombre est déjà le bon : rien ne bouge. Il ne bascule qu'après un geste du visiteur
-    if(H.dataset.g!=='fiche'){var geste=false;addEventListener('click',function(){geste=true},{capture:true,once:true});
-      $$('.ln-board b').forEach(function(n){palettes(n,1);new MutationObserver(function(){if($('.w',n))return;var a=n.getAttribute('aria-label');n.classList.remove('pl','vif');palettes(n,1);if(geste&&a!==n.getAttribute('aria-label'))n.classList.add('vif')}).observe(n,{childList:true})})}
     // la prochaine sortie : l'affiche du radar, la date et le compte à rebours en palettes
     var nh=$('#body');
     var quai=function(){$$('.nx-d,.nx-cd').forEach(palettes);var x=$('.nx-in');if(!x||x.dataset.pose)return;x.dataset.pose=1;
