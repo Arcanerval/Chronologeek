@@ -281,6 +281,11 @@ const TRADUCTIONS = [
   ['Les épisodes se déroulent entre Les Derniers Jedi et L\x27Ascension de Skywalker',
    'The episodes take place between The Last Jedi and The Rise of Skywalker'],
   /* « Ce qui est écarté » : l'anglais est le texte de Niko, mot pour mot. */
+  /* « le TVA » (Niko) : le français a quitté le texte de la référence */
+  ["La saison 2 se déroule toujours hors du temps et continue de suivre l'histoire de Loki et du TVA",
+   "Season 2 still takes place outside of time and keeps following the story of Loki and the TVA"],
+  ["Le film se passe dans un univers parallèle mais fait aussi apparaître le TVA de Loki",
+   "The movie takes place in a parallel universe but also features the TVA from Loki"],
   ['La série elle-même est remplie de fillers et peu importante, les courts-métrages encore moins.',
    'The series itself is full of fillers and not very important, the shorts are even less.'],
 
