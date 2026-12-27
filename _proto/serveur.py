@@ -4,10 +4,14 @@
 # alors que le site en ligne sert starwars.html. Toute la navigation de la
 # refonte passe par ces URL — sans ce mappage, la vérification locale ne
 # prouve rien.
+#
+# `--faq` ajoute aux données les FAQ proposées, pas encore publiées
+# (faq-univers.mjs). Le site sur le disque n'en porte rien.
 import http.server, os, socketserver, sys
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8951
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APERCU = os.path.join(RACINE, "_proto", "faq", "apercu") if "--faq" in sys.argv else None
 
 
 class Pages(http.server.SimpleHTTPRequestHandler):
@@ -25,6 +29,21 @@ class Pages(http.server.SimpleHTTPRequestHandler):
             if os.path.exists(avec):
                 return avec
         return chemin
+
+    def do_GET(self):
+        nom = os.path.basename(self.path.split("?")[0])
+        plus = APERCU and self.path.startswith("/data/") and os.path.join(APERCU, nom)
+        if not plus or not os.path.exists(plus):
+            return super().do_GET()
+        corps = b""
+        for f in (os.path.join(RACINE, "data", nom), plus):
+            with open(f, "rb") as h:
+                corps += h.read()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/javascript; charset=utf-8")
+        self.send_header("Content-Length", str(len(corps)))
+        self.end_headers()
+        self.wfile.write(corps)
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")

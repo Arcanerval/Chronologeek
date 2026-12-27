@@ -26,6 +26,13 @@ Sauf mention, le code est dans `e-app.js`.
 
 Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQPage`. **À relire quand une fonction qu'elle décrit change** (import, synchro, réglages, ordre de sortie).
 
+## FAQ d'un univers (`faq-univers.mjs`, textes dans `_proto/faq/`)
+
+- Un bouton « FAQ · Spoilers » sous le guide, **au revisionnage et au rejouage seulement** (`parcours`), parce qu'elle dévoile l'histoire (Niko). Pas de `FAQPage`. L'option qui cache les bandes spoilers la retire (`fsp`).
+- Quatre langues dans `_proto/faq/<cle>.mjs`, hors chaînes de traduction. **Seules les FAQ de `VALIDEES` sont publiées.**
+- Propositions pas encore relues par Niko : `propositions.mjs`, français seul. `node _proto/faq-univers.mjs`, puis serveur `faq` (port 8952) : elles se lisent dans les pages, rien n'en va dans les fichiers du site.
+- Sans parcours de reprise, l'emplacement reste à trancher : l'aperçu l'affiche toujours.
+
 ## Intégrer (`embed.mjs`)
 
 - Bouton du panneau de la barre du bas : iframe **et lien en clair** (`CREDIT`), c'est le lien qui sert au référencement. Pas au Dossier.

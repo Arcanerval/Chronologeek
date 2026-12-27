@@ -44,6 +44,7 @@
 
 import { charge, SOURCES, decode, erasDeLigne } from './jsonld.mjs';
 import { avecBref } from './bref.mjs';
+import { avecFaq } from './faq-univers.mjs';
 import { baseOeuvres } from './oeuvres.mjs';
 
 // Le segment d'URL d'un univers, quand il n'est pas sa clé.
@@ -202,7 +203,7 @@ export function accroche({ racine, cle, langue, ligne, nomLigne }) {
   if (SOURCES[cle]) {
     const [fichier, global] = SOURCES[cle][langue];
     const D = charge(racine, fichier, global)[global];
-    return avecBref(D.notes || '', D, cle, langue, ligne, nomLigne);
+    return avecFaq(avecBref(D.notes || '', D, cle, langue, ligne, nomLigne), cle, langue);
   }
   if (cle === 'dossier-sw') {
     const [fichier, global] = DOSSIER[langue];

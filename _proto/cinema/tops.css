@@ -108,6 +108,26 @@ T* .rp-t .cut{display:block;border:0;padding:0;margin:0;text-align:center}
 T* .rp-t .cut dt{text-wrap:balance;font:800 21px/1.15 var(--bs);color:#fffdf7;text-align:center;margin:0 0 3px}
 T* .rp-t .cut dd{font-size:16px;line-height:1.55;color:rgba(255,253,247,.84);text-align:center;text-wrap:pretty;margin:0;max-width:none}
 T* .rp-t .bref-l{list-style-position:inside;text-align:center;padding:0;margin:12px 0}
+/* la FAQ : la ligne à stations des questions de l'accueil, à la couleur de l'univers */
+T* .rpb small{margin-top:-5px;font:500 14px/1 var(--ch);letter-spacing:0;text-transform:none;color:rgba(255,253,247,.76)}
+T* .rpb[aria-expanded=true] small{color:#0e0e10}
+T* .rp-t .faq-l{margin:14px 0 0;text-align:left;interpolate-size:allow-keywords}
+T* .faq-l details{position:relative;margin:0;padding:0 0 0 58px;border:0;background:none}
+T* .faq-l details::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:6px;background:var(--uni)}
+T* .faq-l details:first-child::before{top:28px}
+T* .faq-l details:last-child::before{bottom:auto;height:28px}
+T* .faq-l summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:56px;box-sizing:border-box;padding:9px 0;list-style:none;cursor:pointer;font:800 22px/1.12 var(--bs);letter-spacing:.012em;text-transform:none;text-align:left;text-wrap:balance;color:#fffdf7}
+T* .faq-l summary::-webkit-details-marker{display:none}
+T* .faq-l summary::before{content:'';position:absolute;left:-58px;top:50%;width:28px;height:28px;box-sizing:border-box;transform:translateY(-50%);border:6px solid #fffdf7;border-radius:50%;background:#0e0e10}
+T* .faq-l summary::after{content:'';flex:none;width:10px;height:10px;margin:-5px 5px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+T* .faq-l summary:hover{color:var(--hot)}
+T* .faq-l summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+T* .faq-l details[open]>summary::before{background:var(--uni)}
+T* .faq-l details[open]>summary::after{margin-top:5px;transform:rotate(225deg)}
+T* .rp-t .faq-l p{margin:0;padding:0 30px 12px 0;text-align:left}
+T* .rp-t .faq-l p:last-child{padding-bottom:22px}
+T* .faq-l details::details-content{height:0;overflow:clip;transition:height .3s cubic-bezier(.16,1,.3,1),content-visibility .3s allow-discrete}
+T* .faq-l details[open]::details-content{height:auto}
 T* .rp-t .sg-p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:22px}
 
 /* ── LES FILTRES : un tableau, une ligne par question, les cases à droite ── */
@@ -308,6 +328,10 @@ T* .rpb svg{width:23px;height:23px}
 T* .rpb:last-child:nth-child(odd){grid-column:1/-1}
 T* .rp-t{padding-top:20px}
 T* .rp-t p,T* .rp-t .cut dd{font-size:15.5px}
+T* .faq-l details{padding-left:44px}
+T* .faq-l summary{font-size:19px}
+T* .faq-l summary::before{left:-44px}
+T* .rp-t .faq-l p{padding-right:0}
 
 T* .filt-body{padding:14px 0 18px}
 T* .filt-body .search{min-height:48px;margin-bottom:4px}

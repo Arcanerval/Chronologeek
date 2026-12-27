@@ -48,6 +48,7 @@ import { prerendu, comptePrerendu, accroche } from './prerendu.mjs';
 import { SOURCES, charge } from './jsonld.mjs';
 import { scriptSynopsis, langueDe } from './synopsis-jeux.mjs';
 import { scriptBref } from './bref.mjs';
+import { scriptFaq } from './faq-univers.mjs';
 import { sitemap } from './sitemap.mjs';
 import { erreur404 } from './erreur404.mjs';
 import { recherche } from './recherche.mjs';
@@ -1055,6 +1056,8 @@ for (const [src, dest] of Object.entries(ASSETS)) {
   // « En bref » (bref.mjs) : le même bloc que l'accroche pré-rendue, posé dans `notes`.
   if (CLE_DE[src]) contenu += scriptBref(charge(RACINE, src, GLOBAL_DE[src])[GLOBAL_DE[src]], CLE_DE[src][0], CLE_DE[src][1], GLOBAL_DE[src],
     LIGNES.filter(L => L.cle === CLE_DE[src][0]).map(L => ({ ligne: L.ligne, nom: nomDe(L.nom, CLE_DE[src][1]) })));
+  // La FAQ de l'univers (faq-univers.mjs), même double pose.
+  if (CLE_DE[src]) contenu += scriptFaq(CLE_DE[src][0], CLE_DE[src][1], GLOBAL_DE[src]);
   // Le CSS écrit par `e-app.js` et `e-perso.js` suit la même règle que les pages.
   if (/\.js$/.test(dest) && !/^\/data\//.test(dest)) contenu = repli(contenu).out;
   copies.push({ dest, octets: contenu.length });

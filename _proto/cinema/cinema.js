@@ -225,15 +225,18 @@
         `app.js` et la page réécrivent l'accroche au chargement : on part de ce qu'ils ont laissé. ── */
   (function(){
     var it=$('#intro');if(!it||!$('.keys,.cuts',it))return;
-    var reps=[],IC={non:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>',bref:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'};
+    var reps=[],IC={non:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>',bref:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',faq:'<path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M10 8.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 13.2h.01"/>'};
     var guide=fait('div','guide');$$('.intro-lead,.intro-tags',it).forEach(function(n){guide.appendChild(n)});it.parentNode.insertBefore(guide,it);
     $$('.keys .key',it).sort(function(x,y){return x.classList.contains('cg-kl')-y.classList.contains('cg-kl')}).forEach(function(k){
       var h=$('.key-h',k);if(!h)return;if(k.classList.contains('fsp')){k.remove();return}var v=$('svg',h),d=fait('div','rp-t'),s=v?v.outerHTML:'';if(v)v.remove();var n=h.textContent.trim();h.remove();while(k.firstChild)d.appendChild(k.firstChild);reps.push([n,d,s])});
-    $$('.nx-hote .cuts').forEach(function(c){var s=$('summary',c),n=$('.n',s);if(n)n.remove();var d=$('.cuts-body',c);d.classList.add('rp-t');reps.push([s.textContent.trim(),d,SV(c.classList.contains('bref')?IC.bref:IC.non)]);c.remove()});
+    $$('.nx-hote .cuts').forEach(function(c){var q=c.classList.contains('faq-u');
+      // la FAQ dévoile l'histoire : elle n'existe que dans les parcours qu'elle nomme
+      if(q&&c.dataset.pc&&c.dataset.pc.split(' ').indexOf(document.body.dataset.parcours)<0){c.remove();return}
+      var s=$('summary',c),n=$('.n',s);if(n)n.remove();var d=$('.cuts-body',c);d.classList.add('rp-t');reps.push([s.textContent.trim(),d,SV(q?IC.faq:c.classList.contains('bref')?IC.bref:IC.non),q]);c.remove()});
     $$('.keys,.keys-title',it).forEach(function(n){n.remove()});
     var g=fait('div','rpg');
     reps.forEach(function(x,i){
-      var b=fait('button','rpb',x[2]);b.type='button';b.appendChild(fait('span','')).textContent=x[0];b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','rp'+i);
+      var b=fait('button','rpb',x[2]);b.type='button';b.appendChild(fait('span','')).textContent=x[0];if(x[3]){b.appendChild(fait('small','')).textContent='Spoilers';b.classList.add('fsp');x[1].classList.add('fsp')}b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','rp'+i);
       x[1].id='rp'+i;x[1].hidden=true;g.appendChild(b);
       b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';$$('.rpb',g).forEach(function(z,j){var u=!o&&z===b;z.setAttribute('aria-expanded',String(u));reps[j][1].hidden=!u})})});
     it.parentNode.insertBefore(g,it);reps.forEach(function(x){it.parentNode.insertBefore(x[1],it)});

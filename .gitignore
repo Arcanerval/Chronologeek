@@ -46,6 +46,9 @@ _proto/a-relire-dcanimation.json
 _proto/a-traduire-jurassic.json
 _proto/a-relire-jurassic.json
 
+# Aperçu local des FAQ proposées (_proto/faq-univers.mjs)
+_proto/faq/apercu/
+
 # Carrousels et visuels de promo produits par _proto/carrousel.mjs
 promo/
 node_modules/

@@ -31,6 +31,16 @@
       "port": 8951
     },
     {
+      "name": "faq",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "_proto/serveur.py",
+        "8952",
+        "--faq"
+      ],
+      "port": 8952
+    },
+    {
       "name": "proto-e",
       "runtimeExecutable": "py",
       "runtimeArgs": [
