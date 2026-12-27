@@ -13,6 +13,9 @@ R*[data-cg-flou] .bu:has([data-check][aria-checked="false"]) :is(.bu-fig img,.ex
 R*[data-cg-flou] .bu .bu-fig{overflow:hidden}
 R*[data-cg-sp] .bu:has([data-check][aria-checked="false"]) .expand-synopsis{display:none}
 
+/* les bandes spoilers, et les questions de FAQ qui en portent le nom */
+R*[data-cg-bs] :is(details.bn.minor,details.bn.major,details.crisis-spoil,.fsp){display:none}
+
 /* sans animations */
 R*[data-cg-calme] :is(*,*::before,*::after){animation:none;transition:none;scroll-behavior:auto}
 R*[data-cg-calme] *::before,R*[data-cg-calme] *::after{animation:none;transition:none}

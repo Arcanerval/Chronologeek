@@ -345,6 +345,7 @@ export default {
   'Larger text': 'Texto más grande',
   'Compact cards, no thumbnails': 'Fichas compactas, sin miniaturas',
   'Display': 'Visualización',
+  'Hide every spoiler banner': 'Ocultar todos los avisos de spoilers',
   'Blur posters until ticked': 'Difuminar los pósteres hasta marcarlos',
   'Hide the synopsis until the box is ticked (the FAQ stays)': 'Ocultar la sinopsis hasta marcar la casilla (las preguntas se quedan)',
   'Spoilers': 'Spoilers',

@@ -967,21 +967,7 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
       '<span class="stop" aria-hidden="true"></span>'+card+'</li>';
   }
 
-  var FOND=Object.assign({},BANNIERE,{startrek:'/images/23century.webp',pokemon:'/images/pokemontimeline.webp'});
-  /* la seconde image, quand le même univers tient deux mois de suite */
-  var FOND2={starwars:'/images/newrepublicera.webp',marvel:'/images/phase5mcu.webp',avatar:'/images/korraera.webp',dc:'/images/dcu.webp',monsterverse:'/images/skullisland.webp'};
-  /* l'image du mois : celle d'un univers qui y passe, jamais deux fois de suite */
-  var dernier='';
-  function fond(items,cle){
-    var u=items.map(cle).filter(function(x){ return FOND[x]; });
-    var v=u.filter(function(x){ return x!==dernier; })[0]||u[0];
-    if(!v) return '';
-    var im=v===dernier&&FOND2[v]?FOND2[v]:FOND[v];
-    dernier=im===FOND[v]?v:'';
-    return '<span class="mon-bg" aria-hidden="true"><img src="'+im+'" alt="" loading="lazy" decoding="async"/></span>';
-  }
-
-  /* ── une station : le mois, son image, ses correspondances ─────── */
+  /* ── une station : le mois et ses correspondances ───────────────── */
   function station(m,i,n){
     var org=!m.key, cnt={}, lignes=0;
     m.items.forEach(function(e){ if(e.uni) cnt[e.uni]=(cnt[e.uni]||0)+1; if(e.nat==='site') lignes++; });
@@ -991,7 +977,6 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
     var kick=org?'Terminal · Onde tudo começou':'Estação '+(i+1)+' / '+n+
       (m.key===NOW_M?'<span class="now">Este mês</span>':'');
     return '<section class="mon-sec'+(m.key===NOW_M?' now':'')+(org?' org':'')+'" id="m-'+(m.key||'avant')+'" data-m="'+(m.key||'avant')+'">'+
-      fond(m.items,function(e){ return e.uni; })+
       '<div class="stn"><span class="stn-rail"><span class="stn-dot"></span></span>'+
         '<div class="stn-plate">'+
           '<div class="stn-txt">'+

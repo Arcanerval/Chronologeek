@@ -69,17 +69,8 @@ P* .ln-hero .par-b:has(button .vn)+.par-b,P* .ln-hero .par+.par{margin-top:10px}
 P*:is([data-g=a-venir],[data-g=nouveautes]) .ln-head .tag{display:block;padding-top:12px}
 P*[data-g=nouveautes] .ln-bg::after{background:linear-gradient(rgba(14,14,16,.5),rgba(14,14,16,.82) 34%,#0e0e10 62%)}
 
-/* ═══ À VENIR ET NOUVEAUTÉS : chaque mois a son image, chaque sortie son cadre ═══
-   Comme une ère sur une timeline : l'image tient l'écran pendant que le mois défile, nette sous son nom,
-   assombrie sous les cartes. Les cartes prennent la teinte de leur univers. */
-P*[data-g=a-venir] #cal,P*[data-g=nouveautes] #log{overflow-x:clip}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .cal-in{isolation:isolate}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec{z-index:auto;padding-bottom:70px}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-bg{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-top:2px solid #fffdf7;background:#0e0e10;overflow:clip}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-bg img{display:block;position:sticky;top:0;width:100%;height:100lvh;object-fit:cover}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,14,16,.2),rgba(14,14,16,.62) 330px,rgba(14,14,16,.76) 520px)}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec .stn{padding-top:170px}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec:first-of-type .stn{padding-top:150px}
+/* ═══ À VENIR ET NOUVEAUTÉS : fond uni, chaque sortie dans la teinte de son univers ═══
+   Une image par mois a été essayée et retirée (Niko, 27 décembre 2026). */
 P*:is([data-g=a-venir],[data-g=nouveautes]) .ici{margin-bottom:22px}
 P*:is([data-g=a-venir],[data-g=nouveautes]) .cal-in::before{z-index:0;background:#fffdf7;width:6px}
 
@@ -104,9 +95,6 @@ P*[data-g=a-venir] .rel div.card:hover .ti{text-decoration:none}
 P*[data-g=a-venir] .rel div.card:hover{border-color:color-mix(in oklab,var(--c) 62%,#0b0b12)}
 }
 @media(max-width:720px){
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec{padding-bottom:44px}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec .stn,P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-sec:first-of-type .stn{padding-top:110px}
-P*:is([data-g=a-venir],[data-g=nouveautes]) .mon-bg::after{background:linear-gradient(rgba(14,14,16,.2),rgba(14,14,16,.62) 230px,rgba(14,14,16,.76) 380px)}
 P*:is([data-g=a-venir],[data-g=nouveautes]) .rel .ti{font-size:22px}
 P*[data-g=a-venir] .rel .hd{grid-template-columns:76px minmax(0,1fr) 24px;column-gap:12px;min-height:0;padding:0 10px 0 0}
 P*[data-g=a-venir] .rel .bu-time{grid-column:1/-1;grid-row:1;justify-content:flex-start;margin:0 -10px 0 0;padding:8px 12px;min-height:44px;box-sizing:border-box}

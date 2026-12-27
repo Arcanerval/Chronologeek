@@ -510,7 +510,7 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
       if (typeof r !== 'string' || !r || !garde(r)) continue;
       // Une série en plusieurs places repose la même question : le morceau les distingue.
       const sub = lignes.length > 1 && e.subitems && e.subitems[0] ? ` (${decode(e.subitems[0])})` : '';
-      textes.push(`<div class="f-q"><h3>${esc(nb(decode(c.q).replace(/\{name\}/g, titre + sub)))}</h3><p>${txt(r)}</p></div>`);
+      textes.push(`<div class="f-q${/spoil/i.test(c.q) ? ' fsp' : ''}"><h3>${esc(nb(decode(c.q).replace(/\{name\}/g, titre + sub)))}</h3><p>${txt(r)}</p></div>`);
     }
   }
   const blocTx = textes.length ? `<section class="f-sec"><h2 class="f-h2">${t.notes}</h2><div class="f-qr">${textes.join('')}</div></section>` : '';

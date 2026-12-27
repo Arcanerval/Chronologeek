@@ -3510,7 +3510,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       $('.en-faq',panel).innerHTML=CFG.faqCats.filter(function(c){
         return e.faq[c.key];
       }).map(function(c){
-        return '<details class="faq"><summary>'+esc(c.q.replace('{name}',e.title))+
+        return (/spoil/i.test(c.q)?'<details class="faq fsp"><summary>':'<details class="faq"><summary>')+esc(c.q.replace('{name}',e.title))+
                '</summary><div class="a">'+esc(e.faq[c.key])+'</div></details>'; }).join('');
     }
 

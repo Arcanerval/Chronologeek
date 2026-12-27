@@ -52,6 +52,10 @@ const CSS = {
       `html[lang=es]${DANS}sp] ${NON_COCHE} .expand-info::before{content:"Sinopsis oculta hasta que la marques"}` +
       `html[lang=pt]${DANS}sp] ${NON_COCHE} .expand-info::before{content:"Sinopse oculta até você marcar"}`,
   flou: `${DANS}flou] ${NON_COCHE} .bu-fig img,${DANS}flou] ${NON_COCHE} .expand-poster img{filter:blur(9px) saturate(.8)}`,
+  // Toutes les bandes spoilers : Star Trek, The Walking Dead, Zelda, Pokémon, God of War, la crise de DC,
+  // et les questions de FAQ qui se disent « spoilers » (`fsp`). La bande part, pas seulement son texte.
+  bs: `${DANS}bs] :is(details.bn.minor,details.bn.major,details.crisis-spoil,.fsp){display:none!important}` +
+      `${DANS}bs] .f-sec:has(.f-qr>.fsp):not(:has(.f-qr>:not(.fsp))){display:none!important}`,
 };
 
 // Écrit à la main parce qu'il part tel quel dans chaque page. `h.lang` est lu ici

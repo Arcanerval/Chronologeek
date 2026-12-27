@@ -43,7 +43,8 @@ Presque tout vit dans `e-app.js` (une copie pour toutes les pages, bilingue par 
 
 ## Réglages (`reglages.mjs`, `cg-options`)
 
-- Options : types masqués, niveau minimum, VO, coches, titres originaux, univers masqués ou favoris, anti-spoil (synopsis seulement, **la FAQ reste**), cartes compactes, grand texte, contraste, `calme` (sans animations), `arrivee` (sans écran d'arrivée), pays, plateformes, consoles. Une valeur par défaut n'est pas écrite. `cg-opt2` marque l'ancien « calme » coupé en deux.
+- Options : types masqués, niveau minimum, VO, coches, titres originaux, univers masqués ou favoris, anti-spoil (synopsis ; bandes spoilers, `bs` ; affiches floutées ; **la FAQ reste**, sauf les questions qui se disent « spoilers »), cartes compactes, grand texte, contraste, `calme` (sans animations), `arrivee` (sans écran d'arrivée), pays, plateformes, consoles. Une valeur par défaut n'est pas écrite. `cg-opt2` marque l'ancien « calme » coupé en deux.
+- **Bande spoiler neuve** : lui donner une des classes que `bs` cache (`bn minor`, `bn major`, `crisis-spoil`, `fsp`), sinon l'option la laisse à l'écran.
 - **Écartés par Niko** : parcours par défaut, thème clair, « À venir » allégé.
 - `reglages.mjs` pose dans le `<head>` `CG_OPT` (`o`, `voit()`, `masque`, `ex()`) et la roue ; sous 440 px la roue passe dans le tiroir (`.dw-rg`). Il écrit `/reglages.js`.
 - **`voit()` est la seule règle de masquage.** `sansMust` pour DC. Les `p-` ne sont jamais masqués.

@@ -29,6 +29,7 @@
 - Accueil : index en rangées serrées, trois têtes de ligne en grand, premier écran sans images.
 - Accueil : plans Serpentin, Ceinture, Cascade, Infini, Coupe, Hyperespace : aucun ne plaît, Niko préfère refaire tout l’accueil en fusionnant le Nexus et « Toutes les lignes ».
 - Colonnes DC côte à côte avec un train par voie, ou onglets sans rien qui dise le parallélisme.
+- Une image de fond par mois sur À venir et Nouveautés (Niko, 27 décembre 2026).
 - Bouton « remonter en haut ». Véhicule sur la barre du bas de l'accueil. Véhicule garé à la dernière coche sur la ligne.
 - Chiffres tabulaires (la police n'en a pas).
 

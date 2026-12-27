@@ -59,7 +59,8 @@ Il ne s'ouvre seul que sur les pages qui proposent découvrir **et** revoir ; `#
 - Le texte légal entier est au bas de la page Confidentialité, relevé dans le pied **des sources** : le corriger là. Les sources de données restent citées au pied.
 - **L'empreinte** (`_proto/empreinte.mjs`) : le billet, le plan, la barre du bas et la prochaine sortie dépendent des coches ; la page garde leur état fini (`cg-vue:<adresse>`) et le repose avant le premier affichage. Changer le balisage de ces blocs = augmenter `V`. Un contrôle de chargement se fait **avec des œuvres cochées**, sinon il ne voit rien.
 - Accueil : le script est dans le `<head>`, `CG_PLAN` se joue sous les lignes, `CG_TUILES` sous la barre du bas.
-- **Carte d'œuvre** (`cartes.css`) : l'affiche mène à la fiche (« Fiche ↗ »), le titre ouvre le dépliant, et un bouton nommé le dit (« Résumé, liens et FAQ »). Le panneau prend une teinte de l'univers.
-- **À venir et Nouveautés** : chaque mois a l'image d'un univers qui y passe, jamais deux fois de suite (`FOND`, `FOND2`) ; chaque ligne a sa vignette et le bord de son univers.
+- **Carte d'œuvre** (`cartes.css`) : l'affiche mène à la fiche, une petite flèche au coin le dit (le mot « Fiche » au survol seulement) ; le titre ouvre le dépliant, une ligne de texte sans cadre le dit (« Résumé, liens et FAQ »). **Discrets, choix de Niko** : une étiquette cachait l'affiche, un bouton cerné se voyait trop. Le panneau prend une teinte de l'univers.
+- **À venir et Nouveautés** : fond uni ; chaque ligne a sa vignette et le bord de son univers.
 - **Prochaine sortie** : l'affiche est sur l'axe de la page. Sa hauteur est réservée par `RES_NX` (`publier.mjs`).
 - **Exporter, importer, installer** (`boutons.css`, `cgBillet()`) : un seul bouton plein par endroit, en or ; son pendant cerné de blanc, le reste en retrait.
+- **Barres d'installation et de sauvegarde** (`.cgbar`) : elles descendent avec la barre du bas quand celle-ci est rentrée (`.haut`), sinon elles flottent au-dessus du vide.

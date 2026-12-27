@@ -1,9 +1,9 @@
 /* ═══ LES CARTES : l'image mène à la fiche, le titre déplie ═══
-   Deux gestes, deux signes. L'image porte son étiquette « Fiche » ; sous le titre, un bouton nommé dit ce
-   qui s'ouvre. Survoler l'un ne réveille pas l'autre. */
+   Deux gestes, deux signes discrets (Niko, 27 décembre 2026) : une petite flèche au coin de l'image, dont le
+   nom ne paraît qu'au survol ; sous le titre, une ligne de texte sans cadre. Survoler l'un ne réveille pas l'autre. */
 
 /* ── le bouton, sous le titre ── */
-T* .bu .bu-end{display:inline-flex;align-items:center;justify-self:start;align-self:start;gap:9px;margin:12px 0 0;min-height:36px;box-sizing:border-box;padding:0 10px 0 12px;border:2px solid rgba(255,253,247,.55);background:#16161a;color:#fffdf7;font:800 16px/1 var(--bs);letter-spacing:.03em;text-transform:none;white-space:nowrap}
+T* .bu .bu-end{display:inline-flex;align-items:center;justify-self:start;align-self:start;gap:5px;margin:4px 0 0;min-height:32px;box-sizing:border-box;padding:0;border:0;background:none;color:rgba(255,253,247,.74);font:500 14.5px/1 var(--ch);letter-spacing:0;text-transform:none;white-space:nowrap}
 T* .bu .bu-end::before{content:"Summary and links"}
 T* .bu .bu-end.q::before{content:"Summary, links and FAQ"}
 T*:lang(fr) .bu .bu-end::before{content:"Résumé et liens"}
@@ -16,24 +16,24 @@ T* .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Close"}
 T*:lang(fr) .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Refermer"}
 T*:lang(es) .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Cerrar"}
 T*:lang(pt) .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Fechar"}
-T* .bu .bu-end svg{width:17px;height:17px;stroke-width:3;stroke:currentColor;color:inherit;flex:none}
-T* .bu .bu-head[aria-expanded=true] .bu-end{background:var(--pli);border-color:var(--pli-b)}
+T* .bu .bu-end svg{width:15px;height:15px;stroke-width:2.4;stroke:currentColor;color:inherit;flex:none}
+T* .bu .bu-head[aria-expanded=true] .bu-end{color:#fffdf7}
 
-/* ── l'étiquette de l'image ── */
-T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{content:"Full page";right:0;bottom:0;width:auto;height:auto;box-sizing:border-box;padding:6px 25px 6px 9px;background:#fffdf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e10' stroke-width='3.4'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") right 7px center/14px no-repeat;color:#0e0e10;font:800 15px/1 var(--bs);letter-spacing:.03em;opacity:1;transition:none}
-T*.cg-fi:lang(fr) .bu:not([data-id^="p-"]) .bu-fig::after{content:"Fiche"}
-T*.cg-fi:lang(es) .bu:not([data-id^="p-"]) .bu-fig::after{content:"Ficha"}
-T*.cg-fi:lang(pt) .bu:not([data-id^="p-"]) .bu-fig::after{content:"Ficha"}
+/* ── la flèche de l'image : 24 px au coin, sans mot ── */
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{content:"";right:0;bottom:0;width:24px;height:24px;box-sizing:border-box;padding:0;background:#0e0e10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffdf7' stroke-width='2.8'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") right 5px center/14px no-repeat;color:#fffdf7;font:700 14px/24px var(--bs);letter-spacing:.03em;white-space:nowrap;opacity:1;transition:none}
 
 @media(hover:hover) and (pointer:fine){
 T* .bu .bu-card:hover .bu-fig img{transform:none}
 T* .bu .bu-card:hover .bu-title{color:var(--paper)}
-T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover{outline:3px solid #fffdf7;outline-offset:0}
-T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover::after{background-color:var(--hot)}
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover{outline:2px solid #fffdf7;outline-offset:0}
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Full page";width:auto;padding:0 24px 0 8px}
+T*.cg-fi:lang(fr) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Fiche"}
+T*.cg-fi:lang(es) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Ficha"}
+T*.cg-fi:lang(pt) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Ficha"}
 T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-end{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-end{color:#fffdf7;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 }
-T* .bu .bu-head:focus-visible .bu-end{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+T* .bu .bu-head:focus-visible .bu-end{color:#fffdf7;text-decoration:underline;text-underline-offset:4px}
 
 /* ── les places : le bouton suit le texte, dans sa colonne ── */
 @media(min-width:721px){
@@ -51,8 +51,8 @@ P*[data-g=dossier-sw] .bu .bu-card>.bu-head{grid-template-columns:minmax(0,1fr)}
 @media(max-width:720px){
 T* .bu:not(:has(.lv.must)) .bu-card>.bu-head{grid-template-rows:auto auto 1fr auto auto}
 T* .bu:not(:has(.lv.must)) .bu-card>.bu-head .bu-end{grid-column:1/-1;grid-row:5}
-T* .bu .bu-end{min-height:42px;font-size:17px}
-T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{font-size:13.5px;padding:4px 18px 4px 6px;background-size:11px;background-position:right 5px center}
+T* .bu .bu-end{min-height:40px;font-size:15px}
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{width:22px;height:22px;background-size:12px}
 }
 
 /* ── le dépliant : la teinte de l'univers, en plein, au lieu du voile noir ── */

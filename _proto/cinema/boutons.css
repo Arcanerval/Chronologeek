@@ -57,3 +57,9 @@ P* .duo .sy-act>:is(#sy-out,#sy-in){min-height:60px;font-size:20px}
 P* .hud .pacts{grid-template-columns:1fr 1fr;gap:8px;padding:12px}
 P* .hud .pacts>*{min-height:50px;font-size:18px}
 }
+/* ── la barre d'installation et le rappel de sauvegarde ──
+   En haut de page la barre du bas est rentrée (`.haut`) : sans ceci, elles flottaient à sa hauteur au-dessus du
+   vide. Même durée, même courbe que `.hud`. `!simple` : l'animation d'arrivée doit pouvoir passer. */
+P* .cgbar{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+P*.haut body:has(.hud):not(:has(.hud [aria-expanded=true])) .cgbar{transform:translateY(var(--hud-h,0px))!simple}
+@media(prefers-reduced-motion:reduce){P* .cgbar{transition:none}}

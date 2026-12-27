@@ -1157,18 +1157,6 @@ details[open] .chevd{transform:rotate(180deg)}
     residentevil:'/images/residentevil.webp',bladerunner:'/images/bladerunnertimeline.webp',monsterverse:'/images/monsterverse.webp',
     borderlands:'/images/borderlands.webp',zelda:'/images/zelda.webp',godofwar:'/images/gowtimeline.webp',
     avp:'/images/alienpredatortimeline.webp',pokemon:'/images/pokemontimeline.webp'};
-  /* la seconde image, quand le même univers tient deux mois de suite */
-  var FOND2={starwars:'/images/newrepublicera.webp',marvel:'/images/phase5mcu.webp',avatar:'/images/korraera.webp',dc:'/images/dcu.webp',monsterverse:'/images/skullisland.webp'};
-  /* l'image du mois : celle d'un univers qui y passe, jamais deux fois de suite */
-  var dernier='';
-  function fond(items,cle){
-    var u=items.map(cle).filter(function(x){ return FOND[x]; });
-    var v=u.filter(function(x){ return x!==dernier; })[0]||u[0];
-    if(!v) return '';
-    var im=v===dernier&&FOND2[v]?FOND2[v]:FOND[v];
-    dernier=im===FOND[v]?v:'';
-    return '<span class="mon-bg" aria-hidden="true"><img src="'+im+'" alt="" loading="lazy" decoding="async"/></span>';
-  }
   /* l'image d'une sortie : l'affiche TMDB, la couverture du radar, sinon l'univers */
   function image(e){
     if(e.poster) return '<img src="https://image.tmdb.org/t/p/w185'+e.poster+'" srcset="https://image.tmdb.org/t/p/w185'+e.poster+
@@ -1177,7 +1165,7 @@ details[open] .chevd{transform:rotate(180deg)}
     return s?'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async"/>':'';
   }
 
-  /* ── une station : le mois, son image, ses correspondances ─────── */
+  /* ── une station : le mois et ses correspondances ───────────────── */
   function station(m,i,n,items){
     var y=m.slice(0,4), mi=parseInt(m.slice(5),10)-1;
     var cnt={}; items.forEach(function(e){ cnt[e.universe]=(cnt[e.universe]||0)+1; });
@@ -1185,7 +1173,6 @@ details[open] .chevd{transform:rotate(180deg)}
       return '<span class="cx" style="--k:'+UNI[u][1]+'"'+(BLANC[u]?' data-w':'')+'>'+CODE[u]+'<b>'+cnt[u]+'</b></span>';
     }).join('');
     return '<section class="mon-sec'+(m===NOW_M?' now':'')+'" id="m-'+m+'" data-m="'+m+'">'+
-      fond(items,function(e){ return e.universe; })+
       '<div class="stn"><span class="stn-rail"><span class="stn-dot"></span></span>'+
         '<div class="stn-plate">'+
           '<div class="stn-txt">'+

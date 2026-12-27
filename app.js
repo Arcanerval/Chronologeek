@@ -537,7 +537,7 @@ function cgBillet(){
   st.textContent = [
     '.cgbar{position:fixed;left:0;right:0;bottom:var(--hud-h,0px);z-index:76;box-sizing:border-box;',
     '  background:#1d1d23;color:#fffdf7;border-top:2px solid #fffdf7;animation:cgbUp .35s cubic-bezier(.2,.9,.3,1)}',
-    '@keyframes cgbUp{from{transform:translateY(100%)}to{transform:none}}',
+    '@keyframes cgbUp{from{transform:translateY(100%)}}',
     '.cgbar .wrap{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px}',
     '.cgb-tk{flex:1;min-width:0;display:flex;align-items:center;gap:18px}',
     '.cgb-stub{flex:0 0 64px;height:64px;display:grid;place-items:center;background:var(--hot);border-radius:3px;overflow:hidden}',
@@ -8048,6 +8048,11 @@ window.CG_N = function(s){
   'use strict';
   var O = window.CG_OPT;
   if (!O) return;                  /* un proto servi sans publication */
+  /* bandes spoilers cachées : l'encart qui les annonce (Star Trek) n'a plus d'objet */
+  if (O.o.bs) [].forEach.call(document.querySelectorAll('.key'), function(k){
+    var t = k.querySelector('.key-h');
+    if (t && /spoil/i.test(t.textContent)) k.classList.add('fsp');
+  });
   var EN = document.documentElement.lang === 'en';
   var KEY = 'cg-options';
   /* bloquer la rotation n'est permis que dans l'appli installée, sur un écran tactile :
@@ -8088,7 +8093,7 @@ window.CG_N = function(s){
     vf: 'Only what exists in French', vus: 'Hide what I’ve finished, on every page', vo: 'Original titles',
     univers: 'My universes', uNote: 'On the home page and on Upcoming. A star puts it first.',
     fav: 'Favourite', cacher: 'Hide', spoil: 'Spoilers', sp: 'Hide the synopsis until the box is ticked (the FAQ stays)',
-    flou: 'Blur posters until ticked', aff: 'Display', cp: 'Compact cards, no thumbnails', txt: 'Larger text',
+    bs: 'Hide every spoiler banner', flou: 'Blur posters until ticked', aff: 'Display', cp: 'Compact cards, no thumbnails', txt: 'Larger text',
     ctr: 'Stronger contrast', calme: 'No animations (line and ticks)', arrivee: 'No intro screen on the home page', droit: 'Keep the screen upright',
     regarder: 'Where to watch', pays: 'My country', defaut: 'Default', pf: 'My platforms',
     pfNote: 'Shown first in “Where to watch”, and marked on the timeline.', pfVide: 'The platform list is unavailable right now.',
@@ -8107,7 +8112,7 @@ window.CG_N = function(s){
     vf: 'Seulement ce qui existe en français', vus: 'Masquer ce que j’ai terminé, sur toutes les pages', vo: 'Titres originaux',
     univers: 'Mes univers', uNote: 'À l’accueil et sur « À venir ». L’étoile le met en premier.',
     fav: 'Favori', cacher: 'Masquer', spoil: 'Anti-spoil', sp: 'Cacher le synopsis tant que la case n’est pas cochée (la FAQ reste)',
-    flou: 'Flouter les affiches non cochées', aff: 'Affichage', cp: 'Cartes compactes, sans vignette', txt: 'Texte plus grand',
+    bs: 'Cacher toutes les bandes spoilers', flou: 'Flouter les affiches non cochées', aff: 'Affichage', cp: 'Cartes compactes, sans vignette', txt: 'Texte plus grand',
     ctr: 'Contraste renforcé', calme: 'Sans animations (ligne et coches)', arrivee: 'Sans écran d’arrivée sur l’accueil', droit: 'Garder l’écran à la verticale',
     regarder: 'Où regarder', pays: 'Mon pays', defaut: 'Par défaut', pf: 'Mes plateformes',
     pfNote: 'Mises en premier dans « Où regarder », et signalées sur la timeline.', pfVide: 'La liste des plateformes est indisponible pour l’instant.',
@@ -8526,7 +8531,7 @@ window.CG_N = function(s){
     });
     h += section(2, T.univers, c + '</div><p class="rg-n">' + T.uNote + '</p>');
 
-    h += section(3, T.spoil, sw('sp', T.sp, o.sp) + sw('flou', T.flou, o.flou));
+    h += section(3, T.spoil, sw('sp', T.sp, o.sp) + sw('bs', T.bs, o.bs) + sw('flou', T.flou, o.flou));
     h += section(4, T.aff, sw('cp', T.cp, o.cp) + sw('txt', T.txt, o.txt) + sw('ctr', T.ctr, o.ctr) + sw('arrivee', T.arrivee, o.arrivee) + sw('calme', T.calme, o.calme) + (VERROU ? sw('droit', T.droit, o.droit) : ''));
 
     h += section(5, T.regarder, '<p class="rg-l"><label for="rg-pays">' + T.pays + '</label></p><select id="rg-pays">' +
@@ -8564,7 +8569,7 @@ window.CG_N = function(s){
     O.ecrire(o);
     /* l'affichage suit tout de suite ; le reste au rechargement */
     var d = document.documentElement.dataset;
-    ['cp', 'txt', 'ctr', 'calme', 'sp', 'flou'].forEach(function(k){
+    ['cp', 'txt', 'ctr', 'calme', 'sp', 'bs', 'flou'].forEach(function(k){
       var a = 'cg' + k.charAt(0).toUpperCase() + k.slice(1);
       if (!o[k]) delete d[a];
     });

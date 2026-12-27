@@ -10,22 +10,22 @@
   var H=document.documentElement;
   var L={
     fr:{affichage:'Affichage',tout:'Tout réafficher',trajet:'Mon trajet',sauver:'Sauvegarder',iti:'Itinéraire',
-      court:{vf:'Seulement en français',vus:'Masquer mes terminés',vo:'Titres originaux',sp:'Cacher les synopsis',flou:'Flouter les affiches',cp:'Sans vignettes',txt:'Texte plus grand',ctr:'Contraste renforcé',arrivee:'Sans intro à l’accueil',calme:'Sans animations',droit:'Toujours vertical'},
+      court:{vf:'Seulement en français',vus:'Masquer mes terminés',vo:'Titres originaux',sp:'Cacher les synopsis',bs:'Cacher les bandes spoilers',flou:'Flouter les affiches',cp:'Sans vignettes',txt:'Texte plus grand',ctr:'Contraste renforcé',arrivee:'Sans intro à l’accueil',calme:'Sans animations',droit:'Toujours vertical'},
       vues:{u:'Mes univers',pf:'Mes plateformes',cs:'Mes consoles'},pays:'Mon pays',retour:'Retour aux réglages',tous:'Tous',choisir:'Choisir',masquer:'masquer',
       favori:['favori','favoris'],masque:['masqué','masqués'],medias:'Médias affichés',niveau:'Niveau',contenu:'Contenu',spoil:'Anti-spoil',
       va:'Vous quittez la Terre-616',reste:'Toujours hors de la Terre-616',change:'Changement d’univers',revient:'Vous revenez sur la',t616:'Terre-616',hors:'Hors de la Terre-616'},
     en:{affichage:'Display',tout:'Show everything',trajet:'My journey',sauver:'Save',iti:'Itinerary',
-      court:{vf:'In French only',vus:'Hide what I finished',vo:'Original titles',sp:'Hide synopses',flou:'Blur posters',cp:'No thumbnails',txt:'Larger text',ctr:'High contrast',arrivee:'No home intro',calme:'No animations',droit:'Always portrait'},
+      court:{vf:'In French only',vus:'Hide what I finished',vo:'Original titles',sp:'Hide synopses',bs:'Hide spoiler banners',flou:'Blur posters',cp:'No thumbnails',txt:'Larger text',ctr:'High contrast',arrivee:'No home intro',calme:'No animations',droit:'Always portrait'},
       vues:{u:'My universes',pf:'My platforms',cs:'My consoles'},pays:'My country',retour:'Back to settings',tous:'All',choisir:'Choose',masquer:'hide',
       favori:['favorite','favorites'],masque:['hidden','hidden'],medias:'Media shown',niveau:'Level',contenu:'Content',spoil:'Anti-spoiler',
       va:'You are leaving Earth-616',reste:'Still away from Earth-616',change:'Change of universe',revient:'You are back on',t616:'Earth-616',hors:'Away from Earth-616'},
     es:{affichage:'Vista',tout:'Mostrar todo',trajet:'Mi trayecto',sauver:'Guardar',iti:'Itinerario',
-      court:{vf:'Solo en español',vus:'Ocultar lo terminado',vo:'Títulos en español',sp:'Ocultar sinopsis',flou:'Difuminar pósteres',cp:'Sin miniaturas',txt:'Texto más grande',ctr:'Alto contraste',arrivee:'Sin intro en el inicio',calme:'Sin animaciones',droit:'Siempre en vertical'},
+      court:{vf:'Solo en español',vus:'Ocultar lo terminado',vo:'Títulos en español',sp:'Ocultar sinopsis',bs:'Ocultar avisos de spoilers',flou:'Difuminar pósteres',cp:'Sin miniaturas',txt:'Texto más grande',ctr:'Alto contraste',arrivee:'Sin intro en el inicio',calme:'Sin animaciones',droit:'Siempre en vertical'},
       vues:{u:'Mis universos',pf:'Mis plataformas',cs:'Mis consolas'},pays:'Mi país',retour:'Volver a los ajustes',tous:'Todos',choisir:'Elegir',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras mostradas',niveau:'Nivel',contenu:'Contenido',spoil:'Antispoilers',
       va:'Sales de la Tierra-616',reste:'Sigues fuera de la Tierra-616',change:'Cambio de universo',revient:'Vuelves a la',t616:'Tierra-616',hors:'Fuera de la Tierra-616'},
     pt:{affichage:'Exibição',tout:'Mostrar tudo',trajet:'Meu trajeto',sauver:'Salvar',iti:'Itinerário',
-      court:{vf:'Só em português',vus:'Ocultar o que concluí',vo:'Títulos em português',sp:'Ocultar sinopses',flou:'Desfocar pôsteres',cp:'Sem miniaturas',txt:'Texto maior',ctr:'Alto contraste',arrivee:'Sem intro no início',calme:'Sem animações',droit:'Sempre na vertical'},
+      court:{vf:'Só em português',vus:'Ocultar o que concluí',vo:'Títulos em português',sp:'Ocultar sinopses',bs:'Ocultar avisos de spoiler',flou:'Desfocar pôsteres',cp:'Sem miniaturas',txt:'Texto maior',ctr:'Alto contraste',arrivee:'Sem intro no início',calme:'Sem animações',droit:'Sempre na vertical'},
       vues:{u:'Meus universos',pf:'Minhas plataformas',cs:'Meus consoles'},pays:'Meu país',retour:'Voltar às configurações',tous:'Todos',choisir:'Escolher',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras exibidas',niveau:'Nível',contenu:'Conteúdo',spoil:'Antispoiler',
       va:'Você está saindo da Terra-616',reste:'Ainda fora da Terra-616',change:'Mudança de universo',revient:'Você está de volta à',t616:'Terra-616',hors:'Fora da Terra-616'}
@@ -159,7 +159,7 @@
         $$('#rg-t button',co).forEach(function(b){var c={film:1,filmanim:1,serie:1,anime:1,jeu:1,video:1}[b.dataset.t];b.insertBefore(fait('i'),b.firstChild);if(c)b.style.setProperty('--k','var(--t-'+b.dataset.t+',#8a8894)');b.setAttribute('aria-label',b.textContent+', '+T.masquer)});
         // les types qu'on croise partout d'abord, les autres ensuite
         ['video','jeu','anime','serie','filmanim','film'].forEach(function(k){var b=$('#rg-t [data-t="'+k+'"]',co);if(b)b.parentNode.insertBefore(b,b.parentNode.firstChild)});
-        rang(T.medias,'t',[ch('t')]);rang(T.niveau,'n',[ch('n')]);rang(T.contenu,'c',sw(['vf','vus','vo']));rang(T.spoil,'sp',sw(['sp','flou']));rang(T.affichage,'a',sw(['cp','txt','ctr','arrivee','calme','droit']));
+        rang(T.medias,'t',[ch('t')]);rang(T.niveau,'n',[ch('n')]);rang(T.contenu,'c',sw(['vf','vus','vo']));rang(T.spoil,'sp',sw(['sp','bs','flou']));rang(T.affichage,'a',sw(['cp','txt','ctr','arrivee','calme','droit']));
         $$('.rg-uc',co).concat.apply([],vues.map(function(v){return $$('.rg-uc',v)})).forEach(function(c){var u=U.filter(function(x){return x.u===c.dataset.u})[0];if(!u||$('img',c))return;var im=fait('img');im.alt='';im.width=16;im.height=9;im.loading='lazy';im.src=u.img;c.insertBefore(im,c.firstChild)});
         n0.appendChild(cases);n0.appendChild(tab);
         // une option qui n'aurait pas sa place ici reste sous le tableau : rien ne se perd
@@ -228,7 +228,7 @@
     var reps=[],IC={non:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>',bref:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'};
     var guide=fait('div','guide');$$('.intro-lead,.intro-tags',it).forEach(function(n){guide.appendChild(n)});it.parentNode.insertBefore(guide,it);
     $$('.keys .key',it).sort(function(x,y){return x.classList.contains('cg-kl')-y.classList.contains('cg-kl')}).forEach(function(k){
-      var h=$('.key-h',k);if(!h)return;var v=$('svg',h),d=fait('div','rp-t'),s=v?v.outerHTML:'';if(v)v.remove();var n=h.textContent.trim();h.remove();while(k.firstChild)d.appendChild(k.firstChild);reps.push([n,d,s])});
+      var h=$('.key-h',k);if(!h)return;if(k.classList.contains('fsp')){k.remove();return}var v=$('svg',h),d=fait('div','rp-t'),s=v?v.outerHTML:'';if(v)v.remove();var n=h.textContent.trim();h.remove();while(k.firstChild)d.appendChild(k.firstChild);reps.push([n,d,s])});
     $$('.nx-hote .cuts').forEach(function(c){var s=$('summary',c),n=$('.n',s);if(n)n.remove();var d=$('.cuts-body',c);d.classList.add('rp-t');reps.push([s.textContent.trim(),d,SV(c.classList.contains('bref')?IC.bref:IC.non)]);c.remove()});
     $$('.keys,.keys-title',it).forEach(function(n){n.remove()});
     var g=fait('div','rpg');
