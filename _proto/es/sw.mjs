@@ -3,6 +3,7 @@
    Niko le 14 novembre 2026 : l'Espagne et l'Amérique latine ne traduisent
    pas pareil, l'anglais se reconnaît des deux côtés. */
 export default {
+  'Season 4 Episode 16 (epilogue)': 'Temporada 4 Episodio 16 (epílogo)',
   /* ── page ──────────────────────────────────────────────────────────── */
   'Chronologeek — Star Wars (proto E)': 'Chronologeek — Star Wars (proto E)',
   'Movies · TV Shows · Animation · Video Games — the whole saga in the order it happened.':
@@ -96,22 +97,8 @@ export default {
   'Episode VIII: The Last Jedi': 'Episode VIII: The Last Jedi',
   'Episode IX: The Rise of Skywalker': 'Episode IX: The Rise of Skywalker',
   'Tales of the Jedi': 'Tales of the Jedi',
-  'Tales of the Jedi — Episode 1': 'Tales of the Jedi — Episodio 1',
-  'Tales of the Jedi — Episode 2': 'Tales of the Jedi — Episodio 2',
-  'Tales of the Jedi — Episode 3': 'Tales of the Jedi — Episodio 3',
-  'Tales of the Jedi — Episode 4': 'Tales of the Jedi — Episodio 4',
-  'Tales of the Jedi — Episode 5': 'Tales of the Jedi — Episodio 5',
-  'Tales of the Jedi — Episode 6': 'Tales of the Jedi — Episodio 6',
   'Tales of the Empire': 'Tales of the Empire',
-  'Tales of the Empire — Episode 1': 'Tales of the Empire — Episodio 1',
-  'Tales of the Empire — Episode 2': 'Tales of the Empire — Episodio 2',
-  'Tales of the Empire — Episode 3': 'Tales of the Empire — Episodio 3',
-  'Tales of the Empire — Episode 4': 'Tales of the Empire — Episodio 4',
-  'Tales of the Empire — Episode 5': 'Tales of the Empire — Episodio 5',
-  'Tales of the Empire — Episode 6': 'Tales of the Empire — Episodio 6',
   'Tales of the Underworld': 'Tales of the Underworld',
-  'Tales of the Underworld — Episode 1': 'Tales of the Underworld — Episodio 1',
-  'Tales of the Underworld — Episodes 2-3': 'Tales of the Underworld — Episodios 2-3',
   'The Clone Wars': 'The Clone Wars',
   'Star Wars: The Clone Wars': 'Star Wars: The Clone Wars',
   'The Bad Batch': 'The Bad Batch',
@@ -121,7 +108,6 @@ export default {
   'Obi-Wan Kenobi': 'Obi-Wan Kenobi',
   'Andor': 'Andor',
   'Rebels': 'Rebels',
-  'Rebels Series Finale — Epilogue': 'Rebels Series Finale — Epilogue',
   'The Mandalorian': 'The Mandalorian',
   'The Book of Boba Fett': 'The Book of Boba Fett',
   'The Mandalorian and Grogu': 'The Mandalorian and Grogu',

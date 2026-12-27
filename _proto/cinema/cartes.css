@@ -65,3 +65,41 @@ T* .bu .bu-panel .faq>summary{padding:12px 14px}
 T* .bu .bu-panel .faq>summary::before{color:var(--hot)}
 T* .bu .bu-panel .faq .a{padding:0 14px 14px;color:#fffdf7}
 @media(max-width:720px){T* .bu .bu-panel{padding:16px}}
+
+/* ── les épisodes d'une grande carte : sous le texte, dans sa colonne ──
+   Le texte descend au ras de l'image, la liste le suit : il restait un vide entre les deux. */
+@media(min-width:721px){
+T* .bu:has(.lv.must):has(.bu-sub) .bu-card>.bu-head{--ec:24px;column-gap:var(--ec);grid-template-rows:1fr auto auto 0}
+T* .bu:has(.lv.must) .bu-card>.bu-sub{padding-left:calc(38vw + 24px)}
+}
+@media(min-width:1200px){
+T* .bu:has(.lv.must):has(.bu-sub) .bu-card>.bu-head{--ec:40px}
+T* .bu:has(.lv.must) .bu-card>.bu-sub{padding-left:540px}
+}
+
+/* ── flashback, en parallèle et les autres repères : leur couleur à eux, pas celle de l'univers ── */
+T* .bu-tags .ft{color:var(--k,var(--hot));border-color:var(--k,var(--hot))}
+T* .bu-tags .ft.prl{--k:#67e8f9}
+
+/* ═══ LES TROIS NIVEAUX : une station de métro, et le mot ═══
+   L'étoile et le triangle juraient avec le reste (Niko, 27 décembre 2026). Sur la ligne : la correspondance
+   à double anneau, l'arrêt, la petite halte. Devant le type : le mot en plaque, en couleur, en gris.
+   Les filtres reprennent les trois anneaux et servent de légende. */
+T* .bu-tags{align-items:center}
+T* .bu-tags .lv{display:inline-flex;align-items:center;font:900 15px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase}
+T* .bu-tags .lv .ic{display:none}
+T* .bu-tags .lv::after{content:attr(title)}
+T* .bu-tags .lv.must{padding:4px 8px 3px;border-radius:2px;background:var(--uni);color:#0e0e10}
+T*:is([data-g=residentevil],[data-g=mcu]) .bu-tags .lv.must{background:color-mix(in srgb,var(--uni) 78%,#fff)}
+T* .bu-tags .lv.imp{color:color-mix(in srgb,var(--uni) 72%,#fff)}
+T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:"Optional";font:700 14px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,253,247,.7)}
+T*.cg-niv:lang(fr) .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:"Optionnel"}
+T*.cg-niv:is(:lang(es),:lang(pt)) .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:"Opcional"}
+T*.cg-niv .bu:has(.lv.must) .bu-side .bu-chk{box-shadow:0 0 0 4px #0e0e10,0 0 0 8px var(--uni)}
+T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-side .bu-chk{width:22px;height:22px;border-width:3px}
+T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-side .bu-chk::before{inset:-14px}
+T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-side .bu-chk svg{width:12px;height:12px}
+T* .fl button[data-lv] .ic{display:none}
+T* .fl button[data-lv]::before{content:"";flex:none;box-sizing:border-box;width:13px;height:13px;border:3px solid currentColor;border-radius:50%}
+T* .fl button[data-lv=must]::before{width:11px;height:11px;margin:0 5px;outline:2px solid currentColor;outline-offset:2px}
+T* .fl button[data-lv=bonus]::before{width:8px;height:8px;border-width:2px}

@@ -100,7 +100,7 @@
       // la liste des langues, elle, se ferme au clic sur la page : ce clic-ci n'y arrive pas
       $$('.lang-pick[open]').forEach(function(l){l.removeAttribute('open')});d.hidden?ouvrir(b):fermer()})});
     document.addEventListener('click',function(e){if(!d.hidden&&!d.contains(e.target))fermer()});
-    d.addEventListener('click',function(e){var a=e.target.closest('a[href="#"],[data-reglages]');if(a){if(a.tagName==='A')e.preventDefault();fermer()}});
+    d.addEventListener('click',function(e){var a=e.target.closest('a[href="#"],[data-reglages],[data-badges]');if(a){if(a.tagName==='A')e.preventDefault();fermer()}});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden){fermer();par.focus()}});
     hd.addEventListener('focusout',function(e){if(!d.hidden&&e.relatedTarget&&!hd.contains(e.relatedTarget))fermer()});
     pc.addEventListener('change',fermer);
@@ -440,6 +440,58 @@
     ask.addEventListener('close',function(){part=0;ask.classList.remove('part')});
     new MutationObserver(function(){if(ask.open)requestAnimationFrame(CIN_A)}).observe(ask,{attributes:true,attributeFilter:['open']});
     addEventListener('resize',CIN_A);document.fonts&&document.fonts.ready.then(CIN_A);
+  })();
+
+  /* ── MES BADGES : tous les univers dans une fenêtre, ouverte par le trophée du menu. Chaque timeline garde les
+     siens sous `<clé>-badges` ; ici on les réunit, sans rien écrire. `/badges-<langue>.json` vient de badges.mjs. ── */
+  (function(){
+    var M={
+      fr:{titre:'Mes badges',eus:'Gagnés',reste:'À gagner',ok:'Validé',tous:'Tous mes badges',fermer:'Fermer',voir:'Voir les badges à gagner',rien:'Aucun badge pour l’instant. Terminez une ère ou une saga\u00a0: son badge arrive ici tout seul.',fini:'Tous les badges du site sont à vous.',panne:'La liste n’a pas pu se charger. Vérifiez votre connexion, puis rouvrez la fenêtre.'},
+      en:{titre:'My badges',eus:'Earned',reste:'To earn',ok:'Validated',tous:'All my badges',fermer:'Close',voir:'See the badges to earn',rien:'No badge yet. Finish an era or a saga and its badge shows up here on its own.',fini:'Every badge on the site is yours.',panne:'The list could not load. Check your connection, then reopen this window.'},
+      es:{titre:'Mis insignias',eus:'Conseguidas',reste:'Por conseguir',ok:'Validada',tous:'Todas mis insignias',fermer:'Cerrar',voir:'Ver las insignias por conseguir',rien:'Aún no tienes insignias. Termina una era o una saga y su insignia aparecerá aquí sola.',fini:'Todas las insignias del sitio son tuyas.',panne:'No se pudo cargar la lista. Comprueba tu conexión y vuelve a abrir la ventana.'},
+      pt:{titre:'Minhas conquistas',eus:'Obtidas',reste:'A obter',ok:'Validada',tous:'Todas as minhas conquistas',fermer:'Fechar',voir:'Ver as conquistas a obter',rien:'Nenhuma conquista por enquanto. Termine uma era ou uma saga e a conquista aparece aqui sozinha.',fini:'Todas as conquistas do site são suas.',panne:'Não foi possível carregar a lista. Verifique sua conexão e reabra a janela.'}},
+      B=M[H.lang]||M.en,LG=M[H.lang]?H.lang:'en',d=null,V=null,vue='eus',
+      TR=SV('<path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0 0 10 0V4zM7 5H4v2a4 4 0 0 0 3 3.9M17 5h3v2a4 4 0 0 1-3 3.9"/>');
+    var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var lit=function(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
+    // où en est chaque badge : gagné sur sa page, ou toutes ses œuvres cochées (un import, avant d'y être retourné)
+    function compte(){V.forEach(function(u){var g=lit(u.k+'-badges'),p=lit(u.k);
+      u.l=u.b.map(function(b){var q=(b[5]||u.t).map(function(x){return typeof x==='number'?u.t[x]:x}),f=q.filter(function(x){return p[x]}).length;
+        return {b:b,f:f,n:q.length,ok:!!g[b[0]]||(q.length>0&&f===q.length)}})})}
+    function rendu(){
+      var ok=vue==='eus',n=0,tot=0,h='';
+      V.forEach(function(u){tot+=u.l.length;n+=u.l.filter(function(x){return x.ok}).length});
+      $('.mb-n',d).textContent=n+' / '+tot;
+      $$('.mb-v button',d).forEach(function(b){var e=b.dataset.v==='eus';b.setAttribute('aria-pressed',String(b.dataset.v===vue));$('small',b).textContent=e?n:tot-n});
+      // à gagner : les univers les plus avancés d'abord, et dans chacun le badge le plus proche
+      var av=function(u){return Math.max.apply(0,u.l.map(function(x){return x.ok?0:x.f/x.n}))};
+      (ok?V:V.slice().sort(function(a,b){return av(b)-av(a)})).forEach(function(u){
+        var l=u.l.filter(function(x){return x.ok===ok});if(!l.length)return;
+        if(!ok)l.sort(function(a,b){return b.f/b.n-a.f/a.n});
+        h+='<section class="mb-u" style="--uni:'+u.c+'"><h3><a href="'+esc(u.h)+'"><i>'+esc(u.s)+'</i>'+esc(u.n)+'</a><span>'+u.l.filter(function(x){return x.ok}).length+' / '+u.l.length+'</span></h3><div class="bx-g">'+
+          l.map(function(x){var b=x.b;return '<div class="bg1'+(ok?' on':'')+'" style="--c:'+esc(b[2])+'"><span class="bg-stub"><span class="i" aria-hidden="true">'+b[1]+'</span></span><span class="bg-b"><span class="t">'+esc(b[3])+'</span><span class="d">'+esc(b[4])+'</span>'+
+            '<span class="st">'+(ok?B.ok:x.f+' / '+x.n)+'</span></span></div>'}).join('')+'</div></section>'});
+      if(!h)h=ok?'<div class="mb-vide"><p>'+B.rien+'</p><button type="button" data-v="reste">'+B.voir+'</button></div>':'<div class="mb-vide"><p>'+B.fini+'</p></div>';
+      $('.mb-c',d).innerHTML=h;d.scrollTop=0}
+    function bati(){
+      d=fait('dialog','mb','<div class="mb-t"><h2 id="mb-h">'+TR+B.titre+'</h2><span class="mb-n"></span><button type="button" class="mb-x" aria-label="'+B.fermer+'">✕</button><div class="mb-v"><button type="button" data-v="eus">'+B.eus+' <small></small></button><button type="button" data-v="reste">'+B.reste+' <small></small></button></div></div><div class="mb-c"></div>');
+      d.setAttribute('aria-labelledby','mb-h');document.body.appendChild(d);
+      d.addEventListener('click',function(e){
+        if(e.target===d||e.target.closest('.mb-x'))return d.close();
+        var b=e.target.closest('[data-v]');if(b&&V){vue=b.dataset.v;rendu();var f=$('.mb-v [data-v="'+vue+'"]',d);if(f)f.focus({preventScroll:true})}})}
+    function ouvre(){
+      if(!d)bati();
+      var bx=id('bx');if(bx&&!bx.hidden){bx.classList.remove('o');bx.hidden=true}
+      if(!d.open)d.showModal();
+      (V?Promise.resolve(V):fetch('/badges-'+LG+'.json').then(function(r){if(!r.ok)throw 0;return r.json()})).then(function(v){V=v;compte();vue='eus';rendu()})
+        .catch(function(){$('.mb-c',d).innerHTML='<div class="mb-vide"><p>'+B.panne+'</p></div>'})}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-badges]');if(b){e.preventDefault();ouvre()}});
+    // les deux autres portes : le panneau « Badges » d'une timeline, et « Toutes vos timelines » sur l'accueil
+    var porte=function(c,t){var b=fait('button',c,TR+t);b.type='button';b.dataset.badges='';return b};
+    var g=id('bx-g');if(g)g.after(porte('mb-tous',B.tous));
+    // `app.js` ne bâtit ce bloc qu'au DOMContentLoaded : on passe après lui
+    var poseSy=function(){var sy=$('.duo .sy-act');if(sy&&!$('.mb-sy',sy))sy.appendChild(porte('sy-b mb-sy',B.titre))};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poseSy);else poseSy();
   })();
 
   refaire();

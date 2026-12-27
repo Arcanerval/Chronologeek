@@ -35,6 +35,9 @@ Il habille les pages existantes : données, moteur, URL et clés du navigateur n
 - Ce qui est collé sous le bandeau (`.sieve`, `.ztabs`) monte avec lui, même durée, même courbe, à toutes les largeurs.
 - Le mot « Univers » du titre prend l'encre de l'univers affiché derrière (`--ici`, posé par `hero()`).
 - Récap de l'année : ne paraît qu'avec une coche datée (`cg-dates`).
+- **Mes badges** : trophée du bandeau (dans le menu au téléphone), panneau « Badges » d'une timeline, « Toutes vos timelines ». Liste dans `/badges-<langue>.json`, écrite par `badges.mjs` d'après les données : **un badge neuf ou un `needOf` changé dans une page se vérifie là aussi**. Un badge compte aussi quand toutes ses œuvres sont cochées, l'export ne portant pas les badges.
+- Le bloc `#sync` est bâti par `app.js` au `DOMContentLoaded` : `cinema.js` ne le trouve pas avant.
+- Flashback et parallèle gardent leur couleur propre (doré, cyan), jamais celle de l'univers.
 
 ## Fiches d'œuvres
 

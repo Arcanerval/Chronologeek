@@ -34,7 +34,7 @@ const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
 
 /* ── La feuille ─────────────────────────────────────────────────────────── */
 
-const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'descente', 'fiche', 'reglages'];
+const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'badges', 'descente', 'fiche', 'reglages'];
 
 function regles(css) {
   return css.replace(/\{([^{}]*)\}/g, (_, b) => '{' + b.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean)
@@ -111,7 +111,7 @@ const elaguer = css => css.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel, corps) => {
 
 export function feuille(repli) {
   const etapes = { socle: scoper, c: scoper, h: variantes, ultime: variantes, epure: variantes,
-    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, descente: tetes, fiche: tetes, reglages: tetes };
+    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, badges: tetes, descente: tetes, fiche: tetes, reglages: tetes };
   const css = ORDRE.map(f => {
     const nu = lire(f + '.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ');
     return important((etapes[f] || (x => x))(nu));
@@ -124,13 +124,13 @@ export const script = () => lire('cinema.js');
 /* ── Les textes du bandeau, du pied et du haut de page ──────────────────── */
 
 const T = {
-  fr: { iti: 'Calculer mon itinéraire', partage: 'Partager la timeline', univers: 'Univers', menu: 'Menu', nav: 'Navigation', actu: 'Actualités', pages: 'Pages', reglages: 'Réglages', pied: 'Pied de page', voie: 'Voie',
+  fr: { iti: 'Calculer mon itinéraire', partage: 'Partager la timeline', univers: 'Univers', menu: 'Menu', nav: 'Navigation', actu: 'Actualités', pages: 'Pages', reglages: 'Réglages', badges: 'Mes badges', pied: 'Pied de page', voie: 'Voie',
     kofi: 'Soutenez-moi sur Ko-fi', filtres: 'Filtres et recherche', sources: ['Films et séries\u00a0:', 'Streaming\u00a0:', 'Jeux\u00a0:', 'Livres\u00a0:'] },
-  en: { iti: 'Plan my route', partage: 'Share this timeline', univers: 'Universes', menu: 'Menu', nav: 'Navigation', actu: 'News', pages: 'Pages', reglages: 'Settings', pied: 'Footer', voie: 'Track',
+  en: { iti: 'Plan my route', partage: 'Share this timeline', univers: 'Universes', menu: 'Menu', nav: 'Navigation', actu: 'News', pages: 'Pages', reglages: 'Settings', badges: 'My badges', pied: 'Footer', voie: 'Track',
     kofi: 'Support me on Ko-fi', filtres: 'Filters and search', sources: ['Movies and series:', 'Streaming:', 'Games:', 'Books:'] },
-  es: { iti: 'Calcular mi itinerario', partage: 'Compartir la cronología', univers: 'Universos', menu: 'Menú', nav: 'Navegación', actu: 'Actualidad', pages: 'Páginas', reglages: 'Ajustes', pied: 'Pie de página', voie: 'Vía',
+  es: { iti: 'Calcular mi itinerario', partage: 'Compartir la cronología', univers: 'Universos', menu: 'Menú', nav: 'Navegación', actu: 'Actualidad', pages: 'Páginas', reglages: 'Ajustes', badges: 'Mis insignias', pied: 'Pie de página', voie: 'Vía',
     kofi: 'Apóyame en Ko-fi', filtres: 'Filtros y búsqueda', sources: ['Películas y series:', 'Streaming:', 'Juegos:', 'Libros:'] },
-  pt: { iti: 'Calcular meu itinerário', partage: 'Compartilhar a cronologia', univers: 'Universos', menu: 'Menu', nav: 'Navegação', actu: 'Atualidades', pages: 'Páginas', reglages: 'Configurações', pied: 'Rodapé', voie: 'Via',
+  pt: { iti: 'Calcular meu itinerário', partage: 'Compartilhar a cronologia', univers: 'Universos', menu: 'Menu', nav: 'Navegação', actu: 'Atualidades', pages: 'Páginas', reglages: 'Configurações', badges: 'Minhas conquistas', pied: 'Rodapé', voie: 'Via',
     kofi: 'Me apoie no Ko-fi', filtres: 'Filtros e busca', sources: ['Filmes e séries:', 'Streaming:', 'Jogos:', 'Livros:'] },
 };
 const SV = (d, c = '') => `<svg${c ? ` class="${c}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -207,6 +207,9 @@ export function universDe(src, liens) {
     img: version(u.img, 'n') }));
 }
 
+// le trophée du menu : la fenêtre « Mes badges » (`cinema.js`), même trait que la roue
+const TROPHEE = SV('<path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0 0 10 0V4zM7 5H4v2a4 4 0 0 0 3 3.9M17 5h3v2a4 4 0 0 1-3 3.9"/>');
+
 function bandeau(h, langue, U, moi, univ) {
   const t = T[langue];
   const prend = (re, quoi) => { const m = h.match(re); if (!m) throw new Error(`cinema : ${quoi} introuvable dans le menu`); return m; };
@@ -229,6 +232,7 @@ function bandeau(h, langue, U, moi, univ) {
     <div class="m-dr">
       <nav class="mn d" aria-label="${t.actu}">${page(P[2])}${page(P[3])}</nav>
       <div class="nav-tools">
+        <button type="button" class="icon-btn cg-tro" data-badges aria-label="${t.badges}" title="${t.badges}">${TROPHEE}</button>
         ${roue}
         ${langues}
       </div>
@@ -237,6 +241,7 @@ function bandeau(h, langue, U, moi, univ) {
   <div class="ndx" id="ndx" hidden>
     <nav class="ndx-p" aria-label="${t.pages}">${P.map(page).join('')}</nav>
     <nav class="ndx-l" aria-label="${t.univers}">${cases}</nav>
+    <button type="button" class="ndx-r ndx-b" data-badges>${TROPHEE}${t.badges}</button>
     <button type="button" class="ndx-r" data-reglages>${roueSvg}${t.reglages}</button>
   </div>
 </header>`;

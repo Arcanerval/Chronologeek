@@ -4,12 +4,10 @@ import ES from '../es/sw.mjs';
 import { memes } from './outils.mjs';
 
 const T = { ...memes(ES) };
-for (const s of ['Jedi', 'Empire']) for (let i = 1; i <= 6; i++) T[`Tales of the ${s} — Episode ${i}`] = `Tales of the ${s} — Episódio ${i}`;
 
 export default {
   ...T,
-  'Tales of the Underworld — Episode 1': 'Tales of the Underworld — Episódio 1',
-  'Tales of the Underworld — Episodes 2-3': 'Tales of the Underworld — Episódios 2-3',
+  'Season 4 Episode 16 (epilogue)': 'Temporada 4 Episódio 16 (epílogo)',
 
   /* ── page ──────────────────────────────────────────────────────────── */
   'Movies · TV Shows · Animation · Video Games — the whole saga in the order it happened.':

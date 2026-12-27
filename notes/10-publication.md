@@ -66,6 +66,7 @@ Les lignes jaillissent du Nexus, deviennent des lames, découvrent l'image de ch
 `/works/<route>/<chemin>`, `/fr/oeuvres/…` et équivalents ES/PT. Rien à écrire à l'ajout d'une œuvre. Le Dossier n'en a pas.
 
 - Une œuvre = titre anglais + fiche TMDB. **Renommer un titre anglais change l'URL.** Dossiers vidés avant écriture. Homonymes : `homonyme`, le type entre dans le `<title>`, jamais dans le h1.
+- Adresse de fiche abandonnée après un renommage : l'ajouter à `DEMENAGEES` (`publier.mjs`), sinon l'ancien lien rend une 404.
 - Habillage relu dans la page Star Wars publiée (`/works/fiche.css`). Script `e-fiche.js`, publié en `/works/fiche.js`, quatre langues dedans.
 - « En bref » sans image, infos sous « Plus d'infos ». Filtres de la timeline parente (`OPTS`), rail depuis `/works/lignes/<route>-<langue>.json` (`ligneJson()`), vue dans l'URL. **Des ✕ par arrêt : retirés par Niko.**
 - Œuvre en plusieurs blocs : sélecteur `#f-bloc`, l'ancre porte le bloc. Deux arrêts avant et après (`VOISINS`, identique dans `oeuvres.mjs` et `e-fiche.js`).

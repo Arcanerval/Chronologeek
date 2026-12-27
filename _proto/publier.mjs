@@ -55,6 +55,7 @@ import { films } from './films.mjs';
 import { series } from './series.mjs';
 import { embed, lignesEmbed } from './embed.mjs';
 import { recap } from './recap.mjs';
+import { badges } from './badges.mjs';
 import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './reglages.mjs';
 import { flux } from './flux.mjs';
 import { oeuvres, habillage } from './oeuvres.mjs';
@@ -1141,6 +1142,13 @@ try {
   if (!CHECK) writeFileSync(join(RACINE, 'reglages.js'), t);
   autres.push({ dest: '/reglages.js', octets: t.length, note: 'réglages : types et arrêts' });
 } catch (e) { problemes.push(`reglages.js : ${e.message}`); }
+for (const langue of ['fr', 'en', 'es', 'pt']) {
+  try {
+    const t = badges({ racine: RACINE, langue, urls: URLS[langue] });
+    if (!CHECK) writeFileSync(join(RACINE, `badges-${langue}.json`), t);
+    autres.push({ dest: `/badges-${langue}.json`, octets: t.length, note: 'fenêtre « Mes badges »' });
+  } catch (e) { problemes.push(`badges-${langue}.json : ${e.message}`); }
+}
 const INDEX = { 'search-fr.json': 'fr', 'search-en.json': 'en', 'search-es.json': 'es', 'search-pt.json': 'pt' };
 for (const [sortie, langue] of Object.entries(INDEX)) {
   let index = '';
@@ -1201,6 +1209,13 @@ try {
 /* Les pages d'œuvres : le dossier est vidé d'abord, sans quoi une œuvre renommée
    laisserait son ancienne page en ligne, sans lien et toujours indexable. */
 const AVANT_PLAN = [];
+/* Les fiches réunies ou renommées : l'ancienne adresse conduit à la nouvelle, sur le bon arrêt. Chemin d'avant,
+   chemin d'aujourd'hui, ancre ; les mêmes dans les quatre langues. */
+const DEMENAGEES = { starwars: [
+  ...[1, 2, 3, 4, 5, 6].flatMap(n => [[`tales-of-the-jedi-episode-${n}`, 'tales-of-the-jedi', `sw-toj${n}`], [`tales-of-the-empire-episode-${n}`, 'tales-of-the-empire', `sw-toe${n}`]]),
+  ['tales-of-the-underworld-episode-1', 'tales-of-the-underworld', 'sw-totu1'], ['tales-of-the-underworld-episodes-2-3', 'tales-of-the-underworld', 'sw-totu23'],
+  ['rebels-series-finale-epilogue', 'rebels', 'sw-rebels-ep'],
+] };
 {
   // Le menu, le pied et le CSS sont ceux de la page Star Wars tout juste écrite.
   const ch = {};
@@ -1233,6 +1248,11 @@ const AVANT_PLAN = [];
     for (const p of OEUVRES.pages) {
       mkdirSync(dirname(join(RACINE, p.sortie)), { recursive: true });
       writeFileSync(join(RACINE, p.sortie), p.html);
+    }
+    for (const [route, l] of Object.entries(DEMENAGEES)) for (const [vieux, neuf, ancre] of l) for (const [lg, base] of [['en', 'works'], ['fr', 'fr/oeuvres'], ['es', 'es/obras'], ['pt', 'pt/obras']]) {
+      const u = `/${base}/${route}/${neuf}`;
+      if (!connues.has(u) || connues.has(`/${base}/${route}/${vieux}`)) { problemes.push(`fiche déménagée : ${vieux} → ${u}`); continue; }
+      writeFileSync(join(RACINE, base, route, vieux + '.html'), `<!DOCTYPE html>\n<html lang="${lg}">\n<head>\n<meta charset="UTF-8"/>\n<meta name="robots" content="noindex,follow"/>\n<link rel="canonical" href="${SITE}${u}"/>\n<meta http-equiv="refresh" content="0;url=${u}#${ancre}"/>\n<title>Chronologeek</title>\n</head>\n<body>\n<p><a href="${u}#${ancre}">chronologeek.app${u}</a></p>\n</body>\n</html>\n`);
     }
     writeFileSync(join(RACINE, 'works/fiche.css'), OEUVRES.css);
     // le script des fiches (« En bref », filtres) et la ligne de chaque univers

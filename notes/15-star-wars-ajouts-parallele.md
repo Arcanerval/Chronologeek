@@ -27,6 +27,10 @@
 
 « Où regarder » et « Où lire » suivent `covers` : un morceau recollé ou découpé a sa ligne.
 
+## Épisodes seuls
+
+- Le titre porte la série seule, l'épisode va dans `subitems` : « Saison N Épisode N », ou « Épisode N » si la série n'a qu'une saison. Jamais l'épisode dans le titre.
+
 ## Le repère EN PARALLÈLE
 
 - **Règle de Niko** : une œuvre qui se passe en même temps que celle d'avant, et **seulement quand ça sert**. Sans incidence sur l'histoire, pas de repère.

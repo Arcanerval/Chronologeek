@@ -711,6 +711,7 @@ const TRADUCTIONS = [
      découverte les découpe, et n'écrit donc que « Saison 5 Épisodes
      1-13 ». Les quatre autres se retrouvent au lexique, celle-ci non. */
   ['Saison 5', 'Season 5'],
+  ['Saison 4 Épisode 16 (épilogue)', 'Season 4 Episode 16 (epilogue)'],
 
   /* ── la carte Blade Runner 2099 du 26 novembre 2026 ────────────── */
   ["Ajouté à la fin de la timeline Blade Runner, en 2099 : la série ouvre une quatrième ère, l’ère des réplicants.",
@@ -1307,6 +1308,8 @@ export function creerTraducteur(lex, manques, contexte, identiques) {
       /* Un morceau de l'ordre de sortie : seuls les chiffres changent, et
          `detailler-sortie.mjs` en écrit plusieurs dizaines par univers. */
       const morceau = /^Saison (\d+)(?: Épisode(s?) (\d+(?:-\d+)?))?$/.exec(fr.trim());
+      const episode = /^Épisode(s?) (\d+(?:-\d+)?)$/.exec(fr.trim());
+      if (episode) return 'Episode' + episode[1] + ' ' + episode[2];
       if (morceau) return 'Season ' + morceau[1] + (morceau[3] ? ' Episode' + morceau[2] + ' ' + morceau[3] : '');
 
       /* Une retouche de graphie — l'espace du deux-points, l'apostrophe,

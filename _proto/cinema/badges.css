@@ -1,0 +1,49 @@
+/* ═══ MES BADGES : tous les univers dans une fenêtre, ouverte par le trophée du menu ═══
+   Les coupons sont ceux du panneau d'une timeline (`tops.css`, .bx-g et .bg1). Tient à trente univers. */
+P* header .cg-tro{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#fffdf7;cursor:pointer}
+P* header .cg-tro svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+P*.sommet:not(.ouvert) header .cg-tro svg{filter:drop-shadow(0 1px 2px rgba(8,8,10,.9))}
+P* header .cg-tro:hover{color:var(--hot)}
+P* :is(header .cg-tro,.mb button,.mb a,.mb-tous):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+P* .mb{width:min(860px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;padding:0;overflow:hidden auto;overscroll-behavior:contain;background:#0e0e10;color:#fffdf7;border:2px solid #fffdf7;border-radius:3px;box-shadow:none;font:15px/1.5 var(--ch)}
+P* .mb{scrollbar-width:thin;scrollbar-color:rgba(255,253,247,.5) #0e0e10}
+P* .mb::backdrop{background:rgba(8,8,10,.86)}
+P* .mb-t{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:12px;padding:14px 16px 14px 20px;background:#0e0e10;border-bottom:1px solid rgba(255,253,247,.18)}
+P* .mb-t h2{display:flex;align-items:center;gap:12px;margin:0;font:900 32px/1 var(--bs);letter-spacing:.015em;text-transform:uppercase;color:#fffdf7}
+P* .mb-t h2 svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+P* .mb-n{font:900 26px/1 var(--bs);color:var(--hot);white-space:nowrap}
+P* .mb-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:3px;background:none;color:#fffdf7;font-size:20px;cursor:pointer}
+P* .mb-x:hover{background:#fffdf7;color:#0e0e10}
+P* .mb-v{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+P* .mb-v button{min-height:46px;padding:0 10px;border:2px solid rgba(255,253,247,.34);border-radius:3px;background:none;color:rgba(255,253,247,.78);font:800 19px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+P* .mb-v small{margin-left:5px;font:600 14px/1 var(--ch);letter-spacing:0}
+P* .mb-v button[aria-pressed=true]{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+P* .mb-v button[aria-pressed=false]:hover{border-color:#fffdf7;color:#fffdf7}
+P* .mb-c{padding:4px 0 10px;min-height:180px}
+P* .mb-u h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:18px 20px 16px;font:900 24px/1 var(--bs);letter-spacing:.015em;text-transform:uppercase}
+P* .mb-u h3 a{display:inline-flex;align-items:center;gap:11px;min-height:44px;color:#fffdf7;text-decoration:none}
+P* .mb-u h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+P* .mb-u h3 i{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;box-sizing:border-box;background:var(--uni);color:#0e0e10;border-radius:3px;font:900 18px/1 var(--bs)}
+P* .mb-u h3 span{flex:none;color:rgba(255,253,247,.78);font-size:20px}
+P* .mb .bx-g{margin-top:0;margin-bottom:12px}
+P* .mb-vide{padding:46px 24px 40px;text-align:center}
+P* .mb-vide p{margin:0 0 20px;font-size:17px;line-height:1.5;text-wrap:balance;color:#fffdf7}
+P* :is(.mb-vide button,.mb-tous){display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border:2px solid #fffdf7;border-radius:3px;background:none;color:#fffdf7;font:800 19px/1 var(--bs);letter-spacing:.015em;cursor:pointer}
+P* :is(.mb-vide button,.mb-tous):hover{background:#fffdf7;color:#0e0e10}
+P* .bx .bx-in>.mb-tous{display:flex;width:fit-content;margin:4px auto 24px}
+P* .bx .bx-in{scrollbar-width:thin;scrollbar-color:rgba(255,253,247,.5) #0e0e10}
+P* .mb-tous svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+P* .duo .sy-act>.mb-sy{grid-column:1/-1}
+P* .duo .sy-act>.mb-sy svg{fill:none;stroke:currentColor;stroke-width:2.2}
+@media(max-width:900px){P* header .cg-tro{width:38px}}
+@media(max-width:720px){
+P* header .cg-tro{display:none}
+P* .ndx .ndx-b{margin-bottom:8px}
+P* .mb-t{padding:8px 8px 12px 14px;gap:8px}
+P* .mb-t h2{font-size:25px;gap:9px}
+P* .mb-t h2 svg{width:23px;height:23px}
+P* .mb-n{font-size:22px}
+P* .mb-v{padding-right:6px}
+P* .mb-v button{font-size:17px}
+P* .mb-u h3{padding:14px 14px 12px;font-size:21px}
+}

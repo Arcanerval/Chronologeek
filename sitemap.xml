@@ -1108,31 +1108,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-ii-attack-of-the-clones"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars2.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2</loc>
+  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/the-clone-wars</loc>
@@ -1143,15 +1125,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-clone-wars"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-clone-wars"/>
     <image:image><image:loc>https://chronologeek.app/images/clonewarsserie.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/star-wars-the-clone-wars</loc>
     <lastmod>2026-12-27</lastmod>
@@ -1189,31 +1162,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-iii-revenge-of-the-sith"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars3.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5</loc>
+  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/the-bad-batch</loc>
@@ -1225,22 +1180,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-bad-batch"/>
     <image:image><image:loc>https://chronologeek.app/images/badbatch.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1</loc>
+  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-underworld</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
     <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/maul-shadow-lord</loc>
@@ -1251,15 +1197,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/maul-shadow-lord"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/maul-shadow-lord"/>
     <image:image><image:loc>https://chronologeek.app/images/maul.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/star-wars-jedi-fallen-order</loc>
     <lastmod>2026-12-27</lastmod>
@@ -1296,15 +1233,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/obi-wan-kenobi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/obi-wan-kenobi"/>
     <image:image><image:loc>https://chronologeek.app/images/kenobi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/star-wars-jedi-survivor</loc>
     <lastmod>2026-12-27</lastmod>
@@ -1495,33 +1423,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorian.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/works/starwars/the-book-of-boba-fett</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/the-book-of-boba-fett"/>
@@ -1539,15 +1440,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-mandalorian-and-grogu"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian-and-grogu"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorianandgrogu.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/works/starwars/rebels-series-finale-epilogue</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <image:image><image:loc>https://chronologeek.app/images/rebels.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/starwars/ahsoka</loc>
     <lastmod>2026-12-27</lastmod>
@@ -8845,31 +8737,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-ii-attack-of-the-clones"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars2.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-2</loc>
+  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/the-clone-wars</loc>
@@ -8880,15 +8754,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-clone-wars"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-clone-wars"/>
     <image:image><image:loc>https://chronologeek.app/images/clonewarsserie.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/star-wars-the-clone-wars</loc>
     <lastmod>2026-12-27</lastmod>
@@ -8926,31 +8791,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-iii-revenge-of-the-sith"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars3.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-5</loc>
+  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-5</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/the-bad-batch</loc>
@@ -8962,22 +8809,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-bad-batch"/>
     <image:image><image:loc>https://chronologeek.app/images/badbatch.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episode-1</loc>
+  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episodes-2-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
     <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/maul-shadow-lord</loc>
@@ -8988,15 +8826,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/maul-shadow-lord"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/maul-shadow-lord"/>
     <image:image><image:loc>https://chronologeek.app/images/maul.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/star-wars-jedi-fallen-order</loc>
     <lastmod>2026-12-27</lastmod>
@@ -9033,15 +8862,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/obi-wan-kenobi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/obi-wan-kenobi"/>
     <image:image><image:loc>https://chronologeek.app/images/kenobi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/star-wars-jedi-survivor</loc>
     <lastmod>2026-12-27</lastmod>
@@ -9232,33 +9052,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorian.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-2</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/the-book-of-boba-fett</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/the-book-of-boba-fett"/>
@@ -9276,15 +9069,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-mandalorian-and-grogu"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian-and-grogu"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorianandgrogu.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/starwars/rebels-series-finale-epilogue</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <image:image><image:loc>https://chronologeek.app/images/rebels.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/starwars/ahsoka</loc>
     <lastmod>2026-12-27</lastmod>
@@ -16582,31 +16366,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-ii-attack-of-the-clones"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars2.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-2</loc>
+  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/the-clone-wars</loc>
@@ -16617,15 +16383,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-clone-wars"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-clone-wars"/>
     <image:image><image:loc>https://chronologeek.app/images/clonewarsserie.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/star-wars-the-clone-wars</loc>
     <lastmod>2026-12-27</lastmod>
@@ -16663,31 +16420,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-iii-revenge-of-the-sith"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars3.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-5</loc>
+  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-5</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/the-bad-batch</loc>
@@ -16699,22 +16438,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-bad-batch"/>
     <image:image><image:loc>https://chronologeek.app/images/badbatch.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episode-1</loc>
+  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-underworld</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episodes-2-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
     <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/maul-shadow-lord</loc>
@@ -16725,15 +16455,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/maul-shadow-lord"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/maul-shadow-lord"/>
     <image:image><image:loc>https://chronologeek.app/images/maul.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/star-wars-jedi-fallen-order</loc>
     <lastmod>2026-12-27</lastmod>
@@ -16770,15 +16491,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/obi-wan-kenobi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/obi-wan-kenobi"/>
     <image:image><image:loc>https://chronologeek.app/images/kenobi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/star-wars-jedi-survivor</loc>
     <lastmod>2026-12-27</lastmod>
@@ -16969,33 +16681,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorian.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-2</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/the-book-of-boba-fett</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/the-book-of-boba-fett"/>
@@ -17013,15 +16698,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-mandalorian-and-grogu"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian-and-grogu"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorianandgrogu.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/es/obras/starwars/rebels-series-finale-epilogue</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <image:image><image:loc>https://chronologeek.app/images/rebels.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/starwars/ahsoka</loc>
     <lastmod>2026-12-27</lastmod>
@@ -24319,31 +23995,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-ii-attack-of-the-clones"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars2.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-2</loc>
+  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-4"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/the-clone-wars</loc>
@@ -24354,15 +24012,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-clone-wars"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-clone-wars"/>
     <image:image><image:loc>https://chronologeek.app/images/clonewarsserie.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/star-wars-the-clone-wars</loc>
     <lastmod>2026-12-27</lastmod>
@@ -24400,31 +24049,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/episode-iii-revenge-of-the-sith"/>
     <image:image><image:loc>https://chronologeek.app/images/starwars3.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-5</loc>
+  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-5"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-4</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-4"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-4"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-5</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-5"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-5"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/the-bad-batch</loc>
@@ -24436,22 +24067,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-bad-batch"/>
     <image:image><image:loc>https://chronologeek.app/images/badbatch.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episode-1</loc>
+  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld</loc>
     <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episodes-2-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld-episodes-2-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld-episodes-2-3"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-underworld"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-underworld"/>
     <image:image><image:loc>https://chronologeek.app/images/talesoftheunderground.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/maul-shadow-lord</loc>
@@ -24462,15 +24084,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/maul-shadow-lord"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/maul-shadow-lord"/>
     <image:image><image:loc>https://chronologeek.app/images/maul.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-jedi-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-jedi-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthejedi.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/star-wars-jedi-fallen-order</loc>
     <lastmod>2026-12-27</lastmod>
@@ -24507,15 +24120,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/obi-wan-kenobi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/obi-wan-kenobi"/>
     <image:image><image:loc>https://chronologeek.app/images/kenobi.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-6</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-6"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-6"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/star-wars-jedi-survivor</loc>
     <lastmod>2026-12-27</lastmod>
@@ -24706,33 +24310,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorian.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-1</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-1"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-1"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-2</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-2"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-2"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-3</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/tales-of-the-empire-episode-3"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/tales-of-the-empire-episode-3"/>
-    <image:image><image:loc>https://chronologeek.app/images/talesofthempire.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/the-book-of-boba-fett</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/the-book-of-boba-fett"/>
@@ -24750,15 +24327,6 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/the-mandalorian-and-grogu"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/the-mandalorian-and-grogu"/>
     <image:image><image:loc>https://chronologeek.app/images/mandalorianandgrogu.webp</image:loc></image:image>
-  </url>
-  <url><loc>https://chronologeek.app/pt/obras/starwars/rebels-series-finale-epilogue</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/starwars/rebels-series-finale-epilogue"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/starwars/rebels-series-finale-epilogue"/>
-    <image:image><image:loc>https://chronologeek.app/images/rebels.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/starwars/ahsoka</loc>
     <lastmod>2026-12-27</lastmod>

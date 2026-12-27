@@ -31,9 +31,11 @@ import { UNIVERS, doubles, numGuide } from './ordre-sortie.mjs';
 const ECRIT = new Set(['comic', 'manga', 'roman', 'livre', 'jeu', 'dlc', 'audio', 'separator', 'note']);
 const ALIAS = { residentevil: 're' };
 const RE_SOUS = /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+(?:\s*[-–]\s*\d+)*))?\s*(?:\(.*\))?\s*$/i;
+// « Épisode 2 » sans saison : une série qui n'en a qu'une (Tales of the Jedi)
+const RE_SEUL = /^\s*(?:Épisodes?|Episodes?)\s+(\d+(?:\s*[-–]\s*\d+)?)\s*$/i;
 
 function lire(t) {
-  const m = RE_SOUS.exec(t);
+  const m = RE_SOUS.exec(t) || (RE_SEUL.test(t) ? [t, 1, RE_SEUL.exec(t)[1]] : null);
   if (!m) return null;
   if (!m[2]) return { s: +m[1], a: null, b: null };
   const ns = m[2].split(/[-–]/).map(Number);
@@ -48,7 +50,7 @@ function plagesDe(e, U) {
 }
 
 // le libellé d'un bloc : ses deux premières lignes de saison
-const sous = e => (e.subitems || []).filter(t => RE_SOUS.test(t)).slice(0, 2).map(decode).join(' · ');
+const sous = e => (e.subitems || []).filter(t => RE_SOUS.test(t) || RE_SEUL.test(t)).slice(0, 2).map(decode).join(' · ');
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
 function ouverte(eps, auj) {
