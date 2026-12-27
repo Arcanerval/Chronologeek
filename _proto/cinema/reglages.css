@@ -5,7 +5,8 @@
 R*[data-cg-cp] .bu .bu-fig{display:none}
 R*[data-cg-cp] .bu .bu-head{grid-template-columns:minmax(0,1fr) auto;padding-left:0}
 R*[data-cg-cp] .bu .bu-head :is(.bu-txt,.bu-tags,.bu-title,.bu-meta,.bu-note){grid-column:1}
-R*[data-cg-cp] .bu .bu-head>.bu-end{grid-column:2}
+R*[data-cg-cp] .bu .bu-head>.bu-end{grid-column:2;grid-row:1/-1;align-self:center;margin:0;padding:0;border:0;background:none;min-height:0}
+R*[data-cg-cp] .bu .bu-head>.bu-end::before{display:none}
 
 /* les affiches floutées et le synopsis caché tant que l'œuvre n'est pas cochée */
 R*[data-cg-flou] .bu:has([data-check][aria-checked="false"]) :is(.bu-fig img,.expand-poster img){filter:blur(9px) saturate(.8)}

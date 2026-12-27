@@ -1653,8 +1653,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="f-head">
       <img class="f-logo" src="/images/logo-chronologeek.webp" alt="Chronologeek — Geek Timelines" width="1143" height="101"/>
       <p>Timelines for the universes worth getting lost in.
-        Every medium, chronological order, spoiler-free. Built and maintained
-        by one person who watches everything twice.</p>
+        Every medium, chronological order. Built and maintained by
+        one person who watches everything twice.</p>
     </div>
     <nav class="f-uni" aria-label="Timelines"><h4>Timelines</h4><ul><li><a href="#" aria-current="page" style="--k:var(--sw)"><i>SW</i>Star Wars</a></li><li><a href="en-marvel.html" style="--k:var(--mcu)"><i class="w">MCU</i>Marvel</a></li><li><a href="en-dc.html" style="--k:var(--dc)"><i>DC</i>DC Multiverse</a></li><li><a href="en-avatar.html" style="--k:var(--av)"><i>AV</i>Avatar Legends</a></li><li><a href="en-startrek.html" style="--k:var(--st)"><i>ST</i>Star Trek</a></li><li><a href="en-twd.html" style="--k:var(--twd)"><i>TWD</i>The Walking Dead</a></li><li><a href="en-dragonage.html" style="--k:var(--da)"><i>DA</i>Dragon Age</a></li><li><a href="en-assassinscreed.html" style="--k:var(--ac)"><i>AC</i>Assassin’s Creed</a></li><li><a href="en-dcanimation.html" style="--k:var(--dca)"><i>DCA</i>DC Animation</a></li><li><a href="en-jurassic.html" style="--k:var(--jw)"><i>JW</i>Jurassic World</a></li><li><a href="en-witcher.html" style="--k:var(--wi)"><i>TW</i>The Witcher</a></li><li><a href="en-residentevil.html" style="--k:var(--re)"><i class="w">RE</i>Resident Evil</a></li><li><a href="en-bladerunner.html" style="--k:var(--br)"><i>BR</i>Blade Runner</a></li><li><a href="en-monsterverse.html" style="--k:var(--mv)"><i>MV</i>Monsterverse</a></li><li><a href="en-borderlands.html" style="--k:var(--bl)"><i>BL</i>Borderlands</a></li><li><a href="en-zelda.html" style="--k:var(--zl)"><i>ZL</i>The Legend of Zelda</a></li><li><a href="en-godofwar.html" style="--k:var(--gow)"><i>GOW</i>God of War</a></li><li><a href="en-avp.html" style="--k:var(--avp)"><i>AVP</i>Alien / Predator</a></li><li><a href="en-pokemon.html" style="--k:var(--pkm)"><i>PKM</i>Pokémon</a></li></ul></nav>
     <nav class="f-more" aria-label="More"><ul>
@@ -2068,7 +2068,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
             '<span class="bu-meta">'+(d?'<span class="dur">'+hm(d)+'</span>':'')+'</span>'+
             (e.note?'<span class="bu-note">'+esc(e.note)+'</span>':'')+
           '</span>'+
-          '<span class="bu-end">'+ICO.chev+'</span>'+
+          '<span class="bu-end'+(e.faq?' q':'')+'">'+ICO.chev+'</span>'+
         '</button>'+
         subs(e)+
         '<a class="bu-link" href="#'+e.id+'" data-copy data-ok="'+esc(T.copied)+

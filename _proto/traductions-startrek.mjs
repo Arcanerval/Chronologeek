@@ -235,8 +235,8 @@ export const ST_TRADUCTIONS = [
      « Repères de lecture », « Ce qui est écarté et pourquoi ». */
   ['If you\'re here, it\'s because you want to discover the Star Trek universe in in-universe story order, all the way from the 21st to the 43rd centuries, while making adjustments as needed to ensure an enjoyable viewing experience.',
    'Si vous êtes ici, c\'est que vous souhaitez découvrir l\'univers Star Trek dans l\'ordre de son histoire interne, du 21e au 43e siècle, avec les ajustements nécessaires pour que le visionnage reste agréable.'],
-  ['You\'ll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.',
-   'Vous trouverez des détails supplémentaires en cliquant sur chaque média, et tout ce site est garanti sans spoil majeur.'],
+  ['You\'ll find extra details by clicking on each media.',
+   'Vous trouverez des détails supplémentaires en cliquant sur chaque média.'],
   ['This guide works for first-time watches as well as rewatches.',
    'Ce guide vaut aussi bien pour un premier visionnage que pour un revisionnage.'],
   ['How to read this', 'Repères de lecture'],

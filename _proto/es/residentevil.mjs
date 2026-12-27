@@ -10,8 +10,8 @@ export default {
   "Resident Evil line complete": "Línea Resident Evil completada",
   "Reset your Resident Evil progress?": "¿Reiniciar tu progreso de Resident Evil?",
 
-  "If you’re here it’s either because you did some games and want to discover the other media or want to do all the games again and add the rest. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some important). This guide is spoiler free like the others.":
-    "Si estás aquí, es porque has jugado algunos juegos y quieres descubrir las demás obras, o porque quieres volver a jugarlos todos y sumar el resto. Si solo quieres descubrir los juegos en orden cronológico, desmarca lo demás: todas las otras obras son contenido extra (algunas importantes). Esta guía no tiene spoilers, como las demás.",
+  "If you’re here it’s either because you did some games and want to discover the other media or want to do all the games again and add the rest. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some important).":
+    "Si estás aquí, es porque has jugado algunos juegos y quieres descubrir las demás obras, o porque quieres volver a jugarlos todos y sumar el resto. Si solo quieres descubrir los juegos en orden cronológico, desmarca lo demás: todas las otras obras son contenido extra (algunas importantes).",
   "This guide follows the order the works came out, from 2001 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 2001 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "Flashback": "Flashback",

@@ -1,0 +1,67 @@
+/* ═══ LES CARTES : l'image mène à la fiche, le titre déplie ═══
+   Deux gestes, deux signes. L'image porte son étiquette « Fiche » ; sous le titre, un bouton nommé dit ce
+   qui s'ouvre. Survoler l'un ne réveille pas l'autre. */
+
+/* ── le bouton, sous le titre ── */
+T* .bu .bu-end{display:inline-flex;align-items:center;justify-self:start;align-self:start;gap:9px;margin:12px 0 0;min-height:36px;box-sizing:border-box;padding:0 10px 0 12px;border:2px solid rgba(255,253,247,.55);background:#16161a;color:#fffdf7;font:800 16px/1 var(--bs);letter-spacing:.03em;text-transform:none;white-space:nowrap}
+T* .bu .bu-end::before{content:"Summary and links"}
+T* .bu .bu-end.q::before{content:"Summary, links and FAQ"}
+T*:lang(fr) .bu .bu-end::before{content:"Résumé et liens"}
+T*:lang(fr) .bu .bu-end.q::before{content:"Résumé, liens et FAQ"}
+T*:lang(es) .bu .bu-end::before{content:"Resumen y enlaces"}
+T*:lang(es) .bu .bu-end.q::before{content:"Resumen, enlaces y FAQ"}
+T*:lang(pt) .bu .bu-end::before{content:"Resumo e links"}
+T*:lang(pt) .bu .bu-end.q::before{content:"Resumo, links e FAQ"}
+T* .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Close"}
+T*:lang(fr) .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Refermer"}
+T*:lang(es) .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Cerrar"}
+T*:lang(pt) .bu .bu-head[aria-expanded=true] .bu-end::before{content:"Fechar"}
+T* .bu .bu-end svg{width:17px;height:17px;stroke-width:3;stroke:currentColor;color:inherit;flex:none}
+T* .bu .bu-head[aria-expanded=true] .bu-end{background:var(--pli);border-color:var(--pli-b)}
+
+/* ── l'étiquette de l'image ── */
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{content:"Full page";right:0;bottom:0;width:auto;height:auto;box-sizing:border-box;padding:6px 25px 6px 9px;background:#fffdf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e10' stroke-width='3.4'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") right 7px center/14px no-repeat;color:#0e0e10;font:800 15px/1 var(--bs);letter-spacing:.03em;opacity:1;transition:none}
+T*.cg-fi:lang(fr) .bu:not([data-id^="p-"]) .bu-fig::after{content:"Fiche"}
+T*.cg-fi:lang(es) .bu:not([data-id^="p-"]) .bu-fig::after{content:"Ficha"}
+T*.cg-fi:lang(pt) .bu:not([data-id^="p-"]) .bu-fig::after{content:"Ficha"}
+
+@media(hover:hover) and (pointer:fine){
+T* .bu .bu-card:hover .bu-fig img{transform:none}
+T* .bu .bu-card:hover .bu-title{color:var(--paper)}
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover{outline:3px solid #fffdf7;outline-offset:0}
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover::after{background-color:var(--hot)}
+T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-end{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+}
+T* .bu .bu-head:focus-visible .bu-end{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+
+/* ── les places : le bouton suit le texte, dans sa colonne ── */
+@media(min-width:721px){
+T* .bu .bu-card>.bu-head{grid-template-rows:1fr auto auto 1fr}
+T* .bu .bu-card>.bu-head .bu-fig{grid-row:1/-1;align-self:center}
+T* .bu .bu-card>.bu-head .bu-txt{grid-row:2;padding-bottom:0}
+T* .bu .bu-card>.bu-head .bu-end{grid-column:2;grid-row:3}
+T* .bu:not(:has(.lv)) .bu-card>.bu-head{grid-template-columns:132px minmax(0,1fr)}
+T* .bu:has(.lv.imp) .bu-card>.bu-head{grid-template-columns:272px minmax(0,1fr)}
+T* .bu:has(.lv.must) .bu-card>.bu-head{grid-template-columns:38vw minmax(0,1fr)}
+}
+P*[data-g=dossier-sw] .bu .bu-card>.bu-head{grid-template-columns:minmax(0,1fr)}
+@media(min-width:721px) and (max-width:1199px){T* .bu:has(.lv.imp) .bu-card>.bu-head{grid-template-columns:24vw minmax(0,1fr)}}
+@media(min-width:1200px){T* .bu:has(.lv.must) .bu-card>.bu-head{grid-template-columns:500px minmax(0,1fr)}}
+@media(max-width:720px){
+T* .bu:not(:has(.lv.must)) .bu-card>.bu-head{grid-template-rows:auto auto 1fr auto auto}
+T* .bu:not(:has(.lv.must)) .bu-card>.bu-head .bu-end{grid-column:1/-1;grid-row:5}
+T* .bu .bu-end{min-height:42px;font-size:17px}
+T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig::after{font-size:13.5px;padding:4px 18px 4px 6px;background-size:11px;background-position:right 5px center}
+}
+
+/* ── le dépliant : la teinte de l'univers, en plein, au lieu du voile noir ── */
+T*{--pli:color-mix(in oklab,var(--uni) 26%,#0b0b12);--pli-b:var(--uni);--pli-h:color-mix(in oklab,var(--uni) 40%,#0b0b12)}
+T* .bu .bu-panel{background:var(--pli);border:0;border-top:4px solid var(--pli-b);margin-top:16px;padding:20px}
+T* .bu .bu-panel .expand-synopsis{color:#fffdf7}
+T* .bu .bu-panel .expand-meta{color:rgba(255,253,247,.88)}
+T* .bu .bu-panel .faq{border-top:0;margin:0 0 6px;background:var(--pli-h)}
+T* .bu .bu-panel .faq>summary{padding:12px 14px}
+T* .bu .bu-panel .faq>summary::before{color:var(--hot)}
+T* .bu .bu-panel .faq .a{padding:0 14px 14px;color:#fffdf7}
+@media(max-width:720px){T* .bu .bu-panel{padding:16px}}

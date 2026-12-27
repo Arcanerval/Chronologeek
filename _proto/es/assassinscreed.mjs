@@ -14,8 +14,8 @@ export default {
   "Who experiences the memories in the present days? SPOILERS": "¿Quién revive los recuerdos en el presente? SPOILERS",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you&#x27;re here it&#x27;s either because you did some of the games and want to discover the lore of Assassin&#x27;s Creed or you&#x27;re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important). This guide is spoiler free like the others.":
-    "Si estás aquí, es porque has jugado algunos de los juegos y quieres descubrir el lore de Assassin's Creed, o porque estás totalmente seguro de que este universo te va a encantar antes incluso de probarlo. Si solo quieres descubrir los juegos en orden cronológico, desmarca lo demás: todas las otras obras son contenido extra (algunas muy importantes). Esta guía no tiene spoilers, como las demás.",
+  "If you&#x27;re here it&#x27;s either because you did some of the games and want to discover the lore of Assassin&#x27;s Creed or you&#x27;re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important).":
+    "Si estás aquí, es porque has jugado algunos de los juegos y quieres descubrir el lore de Assassin's Creed, o porque estás totalmente seguro de que este universo te va a encantar antes incluso de probarlo. Si solo quieres descubrir los juegos en orden cronológico, desmarca lo demás: todas las otras obras son contenido extra (algunas muy importantes).",
   "This guide follows the order the works came out, from 2007 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 2007 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "The saga happens in &quot;our&quot; world so we&#x27;ll count in years like we do.": "La saga transcurre en «nuestro» mundo, así que contaremos los años como nosotros.",

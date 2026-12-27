@@ -93,7 +93,7 @@ const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
    d'espace devant « ? » ni « ! » (« Actual Era? », « the DLC ones! »). */
 const NOTES =
   '<p class="intro-lead">If you’re here it’s because you want to discover or rediscover ' +
-  'Borderlands in chronological order. This guide is spoiler free like the others.</p>' +
+  'Borderlands in chronological order.</p>' +
   '<div class="intro-tags"><span class="itag pc-first">' + ic.check +
   'This guide works for first plays or replays.</span>' +
   '<span class="itag pc-release">' + ic.check +

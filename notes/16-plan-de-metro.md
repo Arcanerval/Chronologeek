@@ -13,7 +13,7 @@ Le dessin est recouvert par « Cinéma » (`notes/22-cinema.md`). Ici, la struct
 - `prefers-reduced-motion` coupe tout et dessine la ligne entière. « terminés » est masqué par `#hud-btn>b+.lbl{display:none}`.
 - `header`, pas `body>header` : il battait le CSS du menu. Une tête de colonne n'est donc pas un `<header>`.
 - Dialogue de parcours : « Choisissez votre voie », libellés en CSS `content` avec leur version `html[lang=en]`.
-- Barres du bas : `cgBillet()`, sans ombre (le `mask` la couperait).
+- Barres du bas : `cgBillet()`, une plaque unie, plus un billet.
 
 ## Train, reprise, fin de ligne
 

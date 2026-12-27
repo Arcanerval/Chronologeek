@@ -11,8 +11,8 @@ export default {
   "End of the Resident Evil line ·": "Fim da linha Resident Evil ·",
   "Resident Evil line complete": "Linha Resident Evil concluída",
   "Reset your Resident Evil progress?": "Reiniciar seu progresso de Resident Evil?",
-  "If you’re here it’s either because you did some games and want to discover the other media or want to do all the games again and add the rest. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some important). This guide is spoiler free like the others.":
-    "Se você está aqui, é porque já jogou alguns jogos e quer descobrir as outras obras, ou porque quer jogar todos de novo e somar o resto. Se você só quer descobrir os jogos em ordem cronológica, desmarque o resto: todas as outras obras são conteúdo extra (algumas importantes). Este guia é sem spoilers, como os outros.",
+  "If you’re here it’s either because you did some games and want to discover the other media or want to do all the games again and add the rest. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some important).":
+    "Se você está aqui, é porque já jogou alguns jogos e quer descobrir as outras obras, ou porque quer jogar todos de novo e somar o resto. Se você só quer descobrir os jogos em ordem cronológica, desmarque o resto: todas as outras obras são conteúdo extra (algumas importantes).",
   "This guide follows the order the works came out, from 2001 to today, but you can switch back to a chronological version higher up.":
     "Este guia segue a ordem em que as obras foram lançadas, de 2001 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "The main games are all being remade and are fixing the timeline issues so until everything is remade some little things can be a bit odd. In RE and RE: 2 you have to choose between characters but the canon story is a mix of both paths":

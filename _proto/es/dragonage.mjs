@@ -12,8 +12,8 @@ export default {
   "Reset your Dragon Age progress?": "¿Reiniciar tu progreso de Dragon Age?",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you're here it's either because you did all the games and want to discover the lore of Thedas or want to do all the games again and add the books, comics and shows. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important). This guide is spoiler free like the others.":
-    "Si estás aquí, es porque has jugado todos los juegos y quieres descubrir el lore de Thedas, o porque quieres volver a jugarlos todos y sumar los libros, los cómics y las series. Si solo quieres descubrir los juegos en orden cronológico, desmarca lo demás: todas las otras obras son contenido extra (algunas muy importantes). Esta guía no tiene spoilers, como las demás.",
+  "If you're here it's either because you did all the games and want to discover the lore of Thedas or want to do all the games again and add the books, comics and shows. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important).":
+    "Si estás aquí, es porque has jugado todos los juegos y quieres descubrir el lore de Thedas, o porque quieres volver a jugarlos todos y sumar los libros, los cómics y las series. Si solo quieres descubrir los juegos en orden cronológico, desmarca lo demás: todas las otras obras son contenido extra (algunas muy importantes).",
   "This guide works best for first plays but you can switch to the replay version higher up.":
     "Esta guía está pensada para jugar por primera vez, pero puedes cambiar a la versión para volver a jugar más arriba.",
   "This guide works best for replays but you can switch to the first play version higher up.":

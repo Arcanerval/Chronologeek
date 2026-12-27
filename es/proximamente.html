@@ -787,7 +787,7 @@ details[open] .chevd{transform:rotate(180deg)}
 <style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}.stn,.stn-txt{opacity:1!important;transform:none!important}</style>
 <script>window.CIN_T=function(){var q=function(s){return document.querySelector(s)},pc=matchMedia("(min-width:721px)").matches,n=q(".ln-head .nm"),W,h,r,w,H=innerHeight;if(n){h=n.parentNode;W=h.closest(".wrap").clientWidth-(pc?120:44);h.style.setProperty("--tf","100px");r=document.createRange();r.selectNodeContents(n);w=r.getBoundingClientRect().width;if(w)h.style.setProperty("--tf",Math.min(100*W/w,H*(pc?H<821?.17:.2:.17)).toFixed(1)+"px");else h.style.removeProperty("--tf")}n=q(".m-hd h1 .nm");var e=n&&n.querySelector("em");if(e){h=n.parentNode;h.style.removeProperty("--l1");h.style.removeProperty("--l2");if(!pc){var L=function(a){r=document.createRange();r.selectNodeContents(a);return r.getBoundingClientRect().width},f=function(x){return parseFloat(getComputedStyle(x).fontSize)};W=h.getBoundingClientRect().width;var a=L(n.firstChild),b=L(e),fh=f(h),fe=f(e);if(a&&b){h.style.setProperty("--l1",(fh*W/a).toFixed(2)+"px");h.style.setProperty("--l2",(fe*W/b).toFixed(2)+"px")}}}}</script>
 <style>.cg-att .ticket>*,.cg-att #hud-btn>*{visibility:hidden}</style>
-<script>window.CG_VUE=(function vue(K, V) { var H = document.documentElement, P = location.pathname.replace(/\.html$/, ''), C = 'cg-vue:' + P, L = null, v = null, bon = false, ecrits = {}, pret = false; var cle = new RegExp('^(' + K + '(-|$)|cg-perso|cg-titres|cg-options|cg-filtres)'); var hors = /[?&](de|a|embed|integre)=/.test(location.search); function h(s) { for (var n = 5381, i = 0; i < s.length; i++) n = n * 33 ^ s.charCodeAt(i) | 0; return n + '.' + s.length } function sig() { for (var t = [], i = 0; i < L.length; i++) { var k = L.key(i); if (cle.test(k)) t.push(k + '=' + L.getItem(k)) } return h(t.sort().join('|') + (/^#(rewatch|replay|release)$/.test(location.hash) ? location.hash : '')); } function id(i) { return document.getElementById(i) } try { L = localStorage; if (!hors) v = JSON.parse(L.getItem(C) || 'null'); bon = !!v && v.v === V && v.s === sig(); if (!bon && !hors && (L.getItem(K) || '').length > 2) { H.classList.add('cg-att'); setTimeout(function () { H.classList.remove('cg-att') }, 7000) } if (bon && v.f) H.classList.add('cg-fini'); } catch (e) { bon = false } function garder(e, prop, base, nom) { if (!e) return; var D = Object.getOwnPropertyDescriptor(base, prop), der = null, deja = bon && v.b[nom] || []; ecrits[nom] = []; Object.defineProperty(e, prop, { configurable: true, get: D.get, set: function (x) { var m = h(String(x)); if (ecrits[nom].indexOf(m) < 0) ecrits[nom].push(m); if (ecrits[nom].length > 4) ecrits[nom].shift(); if (!pret && deja.indexOf(m) > -1) return; if (m === der && prop === 'innerHTML') return; der = m; D.set.call(this, x); } }); } var F = { poser: function (i) { var e = id(i); try { if (i === 'nx') { var x = bon && v.n; if (!x) return; document.currentScript.insertAdjacentHTML('afterend', x); H.classList.remove('res-nx'); return; } if (i === 'stats') { var B = document.querySelectorAll('.ln-board .s'); if (!bon || !v.t || B.length !== v.t.length) return; v.t.forEach(function (y, j) { var b = B[j].querySelector('b'); if (b && y[0] != null && b.textContent !== y[0] && b.getAttribute('aria-label') !== y[0]) b.textContent = y[0]; if (y[1]) B[j].hidden = true }); return; } if (bon && v.h[i] && (i !== 'ln-map' || v.w === innerWidth)) { e.innerHTML = v.h[i]; if (i === 'ln-map') { e.dataset.vu = '1'; e.style.cssText = v.p || '' } } else if (bon && i === 'ln-map') v.b.map = []; } catch (z) { bon = false } if (i === 'ln-map') garder(e, 'innerHTML', Element.prototype, 'map'); if (i === 'ticket') { ['t-k', 't-nm', 't-st'].forEach(function (k) { garder(id(k), 'textContent', Node.prototype, k) }); garder(id('start'), 'innerHTML', Element.prototype, 'start'); } }, fini: function () { pret = true; H.classList.remove('cg-att') }, photo: function () { if (!L || hors || !pret || H.classList.contains('cg-fini-go')) return; var o = { v: V, s: sig(), t: [], w: innerWidth, d: Date.now(), h: {}, b: ecrits, f: H.classList.contains('cg-fini') }, m = id('ln-map'), n = document.querySelector('.nx'); ['ln-map', 'ticket', 'hud-btn'].forEach(function (i) { var e = id(i); if (e && e.firstChild) o.h[i] = e.innerHTML }); if (m) o.p = m.style.cssText; if (n) o.n = n.outerHTML; [].forEach.call(document.querySelectorAll('.ln-board .s'), function (s) { var b = s.querySelector('b'); o.t.push([b && (b.getAttribute('aria-label') || b.textContent), s.hidden]) }); try { for (var A = [], i = 0; i < L.length; i++) { var k = L.key(i); if (k.indexOf('cg-vue:') === 0 && k !== C) A.push(k) } if (A.length > 23) { A.map(function (k) { return [(/"d":(\d+)/.exec(L.getItem(k)) || [])[1] || 0, k] }).sort(function (a, b) { return a[0] - b[0] }).slice(0, A.length - 23).forEach(function (a) { L.removeItem(a[1]) }) } L.setItem(C, JSON.stringify(o)); } catch (e) { try { L.removeItem(C) } catch (z) {} } } }; return F; })("cg-proto-dossier-sw",1)</script>
+<script>window.CG_VUE=(function vue(K, V) { var H = document.documentElement, P = location.pathname.replace(/\.html$/, ''), C = 'cg-vue:' + P, L = null, v = null, bon = false, ecrits = {}, pret = false; var cle = new RegExp('^(' + K + '(-|$)|cg-perso|cg-titres|cg-options|cg-filtres)'); var hors = /[?&](de|a|embed|integre)=/.test(location.search); function h(s) { for (var n = 5381, i = 0; i < s.length; i++) n = n * 33 ^ s.charCodeAt(i) | 0; return n + '.' + s.length } function sig() { for (var t = [], i = 0; i < L.length; i++) { var k = L.key(i); if (cle.test(k)) t.push(k + '=' + L.getItem(k)) } return h(t.sort().join('|') + (/^#(rewatch|replay|release)$/.test(location.hash) ? location.hash : '')); } function id(i) { return document.getElementById(i) } try { L = localStorage; if (!hors) v = JSON.parse(L.getItem(C) || 'null'); bon = !!v && v.v === V && v.s === sig(); if (!bon && !hors && (L.getItem(K) || '').length > 2) { H.classList.add('cg-att'); setTimeout(function () { H.classList.remove('cg-att') }, 7000) } if (bon && v.f) H.classList.add('cg-fini'); } catch (e) { bon = false } function garder(e, prop, base, nom) { if (!e) return; var D = Object.getOwnPropertyDescriptor(base, prop), der = null, deja = bon && v.b[nom] || []; ecrits[nom] = []; Object.defineProperty(e, prop, { configurable: true, get: D.get, set: function (x) { var m = h(String(x)); if (ecrits[nom].indexOf(m) < 0) ecrits[nom].push(m); if (ecrits[nom].length > 4) ecrits[nom].shift(); if (!pret && deja.indexOf(m) > -1) return; if (m === der && prop === 'innerHTML') return; der = m; D.set.call(this, x); } }); } var F = { poser: function (i) { var e = id(i); try { if (i === 'nx') { var x = bon && v.n; if (!x) return; document.currentScript.insertAdjacentHTML('afterend', x); H.classList.remove('res-nx'); return; } if (i === 'stats') { var B = document.querySelectorAll('.ln-board .s'); if (!bon || !v.t || B.length !== v.t.length) return; v.t.forEach(function (y, j) { var b = B[j].querySelector('b'); if (b && y[0] != null && b.textContent !== y[0] && b.getAttribute('aria-label') !== y[0]) b.textContent = y[0]; if (y[1]) B[j].hidden = true }); return; } if (bon && v.h[i] && (i !== 'ln-map' || v.w === innerWidth)) { e.innerHTML = v.h[i]; if (i === 'ln-map') { e.dataset.vu = '1'; e.style.cssText = v.p || '' } } else if (bon && i === 'ln-map') v.b.map = []; } catch (z) { bon = false } if (i === 'ln-map') garder(e, 'innerHTML', Element.prototype, 'map'); if (i === 'ticket') { ['t-k', 't-nm', 't-st'].forEach(function (k) { garder(id(k), 'textContent', Node.prototype, k) }); garder(id('start'), 'innerHTML', Element.prototype, 'start'); } }, fini: function () { pret = true; H.classList.remove('cg-att') }, photo: function () { if (!L || hors || !pret || H.classList.contains('cg-fini-go')) return; var o = { v: V, s: sig(), t: [], w: innerWidth, d: Date.now(), h: {}, b: ecrits, f: H.classList.contains('cg-fini') }, m = id('ln-map'), n = document.querySelector('.nx'); ['ln-map', 'ticket', 'hud-btn'].forEach(function (i) { var e = id(i); if (e && e.firstChild) o.h[i] = e.innerHTML }); if (m) o.p = m.style.cssText; if (n) o.n = n.outerHTML; [].forEach.call(document.querySelectorAll('.ln-board .s'), function (s) { var b = s.querySelector('b'); o.t.push([b && (b.getAttribute('aria-label') || b.textContent), s.hidden]) }); try { for (var A = [], i = 0; i < L.length; i++) { var k = L.key(i); if (k.indexOf('cg-vue:') === 0 && k !== C) A.push(k) } if (A.length > 23) { A.map(function (k) { return [(/"d":(\d+)/.exec(L.getItem(k)) || [])[1] || 0, k] }).sort(function (a, b) { return a[0] - b[0] }).slice(0, A.length - 23).forEach(function (a) { L.removeItem(a[1]) }) } L.setItem(C, JSON.stringify(o)); } catch (e) { try { L.removeItem(C) } catch (z) {} } } }; return F; })("cg-proto-dossier-sw",2)</script>
 <link rel="expect" href="#pret" blocking="render"/>
 </head>
 <body>
@@ -1210,21 +1210,11 @@ details[open] .chevd{transform:rotate(180deg)}
     ROWS=[].slice.call(document.querySelectorAll('.rel')).map(function(el){
       return {el:el,uni:el.dataset.u,kind:el.dataset.k,hay:el.dataset.q,d:el.dataset.d};
     });
-    /* i18n-off — l'affiche n'est demandée qu'à l'ouverture de sa carte.
-       `loading="lazy"` ne suffit pas : un <img> dans un <details> fermé est
-       chargé quand même dès que la ligne est à l'écran, et vingt-cinq
-       affiches font près d'un mégaoctet sur une page où la plupart des cartes
-       restent repliées. On garde donc l'URL dans `data-po` et on pose le
-       <img> au premier `toggle`. L'événement ne remonte pas : il se capte. */
+    /* i18n-off — la fiche TMDB n'est demandée qu'à l'ouverture de sa carte.
+       `toggle` ne remonte pas : il se capte. */
     host.addEventListener('toggle',function(ev){
       var d=ev.target;
       if(!d.open||!d.tagName||d.tagName!=='DETAILS') return;
-      var p=d.querySelector('.po[data-po]');
-      if(p){
-        p.innerHTML='<img src="'+p.dataset.po+'" alt="" decoding="async"'+
-          ' width="342" height="513"/>';
-        p.removeAttribute('data-po');
-      }
       ficheTmdb(d);
     },true);
     /* i18n-on */
@@ -1284,26 +1274,49 @@ details[open] .chevd{transform:rotate(180deg)}
     /* le premier écran prend l'affiche du prochain départ, floutée derrière
        le plan : la page n'a pas de bannière à elle, et c'est ce qu'on vient
        y chercher */
-    var af=jour.filter(function(e){ return e.poster; })[0];
+    var af=jour.filter(function(e){ return e.poster||e.cover; })[0];
     if(af) document.querySelector('.ln-bg').style.backgroundImage=
-      'url(https://image.tmdb.org/t/p/w780'+af.poster+')';
+      af.poster?'url(https://image.tmdb.org/t/p/w780'+af.poster+')':'url('+af.cover+')';
     tk.removeAttribute('aria-hidden'); tk.removeAttribute('tabindex');
     /* la page s’ouvre dans l’encre du monde qui sort en premier */
     document.body.style.setProperty('--uc',u0[1]);
   }
 
-  /* ── une station : le mois, sa plaque, ses correspondances ─────── */
+  var FOND={starwars:'/images/starwars-banner.webp',marvel:'/images/mcu.webp',dc:'/images/dcmultivers.webp',avatar:'/images/avatar.webp',
+    startrek:'/images/23century.webp',twd:'/images/twd.webp',dragonage:'/images/dragonage.webp',assassinscreed:'/images/acuniverse.webp',
+    dcanimation:'/images/dcanimation.webp',jurassic:'/images/jurassicworld.webp',witcher:'/images/witcher.webp',
+    residentevil:'/images/residentevil.webp',bladerunner:'/images/bladerunnertimeline.webp',monsterverse:'/images/monsterverse.webp',
+    borderlands:'/images/borderlands.webp',zelda:'/images/zelda.webp',godofwar:'/images/gowtimeline.webp',
+    avp:'/images/alienpredatortimeline.webp',pokemon:'/images/pokemontimeline.webp'};
+  /* la seconde image, quand le même univers tient deux mois de suite */
+  var FOND2={starwars:'/images/newrepublicera.webp',marvel:'/images/phase5mcu.webp',avatar:'/images/korraera.webp',dc:'/images/dcu.webp',monsterverse:'/images/skullisland.webp'};
+  /* l'image du mois : celle d'un univers qui y passe, jamais deux fois de suite */
+  var dernier='';
+  function fond(items,cle){
+    var u=items.map(cle).filter(function(x){ return FOND[x]; });
+    var v=u.filter(function(x){ return x!==dernier; })[0]||u[0];
+    if(!v) return '';
+    var im=v===dernier&&FOND2[v]?FOND2[v]:FOND[v];
+    dernier=im===FOND[v]?v:'';
+    return '<span class="mon-bg" aria-hidden="true"><img src="'+im+'" alt="" loading="lazy" decoding="async"/></span>';
+  }
+  /* l'image d'une sortie : l'affiche TMDB, la couverture du radar, sinon l'univers */
+  function image(e){
+    if(e.poster) return '<img src="https://image.tmdb.org/t/p/w185'+e.poster+'" srcset="https://image.tmdb.org/t/p/w185'+e.poster+
+      ' 1x, https://image.tmdb.org/t/p/w342'+e.poster+' 2x" alt="" loading="lazy" decoding="async"/>';
+    var s=e.cover||FOND[e.universe];
+    return s?'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async"/>':'';
+  }
+
+  /* ── une station : le mois, son image, ses correspondances ─────── */
   function station(m,i,n,items){
     var y=m.slice(0,4), mi=parseInt(m.slice(5),10)-1;
     var cnt={}; items.forEach(function(e){ cnt[e.universe]=(cnt[e.universe]||0)+1; });
     var cx=Object.keys(UNI).filter(function(u){ return cnt[u]; }).map(function(u){
       return '<span class="cx" style="--k:'+UNI[u][1]+'"'+(BLANC[u]?' data-w':'')+'>'+CODE[u]+'<b>'+cnt[u]+'</b></span>';
     }).join('');
-    /* les affiches du mois : une par œuvre, les épisodes d'une même série
-       partageant la sienne */
-    var pos=[], vu={};
-    items.forEach(function(e){ if(e.poster&&!vu[e.poster]&&pos.length<5){ vu[e.poster]=1; pos.push(e.poster); } });
     return '<section class="mon-sec'+(m===NOW_M?' now':'')+'" id="m-'+m+'" data-m="'+m+'">'+
+      fond(items,function(e){ return e.universe; })+
       '<div class="stn"><span class="stn-rail"><span class="stn-dot"></span></span>'+
         '<div class="stn-plate">'+
           '<div class="stn-txt">'+
@@ -1312,9 +1325,6 @@ details[open] .chevd{transform:rotate(180deg)}
             '<span class="stn-meta" data-n>'+pl(items.length,'estreno')+'</span>'+
             '<span class="stn-cx"><span class="lab">Correspondencias</span>'+cx+'</span>'+
           '</div>'+
-          (pos.length?'<span class="stn-po" aria-hidden="true">'+pos.map(function(p){
-            return '<img src="https://image.tmdb.org/t/p/w185'+p+'" alt="" loading="lazy" decoding="async"/>';
-          }).join('')+'</span>':'')+
         '</div></div>'+
       '<ol class="rows">'+items.map(row).join('')+'</ol>'+
     '</section>';
@@ -1583,6 +1593,7 @@ details[open] .chevd{transform:rotate(180deg)}
       '<span class="bu-time"><span class="wd">'+JOURS[dt.getDay()]+'</span>'+
         '<b class="dn">'+parseInt(d.slice(8),10)+'</b>'+
         '<span class="mo">'+MOIS_C[dt.getMonth()]+'</span></span>'+
+      '<span class="vg">'+image(e)+'</span>'+
       '<span class="txt">'+
         '<span class="tags">'+
           (code?'<span class="code'+(BLANC[e.universe]?' w':'')+'">'+code+'</span>':'')+
@@ -1597,18 +1608,12 @@ details[open] .chevd{transform:rotate(180deg)}
 
     var chev='<svg class="chevd" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
 
-    /* L'affiche ne se montre qu'une fois la carte ouverte. Le chemin nu vient
-       de radar.json, la taille est choisie ici : 96 px de rendu, donc w342
-       par la règle du ×4. */
-    var po=e.poster
-      ? '<span class="po" data-po="https://image.tmdb.org/t/p/w342'+e.poster+'"></span>'
-      : '';
     var fiche=e.tmdb
       ? ' data-tm="'+e.media+'/'+e.tmdb+'"'+
         (e.ep&&e.ep.e?' data-ep="'+e.ep.s+'/'+e.ep.e+'"':'')
       : '';
-    var corps=(po||syn||e.tmdb)
-      ? '<div class="bd">'+po+'<div class="inf">'+
+    var corps=(syn||e.tmdb)
+      ? '<div class="bd"><div class="inf">'+
           (syn?'<p class="syn">'+marque+esc(syn)+'</p>':'<p class="syn"></p>')+'</div></div>'
       : '';
 

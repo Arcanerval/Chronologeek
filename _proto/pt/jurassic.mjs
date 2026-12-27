@@ -22,8 +22,8 @@ export default {
   "End of the Jurassic World line ·": "Fim da linha Jurassic World ·",
   "Jurassic World line complete": "Linha Jurassic World concluída",
   "Reset your Jurassic World progress?": "Reiniciar seu progresso de Jurassic World?",
-  "If you&#x27;re here, it&#x27;s because you want to discover or rediscover all the Jurassic World franchise in its most optimized order, a mix of chronological order and release order. This entire site is guaranteed free of major spoilers.":
-    "Se você está aqui, é porque quer descobrir ou redescobrir toda a franquia Jurassic World na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. O site inteiro é garantidamente livre de grandes spoilers.",
+  "If you&#x27;re here, it&#x27;s because you want to discover or rediscover all the Jurassic World franchise in its most optimized order, a mix of chronological order and release order.":
+    "Se você está aqui, é porque quer descobrir ou redescobrir toda a franquia Jurassic World na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento.",
   "This guide follows the order the works came out, from 1993 to today, but you can switch back to a chronological version higher up.":
     "Este guia segue a ordem em que as obras foram lançadas, de 1993 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "ANIMATED SHOWS": "SÉRIES ANIMADAS",

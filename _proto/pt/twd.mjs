@@ -11,8 +11,8 @@ export default {
   "End of The Walking Dead line ·": "Fim da linha The Walking Dead ·",
   "The Walking Dead line complete": "Linha The Walking Dead concluída",
   "Reset your Walking Dead progress?": "Reiniciar seu progresso de The Walking Dead?",
-  "If you're here, it's because you want to watch all The Walking Dead in its most optimized order, thought through and studied over years. You'll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.":
-    "Se você está aqui, é porque quer assistir a todo The Walking Dead na ordem mais otimizada, pensada e estudada ao longo de anos. Você encontra mais detalhes clicando em cada obra, e o site inteiro é garantidamente livre de grandes spoilers.",
+  "If you're here, it's because you want to watch all The Walking Dead in its most optimized order, thought through and studied over years. You'll find extra details by clicking on each media.":
+    "Se você está aqui, é porque quer assistir a todo The Walking Dead na ordem mais otimizada, pensada e estudada ao longo de anos. Você encontra mais detalhes clicando em cada obra.",
   "This guide follows the order the works came out, from 2010 to today, but you can switch back to a chronological version higher up.":
     "Este guia segue a ordem em que as obras foram lançadas, de 2010 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "The saga happens in &quot;our&quot; world so we'll count in years like we do.": "A saga se passa no “nosso” mundo, então vamos contar os anos como nós contamos.",

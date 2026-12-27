@@ -15,8 +15,8 @@ export default {
   "Borderlands line complete": "Línea Borderlands completada",
   "Reset your Borderlands progress?": "¿Reiniciar tu progreso de Borderlands?",
 
-  "If you’re here it’s because you want to discover or rediscover Borderlands in chronological order. This guide is spoiler free like the others.":
-    "Si estás aquí, es porque quieres descubrir o redescubrir Borderlands en orden cronológico. Esta guía no tiene spoilers, como las demás.",
+  "If you’re here it’s because you want to discover or rediscover Borderlands in chronological order.":
+    "Si estás aquí, es porque quieres descubrir o redescubrir Borderlands en orden cronológico.",
   "This guide works for first plays or replays.": "Esta guía sirve tanto para una primera partida como para volver a jugar.",
   "This guide follows the order the works came out, from 2009 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 2009 a hoy, pero puedes volver a una versión cronológica más arriba.",

@@ -1,7 +1,7 @@
 {
   "name": "Chronologeek — Timelines geek",
   "short_name": "Chronologeek",
-  "description": "Ordres de visionnage et timelines interactives : Star Wars, Marvel, DC, Avatar. Progression, badges, zéro spoil.",
+  "description": "Ordres de visionnage et timelines interactives : Star Wars, Marvel, DC, Avatar. Progression, badges.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

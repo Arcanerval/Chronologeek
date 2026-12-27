@@ -82,7 +82,7 @@ const NOTES =
   '<p class="intro-lead">If you’re here it’s either because you did some of the games and want to ' +
   'discover the lore of God of War or you’re absolutely sure to love this universe before even trying ' +
   'it. If you just want to discover the games in chronological order uncheck the rest, all other ' +
-  'medias are bonus content. This guide is spoiler free like the others.</p>' +
+  'medias are bonus content.</p>' +
   '<div class="intro-tags"><span class="itag pc-first">' + ic.check +
   'This guide works best for first plays but you can switch to the replay version higher up.</span>' +
   '<span class="itag pc-replay">' + ic.check +

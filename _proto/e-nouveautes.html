@@ -808,7 +808,7 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
     <div class="f-head">
       <img class="f-logo" src="/images/logo-chronologeek.webp" alt="Chronologeek" width="1143" height="101"/>
       <p>Les timelines des univers dans lesquels ça vaut le coup de se perdre.
-        Tous les médias, dans l'ordre chronologique, sans spoil. Construit et maintenu
+        Tous les médias, dans l'ordre chronologique. Construit et maintenu
         par une seule personne qui regarde tout deux fois.</p>
     </div>
     <nav class="f-uni" aria-label="Timelines"><h4>Timelines</h4><ul><li><a href="e-starwars.html" style="--k:var(--sw)"><i>SW</i>Star Wars</a></li><li><a href="e-marvel.html" style="--k:var(--mcu)"><i class="w">MCU</i>Marvel</a></li><li><a href="e-dc.html" style="--k:var(--dc)"><i>DC</i>DC Multivers</a></li><li><a href="e-avatar.html" style="--k:var(--av)"><i>AV</i>Avatar Legends</a></li><li><a href="e-startrek.html" style="--k:var(--st)"><i>ST</i>Star Trek</a></li><li><a href="e-twd.html" style="--k:var(--twd)"><i>TWD</i>The Walking Dead</a></li><li><a href="e-dragonage.html" style="--k:var(--da)"><i>DA</i>Dragon Age</a></li><li><a href="e-assassinscreed.html" style="--k:var(--ac)"><i>AC</i>Assassin’s Creed</a></li><li><a href="e-dcanimation.html" style="--k:var(--dca)"><i>DCA</i>DC Animation</a></li><li><a href="e-jurassic.html" style="--k:var(--jw)"><i>JW</i>Jurassic World</a></li><li><a href="e-witcher.html" style="--k:var(--wi)"><i>TW</i>The Witcher</a></li><li><a href="e-residentevil.html" style="--k:var(--re)"><i class="w">RE</i>Resident Evil</a></li><li><a href="e-bladerunner.html" style="--k:var(--br)"><i>BR</i>Blade Runner</a></li><li><a href="e-monsterverse.html" style="--k:var(--mv)"><i>MV</i>Monsterverse</a></li><li><a href="e-borderlands.html" style="--k:var(--bl)"><i>BL</i>Borderlands</a></li><li><a href="e-zelda.html" style="--k:var(--zl)"><i>ZL</i>The Legend of Zelda</a></li><li><a href="e-godofwar.html" style="--k:var(--gow)"><i>GOW</i>God of War</a></li><li><a href="e-avp.html" style="--k:var(--avp)"><i>AVP</i>Alien / Predator</a></li><li><a href="e-pokemon.html" style="--k:var(--pkm)"><i>PKM</i>Pokémon</a></li></ul></nav>
@@ -967,21 +967,31 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
       '<span class="stop" aria-hidden="true"></span>'+card+'</li>';
   }
 
-  /* ── une station : le mois, sa plaque, ses correspondances ─────── */
+  var FOND=Object.assign({},BANNIERE,{startrek:'/images/23century.webp',pokemon:'/images/pokemontimeline.webp'});
+  /* la seconde image, quand le même univers tient deux mois de suite */
+  var FOND2={starwars:'/images/newrepublicera.webp',marvel:'/images/phase5mcu.webp',avatar:'/images/korraera.webp',dc:'/images/dcu.webp',monsterverse:'/images/skullisland.webp'};
+  /* l'image du mois : celle d'un univers qui y passe, jamais deux fois de suite */
+  var dernier='';
+  function fond(items,cle){
+    var u=items.map(cle).filter(function(x){ return FOND[x]; });
+    var v=u.filter(function(x){ return x!==dernier; })[0]||u[0];
+    if(!v) return '';
+    var im=v===dernier&&FOND2[v]?FOND2[v]:FOND[v];
+    dernier=im===FOND[v]?v:'';
+    return '<span class="mon-bg" aria-hidden="true"><img src="'+im+'" alt="" loading="lazy" decoding="async"/></span>';
+  }
+
+  /* ── une station : le mois, son image, ses correspondances ─────── */
   function station(m,i,n){
     var org=!m.key, cnt={}, lignes=0;
     m.items.forEach(function(e){ if(e.uni) cnt[e.uni]=(cnt[e.uni]||0)+1; if(e.nat==='site') lignes++; });
     var cx=Object.keys(UNI).filter(function(u){ return cnt[u]; }).map(function(u){
       return '<span class="cx" style="--k:'+UNI[u][1]+'"'+(BLANC[u]?' data-w':'')+'>'+CODE[u]+'<b>'+cnt[u]+'</b></span>';
     }).join('');
-    var pos=[];
-    m.items.forEach(function(e){
-      var s=e.img||(e.nat==='site'?BANNIERE[e.uni]:DOSS[e.uni]);
-      if(s&&pos.indexOf(s)<0&&pos.length<4) pos.push(s);
-    });
     var kick=org?'Terminus · Aux origines':'Station '+(i+1)+' / '+n+
       (m.key===NOW_M?'<span class="now">Ce mois-ci</span>':'');
     return '<section class="mon-sec'+(m.key===NOW_M?' now':'')+(org?' org':'')+'" id="m-'+(m.key||'avant')+'" data-m="'+(m.key||'avant')+'">'+
+      fond(m.items,function(e){ return e.uni; })+
       '<div class="stn"><span class="stn-rail"><span class="stn-dot"></span></span>'+
         '<div class="stn-plate">'+
           '<div class="stn-txt">'+
@@ -990,9 +1000,6 @@ a.card:hover .arr{transform:translateX(3px);color:var(--c)}
             '<span class="stn-meta" data-cnt>'+meta(m.items.length,lignes)+'</span>'+
             '<span class="stn-cx"><span class="lab">Correspondances</span>'+cx+'</span>'+
           '</div>'+
-          (pos.length?'<span class="stn-po" aria-hidden="true">'+pos.map(function(p){
-            return '<img src="'+esc(p)+'" alt="" loading="lazy" decoding="async"/>';
-          }).join('')+'</span>':'')+
         '</div></div>'+
       '<ol class="rows">'+m.items.map(row).join('')+'</ol>'+
     '</section>';

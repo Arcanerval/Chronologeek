@@ -16,8 +16,6 @@ export default {
   'then “Add to Home Screen”, then import again — the app has its own storage and starts empty.':
     'y luego «Añadir a pantalla de inicio»; después vuelve a importar: la app tiene su propio almacenamiento y empieza vacía.',
   'The Chronologeek app': 'La app de Chronologeek',
-  'Travel offline': 'Viaja sin conexión',
-  'Left luggage': 'Consigna',
   'The export file keeps them, and carries them to another device.': 'El archivo de exportación las guarda y las lleva a otro dispositivo.',
   'and it can wipe them on its own — Safari does after seven days without a visit.': 'y este puede borrarlas por su cuenta: Safari lo hace tras siete días sin visitas.',
   'works. They live in this browser only,': 'obras. Solo viven en este navegador,',

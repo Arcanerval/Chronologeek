@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { survolJs } from './tactile.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-export const V = 1;
+export const V = 2;
 
 // Part telle quelle dans la page : pas de commentaire dedans.
 function vue(K, V) {

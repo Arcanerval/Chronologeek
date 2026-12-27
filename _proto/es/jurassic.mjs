@@ -22,8 +22,8 @@ export default {
   "Reset your Jurassic World progress?": "¿Reiniciar tu progreso de Jurassic World?",
   "Era": "Era",
 
-  "If you&#x27;re here, it&#x27;s because you want to discover or rediscover all the Jurassic World franchise in its most optimized order, a mix of chronological order and release order. This entire site is guaranteed free of major spoilers.":
-    "Si estás aquí, es porque quieres descubrir o redescubrir toda la franquicia Jurassic World en su orden más optimizado, una mezcla de orden cronológico y orden de estreno. Todo este sitio está garantizado sin grandes spoilers.",
+  "If you&#x27;re here, it&#x27;s because you want to discover or rediscover all the Jurassic World franchise in its most optimized order, a mix of chronological order and release order.":
+    "Si estás aquí, es porque quieres descubrir o redescubrir toda la franquicia Jurassic World en su orden más optimizado, una mezcla de orden cronológico y orden de estreno.",
   "This guide follows the order the works came out, from 1993 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 1993 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "ANIMATED SHOWS": "SERIES ANIMADAS",

@@ -10,8 +10,8 @@ export default {
   "Blade Runner line complete": "Línea Blade Runner completada",
   "Reset your Blade Runner progress?": "¿Reiniciar tu progreso de Blade Runner?",
 
-  "If you’re here it’s either because you watched the movies and want to discover the other media or want to watch and read everything at once. If you don’t want to read the comics, just uncheck them, they are bonus content. This guide is spoiler free like the others.":
-    "Si estás aquí, es porque has visto las películas y quieres descubrir las demás obras, o porque quieres verlo y leerlo todo de una vez. Si no quieres leer los cómics, desmárcalos: son contenido extra. Esta guía no tiene spoilers, como las demás.",
+  "If you’re here it’s either because you watched the movies and want to discover the other media or want to watch and read everything at once. If you don’t want to read the comics, just uncheck them, they are bonus content.":
+    "Si estás aquí, es porque has visto las películas y quieres descubrir las demás obras, o porque quieres verlo y leerlo todo de una vez. Si no quieres leer los cómics, desmárcalos: son contenido extra.",
   "This guide follows the order the works came out, from 1982 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 1982 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "The first movie is an adaptation of the 1968 novel &quot;Do Androids Dream of Electric Sheep?&quot; by Philip K. Dick, and this book has sequels, prequels and various adaptations. Here we only follow the canon around this movie and its sequel.":

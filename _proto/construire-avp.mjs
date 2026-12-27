@@ -403,7 +403,7 @@ const NOTES =
   'discover the 3 expanded universes or because you want to discover one or all full 3 universes of Alien, ' +
   'Predator and Alien VS. Predator. The Alien VS. Predator Timeline is a really huge list with several little ' +
   'continuity issues caused by the different retcons and prequels released through the years, but you can ' +
-  'still put it all together for now. This guide is spoiler free like the others.</p>' +
+  'still put it all together for now.</p>' +
   '<div class="intro-tags">' +
   '<span class="itag pc-avp">' + ic.check + 'This guide works for first-time watch as well as rewatches. ' +
   'You’re on the Alien VS. Predator Timeline: you can switch to Alien or Predator only higher up.</span>' +

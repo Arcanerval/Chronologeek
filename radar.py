@@ -19,6 +19,8 @@ except Exception:
 import requests
 from bs4 import BeautifulSoup
 
+import radar_covers
+
 TODAY = datetime.date.today()
 HORIZON = TODAY + datetime.timedelta(days=540)   # on regarde 18 mois devant
 # De combien la première sortie mondiale peut précéder la sortie US ou FR.
@@ -847,6 +849,13 @@ def source_avatar_almanac():
             if ds < TODAY.isoformat():
                 continue
             add("avatar", title, ds, dt, kind, "Avatar Almanac", prec, era=chrono)
+            for el in h.find_all_next():
+                if el.name and re.match(r"^h[1-5]$", el.name):
+                    break
+                src = el.name == "img" and (el.get("data-lazy-src") or el.get("data-src") or el.get("src") or "")
+                if src and src.startswith("https://"):
+                    radar_covers.note("avatar", title, src.split("?")[0])
+                    break
             n += 1
         log(f"Almanac   : {n} entrée(s) retenue(s), {skipped} écartée(s) "
             f"(goodies ou date non confirmée)")
@@ -1851,6 +1860,8 @@ def source_darkhorse():
                 neuf = not EDITEUR_HORS.search(titre) and not re.search(r"\bcollect(s|ing)\b", desc, re.I) \
                     and bool(re.search(r"#\d+$", titre) or re.search(r"graphic novel", desc, re.I))
                 n += pose_editeur(uni, titre, jour, "Comic", "Dark Horse", neuf)
+                og = re.search(r'<meta[^>]+og:image"[^>]+content="([^"]+)"', page)
+                radar_covers.note(uni, titre, og.group(1) if og else "")
         except Exception as e:
             log(f"Dark Horse : {uni} illisible — {str(e)[:80]}")
             reprend_veille("Dark Horse", uni)
@@ -1875,6 +1886,8 @@ def source_titan():
                 vus += 1
                 neuf = bool(re.search(r"#\d+$", titre)) and (f.group(1) if f else "") == "Comic"
                 n += pose_editeur(uni, titre, date_editeur(d.group(1)), "Comic", "Titan Comics", neuf)
+                img = re.search(r'<img[^>]+?(?:data-src|src)="(https://[^"]+)"', b)
+                radar_covers.note(uni, titre, img.group(1) if img else "")
         except Exception as e:
             log(f"Titan     : {uni} illisible — {str(e)[:80]}")
             reprend_veille("Titan Comics", uni)
@@ -2597,6 +2610,7 @@ def main():
 
     fill_wiki_synopses(uniq)
     fill_wiki_synopses_fr(uniq)
+    radar_covers.pose(uniq, log)
     if excluded:
         log(f"Exclus    : {len(excluded)} (LEGO / novélisations) — "
             + "; ".join(excluded[:6]) + ("…" if len(excluded) > 6 else ""))

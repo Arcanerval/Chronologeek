@@ -48,3 +48,6 @@ Clé TMDB dans `TMDB_KEY`. Les identifiants de société se résolvent par nom, 
 - ***The Last Wish – The Complete Collection*** (Witcher) : à sa sortie, **seule l'adaptation de *The Voice of Reason* entre dans la timeline**, colonne CD Projekt RED, `bonus`. Pas le recueil.
 - *Resident Evil Fragments* (`tv/345416`) : au premier épisode daté d'un autre jour que le 19 mars 2027.
 - *Godzilla x Kong: Supernova – Day One* : attend son jour. *Justice League vs. Godzilla vs. Kong* n'entre pas.
+## Les couvertures
+
+- `radar_covers.py` donne une image à chaque comic et roman : la couverture de l'éditeur, rangée dans `images/radar/`, sinon l'image de repli de l'univers (`REPLI`). Le radar la remplace de lui-même quand l'éditeur la publie ; une couverture trouvée ailleurs s'écrit dans `PRESSE`.

@@ -9,12 +9,12 @@ export default {
   ...memes(ES),
   "DC — Multiverse Guide": "DC — Guia do Multiverso",
   "Multiverse guide": "Guia do multiverso",
-  "Elseworlds · Arrowverse · DCEU · DCU — the complete multiverse guide, major event kept spoiler-free.":
-    "Elseworlds · Arrowverse · DCEU · DCU: o guia completo do multiverso, com o grande evento sem spoilers.",
-  "The Arrowverse alone — its shows interwoven episode by episode, major event spoiler-free.":
-    "Só o Arrowverse: suas séries entrelaçadas episódio a episódio, com o grande evento sem spoilers.",
-  "The DCEU alone — from Man of Steel to The Flash, spoiler-free.": "Só o DCEU: de Man of Steel a The Flash, sem spoilers.",
-  "The DCU alone — the new DC universe in order, spoiler-free.": "Só o DCU: o novo universo DC em ordem, sem spoilers.",
+  "Elseworlds · Arrowverse · DCEU · DCU — the complete multiverse guide.":
+    "Elseworlds · Arrowverse · DCEU · DCU: o guia completo do multiverso.",
+  "The Arrowverse alone — its shows interwoven episode by episode.":
+    "Só o Arrowverse: suas séries entrelaçadas episódio a episódio.",
+  "The DCEU alone — from Man of Steel to The Flash.": "Só o DCEU: de Man of Steel a The Flash.",
+  "The DCU alone — the new DC universe in order.": "Só o DCU: o novo universo DC em ordem.",
   "DC Multiverse (all)": "Multiverso DC (tudo)",
   "Arrowverse only": "Só o Arrowverse",
   "DCEU only": "Só o DCEU",
@@ -29,8 +29,8 @@ export default {
   "Choose your line — they run in parallel": "Escolha sua linha: elas correm em paralelo",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you're here, it's because you want to discover the DC Multiverse, or watch one of its branches, in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.":
-    "Se você está aqui, é porque quer descobrir o Multiverso DC, ou assistir a um de seus ramos, na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. Você encontra mais detalhes clicando em cada obra, e o site inteiro é garantidamente livre de grandes spoilers.",
+  "If you're here, it's because you want to discover the DC Multiverse, or watch one of its branches, in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media.":
+    "Se você está aqui, é porque quer descobrir o Multiverso DC, ou assistir a um de seus ramos, na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. Você encontra mais detalhes clicando em cada obra.",
   "Fair warning: this section is a": "Aviso: esta seção é uma",
   "huge mess": "bagunça enorme",
   ". Even though a lot of media has been cut, watching everything that's left still takes a lot — a LOT — of time. If you're only here for the Arrowverse, the DCEU or the DCU, you can pick your line when you arrive on the page, or higher up, under the network map.":

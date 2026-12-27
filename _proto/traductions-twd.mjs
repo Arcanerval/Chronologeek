@@ -123,8 +123,8 @@ export const TWD_TRADUCTIONS = [
      La première phrase est propre à ce guide ; la seconde est celle de
      Star Trek, et son français vient de `data-startrek.js`. Les deux
      tiennent dans un seul nœud de texte, d'où une seule entrée. */
-  ['If you\'re here, it\'s because you want to watch all The Walking Dead in its most optimized order, thought through and studied over years. You\'ll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.',
-   'Si vous êtes ici, c\'est que vous voulez voir tout The Walking Dead dans l\'ordre le plus optimisé, réfléchi et étudié pendant des années. Vous trouverez des détails supplémentaires en cliquant sur chaque média, et tout ce site est garanti sans spoil majeur.'],
+  ['If you\'re here, it\'s because you want to watch all The Walking Dead in its most optimized order, thought through and studied over years. You\'ll find extra details by clicking on each media.',
+   'Si vous êtes ici, c\'est que vous voulez voir tout The Walking Dead dans l\'ordre le plus optimisé, réfléchi et étudié pendant des années. Vous trouverez des détails supplémentaires en cliquant sur chaque média.'],
   // mot pour mot la phrase du guide Star Trek, et donc sa traduction
   ['This guide works for first-time watches as well as rewatches.',
    'Ce guide vaut aussi bien pour un premier visionnage que pour un revisionnage.'],

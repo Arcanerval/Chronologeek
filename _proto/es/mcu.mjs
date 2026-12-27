@@ -14,8 +14,8 @@ export default {
   "Marvel line complete": "Línea Marvel completada",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you're here, it's because you want to watch the Marvel Cinematic Universe in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.":
-    "Si estás aquí, es porque quieres ver el Marvel Cinematic Universe en su orden más optimizado, una mezcla de orden cronológico y orden de estreno. Encontrarás más detalles haciendo clic en cada obra, y todo este sitio está garantizado sin grandes spoilers.",
+  "If you're here, it's because you want to watch the Marvel Cinematic Universe in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media.":
+    "Si estás aquí, es porque quieres ver el Marvel Cinematic Universe en su orden más optimizado, una mezcla de orden cronológico y orden de estreno. Encontrarás más detalles haciendo clic en cada obra.",
   "This guide follows the order the works came out, from 2008 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 2008 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "The main Earth": "La Tierra principal",

@@ -202,7 +202,7 @@ for (const [k, v] of Object.entries(FAQ)) {
 }
 
 /* ── Ce que RAWG n'a pas : les series web, le court, le DLC de Z-A ────────
-   Ecrit par moi, sans spoil. Les episodes n'ont que leur FAQ. */
+   Ecrit par moi. Les episodes n'ont que leur FAQ. */
 const DESC = {
   hisuiansnow: 'A three-episode animated web series set in the Hisui region, long before it became the Sinnoh region of the games.',
   twilight: 'An animated web series of short episodes set in the Galar region, each one following the people around its trainers and Gym Leaders.',

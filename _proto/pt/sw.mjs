@@ -22,8 +22,8 @@ export default {
   'Movies · TV Shows · Animation · Video Games': 'Filmes · Séries · Animação · Videogames',
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you're here, it's because you want to explore the entire Star Wars cinematic universe in its most optimized order, thought through and studied over years. You'll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.":
-    'Se você está aqui, é porque quer percorrer todo o universo cinematográfico de Star Wars na ordem mais otimizada, pensada e estudada ao longo de anos. Você encontra mais detalhes clicando em cada obra, e o site inteiro é garantidamente livre de grandes spoilers.',
+  "If you're here, it's because you want to explore the entire Star Wars cinematic universe in its most optimized order, thought through and studied over years. You'll find extra details by clicking on each media.":
+    'Se você está aqui, é porque quer percorrer todo o universo cinematográfico de Star Wars na ordem mais otimizada, pensada e estudada ao longo de anos. Você encontra mais detalhes clicando em cada obra.',
   "If you're still not satisfied after all that, I recommend": 'Se depois de tudo isso você ainda quiser mais, recomendo',
   'the Star Wars comics and novels Deep Dive': 'o Dossiê de quadrinhos e romances de Star Wars',
   'on this same site.': 'deste mesmo site.',

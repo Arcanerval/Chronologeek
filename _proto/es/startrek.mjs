@@ -13,8 +13,8 @@ export default {
   /* ── l'accroche ────────────────────────────────────────────────────── */
   "If you're here, it's because you want to discover the Star Trek universe in in-universe story order, all the way from the 21st to the 43rd centuries, while making adjustments as needed to ensure an enjoyable viewing experience.":
     "Si estás aquí, es porque quieres descubrir el universo Star Trek en el orden de su historia, del siglo XXI al XLIII, con los ajustes necesarios para que verlo sea un placer.",
-  "You'll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.":
-    "Encontrarás más detalles haciendo clic en cada obra, y todo este sitio está garantizado sin grandes spoilers.",
+  "You'll find extra details by clicking on each media.":
+    "Encontrarás más detalles haciendo clic en cada obra.",
   "This guide follows the order the works came out, from 1966 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 1966 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "The timeline of Star Trek is based on our universe so we use the gregorian calendar since the saga follows mostly USA born human main characters.":

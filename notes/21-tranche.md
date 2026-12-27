@@ -41,3 +41,4 @@
 - **`cg_last` = la timeline où l'on a coché en dernier**, pas la dernière visitée : écrit par `marque()` au clic d'une case, jamais dans `save()`. Sa valeur est le `data-u` de l'accueil (`dcanimation`, pas `dcanim`).
 - **Une date de timeline ne se traduit pas**, « BC » reste « BC » (`IDENTIQUES_PAR_CHAMP`). Exceptions : Borderlands, God of War (« An 6 ») et les durées de Zelda. Dans la prose, on écrit « av. J.-C. ».
 - **Assassin's Creed** : les deux dates côte à côte sous le titre, l'or pour le présent, le cadre rouge pour les souvenirs. Une date absente ne s'écrit pas, ni « — ». Sur téléphone : vignette fluide, mot « Souvenirs » retiré, `white-space:nowrap` gardé, pas de `flex-wrap`.
+- **Le site ne se dit plus « sans spoilers »** (Niko, 27 décembre 2026), ni dans une description, ni dans une FAQ : les timelines de revisionnage et de rejouage en contiennent. La FAQ de l'accueil dit qu'ils sont signalés et cachés sous un panneau dépliant.

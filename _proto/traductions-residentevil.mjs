@@ -78,12 +78,12 @@ export const RE_TRADUCTIONS = [
   ['If you’re here it’s either because you did some games and want to discover the other '
    + 'media or want to do all the games again and add the rest. If you just want to discover '
    + 'the games in chronological order uncheck the rest, all other medias are bonus content '
-   + '(some important). This guide is spoiler free like the others.',
+   + '(some important).',
    'Si vous êtes ici, c’est soit parce que vous avez fait quelques jeux et que vous voulez '
    + 'découvrir les autres médias, soit parce que vous voulez refaire tous les jeux en y '
    + 'ajoutant le reste. Si vous voulez seulement découvrir les jeux dans l’ordre '
    + 'chronologique, décochez le reste : tous les autres médias sont du contenu bonus '
-   + '(certains importants). Ce guide est sans spoiler, comme les autres.'],
+   + '(certains importants).'],
   ['The saga happens in &quot;our&quot; world so we’ll count in years like we do.',
    'La saga se déroule dans « notre » monde : on compte donc les années comme nous le faisons.'],
   ['Flashback', 'Flashback'],

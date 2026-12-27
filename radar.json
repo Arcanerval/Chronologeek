@@ -89,7 +89,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/starwars-ahsoka-escape-from-thrawn-1.webp"
  },
  {
   "universe": "starwars",
@@ -156,7 +157,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/tokyonexus.webp"
  },
  {
   "universe": "twd",
@@ -198,7 +200,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/avatar-enter-the-blue-spirit.webp"
  },
  {
   "universe": "starwars",
@@ -215,7 +218,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/starwars-ahsoka-escape-from-thrawn-2.webp"
  },
  {
   "universe": "starwars",
@@ -232,7 +236,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/starwars-tales-from-the-outer-rim-the-legend-of-beggars-canyon.webp"
  },
  {
   "universe": "residentevil",
@@ -249,7 +254,8 @@
   "kindKey": "game",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/requiem.webp"
  },
  {
   "universe": "monsterverse",
@@ -286,7 +292,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/ahsoka.webp"
  },
  {
   "universe": "starwars",
@@ -303,7 +310,8 @@
   "kindKey": "novel",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/starwars-twin-crossroads.webp"
  },
  {
   "universe": "starwars",
@@ -320,7 +328,8 @@
   "kindKey": "novel",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/starwars-princess-of-the-rebellion.webp"
  },
  {
   "universe": "bladerunner",
@@ -337,7 +346,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/tokyonexus.webp"
  },
  {
   "universe": "godofwar",
@@ -354,7 +364,8 @@
   "kindKey": "game",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/gowragnarok.webp"
  },
  {
   "universe": "avatar",
@@ -495,7 +506,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/witcher-the-witcher-eternal-flame.webp"
  },
  {
   "universe": "marvel",
@@ -552,7 +564,8 @@
   "kindKey": "novel",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/avatar.webp"
  },
  {
   "universe": "monsterverse",
@@ -569,7 +582,8 @@
   "kindKey": "comic",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/monarchlegacyofmonsters.webp"
  },
  {
   "universe": "marvel",
@@ -626,7 +640,8 @@
   "kindKey": "novel",
   "title_fr": "",
   "date_sort_fr": "",
-  "date_txt_fr": ""
+  "date_txt_fr": "",
+  "cover": "/images/radar/starwars-reign-of-the-empire-from-the-ashes.webp"
  },
  {
   "universe": "marvel",

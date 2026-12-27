@@ -527,72 +527,46 @@ window.CG_DATES = function(entrants){
   }, rien);
 })();
 
-/* ═══ LE BILLET DU BAS — la forme des deux barres ═════════════════════
-   La barre d'installation et le rappel de sauvegarde prennent la même
-   place et ne paraissent jamais ensemble : elles ont donc une seule
-   forme, posée une fois par celle qui arrive. Refaite le 28 septembre
-   2026 au dessin du plan de métro : un filet aux douze encres en tête,
-   comme le pied de page, et le message sur un billet papier à souche
-   dorée, comme le « prochain départ » de l'accueil.
-
-   Le billet est découpé par un `mask` (les deux encoches de la souche) :
-   une ombre posée sur lui serait découpée avec, d'où l'absence d'ombre —
-   c'est la barre d'encre autour qui le détache. */
+/* ═══ LA FORME DES DEUX BARRES DU BAS ═════════════════════════════════
+   L'installation et le rappel de sauvegarde prennent la même place et ne
+   paraissent jamais ensemble : une seule forme, posée par celle qui arrive.
+   Refaite le 27 décembre 2026, à la demande de Niko : une plaque unie sous
+   un filet blanc, l'icône, le message et un seul gros bouton plein. */
 function cgBillet(){
   if (document.getElementById('cg-billet')) return;
   var st = document.createElement('style');
   st.id = 'cg-billet';
   st.textContent = [
-    '.cgbar{position:fixed;left:0;right:0;bottom:var(--hud-h,0px);z-index:76;',
-    '  background:var(--ink);animation:cgbUp .35s cubic-bezier(.2,.9,.3,1)}',
+    '.cgbar{position:fixed;left:0;right:0;bottom:var(--hud-h,0px);z-index:76;box-sizing:border-box;',
+    '  background:#1d1d23;color:#fffdf7;border-top:2px solid #fffdf7;animation:cgbUp .35s cubic-bezier(.2,.9,.3,1)}',
     '@keyframes cgbUp{from{transform:translateY(100%)}to{transform:none}}',
-    /* le bouton « remonter en haut » se cale au-dessus tant qu'elle est là */
-    'html.cg-bar #totop{bottom:calc(var(--hud-h,0px) + var(--cg-bar-h,64px) + 20px)}',
-    '.cgb-rail{display:block;height:8px;border-top:2px solid var(--paper);',
-    '  background:linear-gradient(90deg,#4d9fff 0 6.25%,#e23636 0 12.50%,#f5c842 0 18.75%,',
-    '  #7dd3fc 0 25.00%,#b48cf2 0 31.25%,#a8bf4f 0 37.50%,#e07b39 0 43.75%,#d4a02c 0 50.00%,',
-    '  #2dd4bf 0 56.25%,#45c46b 0 62.50%,#b0bec5 0 68.75%,#dc0000 0 75.00%,#ff5f1f 0 81.25%,#d946ef 0 87.50%,#ffe600 0 93.75%,#43b02a 0)}',
-    '.cgbar .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}',
-    /* `--st` est la largeur de la souche : les deux encoches se calent dessus */
-    '.cgb-tk{--st:54px;flex:1;min-width:0;display:flex;align-items:stretch;background:var(--paper);color:var(--ink);',
-    '  -webkit-mask:radial-gradient(circle 7px at var(--st) 0,#0000 98%,#000) top/100% 51% no-repeat,',
-    '    radial-gradient(circle 7px at var(--st) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;',
-    '  mask:radial-gradient(circle 7px at var(--st) 0,#0000 98%,#000) top/100% 51% no-repeat,',
-    '    radial-gradient(circle 7px at var(--st) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}',
-    '.cgb-stub{flex:0 0 var(--st);display:grid;place-items:center;background:var(--hot);',
-    '  border-right:2px dashed var(--ink)}',
-    '.cgb-stub svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:square}',
-    '.cgb-txt{flex:1;min-width:0;padding:10px 18px 11px 16px;font-size:13.5px;line-height:1.38;color:#3a3548}',
-    '.cgb-txt em{display:block;font-style:normal;font-family:\'Big Shoulders Display\',sans-serif;',
-    '  font-weight:800;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6b6480}',
+    '.cgbar .wrap{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px}',
+    '.cgb-tk{flex:1;min-width:0;display:flex;align-items:center;gap:18px}',
+    '.cgb-stub{flex:0 0 64px;height:64px;display:grid;place-items:center;background:var(--hot);border-radius:3px;overflow:hidden}',
+    '.cgb-stub svg{width:32px;height:32px;fill:none;stroke:#0e0e10;stroke-width:2.4;stroke-linecap:square}',
+    '.cgb-stub img{display:block;width:64px;height:64px}',
+    '.cgb-txt{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.45;color:rgba(255,253,247,.9)}',
     '.cgb-txt b{display:block;font-family:\'Big Shoulders Display\',sans-serif;font-weight:900;',
-    '  font-size:20px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);line-height:1;margin:2px 0 4px}',
-    '.cgb-txt i{font-style:normal;font-weight:700;color:var(--ink)}',
-    '.cgb-act{flex:0 0 auto;display:flex;align-items:center;gap:10px}',
-    '.cgbar button{font-family:\'Big Shoulders Display\',sans-serif;font-weight:800;',
-    '  letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .1s,box-shadow .1s}',
-    '.cgb-go{background:var(--hot);border:2px solid var(--hot);color:var(--ink);',
-    '  font-size:16px;padding:9px 18px}',
-    '.cgb-go em{font-style:normal}',
-    '.cgb-go:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--paper)}',
-    '.cgb-x{width:40px;height:40px;background:none;border:2px solid var(--line);',
-    '  color:rgba(255,253,247,.65);font-size:14px;line-height:1;padding:0}',
-    '.cgb-x:hover{border-color:var(--paper);color:var(--paper)}',
-    /* en étroit, le billet prend la ligne et les boutons passent dessous :
-       comprimé sur une seule ligne, le texte tombait à deux mots par ligne */
-    '@media(max-width:640px){',
-    '  .cgbar .wrap{flex-wrap:wrap;gap:10px}',
-    '  .cgb-tk{--st:40px;flex:1 0 100%}',
-    '  .cgb-stub svg{width:19px;height:19px}',
-    '  .cgb-txt{padding:9px 12px 10px 13px;font-size:13px}',
-    '  .cgb-txt b{font-size:18px}',
-    '  .cgb-act{flex:1 0 100%}',
-    '  .cgb-go{flex:1}',
-    /* la barre Apple n'a pas de bouton : la croix reste à côté du billet
-       plutôt que de prendre une ligne à elle seule */
-    '  .cgbar .wrap:not(:has(.cgb-go)){flex-wrap:nowrap;align-items:flex-start}',
-    '  .cgbar .wrap:not(:has(.cgb-go)) .cgb-tk{flex:1 1 auto}',
-    '  .cgbar .wrap:not(:has(.cgb-go)) .cgb-act{flex:0 0 auto}',
+    '  font-size:26px;letter-spacing:.01em;color:#fffdf7;line-height:1;margin:0 0 5px}',
+    '.cgb-txt i{font-style:normal;font-weight:700;color:var(--hot)}',
+    '.cgb-act{flex:0 0 auto;display:flex;align-items:center;gap:8px}',
+    '.cgbar button{font-family:\'Big Shoulders Display\',sans-serif;cursor:pointer;border-radius:3px;transition:background .15s,color .15s}',
+    '.cgb-go{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:56px;box-sizing:border-box;',
+    '  background:var(--hot);border:2px solid var(--hot);color:#0e0e10;font-weight:900;font-size:23px;letter-spacing:.015em;padding:0 26px 0 20px}',
+    '.cgb-go svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square}',
+    '.cgb-x{display:grid;place-items:center;width:48px;height:48px;background:none;border:0;color:#fffdf7;padding:0}',
+    '.cgb-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6}',
+    '@media(hover:hover) and (pointer:fine){.cgb-go:hover{background:#fffdf7;border-color:#fffdf7}.cgb-x:hover{color:var(--hot)}}',
+    '.cgbar button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}',
+    /* en étroit, la croix reste en haut à droite et le bouton prend toute la largeur dessous */
+    '@media(max-width:720px){',
+    '  .cgbar .wrap{display:block;position:relative;padding:14px 14px 14px}',
+    '  .cgb-tk{align-items:flex-start;gap:12px}',
+    '  .cgb-stub{flex-basis:48px;height:48px}.cgb-stub img{width:48px;height:48px}.cgb-stub svg{width:26px;height:26px}',
+    '  .cgb-txt b{font-size:22px;padding-right:44px;min-height:30px;display:flex;align-items:center}',
+    '  .cgb-txt{font-size:14.5px}',
+    '  .cgb-go{width:100%;margin-top:12px;min-height:52px}',
+    '  .cgb-x{position:absolute;top:4px;right:4px}',
     '}',
     '@media(prefers-reduced-motion:reduce){.cgbar{animation:none}.cgbar button{transition:none}}'
   ].join('');
@@ -625,25 +599,21 @@ function cgBillet(){
   var FR = document.documentElement.lang !== 'en';
 
   /* ── les trois discours ───────────────────────────────────────────
-     Icônes dessinées maison : un écran, un téléphone, le carré-flèche
-     du partage. Aucun logo de marque, seulement le geste attendu. */
+     Aucun logo de marque : l'icône de la barre est celle de l'application. */
   var VAR = {
     win: {
-      ico:'<rect x="2.5" y="4" width="19" height="13"/><path d="M8 21h8M12 17v4"/>',
       txt: FR
         ? 'Chronologeek se instala en Windows como un programa de verdad: un icono, su propia ventana, tus marcas y tus cronologías incluso sin conexión.'
         : 'Chronologeek installs on Windows like a real program: an icon, its own window, your check marks and your timelines even without a connection.',
       btn: FR ? 'Instalar' : 'Install'
     },
     apk: {
-      ico:'<rect x="6" y="2.5" width="12" height="19"/><path d="M10.5 18.5h3"/>',
       txt: FR
         ? 'Chronologeek se instala en Android como una app de Play Store: un icono, pantalla completa, tus marcas y tus cronologías incluso sin conexión.'
         : 'Chronologeek installs on Android like a Play Store app: an icon, full screen, your check marks and your timelines even without a connection.',
       btn: FR ? 'Instalar' : 'Install'
     },
     apple: {
-      ico:'<path d="M12 3v12M12 3 8 7M12 3l4 4"/><path d="M5 12v9h14v-9"/>',
       txt: FR
         ? 'Safari borra los datos de un sitio tras siete días sin visitarlo, marcas incluidas. En la pantalla de inicio, la app se libra de eso. Por orden: <b>exporta</b> desde Safari, toca <b>Compartir</b> y luego «Añadir a pantalla de inicio»; después vuelve a importar: la app tiene su propio almacenamiento y empieza vacía.'
         : 'Safari wipes a site’s data after seven days without a visit, your check marks included. On the Home Screen, the app escapes that. In order: <b>export</b> from Safari, tap <b>Share</b> then “Add to Home Screen”, then import again — the app has its own storage and starts empty.',
@@ -654,8 +624,6 @@ function cgBillet(){
   /* les deux libelles hors des trois discours */
   var TITRE = FR ? 'La app de Chronologeek' : 'The Chronologeek app';
   var FERMER = FR ? 'Cerrar' : 'Close';
-  /* la ligne de service du billet, au-dessus du titre */
-  var KICKER = FR ? 'Viaja sin conexión' : 'Travel offline';
 
   /* ── pourquoi elle est en bas, depuis le 6 septembre 2026 ──────────
      Elle s'insérait dans le flux au-dessus du bandeau, et poussait donc
@@ -706,16 +674,15 @@ function cgBillet(){
     bar.className = 'cgbar';
     bar.id = 'appbar';
     bar.innerHTML =
-      '<i class="cgb-rail" aria-hidden="true"></i>' +
       '<div class="wrap">' +
         '<div class="cgb-tk">' +
-          '<span class="cgb-stub" aria-hidden="true"><svg viewBox="0 0 24 24">' + v.ico + '</svg></span>' +
-          '<p class="cgb-txt"><em>' + KICKER + '</em><b>' + TITRE + '</b>' +
+          '<span class="cgb-stub" aria-hidden="true"><img src="/images/icon-192.png" alt="" width="64" height="64"/></span>' +
+          '<p class="cgb-txt"><b>' + TITRE + '</b>' +
             v.txt.replace(/<b>/g,'<i>').replace(/<\/b>/g,'</i>') + '</p>' +
         '</div>' +
         '<div class="cgb-act">' +
-          (v.btn ? '<button type="button" class="cgb-go">' + v.btn + ' <em>▸</em></button>' : '') +
-          '<button type="button" class="cgb-x" aria-label="' + FERMER + '">✕</button>' +
+          (v.btn ? '<button type="button" class="cgb-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>' + v.btn + '</button>' : '') +
+          '<button type="button" class="cgb-x" aria-label="' + FERMER + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
         '</div>' +
       '</div>';
 
@@ -739,7 +706,7 @@ function cgBillet(){
   if (forced) {
     var f = VAR[forced];
     if (forced === 'apple') build(f);
-    else build({ ico:f.ico, txt:f.txt, btn:f.btn }, function(){});
+    else build(f, function(){});
     return;
   }
 
@@ -849,7 +816,6 @@ function cgBillet(){
               'y este puede borrarlas por su cuenta: Safari lo hace tras siete días sin visitas. ' +
               'El archivo de exportación las guarda y las lleva a otro dispositivo.'; },
     go:     'Exportar',
-    kicker: 'Consigna',
     fermer: 'Cerrar'
   } : {
     titreP: 'Keep your progress safe',
@@ -865,7 +831,6 @@ function cgBillet(){
               'and it can wipe them on its own — Safari does after seven days without a visit. ' +
               'The export file keeps them, and carries them to another device.'; },
     go:     'Export',
-    kicker: 'Left luggage',
     fermer: 'Close'
   };
 
@@ -895,17 +860,16 @@ function cgBillet(){
     bar.className = 'cgbar';
     bar.id = 'svbar';
     bar.innerHTML =
-      '<i class="cgb-rail" aria-hidden="true"></i>' +
       '<div class="wrap">' +
         '<div class="cgb-tk">' +
           '<span class="cgb-stub" aria-hidden="true"><svg viewBox="0 0 24 24">' +
             '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>' +
           '</svg></span>' +
-          '<p class="cgb-txt"><em></em><b></b><span></span></p>' +
+          '<p class="cgb-txt"><b></b><span></span></p>' +
         '</div>' +
         '<div class="cgb-act">' +
-          '<button type="button" class="cgb-go"></button>' +
-          '<button type="button" class="cgb-x"></button>' +
+          '<button type="button" class="cgb-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span></span></button>' +
+          '<button type="button" class="cgb-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
         '</div>' +
       '</div>';
 
@@ -913,16 +877,13 @@ function cgBillet(){
        cinq œuvres n'a pas de « progression » à mettre à l'abri. */
     var assez = c >= COCHES;
     /* en texte, pas en HTML : les nombres viennent d'une donnée du visiteur */
-    bar.querySelector('.cgb-txt em').textContent = T.kicker;
     bar.querySelector('.cgb-txt b').textContent = assez ? T.titreP : T.titreA;
     bar.querySelector('.cgb-txt span').textContent =
       assez && a >= AJOUTS ? T.deux(c, a) : assez ? T.coches(c) : T.ajouts(a);
     var go = bar.querySelector('.cgb-go');
-    go.textContent = T.go + ' ';
-    go.appendChild(document.createElement('em')).textContent = '▸';
+    go.querySelector('span').textContent = T.go;
 
     var x = bar.querySelector('.cgb-x');
-    x.textContent = '✕';
     x.setAttribute('aria-label', T.fermer);
 
     /* en fin de corps et en fixe, comme la barre d'installation */
@@ -4688,7 +4649,8 @@ window.CG_KO = function(box, relance){
     var box = document.createElement('div');
     box.className = 'nx wrap';
     /* l'affiche de la sortie : `cinema.js` la pose à gauche de l'encart */
-    if (entree.poster) box.dataset.po = entree.poster;
+    var af = entree.poster || entree.cover || '';
+    if (af) box.dataset.po = af;
     box.innerHTML =
       '<div class="nx-in">' +
         '<span class="nx-lab"></span>' +
@@ -4714,7 +4676,7 @@ window.CG_KO = function(box, relance){
 
     /* l'empreinte de la visite d'avant (empreinte.mjs) est déjà là : on ne la
        remplace que si l'annonce a changé */
-    box.dataset.dit = q('.nx-in').textContent + '|' + (entree.poster || '');
+    box.dataset.dit = q('.nx-in').textContent + '|' + af;
     var vieux = document.querySelector('.nx');
     if (vieux && vieux.dataset.dit === box.dataset.dit) box = vieux;
     else { if (vieux) vieux.remove(); hote.parentNode.insertBefore(box, hote); }

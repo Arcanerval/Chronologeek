@@ -182,8 +182,8 @@ export const DA_TRADUCTIONS = [
      Les deux paragraphes sont propres à ce guide : aucun autre univers
      ne prévient qu'on peut décocher le reste pour ne garder que les
      jeux. */
-  ['If you\'re here it\'s either because you did all the games and want to discover the lore of Thedas or want to do all the games again and add the books, comics and shows. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important). This guide is spoiler free like the others.',
-   'Si vous êtes ici, c\'est soit que vous avez fait tous les jeux et que vous voulez découvrir le lore de Thédas, soit que vous voulez refaire tous les jeux en y ajoutant les romans, les comics et les séries. Si vous voulez seulement découvrir les jeux dans l\'ordre chronologique, décochez le reste : tous les autres médias sont du contenu bonus (certains très importants). Ce guide est sans spoil, comme les autres.'],
+  ['If you\'re here it\'s either because you did all the games and want to discover the lore of Thedas or want to do all the games again and add the books, comics and shows. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important).',
+   'Si vous êtes ici, c\'est soit que vous avez fait tous les jeux et que vous voulez découvrir le lore de Thédas, soit que vous voulez refaire tous les jeux en y ajoutant les romans, les comics et les séries. Si vous voulez seulement découvrir les jeux dans l\'ordre chronologique, décochez le reste : tous les autres médias sont du contenu bonus (certains très importants).'],
   /* Une accroche par parcours, comme Star Wars et Marvel : la page en
      montre une, le CSS choisit. La formule est celle des deux autres —
      « Ce guide marche mieux pour… mais vous pouvez passer à… plus haut »

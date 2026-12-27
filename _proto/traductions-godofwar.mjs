@@ -68,8 +68,8 @@ export const GW_TRADUCTIONS = [
   ['THE NORSE YEARS · 2018-2026', 'LES ANNÉES NORDIQUES · 2018-2026'],
 
   /* l'accroche, la prose de Niko */
-  ['If you’re here it’s either because you did some of the games and want to discover the lore of God of War or you’re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content. This guide is spoiler free like the others.',
-   'Si vous êtes ici, c’est soit que vous avez fait quelques jeux et que vous voulez découvrir le lore de God of War, soit que vous êtes absolument sûr d’aimer cet univers avant même de l’avoir essayé. Si vous voulez seulement découvrir les jeux dans l’ordre chronologique, décochez le reste : tous les autres médias sont du contenu bonus. Ce guide est sans spoil, comme les autres.'],
+  ['If you’re here it’s either because you did some of the games and want to discover the lore of God of War or you’re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content.',
+   'Si vous êtes ici, c’est soit que vous avez fait quelques jeux et que vous voulez découvrir le lore de God of War, soit que vous êtes absolument sûr d’aimer cet univers avant même de l’avoir essayé. Si vous voulez seulement découvrir les jeux dans l’ordre chronologique, décochez le reste : tous les autres médias sont du contenu bonus.'],
   ['This guide works best for first plays but you can switch to the replay version higher up.',
    'Ce guide marche mieux pour une première partie mais vous pouvez passer à la version rejeu plus haut.'],
   ['This guide works best for replays but you can switch to the first play version higher up.',

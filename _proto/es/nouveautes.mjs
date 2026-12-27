@@ -100,7 +100,7 @@ export default {
   "533 entries in reading order, with 63 on-screen markers to place the movies and shows.": "533 obras en orden de lectura, con 63 referencias en pantalla para situar las películas y series.",
   "69 entries, from the Yangchen, Kyoshi and Roku novels all the way to the Korra era. Episodes, comics and novels in chronological order, every medium included.":
     "69 obras, de las novelas de Yangchen, Kyoshi y Roku hasta la era de Korra. Episodios, cómics y novelas en orden cronológico, todos los formatos incluidos.",
-  "The complete Elseworlds · Arrowverse · DCEU · DCU guide, with the major event kept spoiler-free.": "La guía completa Elseworlds · Arrowverse · DCEU · DCU, con el gran evento sin spoilers.",
+  "The complete Elseworlds · Arrowverse · DCEU · DCU guide.": "La guía completa Elseworlds · Arrowverse · DCEU · DCU.",
   "Movies, shows and games, canon and up to date.": "Películas, series y juegos, canon y al día.",
   "The full chronological order, sagas and shows included.": "El orden cronológico completo, sagas y series incluidas.",
 };

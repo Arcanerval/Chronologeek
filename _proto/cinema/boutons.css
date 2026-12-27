@@ -1,0 +1,59 @@
+/* ═══ INSTALLER, EXPORTER, IMPORTER : de vrais boutons ═══
+   Un seul geste plein par endroit, en or : exporter ici, installer dans la barre du bas (`cgBillet`, e-app.js).
+   Son pendant est cerné de blanc, le reste est en retrait. Icône et mot sur la même ligne. */
+
+/* ── l'accueil, « Toutes vos timelines » ── */
+P* .duo .sy-act{grid-template-columns:1fr 1fr;gap:10px;padding:0 24px 24px;background:none;border-top:0}
+P* .duo .sy-act>.sy-b{flex-direction:row;gap:12px;min-height:54px;padding:8px 14px;border:2px solid rgba(255,253,247,.24);border-radius:3px;background:#1d1d23;font-size:19px;line-height:1.05;letter-spacing:.015em;text-transform:none}
+P* .duo .sy-act>.sy-b svg{width:24px;height:24px;flex:none}
+P* .duo .sy-act>:is(#sy-out,#sy-in){min-height:68px;font-size:24px;font-weight:900}
+P* .duo .sy-act>:is(#sy-out,#sy-in) svg{width:28px;height:28px;stroke-width:2.6}
+P* .duo .sy-act>#sy-out{background:var(--hot);border-color:var(--hot);color:#0e0e10}
+P* .duo .sy-act>#sy-in{background:none;border-color:#fffdf7}
+P* .duo .sy-act>#sy-out svg{stroke:#0e0e10}
+P* .duo .sy-act>#sy-in svg{stroke:#fffdf7}
+P* .duo .sy-act>#sy-out[disabled]{background:none;border:2px dashed rgba(255,253,247,.4);color:rgba(255,253,247,.72)}
+P* .duo .sy-act>#sy-out[disabled] svg{stroke:rgba(255,253,247,.6)}
+P* .duo .sy-act>.sy-b:is(:hover,[aria-expanded=true]):not([disabled]){background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+P* .duo .sy-act>.sy-b:is(:hover,[aria-expanded=true]):not([disabled]) svg{stroke:#0e0e10;color:#0e0e10}
+P* .duo .sy-act>.sy-b:focus-visible{outline-offset:3px}
+/* les trois points de Letterboxd, le rouge de Trakt : on les reconnaît avant de lire */
+P* .duo .sy-act>#sy-lb circle{stroke:none;fill:#ff8000}
+P* .duo .sy-act>#sy-lb circle:nth-of-type(2){fill:#00c030}
+P* .duo .sy-act>#sy-lb circle:nth-of-type(3){fill:#40bcf4}
+P* .duo .sy-act>#sy-tk svg{color:#ff5b61}
+P* .duo .sy-act>#sy-tk svg path{stroke:currentColor}
+
+/* ── « Mon trajet », au bas des timelines ── */
+P* .hud .pacts{gap:10px;padding:16px;box-sizing:border-box}
+P* .hud .pacts>*{flex-direction:row;gap:10px;min-height:56px;padding:6px 10px;border:2px solid rgba(255,253,247,.24);border-radius:3px;background:#1d1d23;font-size:19px;letter-spacing:.015em;text-transform:none}
+P* .hud .pacts>* svg{width:22px;height:22px;flex:none;stroke-width:2.4}
+P* .hud .pacts>*:hover,P* .hud .pacts>[aria-expanded=true]{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+P* .hud .pacts>*:hover svg,P* .hud .pacts>[aria-expanded=true] svg{stroke:#0e0e10}
+P* .hud .pacts>*:focus-visible{outline-offset:3px}
+/* « Sauvegarder » déplié : la même grille, exporter en plein */
+P* .hud .sauv{padding:16px;gap:12px;background:rgba(255,253,247,.05)}
+P* .hud .sauv-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+P* .hud .sauv-b>.btn{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:50px;margin:0;padding:6px 10px;border:2px solid rgba(255,253,247,.24);border-radius:3px;box-shadow:none;background:#1d1d23;color:#fffdf7;font:800 18px/1.05 var(--bs);letter-spacing:.015em;text-transform:none;transform:none}
+P* .hud .sauv-b>.btn svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--uni);stroke-width:2.4}
+P* .hud .sauv-b>:is(#export,#import){grid-column:span 2;order:-1;min-height:62px;font-size:23px;font-weight:900}
+P* .hud .sauv-b>#export{order:-2;background:var(--hot);border-color:var(--hot);color:#0e0e10}
+P* .hud .sauv-b>#export svg{stroke:#0e0e10}
+P* .hud .sauv-b>#import{background:none;border-color:#fffdf7}
+P* .hud .sauv-b>#import svg{stroke:#fffdf7}
+P* .hud .sauv-b>#reset:not(:hover) svg{stroke:#ff8a80}
+P* .hud .sauv-b>.btn:hover{background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
+P* .hud .sauv-b>.btn:hover svg{stroke:#0e0e10}
+P* .hud .sauv-b>.btn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+P* .hud .sauv-b>[hidden]{display:none}
+@media(max-width:720px){
+P* .hud .sauv{padding:12px}
+P* .hud .sauv-b{grid-template-columns:1fr 1fr;gap:8px}
+P* .hud .sauv-b>.btn{font-size:17px}
+P* .hud .sauv-b>:is(#export,#import){grid-column:auto;min-height:56px;font-size:20px}
+P* .duo .sy-act{padding:0 14px 16px;gap:8px}
+P* .duo .sy-act>.sy-b{font-size:17px;padding:8px 8px;gap:9px}
+P* .duo .sy-act>:is(#sy-out,#sy-in){min-height:60px;font-size:20px}
+P* .hud .pacts{grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+P* .hud .pacts>*{min-height:50px;font-size:18px}
+}

@@ -55,11 +55,9 @@ export const MV_TRADUCTIONS = [
 
   /* ── l'accroche, et les deux repères de lecture ──────────────────── */
   ['If you’re here it’s either because you watched some of the movies and want to discover the '
-   + 'expanded universe or because you want to discover the full universe. This guide is '
-   + 'spoiler free like the others.',
+   + 'expanded universe or because you want to discover the full universe.',
    'Si vous êtes ici, c’est soit parce que vous avez vu certains des films et que vous voulez '
-   + 'découvrir l’univers étendu, soit parce que vous voulez découvrir l’univers tout entier. '
-   + 'Ce guide est sans spoiler, comme les autres.'],
+   + 'découvrir l’univers étendu, soit parce que vous voulez découvrir l’univers tout entier.'],
   ['This guide works for first-time watch as well as rewatches.',
    'Ce guide convient aussi bien à une première découverte qu’à un revisionnage.'],
   ['Calendar', 'Le calendrier'],

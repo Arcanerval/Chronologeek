@@ -9,8 +9,8 @@ export default {
   "Chronologeek — The Witcher (proto E)": "Chronologeek — The Witcher (proto E)",
   "Books and games timelines": "Cronologías de libros y juegos",
   "Sapkowski's books · CD Projekt RED's games and comics": "Los libros de Sapkowski · Los juegos y cómics de CD Projekt RED",
-  "Sapkowski's books · CD Projekt RED's games and comics — two independent timelines, spoiler-free.":
-    "Los libros de Sapkowski · Los juegos y cómics de CD Projekt RED: dos cronologías independientes, sin spoilers.",
+  "Sapkowski's books · CD Projekt RED's games and comics — two independent timelines.":
+    "Los libros de Sapkowski · Los juegos y cómics de CD Projekt RED: dos cronologías independientes.",
   "The Witcher network map": "Plano de la red The Witcher",
   "End of the Witcher network ·": "Fin de la red The Witcher ·",
   "Witcher network complete": "Red The Witcher completada",
@@ -19,8 +19,8 @@ export default {
   "Reset your The Witcher progress?": "¿Reiniciar tu progreso de The Witcher?",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you&#x27;re here it&#x27;s either because you did some of the games and want to read the books or read the books and want to discover the games. Or maybe do both and complete the full timeline. This guide is spoiler free like the others.":
-    "Si estás aquí, es porque has jugado algunos de los juegos y quieres leer los libros, o porque has leído los libros y quieres descubrir los juegos. O quizá quieras hacer las dos cosas y completar toda la cronología. Esta guía no tiene spoilers, como las demás.",
+  "If you&#x27;re here it&#x27;s either because you did some of the games and want to read the books or read the books and want to discover the games. Or maybe do both and complete the full timeline.":
+    "Si estás aquí, es porque has jugado algunos de los juegos y quieres leer los libros, o porque has leído los libros y quieres descubrir los juegos. O quizá quieras hacer las dos cosas y completar toda la cronología.",
   "This guide works for first-time as well as replay or reread.": "Esta guía sirve tanto para la primera vez como para volver a jugar o releer.",
   "This guide follows the order the works came out, from 1988 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 1988 a hoy, pero puedes volver a una versión cronológica más arriba.",

@@ -2,14 +2,14 @@
 export default {
   "Books and games timelines": "Cronologias dos livros e dos jogos",
   "Sapkowski's books · CD Projekt RED's games and comics": "Os livros de Sapkowski · Os jogos e quadrinhos da CD Projekt RED",
-  "Sapkowski's books · CD Projekt RED's games and comics — two independent timelines, spoiler-free.": "Os livros de Sapkowski · Os jogos e quadrinhos da CD Projekt RED: duas cronologias independentes, sem spoilers.",
+  "Sapkowski's books · CD Projekt RED's games and comics — two independent timelines.": "Os livros de Sapkowski · Os jogos e quadrinhos da CD Projekt RED: duas cronologias independentes.",
   "The Witcher network map": "Mapa da rede The Witcher",
   "End of the Witcher network ·": "Fim da rede The Witcher ·",
   "Witcher network complete": "Rede The Witcher concluída",
   "Hide done": "Ocultar o que foi feito",
   "Reset your The Witcher progress?": "Reiniciar seu progresso de The Witcher?",
-  "If you&#x27;re here it&#x27;s either because you did some of the games and want to read the books or read the books and want to discover the games. Or maybe do both and complete the full timeline. This guide is spoiler free like the others.":
-    "Se você está aqui, é porque já jogou alguns dos jogos e quer ler os livros, ou porque leu os livros e quer descobrir os jogos. Ou talvez queira fazer as duas coisas e completar toda a cronologia. Este guia é sem spoilers, como os outros.",
+  "If you&#x27;re here it&#x27;s either because you did some of the games and want to read the books or read the books and want to discover the games. Or maybe do both and complete the full timeline.":
+    "Se você está aqui, é porque já jogou alguns dos jogos e quer ler os livros, ou porque leu os livros e quer descobrir os jogos. Ou talvez queira fazer as duas coisas e completar toda a cronologia.",
   "This guide works for first-time as well as replay or reread.": "Este guia serve tanto para a primeira vez quanto para jogar de novo ou reler.",
   "This guide follows the order the works came out, from 1988 to today, but you can switch back to a chronological version higher up.":
     "Este guia segue a ordem em que as obras foram lançadas, de 1988 até hoje, mas você pode voltar a uma versão cronológica mais acima.",

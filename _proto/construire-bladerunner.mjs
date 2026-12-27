@@ -84,8 +84,7 @@ const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const NOTES =
   '<p class="intro-lead">If you’re here it’s either because you watched the movies and want to ' +
   'discover the other media or want to watch and read everything at once. If you don’t want to ' +
-  'read the comics, just uncheck them, they are bonus content. This guide is spoiler free like ' +
-  'the others.</p>' +
+  'read the comics, just uncheck them, they are bonus content.</p>' +
   '<div class="intro-tags"><span class="itag pc-first">' + ic.check +
   'This guide works for first-time watch as well as rewatches.</span>' +
   '<span class="itag pc-release">' + ic.check +

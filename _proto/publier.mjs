@@ -552,8 +552,8 @@ function repli(texte) {
 // Une page que le radar suit mais sans sortie datée ne réserve rien, et la
 // visite suivante corrige d'elle-même si une date est tombée entre-temps.
 //
-// Les hauteurs sont mesurées au navigateur : 84,2 px au-dessus de 560 px de
-// large, 141,15 px en dessous (un titre sur deux lignes en fait 162 — la
+// Les hauteurs sont mesurées au navigateur : 226 px au-dessus de 560 px de
+// large, 228,3 px en dessous (un titre d'une ligne en fait 208, de trois 252 — la
 // visite suivante l'apprend). Le champ de recherche : 76,08 et 65,35. Huit
 // secondes au plus : passé ce délai la place se rend, radar ou pas.
 const RES_RADAR = {
@@ -562,7 +562,7 @@ const RES_RADAR = {
   assassinscreed: ['assassinscreed'], witcher: ['witcher'], residentevil: ['residentevil'],
   bladerunner: ['bladerunner'], monsterverse: ['monsterverse'], godofwar: ['godofwar'],
 };
-const RES_NX = { d: 84.2, m: 141.15 };
+const RES_NX = { d: 226, m: 228.3 };
 const RES_AG = { d: 114.8, m: 223.05 };
 const RES_FX = { d: 30.85, m: 30.85 };
 

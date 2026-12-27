@@ -12,10 +12,10 @@ export default {
   "The 3 universes": "Os 3 universos",
   "DCAU, DCAMU and Arkhamverse timelines": "Cronologias DCAU, DCAMU e Arkhamverse",
   "DCAU · DCAMU (New 52 and Tomorrowverse) · Arkhamverse": "DCAU · DCAMU (New 52 e Tomorrowverse) · Arkhamverse",
-  "DCAU · DCAMU · Arkhamverse — three independent universes, spoiler-free.": "DCAU · DCAMU · Arkhamverse: três universos independentes, sem spoilers.",
-  "The DCAU alone — its shows and movies in order, spoiler-free.": "Só o DCAU: suas séries e filmes em ordem, sem spoilers.",
-  "The DCAMU alone — its animated movies in order, spoiler-free.": "Só o DCAMU: seus filmes animados em ordem, sem spoilers.",
-  "The Arkhamverse alone — the games and their DLC in chronological order, spoiler-free.": "Só o Arkhamverse: os jogos e seus DLC em ordem cronológica, sem spoilers.",
+  "DCAU · DCAMU · Arkhamverse — three independent universes.": "DCAU · DCAMU · Arkhamverse: três universos independentes.",
+  "The DCAU alone — its shows and movies in order.": "Só o DCAU: suas séries e filmes em ordem.",
+  "The DCAMU alone — its animated movies in order.": "Só o DCAMU: seus filmes animados em ordem.",
+  "The Arkhamverse alone — the games and their DLC in chronological order.": "Só o Arkhamverse: os jogos e seus DLC em ordem cronológica.",
   "Animated movies": "Filmes animados",
   "The 3 timelines": "As 3 cronologias",
   "DC Animation network map": "Mapa da rede DC Animation",
@@ -23,8 +23,8 @@ export default {
   "End of the DC Animation network ·": "Fim da rede DC Animation ·",
   "DC Animation network complete": "Rede DC Animation concluída",
   "Reset your DC Animation progress?": "Reiniciar seu progresso de DC Animation?",
-  "If you&#x27;re here, it&#x27;s because you want to watch the DC Animated Universe (DCAU) or the DC Animated Movie Universe (DCAMU), or discover the Arkhamverse entire timeline, in their most optimized order, a mix of chronological order and release order. You&#x27;ll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers. The universes are not connected (although probably being in the same multiverse) but it was too much doing 3 new pages so I put them together.":
-    "Se você está aqui, é porque quer assistir ao DC Animated Universe (DCAU) ou ao DC Animated Movie Universe (DCAMU), ou descobrir toda a cronologia do Arkhamverse, na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. Você encontra mais detalhes clicando em cada obra, e o site inteiro é garantidamente livre de grandes spoilers. Os universos não estão conectados (embora provavelmente estejam no mesmo multiverso), mas fazer 3 páginas novas seria demais, então juntei tudo.",
+  "If you&#x27;re here, it&#x27;s because you want to watch the DC Animated Universe (DCAU) or the DC Animated Movie Universe (DCAMU), or discover the Arkhamverse entire timeline, in their most optimized order, a mix of chronological order and release order. You&#x27;ll find extra details by clicking on each media. The universes are not connected (although probably being in the same multiverse) but it was too much doing 3 new pages so I put them together.":
+    "Se você está aqui, é porque quer assistir ao DC Animated Universe (DCAU) ou ao DC Animated Movie Universe (DCAMU), ou descobrir toda a cronologia do Arkhamverse, na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. Você encontra mais detalhes clicando em cada obra. Os universos não estão conectados (embora provavelmente estejam no mesmo multiverso), mas fazer 3 páginas novas seria demais, então juntei tudo.",
   "THE CALENDARS": "OS CALENDÁRIOS",
   "The system uses real world dates. For the Arkhamverse the few references to real dates contradict each other so the years are stated as &quot;Year One&quot; and so on.":
     "O sistema usa datas do mundo real. No Arkhamverse, as poucas referências a datas reais se contradizem, então os anos são indicados como “Ano Um” e assim por diante.",

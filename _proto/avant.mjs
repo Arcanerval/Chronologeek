@@ -57,9 +57,9 @@ const T = {
   en: {
     titre: f => `What to Watch Before ${f}`, h1: f => `What to watch before <em>${f}</em>`,
     kick: d => `In theaters ${d}`, jours: n => n === 1 ? 'day to go' : 'days to go', sorti: 'Now in theaters',
-    dek: 'Spoiler-free. Marvel’s official list put back in story order, or one of my three routes. Set your pace and see if you’ll make it in time.',
-    dekS: 'Spoiler-free. Marvel’s official list put back in story order, or one of my three routes. Set your pace and see when you’ll be done.', voie: 'Track',
-    desc: (o, h) => `Marvel’s official ${o} titles in story order (${h} h), or three spoiler-free routes, my own list included, up to every essential. Will you finish in time?`,
+    dek: 'Marvel’s official list put back in story order, or one of my three routes. Set your pace and see if you’ll make it in time.',
+    dekS: 'Marvel’s official list put back in story order, or one of my three routes. Set your pace and see when you’ll be done.', voie: 'Track',
+    desc: (o, h) => `Marvel’s official ${o} titles in story order (${h} h), or three routes, my own list included, up to every essential. Will you finish in time?`,
     rythme: 'I watch', parJour: h => `${h} h a day`,
     routes: {
       officiel: ['Marvel’s official list', 'The 15 titles Marvel Studios picked, put back in the order of the story.'],
@@ -77,9 +77,9 @@ const T = {
   fr: {
     titre: f => `Que regarder avant ${f}`, h1: f => `Que regarder avant <em>${f}</em>`,
     kick: d => `Au cinéma le ${d}`, jours: n => n === 1 ? 'jour' : 'jours', sorti: 'Au cinéma',
-    dek: 'Sans spoil. La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez si vous finirez à temps.',
-    dekS: 'Sans spoil. La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez quand vous aurez fini.', voie: 'Voie',
-    desc: (o, h) => `Les ${o} titres officiels de Marvel dans l’ordre de l’histoire (${h} h), ou trois parcours sans spoil, dont ma propre liste. Finirez-vous à temps ?`,
+    dek: 'La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez si vous finirez à temps.',
+    dekS: 'La liste officielle de Marvel remise dans l’ordre de l’histoire, ou l’un de mes trois parcours. Choisissez votre rythme : vous saurez quand vous aurez fini.', voie: 'Voie',
+    desc: (o, h) => `Les ${o} titres officiels de Marvel dans l’ordre de l’histoire (${h} h), ou trois parcours, dont ma propre liste. Finirez-vous à temps ?`,
     rythme: 'Je regarde', parJour: h => `${h} h par jour`,
     routes: {
       officiel: ['La liste officielle de Marvel', 'Les 15 titres choisis par Marvel Studios, remis dans l’ordre de l’histoire.'],
@@ -97,9 +97,9 @@ const T = {
   es: {
     titre: f => `Qué ver antes de ${f}`, h1: f => `Qué ver antes de <em>${f}</em>`,
     kick: d => `En cines el ${d}`, jours: n => n === 1 ? 'día' : 'días', sorti: 'Ya en cines',
-    dek: 'Sin spoilers. La lista oficial de Marvel en el orden de la historia, o una de mis tres rutas. Elige tu ritmo y descubre si llegas a tiempo.',
-    dekS: 'Sin spoilers. La lista oficial de Marvel en el orden de la historia, o una de mis tres rutas. Elige tu ritmo y descubre cuándo terminas.', voie: 'Vía',
-    desc: (o, h) => `Los ${o} títulos oficiales de Marvel en el orden de la historia (${h} h), o tres rutas sin spoilers, incluida mi propia lista. ¿Llegarás a tiempo?`,
+    dek: 'La lista oficial de Marvel en el orden de la historia, o una de mis tres rutas. Elige tu ritmo y descubre si llegas a tiempo.',
+    dekS: 'La lista oficial de Marvel en el orden de la historia, o una de mis tres rutas. Elige tu ritmo y descubre cuándo terminas.', voie: 'Vía',
+    desc: (o, h) => `Los ${o} títulos oficiales de Marvel en el orden de la historia (${h} h), o tres rutas, incluida mi propia lista. ¿Llegarás a tiempo?`,
     rythme: 'Veo', parJour: h => `${h} h al día`,
     routes: {
       officiel: ['La lista oficial de Marvel', 'Los 15 títulos elegidos por Marvel Studios, en el orden de la historia.'],
@@ -117,9 +117,9 @@ const T = {
   pt: {
     titre: f => `O que assistir antes de ${f}`, h1: f => `O que assistir antes de <em>${f}</em>`,
     kick: d => `Nos cinemas em ${d}`, jours: n => n === 1 ? 'dia' : 'dias', sorti: 'Já nos cinemas',
-    dek: 'Sem spoilers. A lista oficial da Marvel na ordem da história, ou uma das minhas três rotas. Escolha seu ritmo e veja se você chega a tempo.',
-    dekS: 'Sem spoilers. A lista oficial da Marvel na ordem da história, ou uma das minhas três rotas. Escolha seu ritmo e veja quando você termina.', voie: 'Via',
-    desc: (o, h) => `Os ${o} títulos oficiais da Marvel na ordem da história (${h} h), ou três rotas sem spoilers, incluindo minha própria lista. Você chega a tempo?`,
+    dek: 'A lista oficial da Marvel na ordem da história, ou uma das minhas três rotas. Escolha seu ritmo e veja se você chega a tempo.',
+    dekS: 'A lista oficial da Marvel na ordem da história, ou uma das minhas três rotas. Escolha seu ritmo e veja quando você termina.', voie: 'Via',
+    desc: (o, h) => `Os ${o} títulos oficiais da Marvel na ordem da história (${h} h), ou três rotas, incluindo minha própria lista. Você chega a tempo?`,
     rythme: 'Eu assisto', parJour: h => `${h} h por dia`,
     routes: {
       officiel: ['A lista oficial da Marvel', 'Os 15 títulos escolhidos pela Marvel Studios, na ordem da história.'],

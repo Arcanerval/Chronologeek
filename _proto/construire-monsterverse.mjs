@@ -81,8 +81,7 @@ const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 
 const NOTES =
   '<p class="intro-lead">If you’re here it’s either because you watched some of the movies and ' +
-  'want to discover the expanded universe or because you want to discover the full universe. ' +
-  'This guide is spoiler free like the others.</p>' +
+  'want to discover the expanded universe or because you want to discover the full universe.</p>' +
   '<div class="intro-tags"><span class="itag pc-first">' + ic.check +
   'This guide works for first-time watch as well as rewatches.</span>' +
   '<span class="itag pc-release">' + ic.check +

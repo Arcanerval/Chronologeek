@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Installer les dependances
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 pillow
 
       - name: Lancer le radar
         env:
@@ -30,6 +30,7 @@ jobs:
         run: |
           git config user.name  "Radar bot"
           git config user.email "actions@github.com"
-          git add radar.html radar.json agenda
+          mkdir -p images/radar
+          git add radar.html radar.json agenda images/radar
           git diff --staged --quiet || git commit -m "Radar : mise a jour des sorties"
           git push

@@ -8,7 +8,7 @@
 ## 1. SEO (`_proto/seo.json`, `LOCALES`)
 
 - Les protos sont en `noindex` sans balises ; tout vient de `seo.json`. `og:locale` se déduit de la langue.
-- **Titre : 60 signes** marque comprise, la requête d'abord, deux noms propres au plus, et seulement si les données les portent. **Description : 160 signes**, dit combien et d'où à où. Gabarit commun, « sans spoil » compris. Les chiffres se relèvent dans la page affichée.
+- **Titre : 60 signes** marque comprise, la requête d'abord, deux noms propres au plus, et seulement si les données les portent. **Description : 160 signes**, dit combien et d'où à où. Gabarit commun, sans jamais promettre « sans spoil ». Les chiffres se relèvent dans la page affichée.
 - Titres calés sur la Search Console, à ne pas défaire : Marvel FR « Marvel dans l'ordre chronologique (MCU) » ; fiches EN « When does X take place in Marvel? » ; « Timeline » dans les titres anglais de TWD, Avatar, DCAMU, DCAU. Les fiches FR gardent « Où placer ».
 - Déjà audité, ne pas refaire : h1 unique, canoniques, `hreflang` + `x-default`, descriptions uniques, `og:image`, maillage vers les fiches. `/a-venir` et `/nouveautes` à la racine sont d'anciennes URL en `noindex` + `refresh`, c'est voulu.
 - `robots.txt` écarte `/promo/`. **Ne jamais supprimer** `BingSiteAuth.xml` ni `e2b20f36dbee6819992c5982cf8f6cec.txt` (clé IndexNow).

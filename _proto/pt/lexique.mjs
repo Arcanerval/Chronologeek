@@ -43,8 +43,8 @@ export const LEXIQUE = {
   'Upcoming releases': 'Próximos lançamentos',
   'Contact': 'Contato',
   'Support the site': 'Apoie o site',
-  'Timelines for the universes worth getting lost in. Every medium, chronological order, spoiler-free. Built and maintained by one person who watches everything twice.':
-    'Cronologias dos universos em que vale a pena se perder. Todos os formatos, em ordem cronológica e sem spoilers. Feitas e mantidas por uma só pessoa que assiste a tudo duas vezes.',
+  'Timelines for the universes worth getting lost in. Every medium, chronological order. Built and maintained by one person who watches everything twice.':
+    'Cronologias dos universos em que vale a pena se perder. Todos os formatos, em ordem cronológica. Feitas e mantidas por uma só pessoa que assiste a tudo duas vezes.',
   'This product uses the': 'Este produto usa a API do',
   'API but is not endorsed or certified by TMDB. Book data from': 'mas não é endossado nem certificado pelo TMDB. Dados de livros do',
   '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.':

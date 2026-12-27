@@ -26,13 +26,13 @@ import { CODES } from './reglages.mjs';
 
 const T = {
   fr: { chrono: 'Ordre chronologique', sortie: 'Ordre de sortie', must: 'essentiels seulement', imp: 'sans les bonus',
-        arrets: 'arrêts', arret: 'arrêt', st: 'stations', st1: 'station', pied: 'Sans spoil, à jour à chaque sortie.', lien: 'Cocher ma progression →' },
+        arrets: 'arrêts', arret: 'arrêt', st: 'stations', st1: 'station', pied: 'À jour à chaque sortie.', lien: 'Cocher ma progression →' },
   en: { chrono: 'Chronological order', sortie: 'Release order', must: 'essentials only', imp: 'without bonus content',
-        arrets: 'stops', arret: 'stop', st: 'stations', st1: 'station', pied: 'No spoilers, updated with every release.', lien: 'Track your progress →' },
+        arrets: 'stops', arret: 'stop', st: 'stations', st1: 'station', pied: 'Updated with every release.', lien: 'Track your progress →' },
   es: { chrono: 'Orden cronológico', sortie: 'Orden de estreno', must: 'solo lo esencial', imp: 'sin el contenido extra',
-        arrets: 'paradas', arret: 'parada', st: 'estaciones', st1: 'estación', pied: 'Sin spoilers, al día con cada estreno.', lien: 'Marcar mi progreso →' },
+        arrets: 'paradas', arret: 'parada', st: 'estaciones', st1: 'estación', pied: 'Al día con cada estreno.', lien: 'Marcar mi progreso →' },
   pt: { chrono: 'Ordem cronológica', sortie: 'Ordem de lançamento', must: 'só o essencial', imp: 'sem o conteúdo extra',
-        arrets: 'paradas', arret: 'parada', st: 'estações', st1: 'estação', pied: 'Sem spoilers, atualizado a cada lançamento.', lien: 'Marcar meu progresso →' },
+        arrets: 'paradas', arret: 'parada', st: 'estações', st1: 'estação', pied: 'Atualizado a cada lançamento.', lien: 'Marcar meu progresso →' },
 };
 // les couleurs des pastilles de type, celles de la charte
 const KC = { film: '#64b5f6', filmanim: '#90caf9', serie: '#81c784', anime: '#ce93d8', jeu: '#ffb74d', dlc: '#ffb74d',

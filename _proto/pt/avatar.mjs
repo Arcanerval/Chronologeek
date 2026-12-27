@@ -15,8 +15,8 @@ export default {
   "Erase all your Avatar Legends progress? This cannot be undone.": "Apagar todo o seu progresso de Avatar Legends? Não dá para desfazer.",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you're here, it's because you want to read and watch the Avatar Legends universe in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media, and this entire site is guaranteed free of major spoilers.":
-    "Se você está aqui, é porque quer ler e assistir ao universo Avatar Legends na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. Você encontra mais detalhes clicando em cada obra, e o site inteiro é garantidamente livre de grandes spoilers.",
+  "If you're here, it's because you want to read and watch the Avatar Legends universe in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media.":
+    "Se você está aqui, é porque quer ler e assistir ao universo Avatar Legends na ordem mais otimizada, uma mistura de ordem cronológica e ordem de lançamento. Você encontra mais detalhes clicando em cada obra.",
   "This guide follows the order the works came out, from 2005 to today, but you can switch back to a chronological version higher up.":
     "Este guia segue a ordem em que as obras foram lançadas, de 2005 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "Year 0 of the calendar is the year of the Air Nomad Genocide, so BG = Before Genocide / AG = After Genocide.":

@@ -189,7 +189,7 @@
       // un titre long se resserre, et « Spider-Man » ne se coupe pas au trait d'union
       var nt=$('.nx-t',x),n0=nt.firstChild,ep=$('.nx-ep',x);nt.classList.toggle('long',nt.textContent.replace(ep?ep.textContent:'','').trim().length>18);if(n0)n0.nodeValue=n0.nodeValue.replace(/-/g,'\u2011');
       var p=x.parentNode.dataset.po;if(!p)return;
-      var i=fait('img','nx-po');i.alt='';i.width=96;i.height=144;i.src='https://image.tmdb.org/t/p/w342'+p;x.insertBefore(i,x.firstChild)};
+      var i=fait('img','nx-po');i.alt='';i.width=96;i.height=144;i.src=/^\/images\//.test(p)?p:'https://image.tmdb.org/t/p/w342'+p;x.insertBefore(i,x.firstChild)};
     if(nh){quai();new MutationObserver(quai).observe(nh,{childList:true})}
   })();
 
@@ -200,7 +200,8 @@
     var sr=$('.srow',fb);
     $$('.sgroup',fb).forEach(function(g){var c=fait('div','cs');g.appendChild(c);g.classList.add('fl');
       // À venir pose ses boutons à l'arrivée du radar, après ce rangement
-      var range=function(){[].slice.call(g.children).forEach(function(x){if(x.tagName==='BUTTON')c.appendChild(x)});g.dataset.n=c.children.length};range();new MutationObserver(range).observe(g,{childList:true});if(sr&&sr.contains(g))fb.insertBefore(g,sr)});
+      // et les branches arrivent dans deux boîtes (.obr, .onc) : laissées là, chacune prend une case de la grille
+      var range=function(){$$('button',g).forEach(function(x){if(!c.contains(x))c.appendChild(x)});$$('.obr,.onc',g).forEach(function(x){x.style.setProperty('display','none','important')});g.dataset.n=c.children.length};range();new MutationObserver(range).observe(g,{childList:true,subtree:true});if(sr&&sr.contains(g))fb.insertBefore(g,sr)});
     var mk=sr&&$('.marks',sr);if(mk){var nm=mk.firstElementChild;nm.remove();ligne(nm.textContent,[mk],sr)}
     var fin=$('#hide-done');
     if(fin&&sr&&sr.contains(fin)){

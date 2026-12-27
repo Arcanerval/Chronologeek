@@ -87,7 +87,7 @@ export default {
   "Added to the DC timeline, following the DCU.": "Adicionada à cronologia DC, depois do DCU.",
   "533 entries in reading order, with 63 on-screen markers to place the movies and shows.": "533 obras em ordem de leitura, com 63 referências na tela para situar os filmes e as séries.",
   "69 entries, from the Yangchen, Kyoshi and Roku novels all the way to the Korra era. Episodes, comics and novels in chronological order, every medium included.": "69 obras, dos romances de Yangchen, Kyoshi e Roku até a era de Korra. Episódios, quadrinhos e romances em ordem cronológica, todos os formatos incluídos.",
-  "The complete Elseworlds · Arrowverse · DCEU · DCU guide, with the major event kept spoiler-free.": "O guia completo Elseworlds · Arrowverse · DCEU · DCU, com o grande evento sem spoilers.",
+  "The complete Elseworlds · Arrowverse · DCEU · DCU guide.": "O guia completo Elseworlds · Arrowverse · DCEU · DCU.",
   "Movies, shows and games, canon and up to date.": "Filmes, séries e jogos, cânone e atualizados.",
   "The full chronological order, sagas and shows included.": "A ordem cronológica completa, sagas e séries incluídas.",
 };

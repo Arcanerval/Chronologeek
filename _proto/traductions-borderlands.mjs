@@ -74,9 +74,9 @@ export const BL_TRADUCTIONS = [
 
   /* ── l'accroche, et les deux repères de lecture ──────────────────── */
   ['If you’re here it’s because you want to discover or rediscover Borderlands in chronological '
-   + 'order. This guide is spoiler free like the others.',
+   + 'order.',
    'Si vous êtes ici, c’est que vous voulez découvrir ou redécouvrir Borderlands dans l’ordre '
-   + 'chronologique. Ce guide est sans spoiler, comme les autres.'],
+   + 'chronologique.'],
   ['This guide works for first plays or replays.',
    'Ce guide convient aussi bien à une première partie qu’à une nouvelle.'],
   ['Calendar', 'Le calendrier'],

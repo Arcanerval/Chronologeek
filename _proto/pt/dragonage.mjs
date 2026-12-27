@@ -12,8 +12,8 @@ export default {
   "End of the Dragon Age line ·": "Fim da linha Dragon Age ·",
   "Dragon Age line complete": "Linha Dragon Age concluída",
   "Reset your Dragon Age progress?": "Reiniciar seu progresso de Dragon Age?",
-  "If you're here it's either because you did all the games and want to discover the lore of Thedas or want to do all the games again and add the books, comics and shows. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important). This guide is spoiler free like the others.":
-    "Se você está aqui, é porque já jogou todos os jogos e quer descobrir o lore de Thedas, ou porque quer jogar todos de novo e somar os livros, os quadrinhos e as séries. Se você só quer descobrir os jogos em ordem cronológica, desmarque o resto: todas as outras obras são conteúdo extra (algumas muito importantes). Este guia é sem spoilers, como os outros.",
+  "If you're here it's either because you did all the games and want to discover the lore of Thedas or want to do all the games again and add the books, comics and shows. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content (some very important).":
+    "Se você está aqui, é porque já jogou todos os jogos e quer descobrir o lore de Thedas, ou porque quer jogar todos de novo e somar os livros, os quadrinhos e as séries. Se você só quer descobrir os jogos em ordem cronológica, desmarque o resto: todas as outras obras são conteúdo extra (algumas muito importantes).",
   "This guide works best for first plays but you can switch to the replay version higher up.": "Este guia foi pensado para quem joga pela primeira vez, mas você pode mudar para a versão de jogar de novo mais acima.",
   "This guide works best for replays but you can switch to the first play version higher up.": "Este guia foi pensado para quem vai jogar de novo, mas você pode mudar para a versão de primeira vez mais acima.",
   "This guide follows the order the works came out, from 2009 to today, but you can switch back to a chronological version higher up.":

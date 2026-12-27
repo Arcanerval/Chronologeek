@@ -17,7 +17,7 @@ export default {
   "Reset your God of War progress?": "Reiniciar seu progresso em God of War?",
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
-  "If you’re here it’s either because you did some of the games and want to discover the lore of God of War or you’re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content. This guide is spoiler free like the others.":
+  "If you’re here it’s either because you did some of the games and want to discover the lore of God of War or you’re absolutely sure to love this universe before even trying it. If you just want to discover the games in chronological order uncheck the rest, all other medias are bonus content.":
     "Se você está aqui, é porque jogou alguns dos jogos e quer descobrir o lore de God of War, ou porque tem certeza de que vai amar este universo antes mesmo de experimentá-lo. Se você só quer descobrir os jogos em ordem cronológica, desmarque o resto: todas as outras obras são conteúdo extra. Este guia não tem spoilers, como os outros.",
   "This guide works best for first plays but you can switch to the replay version higher up.":
     "Este guia foi pensado para quem joga pela primeira vez, mas você pode mudar para a versão de jogar de novo mais acima.",

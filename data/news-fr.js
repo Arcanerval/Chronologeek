@@ -331,8 +331,7 @@ window.CG_NEWS = {
 
       { nat:"site", uni:"dc", kind:"timeline",
         title:"Nouvelle timeline : DC Multivers",
-        txt:"Le guide complet Elseworlds · Arrowverse · DCEU · DCU, avec "+
-            "l'événement majeur sans spoil.",
+        txt:"Le guide complet Elseworlds · Arrowverse · DCEU · DCU.",
         href:"/fr/dc", cta:"Ouvrir la timeline" }
 
     ]},

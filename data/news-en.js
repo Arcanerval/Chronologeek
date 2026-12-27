@@ -58,7 +58,7 @@ window.CG_NEWS = {
       {"nat":"site","uni":"avatar","kind":"timeline","title":"New timeline: Avatar Legends","txt":"69 entries, from the Yangchen, Kyoshi and Roku novels all the way to the Korra era. Episodes, comics and novels in chronological order, every medium included.","href":"/avatar","cta":"Open the timeline"}
     ]},
     { key:"2026-06", label:"June 2026", items:[
-      {"nat":"site","uni":"dc","kind":"timeline","title":"New timeline: DC Multiverse","txt":"The complete Elseworlds · Arrowverse · DCEU · DCU guide, with the major event kept spoiler-free.","href":"/dc","cta":"Open the timeline"}
+      {"nat":"site","uni":"dc","kind":"timeline","title":"New timeline: DC Multiverse","txt":"The complete Elseworlds · Arrowverse · DCEU · DCU guide.","href":"/dc","cta":"Open the timeline"}
     ]},
     { key:"", label:"And before that", items:[
       {"nat":"site","uni":"sw","kind":"timeline","title":"Star Wars timeline","txt":"Movies, shows and games, canon and up to date.","href":"/starwars","cta":"Open the timeline"},

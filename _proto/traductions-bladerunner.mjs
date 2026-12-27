@@ -58,11 +58,10 @@ export const BR_TRADUCTIONS = [
   /* ── l'accroche, et les deux repères de lecture ──────────────────── */
   ['If you’re here it’s either because you watched the movies and want to discover the other '
    + 'media or want to watch and read everything at once. If you don’t want to read the comics, '
-   + 'just uncheck them, they are bonus content. This guide is spoiler free like the others.',
+   + 'just uncheck them, they are bonus content.',
    'Si vous êtes ici, c’est soit parce que vous avez vu les films et que vous voulez découvrir '
    + 'les autres médias, soit parce que vous voulez tout regarder et tout lire d’un coup. Si '
-   + 'vous ne voulez pas lire les comics, décochez-les simplement : c’est du contenu bonus. Ce '
-   + 'guide est sans spoiler, comme les autres.'],
+   + 'vous ne voulez pas lire les comics, décochez-les simplement : c’est du contenu bonus.'],
   ['This guide works for first-time watch as well as rewatches.',
    'Ce guide convient aussi bien à une première découverte qu’à un revisionnage.'],
   ['The saga happens in &quot;our&quot; world so we’ll count in years like we do.',

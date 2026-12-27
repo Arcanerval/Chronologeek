@@ -64,7 +64,7 @@ const T = {
     guide:'Selon les niveaux du guide.',
     tag:'Où placer', fin:(u,c)=>c?`dans ${u} ?`:'?',
     q:(t,u,c)=>c?`Où placer ${t} dans ${u} ?`:`Où placer ${t} ?`,
-    d:(t,u,pos,av,ap,date)=>`${t} sur la ligne ${u} : ${pos}${av?`, après ${av}`:''}${ap?`, avant ${ap}`:''}.${date?` Date : ${date}.`:''} Ordre chronologique sans spoil.`,
+    d:(t,u,pos,av,ap,date)=>`${t} sur la ligne ${u} : ${pos}${av?`, après ${av}`:''}${ap?`, avant ${ap}`:''}.${date?` Date : ${date}.`:''} Ordre chronologique.`,
     pos1:'premier arrêt', posN:'terminus', posK:(n,N)=>`arrêt ${n} sur ${N}`, posB:n=>`${n} places`, menu:['Ouvrir le menu','Fermer le menu'], bref:'En bref', eps:'Résumé des épisodes', vols:'Les volumes', vol1:'Le volume', vol:'Volume', paru:'Paru dans', orig:['Couverture de l’édition originale','Couvertures de l’édition originale'], nums:'Les numéros', filtrer:'Filtrer la ligne', infos:'Plus d’infos' },
   en: { base:'/works', accueil:'Home', sur:'On the line', premier:'Start of the line', dernier:'End of the line',
     ici:'You are here', voir:'See it on the line', billet:'Your stop', calcul:'Plan my route',
@@ -82,7 +82,7 @@ const T = {
     q:(t,u,c)=>c?`When does ${t} take place in ${u}?`:`When does ${t} take place?`,
     d:(t,u,pos,av,ap,date)=>{
       const ou=[date&&/\d/.test(date)&&!/^[+-]|^during/i.test(date)?`in ${date}`:'',av?`after ${av}`:'',ap?`before ${ap}`:''].filter(Boolean).join(', ');
-      return `${ou?`${t} takes place ${ou}.`:`${t}.`} Spoiler-free ${u} timeline: ${pos}.`.replace(/([?!.…])\.(?= |$)/g, '$1'); },
+      return `${ou?`${t} takes place ${ou}.`:`${t}.`} ${u} timeline: ${pos}.`.replace(/([?!.…])\.(?= |$)/g, '$1'); },
     pos1:'first stop', posN:'last stop', posK:(n,N)=>`stop ${n} of ${N}`, posB:n=>`${n} places`, menu:['Open menu','Close menu'], bref:'At a glance', eps:'Episode summaries', vols:'The volumes', vol1:'The volume', vol:'Volume', paru:'Published in', orig:'', nums:'The issues', filtrer:'Filter the line', infos:'More info' },
   // Espagnol neutre, tutoiement ; posé le 14 novembre 2026.
   es: { base:'/es/obras', accueil:'Inicio', sur:'En la línea', premier:'Salida de la línea', dernier:'Terminal de la línea',
@@ -96,7 +96,7 @@ const T = {
     guide:'Según los niveles de la guía.',
     tag:'Dónde va', fin:(u,c)=>c?`en ${u}?`:'?',
     q:(t,u,c)=>c?`¿Dónde va ${t} en ${u}?`:`¿Dónde va ${t}?`,
-    d:(t,u,pos,av,ap,date)=>`${t} en la línea ${u}: ${pos}${av?`, después de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Fecha: ${date}.`:''} Orden cronológico sin spoilers.`,
+    d:(t,u,pos,av,ap,date)=>`${t} en la línea ${u}: ${pos}${av?`, después de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Fecha: ${date}.`:''} Orden cronológico.`,
     pos1:'primera parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir el menú','Cerrar el menú'], bref:'De un vistazo', eps:'Resumen de los episodios', vols:'Los volúmenes', vol1:'El volumen', vol:'Volumen', paru:'Publicado en', orig:['Portada de la edición original','Portadas de la edición original'], nums:'Los números', filtrer:'Filtrar la línea', infos:'Más información' },
   // Portugais du Brésil, « você » ; posé le 15 novembre 2026.
   pt: { base:'/pt/obras', accueil:'Início', sur:'Na linha', premier:'Partida da linha', dernier:'Terminal da linha',
@@ -110,7 +110,7 @@ const T = {
     guide:'Segundo os níveis do guia.',
     tag:'Onde fica', fin:(u,c)=>c?`em ${u}?`:'?',
     q:(t,u,c)=>c?`Onde fica ${t} em ${u}?`:`Onde fica ${t}?`,
-    d:(t,u,pos,av,ap,date)=>`${t} na linha ${u}: ${pos}${av?`, depois de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Data: ${date}.`:''} Ordem cronológica sem spoilers.`,
+    d:(t,u,pos,av,ap,date)=>`${t} na linha ${u}: ${pos}${av?`, depois de ${av}`:''}${ap?`, antes de ${ap}`:''}.${date?` Data: ${date}.`:''} Ordem cronológica.`,
     pos1:'primeira parada', posN:'última parada', posK:(n,N)=>`parada ${n} de ${N}`, posB:n=>`${n} lugares`, menu:['Abrir o menu','Fechar o menu'], bref:'Em resumo', eps:'Resumo dos episódios', vols:'Os volumes', vol1:'O volume', vol:'Volume', paru:'Publicado em', orig:['Capa da edição original','Capas da edição original'], nums:'As edições', filtrer:'Filtrar a linha', infos:'Mais informações' },
 };
 const LOC = { fr: 'fr_FR', en: 'en_US', es: 'es_ES', pt: 'pt_BR' };

@@ -34,7 +34,7 @@ const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
 
 /* ── La feuille ─────────────────────────────────────────────────────────── */
 
-const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'pages', 'accueil', 'descente', 'fiche', 'reglages'];
+const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'descente', 'fiche', 'reglages'];
 
 function regles(css) {
   return css.replace(/\{([^{}]*)\}/g, (_, b) => '{' + b.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean)
@@ -111,7 +111,7 @@ const elaguer = css => css.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel, corps) => {
 
 export function feuille(repli) {
   const etapes = { socle: scoper, c: scoper, h: variantes, ultime: variantes, epure: variantes,
-    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, pages: tetes, accueil: tetes, descente: tetes, fiche: tetes, reglages: tetes };
+    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, descente: tetes, fiche: tetes, reglages: tetes };
   const css = ORDRE.map(f => {
     const nu = lire(f + '.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ');
     return important((etapes[f] || (x => x))(nu));
@@ -268,22 +268,22 @@ function pied(h, langue) {
    habillé par `cinema.js`, au bout de la page : une tablette montrait d'abord une boîte nue, et le
    vrai écran deux à quatre secondes plus tard. */
 const ASK = {
-  fr: { first:['Sans spoil','Pour une première fois : l’ordre garde les surprises intactes.'],
+  fr: { first:['Pour découvrir','C’est votre première fois : l’ordre est pensé pour la découverte.'],
     rewatch:['Spoile si c’est la première fois','Vous avez déjà tout vu : chaque œuvre revient à sa date.'],
     replay:['Spoile si c’est la première fois','Vous avez déjà tout fait : chaque œuvre revient à sa date.'],
     release:['Année après année','Tout dans l’ordre où le public l’a découvert.'],
     plusTard:'Vous pourrez changer de voie à tout moment, en haut de la page.' },
-  en: { first:['Spoiler-free','For a first time: this order keeps every surprise intact.'],
+  en: { first:['To discover it all','It’s your first time: this order is built for discovery.'],
     rewatch:['Spoils if it’s your first time','You have seen it all: every entry goes back to its own date.'],
     replay:['Spoils if it’s your first time','You have played it all: every entry goes back to its own date.'],
     release:['Year after year','Everything in the order audiences discovered it.'],
     plusTard:'You can switch tracks at any time, at the top of the page.' },
-  es: { first:['Sin spoilers','Para una primera vez: este orden mantiene intactas las sorpresas.'],
+  es: { first:['Para descubrir','Es tu primera vez: este orden está pensado para descubrirlo todo.'],
     rewatch:['Tiene spoilers si es tu primera vez','Ya lo has visto todo: cada obra vuelve a su fecha.'],
     replay:['Tiene spoilers si es tu primera vez','Ya lo has jugado todo: cada obra vuelve a su fecha.'],
     release:['Año tras año','Todo en el orden en que el público lo descubrió.'],
     plusTard:'Puedes cambiar de vía cuando quieras, en la parte superior de la página.' },
-  pt: { first:['Sem spoilers','Para uma primeira vez: esta ordem mantém as surpresas intactas.'],
+  pt: { first:['Para descobrir','É a sua primeira vez: esta ordem foi pensada para a descoberta.'],
     rewatch:['Tem spoilers se for a sua primeira vez','Você já viu tudo: cada obra volta à sua data.'],
     replay:['Tem spoilers se for a sua primeira vez','Você já jogou tudo: cada obra volta à sua data.'],
     release:['Ano após ano','Tudo na ordem em que o público descobriu.'],

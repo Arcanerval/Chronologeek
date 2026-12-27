@@ -10,8 +10,8 @@ export default {
   "Monsterverse line complete": "Línea Monsterverse completada",
   "Reset your Monsterverse progress?": "¿Reiniciar tu progreso de Monsterverse?",
 
-  "If you’re here it’s either because you watched some of the movies and want to discover the expanded universe or because you want to discover the full universe. This guide is spoiler free like the others.":
-    "Si estás aquí, es porque has visto algunas de las películas y quieres descubrir el universo expandido, o porque quieres descubrir el universo completo. Esta guía no tiene spoilers, como las demás.",
+  "If you’re here it’s either because you watched some of the movies and want to discover the expanded universe or because you want to discover the full universe.":
+    "Si estás aquí, es porque has visto algunas de las películas y quieres descubrir el universo expandido, o porque quieres descubrir el universo completo.",
   "This guide follows the order the works came out, from 2014 to today, but you can switch back to a chronological version higher up.":
     "Esta guía sigue el orden en que salieron las obras, de 2014 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "Calendar": "Calendario",
