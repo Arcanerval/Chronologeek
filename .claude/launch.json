@@ -32,12 +32,7 @@
     },
     {
       "name": "faq",
-      "runtimeExecutable": "py",
-      "runtimeArgs": [
-        "_proto/serveur.py",
-        "8952",
-        "--faq"
-      ],
+      "url": "http://localhost:8952",
       "port": 8952
     },
     {
