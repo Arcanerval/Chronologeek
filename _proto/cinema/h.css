@@ -111,9 +111,6 @@ H2 .bu-sub .si{padding:2px 0}
 H2 .bu-sub.stack .arc{background:none;border:0;padding:0}
 /* l'accueil devient une ligne : un univers par arrêt, le décor suit */
 H2 .lines{position:relative;padding-top:0;background:#0e0e10}
-H2 #dec{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;z-index:0;pointer-events:none}
-H2 #dec i{position:absolute;inset:0;background-position:center 30%;background-size:cover;opacity:0;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
-H2 #dec i.on{opacity:.24}
 H2 .lines>.wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:30svh}
 H2 .l-grid{display:flex;flex-direction:column;gap:0;max-width:1060px;margin:0 auto}
 H2 .l-grid .slot{display:grid;grid-template-columns:72px 400px minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:26px;align-items:start;background:none;border:0;padding:22px 0;overflow:visible;transform:none;box-shadow:none}
@@ -207,9 +204,6 @@ H3 .l-grid .slot:not(.lock) .tl-img{aspect-ratio:16/9}
 H3 .l-grid .slot:not(.lock) .tl-nm{font-size:32px}
 H3 .l-grid .slot:not(.lock) .tl-d{display:none}
 }
-H2 #ntr span svg{display:block;width:100%;height:100%;overflow:visible}
-H2 #ntr .wb{fill:var(--hot,#f0c97c);stroke:#0e0e10;stroke-width:2.2}
-H2 #ntr .ww{fill:#0e0e10}
 H* .lines{background:#0e0e10}
 H* .t-nm{line-height:1.2;padding:2px 0 0;margin:-2px 0 -1px}
 H3 .bu-sub:not(.stack) .arc::before{bottom:28px}

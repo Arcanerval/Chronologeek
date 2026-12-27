@@ -563,11 +563,10 @@ const RES_RADAR = {
   bladerunner: ['bladerunner'], monsterverse: ['monsterverse'], godofwar: ['godofwar'],
 };
 const RES_NX = { d: 84.2, m: 141.15 };
-const RES_SR = { d: 76.08, m: 65.35 };
 const RES_AG = { d: 114.8, m: 223.05 };
 const RES_FX = { d: 30.85, m: 30.85 };
 
-// La place du plan de ligne (`#ln-map`) et de celui de l'accueil (`#metro`), que
+// La place du plan de ligne (`#ln-map`), que
 // les scripts de page dessinent en fin de corps : sur une connexion lente la page
 // se peint avant, plan vide, et le dessin poussait le billet « Commencer » de 50 à
 // 110 px sous le doigt (0,07 à 0,17 de décalage, mesuré le 22 décembre 2026).
@@ -581,7 +580,7 @@ const PALIERS = ['', '(min-width:385px)', '(min-width:721px)', '(min-width:881px
 function reservePlan(url) {
   const h = PLANS[url];
   if (!h) return '';
-  const sel = '.js #ln-map:empty,.js #metro:not(:has(svg))';
+  const sel = '.js #ln-map:empty';
   return '\n<style>' + h.map((v, i) => i && v === h[i - 1] ? '' :
     PALIERS[i] ? `@media${PALIERS[i]}{${sel}{min-height:${v}px}}` : `${sel}{min-height:${v}px}`).join('') +
     // écran bas : `tops.css` y retire 4 px au-dessus et 4 px au-dessous du plan ; la mesure se fait à 844 px de haut
@@ -590,7 +589,6 @@ function reservePlan(url) {
 
 function reservations(cle, langue) {
   const R = {};
-  if (cle === 'accueil') R.sr = RES_SR;
   if (cle === 'a-venir') R.ag = RES_AG;
   if (cle === 'nouveautes') R.fx = RES_FX;
   if (RES_RADAR[cle]) {
@@ -624,10 +622,9 @@ function reservations(cle, langue) {
     // une marge sur l'accroche : celle-ci est le premier enfant de `<main>`,
     // qui n'a ni padding ni bordure, et sa marge s'en échappait par fusion —
     // c'est `<main>` entier qui bougeait à la libération.
-    '<style>:root{--res-nx:var(--res-nx-d);--res-sr:var(--res-sr-d);--res-ag:var(--res-ag-d);--res-fx:var(--res-fx-d)}' +
-    '@media(max-width:560px){:root{--res-nx:var(--res-nx-m);--res-sr:var(--res-sr-m);--res-ag:var(--res-ag-m);--res-fx:var(--res-fx-m)}}' +
+    '<style>:root{--res-nx:var(--res-nx-d);--res-ag:var(--res-ag-d);--res-fx:var(--res-fx-d)}' +
+    '@media(max-width:560px){:root{--res-nx:var(--res-nx-m);--res-ag:var(--res-ag-m);--res-fx:var(--res-fx-m)}}' +
     '.res-nx main::before{content:"";display:block;height:var(--res-nx)}' +
-    '.res-sr #uni{margin-top:var(--res-sr)}' +
     '.res-ag .attract .wrap::after{content:"";display:block;order:5;height:var(--res-ag)}' +
     '.res-fx .attract .wrap::after{content:"";display:block;height:var(--res-fx)}' +
     // Le calendrier d'« À venir » est écrit quand `radar.json` revient, le
@@ -1275,7 +1272,7 @@ const AVANT_PLAN = [];
       const acc = ROUTES.find(x => x.cle === 'accueil')[langue];
       const fa = join(RACINE, acc.sortie);
       let h = readFileSync(fa, 'utf8');
-      const ancre = '<div class="wrap ticket-row" id="resume" hidden>'; // le billet reste sous la recherche, contre les timelines
+      const ancre = FAQ_ANCRE; // sous les timelines, avant les questions
       if (!h.includes(ancre)) { problemes.push(`${acc.url} : ancre du bandeau « ${s.cle} » introuvable`); continue; }
       if (h.includes(`id="av-ban-${s.cle}"`)) continue;
       h = h.replace(ancre, () => banniere(s, langue, r.trajets) + '\n' + ancre);

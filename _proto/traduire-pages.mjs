@@ -112,7 +112,7 @@ for (const s of ['Chronologeek — Avatar Legends (proto E)', 'Opening Credits',
    comme sur un plan, et les mots que le métro écrit pareil dans les deux
    langues. */
 for (const s of ['SW', 'MCU', 'DC', 'AV', 'ST', 'TWD', 'DA', 'AC', 'DCA', 'JW', 'TW', 'RE', 'BR', 'MV', 'BL', 'ZL', 'GOW', 'AVP',
-                 'DD', 'Station', 'Terminus', 'stations,', '· station', 'stations ·', '· from']) identiques.add(s);
+                 'DD', 'Nexus', 'Station', 'Terminus', 'stations,', '· station', 'stations ·', '· from']) identiques.add(s);
 
 function ajoute(fr, en) {
   fr = net(fr); en = net(en);
@@ -757,7 +757,7 @@ const TRADUCTIONS = [
   ['D’autres univers sont en préparation.', 'More universes are on the way.'],
   ['Correspondance', 'Connection'],
   ['œuvres · Star Wars', 'works · Star Wars'],
-  ['NEXUS · GARE CENTRALE', 'NEXUS · CENTRAL STATION'],
+  ['Gare centrale', 'Central Station'],
   // la page Star Wars
   ['Plan de la ligne Star Wars', 'Star Wars line map'],
   ['Arrêts', 'Stops'],
@@ -868,7 +868,6 @@ const EXPRESSIONS = [
   // justement cette version : la page de prod anglaise ne l'affiche
   // nulle part, alors que la française le pose 1 fois. On fait pareil.
   // ── l'accueil « ligne de métro » : l'accord et l'espace fine ────
-  ["' ères, '+x.total+' œuvres, '+p.done+' vues'", "' eras, '+x.total+' works, '+p.done+' seen'"],
   ["(e[1]?e[1]+' œuvre'+(e[1]>1?'s':''):'Événement')+(e[2]?' · dès '",
    "(e[1]?e[1]+' work'+(e[1]>1?'s':''):'Event')+(e[2]?' · from '"],
   ["/x.total*100)+' %'", "/x.total*100)+'%'"],

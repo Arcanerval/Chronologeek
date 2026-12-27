@@ -92,10 +92,7 @@ html[data-v=h] .bu-chk[aria-checked=true]{background:var(--uni)}
 html[data-v=h] .bu.done .bu-side::before{display:none}
 html[data-v=h]:not([data-h]) .bu-tags .b,html[data-v=h] .bu-note{color:var(--paper)}
 html[data-v=h] .bu-panel{background:rgba(14,14,16,.9)}
-#ntr{position:fixed;z-index:3;left:0;top:46vh;width:64px;height:40px;margin:-20px 0 0 -32px;transform:translateX(var(--x,40px)) rotate(90deg);opacity:0;pointer-events:none;transition:opacity .2s}
-#ntr.on{opacity:1}
-#ntr span{display:block;width:100%;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat}
-@media(max-width:720px){#ntr{width:46px;height:30px;margin:-15px 0 0 -23px}
+@media(max-width:720px){
 html[data-v=h] .rows::before,html[data-v=h] .rows::after{left:calc(var(--rail)/2 - 3px)}
 html[data-v=h] .stn-txt::before{display:none}
 html[data-da=c][data-v=h] .stn-txt{margin:0;padding:0 20px;bottom:calc(var(--hud-h,50px) + 30px)}

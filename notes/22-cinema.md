@@ -26,7 +26,11 @@ Il habille les pages existantes : données, moteur, URL et clés du navigateur n
 
 - Le menu se cache selon le sens du défilement, et rien d'autre. Il revient au clavier (`focusin`) ou en remontant de 24 px.
 - Grosse sortie : `fond`, `fondBandeau`, `arret` de `SORTIES` (`avant.mjs`), voies `#officiel`, `#chronologeek`, `#saga`, `#tout`.
-- « Prochain départ » entre la recherche et les timelines, avant `#resume`. Barre du bas : un tronçon par univers, de largeur égale, sans véhicule.
+- **La Descente** : le haut (`.tete`), la recherche, la plaque du Nexus et son billet (`.gare`), puis les lignes. Dessin dans `descente.css` (préfixe `Z*`, le plus fort), moteur dans `CG_PLAN` d'`e-accueil.html`.
+- Les cases `.slot` de `.ici` restent **la source** (texte, mois, chiffres, bouton) : `CG_PLAN` les lit, puis les remplace par les rangées avant le premier affichage. Un script qui cherche une case après coup vise `.cel[data-u]`.
+- Image du billet : table `ERES`, une par station de `E`, même ordre (« chemin\|cadrage » pour une image à recadrer). `cablage.mjs` compte.
+- Véhicule d'une ligne : table `VEH` (fichier, largeur, hauteur) ; sans silhouette, le petit train.
+- La grosse sortie passe sous les timelines, avant les questions. Barre du bas : un tronçon par univers, de largeur égale, sans véhicule.
 - **Jamais d'`overflow:hidden` sur `<body>`** : il devient une zone de défilement et le bandeau collant part en haut de la page. Le verrou du menu ouvert est sur `<html>`.
 - Ce qui est collé sous le bandeau (`.sieve`, `.ztabs`) monte avec lui, même durée, même courbe, à toutes les largeurs.
 - Le mot « Univers » du titre prend l'encre de l'univers affiché derrière (`--ici`, posé par `hero()`).
@@ -54,4 +58,4 @@ Il ne s'ouvre seul que sur les pages qui proposent découvrir **et** revoir ; `#
 - Hauteur du haut de page changée : `node _proto/mesurer-plans.mjs`, puis republier.
 - Le texte légal entier est au bas de la page Confidentialité, relevé dans le pied **des sources** : le corriger là. Les sources de données restent citées au pied.
 - **L'empreinte** (`_proto/empreinte.mjs`) : le billet, le plan, la barre du bas et la prochaine sortie dépendent des coches ; la page garde leur état fini (`cg-vue:<adresse>`) et le repose avant le premier affichage. Changer le balisage de ces blocs = augmenter `V`. Un contrôle de chargement se fait **avec des œuvres cochées**, sinon il ne voit rien.
-- Accueil : le script du plan est dans le `<head>` (`CG_PLAN`, `CG_BILLET`, `CG_TUILES`), joué sous chaque bloc.
+- Accueil : le script est dans le `<head>`, `CG_PLAN` se joue sous les lignes, `CG_TUILES` sous la barre du bas.

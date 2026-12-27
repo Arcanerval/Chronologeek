@@ -107,7 +107,7 @@
     // en descendant, on ne garde que la timeline ; tant que le premier écran est là, le bandeau du bas attend.
     // Seul le sens du défilement décide : un clic laissait le focus dans le bandeau, et il ne partait plus.
     // `der` suit le point le plus haut (bandeau montré) ou le plus bas (caché) : un sursaut de 24 px ne le rappelle pas.
-    var der=scrollY,cache=false,hero=$('.ln-hero')||$('.plan')||$('.av-hero');
+    var der=scrollY,cache=false,hero=$('.ln-hero')||$('.tete')||$('.av-hero');
     function cacher(o){cache=o;der=Math.max(0,scrollY);H.classList.toggle('bas',o);if(o)$$('.lang-pick[open]',hd).forEach(function(l){l.removeAttribute('open')})}
     // au clavier, il revient dès qu'on y entre
     hd.addEventListener('focusin',function(){if(cache)cacher(false)});
@@ -236,26 +236,6 @@
       x[1].id='rp'+i;x[1].hidden=true;g.appendChild(b);
       b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';$$('.rpb',g).forEach(function(z,j){var u=!o&&z===b;z.setAttribute('aria-expanded',String(u));reps[j][1].hidden=!u})})});
     it.parentNode.insertBefore(g,it);reps.forEach(function(x){it.parentNode.insertBefore(x[1],it)});
-  })();
-
-  /* ── L'ACCUEIL EN LIGNE : le décor est celui de l'univers à hauteur du train ── */
-  (function(){
-    var gr=$('.l-grid');if(!gr||!accueil)return;
-    var A=$('.lines'),dec=fait('div');dec.id='dec';dec.setAttribute('aria-hidden','true');A.insertBefore(dec,A.firstChild);
-    var S=$$('.slot',gr),cur=-1,tr=fait('span','','<span></span>');tr.id='ntr';tr.setAttribute('aria-hidden','true');document.body.appendChild(tr);
-    auDefil.push(function(){
-      var zz=zoom(tr),y=(tr.offsetTop+tr.offsetHeight/2)*zz,n=-1,g=gr.getBoundingClientRect(),w=$('.tl-wag svg',gr);
-      if(w&&!tr.firstChild.firstChild)tr.firstChild.appendChild(w.cloneNode(true));
-      S.forEach(function(s,i){if(!s.hidden&&s.getBoundingClientRect().top<=y&&s.offsetHeight)n=i});
-      tr.classList.toggle('on',g.top<y&&g.bottom>y);tr.style.setProperty('--x',(g.left/zz+(pc.matches?36:26))+'px');
-      n=Math.max(0,n);if(n===cur||g.top>innerHeight*1.5)return;cur=n;
-      var im=$('img',S[n]);if(!im)return;
-      var k='d'+n,e=$('[data-k="'+k+'"]',dec);
-      if(!e){e=fait('i');e.dataset.k=k;var u=im.getAttribute('src');if(!pc.matches&&S[n].href)u=u.replace('/images/m/','/images/h/');e.style.backgroundImage='url("'+u+'")';dec.appendChild(e);e.offsetWidth}
-      $$('i',dec).forEach(function(x){x.classList.toggle('on',x===e)})});
-    // un compteur à zéro n'apprend rien, le total suffit
-    var mt=$('#metro'),zero=function(){$$('text',mt).forEach(function(t){var b=$('tspan.b',t);if(b)t.classList.toggle('vide',b.textContent.trim()==='0')})};
-    if(mt){new MutationObserver(zero).observe(mt,{childList:true,subtree:true});zero()}
   })();
 
   /* ── LA CASE À HAUTEUR DU TITRE : une œuvre à sous-liste est haute, son arrêt reste en face de son titre ── */

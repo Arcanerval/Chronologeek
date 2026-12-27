@@ -33,7 +33,7 @@ Le dessin est recouvert par « Cinéma » (`notes/22-cinema.md`). Ici, la struct
 - Codes : AV, ST, TWD, DA, AC, DCA, JW, TW, RE (`CODES` de `reglages.mjs`). Sans table `RT` (ni « Trajet restant » ni « de trajet ») : Avatar, Dragon Age, Assassin's Creed, The Witcher, Resident Evil.
 - Star Trek : une station sans arrêt (21e siècle) n'est pas sur le plan ; bandeaux de spoil hors ligne ; images dans les données.
 - Assassin's Creed : le présent en or, les souvenirs dessous en `--memory`.
-- **Accueil** : tables `U` et `E` en `i18n-off`, `E` recalculée. Cartes avec départ, terminus et wagon (`BOUTS`) ; `INDEP` pour les réseaux d'univers indépendants. Un grand nombre `<b>1 028</b>` devient `1,028` en anglais. Clés de stockage irrégulières (`cg-proto-re`) : table de correspondance de `read()`.
+- **Accueil** : tables `U` et `E` en `i18n-off`, `E` recalculée. Le dessin : `notes/22-cinema.md`. Un grand nombre `<b>1 028</b>` devient `1,028` en anglais. Clés de stockage irrégulières (`cg-proto-re`) : table de correspondance de `read()`.
 - **À venir** : la ligne est le temps, rien ne s'y coche. `<span class="fx" hidden>` est l'ancre de l'agenda, ne pas la retirer. **Tous les univers sont dans l'accroche et les filtres**, suivis ou non (Niko : aucun n'est officiellement terminé). `UNIS` de l'agenda ne liste que ceux qui ont une sortie au radar.
 - **Nouveautés** : remonte le temps, finit au « Terminus · Aux origines ». Une ouverture est un nœud (`BANNIERE`). `#log` et `#tag-t` doivent rester.
 - **Dossiers** : `.slot[data-u="dossier-sw"]` porte « Tout exporter ». Noms courts de `E` à la main.

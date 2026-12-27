@@ -34,7 +34,7 @@ const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
 
 /* ── La feuille ─────────────────────────────────────────────────────────── */
 
-const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'pages', 'accueil', 'fiche', 'reglages'];
+const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'pages', 'accueil', 'descente', 'fiche', 'reglages'];
 
 function regles(css) {
   return css.replace(/\{([^{}]*)\}/g, (_, b) => '{' + b.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean)
@@ -53,12 +53,13 @@ const scoper = css => css.replace(/(html(?:\[data-da=c\]|:not\(\[data-da="0"\]\)
 function variantes(css) {
   return css.replaceAll('H* ', 'html[data-h]:not(#z) ').replace(/\bH([1234]) ([^,{]+)/g, (t, n, reste) => {
     if (n === '4') return 'html[data-h="4"]:not(#z):not(#y):not(#x) ' + reste;
-    const ep = reste.includes('.bu-sub'), acc = /\.(l-grid|lines|plan)|#dec|#ntr/.test(reste);
+    const ep = reste.includes('.bu-sub'), acc = /\.(l-grid|lines|plan)/.test(reste);
     const aussi = { 1: !ep && !acc, 2: acc, 3: ep }[n];
     return (aussi ? `html:is([data-h="${n}"],[data-h="4"])` : `html[data-h="${n}"]`) + ':not(#z):not(#y) ' + reste;
   });
 }
 const tetes = css => css.replace(/([PR])\*/g, (_, x) => `html[data-t][data-h]:not(#z):not(#y):not(#x):not(#w):not(#v)${x === 'R' ? ':not(#u)' : ''}`)
+  .replaceAll('Z*', 'html[data-t][data-h]:not(#z):not(#y):not(#x):not(#w):not(#v):not(#u):not(#t)')
   .replaceAll('T*', 'html[data-t][data-h]:not(#z):not(#y):not(#x)')
   .replace(/(?<![\w-])M([12])(?=[ {.])/g, 'html[data-m="$1"][data-t][data-h]:not(#z):not(#y):not(#x)')
   .replace(/(?<![\w-])T([123])(?=[ {])/g, 'html[data-t="$1"][data-h]:not(#z):not(#y):not(#x):not(#w)');
@@ -110,7 +111,7 @@ const elaguer = css => css.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel, corps) => {
 
 export function feuille(repli) {
   const etapes = { socle: scoper, c: scoper, h: variantes, ultime: variantes, epure: variantes,
-    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, pages: tetes, accueil: tetes, fiche: tetes, reglages: tetes };
+    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, pages: tetes, accueil: tetes, descente: tetes, fiche: tetes, reglages: tetes };
   const css = ORDRE.map(f => {
     const nu = lire(f + '.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ');
     return important((etapes[f] || (x => x))(nu));
@@ -343,10 +344,10 @@ const TYPES = (() => {
   if (t.length < 12) throw new Error('cinema : couleurs de type illisibles dans e-app.js');
   return `<style>:root{${[...new Set(t)].join(';')}}</style>\n`;
 })();
-const SUIVRE = '<script>(function(H){var q=function(s){return document.querySelector(s)},f=function(){H.classList.toggle("sommet",scrollY<90);var h=q(".ln-hero")||q(".plan")||q(".av-hero");' +
+const SUIVRE = '<script>(function(H){var q=function(s){return document.querySelector(s)},f=function(){H.classList.toggle("sommet",scrollY<90);var h=q(".ln-hero")||q(".tete")||q(".av-hero");' +
   'if(h)H.classList.toggle("haut",h.getBoundingClientRect().bottom>innerHeight*.45)};addEventListener("scroll",f,{passive:true});addEventListener("load",function(){removeEventListener("scroll",f)})})(document.documentElement)</script>\n';
 export const LIEN = TYPES + SUIVRE + '<link rel="stylesheet" href="/cinema.css" media="screen"/>\n' +
-  '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#dec,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}' +
+  '<style media="print">.upd,.nx-hote,.guide,.rpg,.aig-p,.v-tr,.fil,.hors,#ndx,.ndx-v,#sauv,.av-ban{display:none!important}' +
   '.stn,.stn-txt{opacity:1!important;transform:none!important}</style>';
 const APP = readFileSync(join(ICI, 'e-app.js'), 'utf8').replace(/\r\n/g, '\n');
 export const FIN = '<script src="/cinema.js"></script>';
@@ -372,7 +373,9 @@ export function habiller(h, { genre, langue, U, moi, univ, ou, problemes }) {
     pose(/[ \t]*else if\([^\n]*\) poseAsk\(\);\r?\n/, '', 'ouverture de la question d’entrée');
   voies(h, langue, moi, pose, problemes, ou);
 
-  if (genre === 'accueil') { pose(/(<div class="m-hd">\s*<h1>[\s\S]*?<\/h1>)/, '$1<script>CIN_T()</script>', 'titre'); pose(/<script>CG_BILLET\(\);<\/script>/, m => m + PRET, 'fin du premier écran'); pose(/<\/head>/i, () => ATTENDRE + '</head>', 'attente'); return h; }
+  if (genre === 'accueil') { pose(/(<div class="m-hd">\s*<h1>[\s\S]*?<\/h1>)/, '$1<script>CIN_T()</script>', 'titre'); pose(/<script>CG_PLAN\(\);<\/script>/, m => m + PRET, 'fin du premier écran');
+    // « Dix-neuf » ne se coupe pas à son trait d'union
+    pose(/(<span class="m-l">)([\s\S]*?)(<\/span>)/, (_, a, t, z) => a + t.replace(/\p{L}+-\p{L}+/gu, '<span class="nb">$&</span>') + z, 'accroche', false); pose(/<\/head>/i, () => ATTENDRE + '</head>', 'attente'); return h; }
 
   // le haut de page : la première phrase répète le compteur, celle de la progression reste
   pose(/(<div class="ln-head">[\s\S]*?<\/h1>[\s\S]*?<\/div>)/, '$1<script>CIN_T()</script>', 'titre');

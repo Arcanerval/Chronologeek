@@ -94,19 +94,12 @@ P* .rc-b:hover{background:#fffdf7}
 P* :is(.rc-b,.duo .go):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 
 /* ── D'UN BLOC À L'AUTRE : le décor des univers sort du noir et y retourne, sans bord franc ── */
-P* #uni{position:relative;margin-top:0;border:0}
-P* #uni::after{content:'';position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(#0e0e10,transparent) top/100% min(56svh,460px) no-repeat,linear-gradient(transparent,#0e0e10) bottom/100% min(56svh,460px) no-repeat}
-P* #uni>.wrap{padding-bottom:28px}
 P* #faq{margin-top:0;border:0}
 P* #faq>.wrap{padding-top:28px}
 /* le nom de l'univers prend la couleur de celui dont l'image est derrière */
 P* .m-hd h1 .nm em{color:var(--ici,var(--sw));transition:color .6s cubic-bezier(.16,1,.3,1)}
 
 /* ── LA BARRE DU BAS : un tronçon par univers, qui y mène ; aucune couleur tant que rien n'est coché ── */
-/* le billet est à cheval sur le bord du décor, entre la recherche et « Toutes les lignes » */
-P*[data-g=accueil] .ticket-row{margin:30px auto -46px}
-P*[data-g=accueil] .ticket-row+.lines{margin-top:0}
-P*[data-g=accueil] .ticket-row:not([hidden])+.lines>.wrap{padding-top:104px}
 P*[data-g=accueil] .hud{padding:0 20px;padding-bottom:env(safe-area-inset-bottom,0px)}
 P*[data-g=accueil] .hud .in{flex-wrap:nowrap;gap:22px;max-width:1280px;min-height:54px}
 P*[data-g=accueil] .hud .in>b{font:900 24px/1 var(--bs)}

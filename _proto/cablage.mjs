@@ -153,6 +153,10 @@ for (const u of univers) {
   const ligneE = F.accueil.slice(F.accueil.indexOf('var E='), F.accueil.indexOf(';', F.accueil.indexOf('var E=')));
   note(u, "NAMES de l'accueil (barre de reprise)", new RegExp(`"u":"${exp || u.cle}"[^}]*"name":"`).test(ligneU));
   note(u, "stations du plan de l'accueil (table E)", ligneE.includes(`"${exp || u.cle}":[[`));
+  // l'image de chaque ère, pour le billet : autant d'images que de stations, ou aucune
+  const cl = exp || u.cle, eres = JSON.parse(F.accueil.match(/var ERES=(\{.*?\});/)[1])[cl];
+  const nE = JSON.parse(F.accueil.match(/var E=(\{.*?\});/)[1])[cl]?.length;
+  note(u, `images des ères de l'accueil (ERES : ${eres?.length} pour ${nE} stations)`, !eres || eres.length === nE);
   // 9. le journal
   note(u, 'table UNI des Nouveautés', new RegExp(`\\b${exp || u.cle}:\\s*\\[`).test(F.news));
   // 10. les ajouts perso

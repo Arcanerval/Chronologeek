@@ -381,11 +381,11 @@ window.CG_RES = function(cle, h){
     bladerunner: v('spinner', 204, 74), monsterverse: v('porteavions', 250, 138, .25),
     marvel: v('helicarrier', 250, 128), assassinscreed: v('aigle', 123, 146), dcanimation: v('batmobile', 250, 93),
     borderlands: v('helios', 88, 146), zelda: v('paravoile', 222, 146),
-    godofwar: v('barque', 250, 110, .25), pokemon: v('velo', 173, 146)
+    godofwar: v('barque', 250, 110, .25), pokemon: v('velo', 173, 146), alienpredator: v('nostromo', 217, 146)
   };
   // les noms des protos et du Dossier
   VEHICULES['star-wars'] = VEHICULES['dossier-star-wars'] = VEHICULES.starwars;
-  VEHICULES.twd = VEHICULES.walkingdead; VEHICULES.jurassic = VEHICULES.jurassicworld;
+  VEHICULES.twd = VEHICULES.walkingdead; VEHICULES.jurassic = VEHICULES.jurassicworld; VEHICULES.avp = VEHICULES.alienpredator;
   var route = ((window.CG_CHEMIN || location.pathname).split('/').filter(Boolean).pop() || '')
     .replace(/\.html$/, '').replace(/^en?-/, '');
   // `CG_CHEMIN` : la page d'une ligne (`/arrowverse`) parle au nom de son
@@ -1301,12 +1301,7 @@ function cgBillet(){
     '  font-weight:800;font-size:14px;letter-spacing:.07em;text-transform:uppercase;',
     '  cursor:pointer;color:var(--hot);background:none;border:2px solid var(--hot);',
     '  padding:6px 16px;text-decoration:none;white-space:nowrap}',
-    '.sg:hover,.sg:focus-visible{color:var(--ink);background:var(--hot)}',
-    /* Dans la case « Bientôt » de l'accueil, le bouton est seul et le reste
-       de la case est centré. Le filet de séparation tombe, lui : la mention
-       « En cours » en pose déjà un juste au-dessus, et deux traits à onze
-       pixels l'un de l'autre se lisent comme une erreur de mise en page. */
-    '.slot.lock .sg-p{margin-top:11px;padding-top:0;border-top:none}'
+    '.sg:hover,.sg:focus-visible{color:var(--ink);background:var(--hot)}'
   ].join('');
 
   function pose(){
@@ -2024,7 +2019,7 @@ function cgBillet(){
   'use strict';
 
   /* L'accueil est la seule page qui aligne des cases d'univers. */
-  if (!document.querySelector('.slot[data-u]')) return;
+  if (!document.querySelector('.slot[data-u],.cel[data-u]')) return;
 
   var FR = document.documentElement.lang !== 'en';
 
@@ -3137,7 +3132,7 @@ function cgBillet(){
    ══════════════════════════════════════════════════════════════════ */
 (function(){
   'use strict';
-  if (!document.querySelector('.slot[data-u]')) return;
+  if (!document.querySelector('.slot[data-u],.cel[data-u]')) return;
   var FR = document.documentElement.lang !== 'en';
   var CLES = { sw: 'cg-proto-sw', mcu: 'cg-proto-mcu', dc: 'cg-proto-dc', avatar: 'cg-proto-avatar',
     startrek: 'cg-proto-st', twd: 'cg-proto-twd', dragonage: 'cg-proto-dragonage',
@@ -3607,8 +3602,8 @@ function cgBillet(){
    ══════════════════════════════════════════════════════════════════ */
 (function(){
   'use strict';
-  var lock = document.querySelector('.slot.lock');
-  if (!lock || !document.querySelector('.slot[data-u]')) return;
+  var lock = document.querySelector('.chantier');
+  if (!lock || !document.querySelector('.slot[data-u],.cel[data-u]')) return;
   var FR = document.documentElement.lang !== 'en';
   var GC = 'https://arcanerval.goatcounter.com';
   var CANDIDATS = [
@@ -3740,7 +3735,7 @@ function cgBillet(){
   }
 
   function pose(){
-    var p = lock.querySelector('.sg-p');
+    var p = document.querySelector('.chantier .sg-p');
     if (!p || p.querySelector('.sg-vote')) return;
     var b = document.createElement('button');
     b.type = 'button';
@@ -3773,7 +3768,7 @@ function cgBillet(){
    ══════════════════════════════════════════════════════════════════ */
 (function(){
   'use strict';
-  if (!document.querySelector('.slot[data-u]')) return;
+  if (!document.querySelector('.slot[data-u],.cel[data-u]')) return;
   var FR = document.documentElement.lang !== 'en';
   var MOIS = FR ? ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
                 : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -6130,8 +6125,8 @@ window.CG_KO = function(box, relance){
 (function(){
   var FR = document.documentElement.lang !== 'en';
 
-  var ancre = document.getElementById('uni');
-  if (!ancre || !document.querySelector('.slot[data-u]')) return;
+  var ancre = document.getElementById('resume');
+  if (!ancre || !document.querySelector('.slot[data-u],.cel[data-u]')) return;
 
   var T = FR ? {
     ph:   'Busca un título: película, serie, juego, novela, cómic…',
@@ -6421,7 +6416,7 @@ window.CG_KO = function(box, relance){
     });
 
     /* le billet « Prochain départ » reste entre le champ et les timelines */
-    ancre.parentNode.insertBefore(bloc, document.getElementById('resume') || ancre);
+    ancre.parentNode.insertBefore(bloc, ancre);
     CG_RES('sr', bloc.getBoundingClientRect().height);
   }
 
@@ -8379,8 +8374,8 @@ window.CG_N = function(s){
   function ancre(){
     var i = document.getElementById('intro');
     if (i) return i.closest('.wrap') || i;
-    var s = document.querySelector('.slot[data-u]');
-    if (s) return s.parentNode;
+    var s = document.querySelector('.slot[data-u],.cel[data-u]');
+    if (s) return document.querySelector('.tete .outils') || s.parentNode;
     return document.getElementById('cal');
   }
   function rappel(){
@@ -8395,7 +8390,7 @@ window.CG_N = function(s){
     } else {
       /* sur une page qui a des entrées, seulement ce qu'elle a vraiment retiré ;
          ailleurs (accueil, Dossiers), tout ce qui est réglé */
-      var global = !S && O.masque && !!document.querySelector('.slot[data-u]');
+      var global = !S && O.masque && !!document.querySelector('.slot[data-u],.cel[data-u]');
       if ((S && S.reste < S.total) || global) {
         var l = labels(), noms = (O.o.t || []).filter(function(k){ return global ? PLUR[k] || l[k] : l[k] && (!S.t || S.t[k]); })
           .map(function(k){ return global && PLUR[k] ? PLUR[k][EN ? 1 : 0] : l[k]; });

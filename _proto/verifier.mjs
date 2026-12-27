@@ -207,7 +207,7 @@ async function relever(largeur) {
   }
 
   // La place réservée au plan (`plans.json`) contre sa vraie hauteur.
-  const plan = document.querySelector('#ln-map,#metro');
+  const plan = document.querySelector('#ln-map');
   if (plan && plan.querySelector('svg')) {
     const vide = plan.cloneNode(false);
     vide.removeAttribute('style');
@@ -370,7 +370,7 @@ async function main() {
       if (f) urls.push(`/${base}/${u.name}/${f.replace(/\.html$/, '')}`);
     }
   }
-  if (FILTRES.length) urls = urls.filter(u => FILTRES.some(f => u.includes(f)));
+  if (FILTRES.length) urls = urls.filter(u => FILTRES.some(f => f === 'accueil' ? /^\/(\w\w\/)?$/.test(u) : u.includes(f)));
   // `--part=2/3` : le deuxième tiers des pages, pour en lancer trois de front
   const part = (process.argv.find(x => x.startsWith('--part=')) || '').match(/(\d+)\/(\d+)/);
   if (part) urls = urls.filter((_, i) => i % part[2] === part[1] - 1);

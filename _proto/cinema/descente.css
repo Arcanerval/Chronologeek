@@ -1,0 +1,164 @@
+/* ═══ LA DESCENTE : le haut de l'accueil, le Nexus et son billet, les lignes et leurs univers.
+   Z* passe sur tout le dessin. Le HTML est dessiné par le script d'`e-accueil.html`. ═══ */
+Z* .plan{padding:0;background:#0e0e10;overflow:clip}
+Z* .plan::before{display:none}
+Z* .metro{max-width:none;margin:0;min-height:0}
+Z* .metro .m-row{opacity:1;color:#fffdf7;text-decoration:none}
+.metro .im{display:block;overflow:hidden;background:#1b1b20}
+.metro .im img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:scale .5s cubic-bezier(.16,1,.3,1)}
+.tronc{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.tronc path{fill:none;stroke-linejoin:round}
+.qu{display:block;overflow:visible}
+.ql,.sl{stroke:var(--c)}
+.qr{stroke:#0e0e10;opacity:.62}
+.metro :is(.m-row,.cel,.vg) .nm{font:900 24px/1 var(--bs);letter-spacing:.015em;text-transform:uppercase;transition:color .2s}
+.metro .ct{font:800 20px/1 var(--bs);letter-spacing:.03em;white-space:nowrap}
+.metro .ct em{font-style:normal;color:var(--hot)}
+.metro .de{font:500 15px/1.45 var(--ch);color:rgba(255,253,247,.82)}
+.metro .m-row.lit .nm,.metro .m-row:focus-visible .nm{color:var(--c)}
+.metro .m-row:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.metro .m-row:hover .nm{color:var(--c)}.metro .m-row:hover .im img{scale:1.05}}
+.cd{display:grid;place-items:center;background:var(--c);color:#0e0e10;border:3px solid #0e0e10;border-radius:3px;font:900 19px/1 var(--bs);letter-spacing:.03em}
+.cd.w{color:#fff}
+.outils{position:relative;z-index:3}
+Z* .outils .ticket-row{margin:20px auto 0;padding:4px 14px}
+
+.plan{--qh:36px}
+.tete{position:relative;z-index:1;isolation:isolate}
+Z* .tete .m-bg{inset:0 0 58px;z-index:-1}
+.tete::after{content:'';position:absolute;inset:0 0 58px;z-index:-1;background:linear-gradient(rgba(14,14,16,.55),rgba(14,14,16,.2) 24%,rgba(14,14,16,.44) 58%,#0e0e10)}
+.tete-in{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-sizing:border-box;min-height:min(74svh,720px);padding:106px 28px 0}
+Z* .tete .m-hd{gap:12px}
+Z* .tete .m-hd h1 .nm{text-shadow:0 2px 18px rgba(8,8,10,.55)}
+Z* .tete .m-dek .m-l{white-space:normal;text-wrap:balance}
+Z* .tete .m-dek{color:#fffdf7;text-shadow:0 1px 8px rgba(8,8,10,.9)}
+.tete .outils{width:100%;margin-top:20px}
+Z* .tete .sr{padding:0}
+/* la place du champ de recherche, que le script pose après coup */
+.tete .outils:not(:has(>.sr))::before{content:'';display:block;height:54px}
+@media(max-width:719px){.tete .outils:not(:has(>.sr))::before{height:49px}}
+Z* .tete .sr-box{background:#0e0e10;border:2px solid #fffdf7;border-radius:3px}
+Z* .tete .sr-box:focus-within{border-color:var(--hot)}
+
+/* le Nexus : la plaque de la gare entre ses filets. Dessous, le billet de reprise à la couleur de l'univers,
+   avec l'image de l'ère où l'on en est ; rien en cours, la plaque seule. Les lignes partent à quelques pixels dessous */
+.plan{--ph:58px;--bw:680px}
+.plan:has(.gare[hidden]){--ph:72px;--bw:640px}
+Z* .outils .gare.ticket-row{display:block;position:relative;width:min(100%,var(--bw));box-sizing:border-box;margin:26px auto 0;padding:0;background:none}
+Z* .gare[hidden] .ticket{display:none}
+.gare[hidden] .plq{border-radius:3px}
+.gare:not([hidden]) .plq{--cr:radial-gradient(circle 9px at 0 calc(100% + 1.5px),#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% + 1.5px),#0000 96%,#000) 100% 0/51% 100% no-repeat;-webkit-mask:var(--cr);mask:var(--cr)}
+.plq{position:relative;display:flex;align-items:center;justify-content:center;gap:.42em;height:var(--ph);box-sizing:border-box;padding:2px 20px 0;background:var(--plq,#fffdf7);color:#0e0e10;font:800 21px/1 var(--bs);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-radius:3px 3px 0 0}
+.plq::before,.plq::after{content:'';flex:1;height:9px;border:solid #0e0e10;border-width:3px 0 2px;translate:0 -1px}
+.plq::before{margin-right:.5em}.plq::after{margin-left:.5em}
+.plq b{font-weight:900;font-size:1.72em;letter-spacing:.03em}
+
+Z* .gare .ticket,Z* .gare .ticket:hover{--k:#0e0e10;display:grid;grid-template-columns:204px minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:0 18px;width:100%;min-height:139px;margin:0;border-top:3px solid #0e0e10;--cr:radial-gradient(circle 9px at 0 1.5px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 1.5px,#0000 96%,#000) 100% 0/51% 100% no-repeat;padding:0 20px 0 0;transform:none;background:var(--c);color:var(--k);border-radius:0 0 3px 3px;-webkit-mask:var(--cr) border-box;mask:var(--cr) border-box}
+Z* .gare.w .ticket{--k:#fffdf7}
+Z* .gare .ticket:focus-visible{outline:3px solid var(--k);outline-offset:-7px}
+Z* .gare .ticket::before,Z* .gare .ticket::after{display:none}
+Z* .gare .ticket :is(.t-k,.t-nm,.t-st,.t-pc){color:var(--k);opacity:1}
+.bil-im{grid-row:1/3;grid-column:1;align-self:stretch;position:relative;border-right:3px solid #0e0e10;overflow:hidden;background:#1b1b20}
+.bil-im img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--cad,center 25%)}
+Z* .gare .ticket .t-stub{grid-row:1/3;grid-column:1;place-self:end start;z-index:1;width:58px;height:34px;margin:0 0 10px 10px;border:3px solid #0e0e10;border-radius:3px;background:var(--c)}
+Z* .gare .ticket .t-stub span{font-size:21px;color:var(--k)}
+Z* .gare .ticket .t-stub::after,Z* .gare .ticket .t-stub::before{display:none}
+Z* .gare .ticket .t-txt{grid-column:2;align-self:end;padding:14px 0 0}
+Z* .gare .ticket .t-nm{font-size:34px;line-height:.95;margin:3px 0 4px}
+Z* .gare .ticket .t-st{white-space:normal;text-wrap:balance}
+Z* .gare .ticket .t-pc{grid-column:3;align-self:end;justify-self:end;margin:0;font-size:46px;line-height:.95;border:0;padding:0}
+Z* .gare .ticket .t-go{grid-column:3;grid-row:2;align-self:center;min-height:42px;margin:8px 0 12px}
+.prg{grid-column:2;grid-row:2;display:flex;align-items:center;height:44px}
+.prg svg{display:block;width:100%;height:auto;overflow:visible}
+.prg .ql{stroke:var(--k)}
+.prg .qr{stroke:var(--c);opacity:.68}
+
+.plan .ici{position:relative;padding-bottom:84px}
+.rgd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--L) minmax(0,1fr);padding-top:var(--ry)}
+.fsc{position:relative;display:flex;flex-direction:column;margin-top:calc(-1*var(--ry));grid-column:2;grid-row:1}
+.fsc svg{display:block;flex:none;overflow:visible}
+.fsc path:not([fill]){fill:none}
+.fsc .sui{flex:1 1 0;min-height:0;margin:-3px 0}
+.cel{position:relative;display:block;grid-row:1;min-width:0}
+.cel.g{grid-column:1;margin:0 var(--g) 0 var(--bord)}
+.cel.d{grid-column:3;margin:0 var(--bord) 0 var(--g)}
+.hau{position:relative;display:block}
+.sor,.srt{display:block}
+.sor{overflow:hidden}
+.cel .im{aspect-ratio:16/9}
+.cel .qz{position:relative;display:flex;align-items:center;height:var(--qh);margin-top:calc((var(--qw) - var(--qh))/2 + var(--ec))}
+.cel .qu{width:100%;height:auto;flex:none}
+.cel .cd{position:absolute;bottom:calc(var(--qh)/2);translate:0 50%;width:58px;height:34px;box-sizing:border-box}
+.cel.g .cd{right:0}.cel.d .cd{left:0}
+.cel .tx{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:7px 18px;margin-top:1px}
+.cel.g .tx{flex-direction:row-reverse}
+.metro .cel .nm{font-size:clamp(28px,4.9vw - 25px,50px);line-height:.95}
+.cel .ct{font-size:25px}
+.cel :is(.de,.maj){flex:1 0 100%}
+.cel .de{text-wrap:balance;font-size:15.5px}
+.cel.g :is(.de,.maj){text-align:right}
+.maj{display:flex;flex-wrap:wrap;gap:3px 16px;font:700 17px/1.1 var(--bs);letter-spacing:.035em;color:rgba(255,253,247,.76)}
+.cel.g .maj{justify-content:flex-end}
+.metro [class] .m-row.cel.lit .nm{color:#fffdf7}
+.metro .rgd.passe .m-row.cel .nm,.metro .rgd .m-row.cel:focus-visible .nm{color:var(--c)}
+@media(hover:hover) and (pointer:fine){.metro .rgd .m-row.cel:hover .nm{color:var(--c)}}
+.chantier .qz::before{content:'';width:100%;height:var(--qw);background:repeating-linear-gradient(90deg,#77757f 0 22px,transparent 22px 34px)}
+Z* .chantier .sg{font:800 18px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;color:var(--hot);white-space:normal}
+.cel.chantier .de{flex:0 1 auto}
+
+/* l'image et son quai sortent du faisceau : deux glissements opposés, donc aucun repeint, et rien à rattraper */
+@keyframes d-g{from{transform:translateX(100%)}}
+@keyframes d-g2{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.rgd:not(.une) .hau{view-timeline:--hau block;view-timeline-inset:auto 50px}
+.rgd:not(.une) :is(.sor,.srt){animation:linear both;animation-timeline:--hau;animation-range:entry 0% entry 100%}
+.rgd:not(.une) :is(.g .sor,.d .srt){animation-name:d-g}
+.rgd:not(.une) :is(.d .sor,.g .srt){animation-name:d-g2}
+}
+.main .rgd:not(.une) :is(.g .sor,.d .srt){transform:translateX(calc((1 - var(--p,0))*100%))}
+.main .rgd:not(.une) :is(.d .sor,.g .srt){transform:translateX(calc((var(--p,0) - 1)*100%))}
+}
+@media(max-width:1099px){
+.plan{--qh:30px}
+.tete-in{min-height:0;padding:132px 24px 0}
+.cel .cd{width:46px;height:28px;font-size:16px}
+.metro .cel .nm{font-size:clamp(24px,3.15vw,32px)}
+.cel .ct{font-size:21px}
+.cel .de{font-size:14.5px}
+.maj{font-size:16px}
+}
+@media(max-width:719px){
+.plan{--qh:24px}
+.tete-in{padding:27vw 14px 0}
+Z* .tete .m-bg,.tete::after{bottom:44px}
+.tete .outils{margin-top:16px}
+.plan{--ph:46px}.plan:has(.gare[hidden]){--ph:58px;--bw:100%}.gare[hidden] .plq{font-size:19px}Z* .outils .gare.ticket-row{margin-top:18px}.plq{font-size:17px;padding:2px 16px 0}.plq::before,.plq::after{height:7px;border-width:2px 0}
+Z* .gare .ticket,Z* .gare .ticket:hover{grid-template-columns:100px minmax(0,1fr) auto;gap:0 11px;min-height:112px;padding:0 14px 0 0}
+Z* .gare .ticket .t-stub{width:40px;height:25px;margin:0 0 7px 7px;border-width:2px}Z* .gare .ticket .t-stub span{font-size:15px}
+Z* .gare .ticket .t-txt{padding-top:11px}Z* .gare .ticket .t-nm{font-size:25px}Z* .gare .ticket .t-pc{font-size:33px}Z* .gare .ticket .t-go{display:none}
+.prg{grid-column:2/4;height:36px}
+.cel .cd{width:34px;height:21px;font-size:13px;border-width:2px}
+.cel .tx{display:block;margin-top:0}
+.cel.g .tx{text-align:right}
+.cel.g .tx{padding-left:12px}.cel.d .tx{padding-right:12px}
+.cel .tx>*{display:block}
+.metro .cel .nm{font-size:21px;line-height:1;text-wrap:balance}
+.cel .ct{margin-top:4px;font-size:17px}
+a.cel .de{display:none}
+.maj{margin-top:4px;font-size:15px;line-height:1.2;letter-spacing:.01em}
+.cel .maj:is(:lang(es),:lang(pt)){font-size:14px;letter-spacing:0}
+.maj>span{display:block}
+.maj>span:first-child:not(:last-child){display:none}
+.cel.chantier .de{margin-top:4px;font-size:14px}
+Z* .chantier .sg{display:inline-block;margin-top:9px;font-size:15px;letter-spacing:.01em;padding:10px 8px}
+.chantier .qz::before{background-size:auto}
+.plan .ici{padding-bottom:50px}
+}
+/* sans script, les cases de la source restent ; avec, elles ne se voient jamais */
+.js .ici .l-grid{display:none}
+.metro .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.tete .nb{white-space:nowrap}
+Z* .chantier .sg-p{display:flex;flex:1 0 100%;flex-wrap:wrap;justify-content:flex-start;gap:10px 12px;margin:6px 0 0;padding:0;border:0}
+.cel.g .sg-p{justify-content:flex-end}
+@media(max-width:719px){Z* .chantier .sg-p{display:block}}

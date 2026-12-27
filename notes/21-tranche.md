@@ -27,12 +27,14 @@
 - Repères en cartes ou à feuilleter ; badges en jetons ronds, tampons, plaques émaillées ou billets.
 - Menu et réglages en plein écran blanc ; pied de page aux dix-neuf lignes ou en générique.
 - Accueil : index en rangées serrées, trois têtes de ligne en grand, premier écran sans images.
+- Accueil : plans Serpentin, Ceinture, Cascade, Infini, Coupe, Hyperespace : aucun ne plaît, Niko préfère refaire tout l’accueil en fusionnant le Nexus et « Toutes les lignes ».
 - Colonnes DC côte à côte avec un train par voie, ou onglets sans rien qui dise le parallélisme.
 - Bouton « remonter en haut ». Véhicule sur la barre du bas de l'accueil. Véhicule garé à la dernière coche sur la ligne.
 - Chiffres tabulaires (la police n'en a pas).
 
 ## Choisi, ne pas défaire
 
+- **Accueil : « La Descente »** (`notes/22-cinema.md`). Chaque image sort du faisceau au rythme exact du défilement, sans transition minutée (elle paraissait en retard). En haut, la plaque blanche « Nexus · Gare centrale », seule si rien n'est en cours, sinon le billet à la couleur de l'univers dessous ; les lignes commencent 6 px plus bas. Toutes les lignes sur PC et tablette tant qu'elles font 7 px ; sinon, et sur téléphone, deux rubans qui changent de couleur à chaque rangée. **Refusés** : panneau de gare, portail rond, talon « Nexus » sur le billet, mot géant, tableau des codes, lignes collées ou sur un rebord doré, lignes qui se décalent autour d'une voie blanche, véhicule au milieu ou grand, images coupées.
 - **Le dessin est « Cinéma »** (`notes/22-cinema.md`). En haut d'une page, on ne retire **aucune fonction**, seul le dessin change. **Le guide se lit à même la page**, jamais derrière un bouton. **Tout composant neuf doit tenir à trente univers.**
 - **« Reprendre » mène à l'arrêt écrit sur le billet** : l'œuvre qui suit la dernière cochée ; si la dernière de la page est cochée, la première sautée (« Arrêt manqué ») ; tout coché, le terminus. `dessine()` pose `_arret` sur `#ticket`, `#start` le lit, `cg-arret` le dit à l'accueil.
 - **Le véhicule voyage avec le lecteur** au défilement. Seules les coches colorent la ligne.
