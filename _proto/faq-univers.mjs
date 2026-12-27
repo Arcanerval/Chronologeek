@@ -15,9 +15,30 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import mcu from './faq/mcu.mjs';
+import sw from './faq/sw.mjs';
+import avatar from './faq/avatar.mjs';
+import jurassic from './faq/jurassic.mjs';
+import dragonage from './faq/dragonage.mjs';
+import godofwar from './faq/godofwar.mjs';
+import dc from './faq/dc.mjs';
+import dcanimation from './faq/dcanimation.mjs';
+import startrek from './faq/startrek.mjs';
+import twd from './faq/twd.mjs';
+import assassinscreed from './faq/assassinscreed.mjs';
+import witcher from './faq/witcher.mjs';
+import residentevil from './faq/residentevil.mjs';
+import bladerunner from './faq/bladerunner.mjs';
+import monsterverse from './faq/monsterverse.mjs';
+import borderlands from './faq/borderlands.mjs';
+import zelda from './faq/zelda.mjs';
+import avp from './faq/avp.mjs';
+import pokemon from './faq/pokemon.mjs';
 
 /* Les FAQ relues par Niko, donc publiées. */
-const VALIDEES = { mcu };
+const VALIDEES = {
+  mcu, sw, avatar, jurassic, dragonage, godofwar, dc, dcanimation, startrek,
+  twd, assassinscreed, witcher, residentevil, bladerunner, monsterverse, borderlands, zelda, avp, pokemon,
+};
 
 const AVIS = {
   fr: 'Ces réponses dévoilent l’histoire : ouvrez seulement celles que vous voulez.',
