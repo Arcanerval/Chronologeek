@@ -80,6 +80,10 @@ T* .bu:has(.lv.must) .bu-card>.bu-sub{padding-left:540px}
 /* ── flashback, en parallèle et les autres repères : leur couleur à eux, pas celle de l'univers ── */
 T* .bu-tags .ft{color:var(--k,var(--hot));border-color:var(--k,var(--hot))}
 T* .bu-tags .ft.prl{--k:#67e8f9}
+/* au téléphone, dans la police étroite de la légende : « Canonicité non confirmée » tient sur une ligne */
+@media(max-width:720px){T* .bu-tags>span:not(.b):not(.lv){font:800 13px/1.4 var(--bs);letter-spacing:.03em;white-space:nowrap;padding:1px 6px 0}}
+@media(max-width:380px){T* .bu-tags .b{letter-spacing:0}}
+@media(max-width:345px){T* .bu-tags>span:not(.b):not(.lv){font-size:11px;letter-spacing:0}T* .bu-tags .b{font-size:10px}T* .bu .bu-tags>span.dim:not(.b):not(.lv){font-size:10.5px;letter-spacing:0;padding:1px 3px 0}}
 
 /* ═══ LES TROIS NIVEAUX : le talon du billet ═══
    Au bord gauche de l'image, perforé, le niveau écrit debout (Niko, 27 décembre 2026) : la couleur de l'univers,
