@@ -11,6 +11,16 @@ P*[data-g=fiche] .f-fil{margin:0 0 18px;font-size:14px;color:#fffdf7;text-shadow
 P*[data-g=fiche] .f-une{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0 44px;align-items:center;width:100%;--lc:496px}
 P*[data-g=fiche] .f-une.nu{grid-template-columns:minmax(0,1fr);--lc:900px}
 P*[data-g=fiche] .f-aff{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;box-sizing:border-box;border:2px solid #fffdf7;border-radius:3px;background:#1b1b20}
+P*[data-g=fiche] .f-bil{display:flex;width:100%;box-sizing:border-box;border:2px solid #fffdf7;border-radius:3px;overflow:hidden;background:#0e0e10}
+P*[data-g=fiche] .f-bil .f-aff{flex:1;width:0;min-width:0;border:0;border-radius:0}
+P*[data-g=fiche] .f-tal{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:46px;writing-mode:vertical-rl;transform:rotate(180deg);font:900 32px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:#fffdf7;color:#0e0e10;border-left:5px dotted #0e0e10}
+P*[data-g=fiche] .must>.f-tal{background:var(--tal,var(--uni))}
+P*[data-g=fiche] .opt>.f-tal{background:#0e0e10;color:rgba(255,253,247,.8);border-left:2px dashed rgba(255,253,247,.5)}
+P*[data-g=fiche] .f-sieve button[data-n] .ic{display:none}
+P*[data-g=fiche] .f-sieve button[data-n]::before{content:"";flex:none;box-sizing:border-box;width:9px;height:18px;background:currentColor}
+P*[data-g=fiche] .f-sieve button[data-n=must]::before{width:14px;background:var(--tal,var(--uni))}
+P*[data-g=fiche] .f-sieve button[data-n=bonus]::before{background:none;border:2px dashed currentColor}
+@media(max-width:720px){P*[data-g=fiche] .f-tal{width:36px;font-size:25px}}
 P*[data-g=fiche] .ln-head{width:auto;margin:0;text-align:center}
 P*[data-g=fiche] .ln-head h1{font-size:min(var(--ft,128px),calc(var(--lc)/var(--lg,10)/.5));line-height:.88;white-space:normal;max-width:none;margin:0;text-wrap:balance}
 P*[data-g=fiche] .ln-head h1:has(.l2){--ft:104px}

@@ -81,25 +81,44 @@ T* .bu:has(.lv.must) .bu-card>.bu-sub{padding-left:540px}
 T* .bu-tags .ft{color:var(--k,var(--hot));border-color:var(--k,var(--hot))}
 T* .bu-tags .ft.prl{--k:#67e8f9}
 
-/* ═══ LES TROIS NIVEAUX : une station de métro, et le mot ═══
-   L'étoile et le triangle juraient avec le reste (Niko, 27 décembre 2026). Sur la ligne : la correspondance
-   à double anneau, l'arrêt, la petite halte. Devant le type : le mot en plaque, en couleur, en gris.
-   Les filtres reprennent les trois anneaux et servent de légende. */
+/* ═══ LES TROIS NIVEAUX : le talon du billet ═══
+   Au bord gauche de l'image, perforé, le niveau écrit debout (Niko, 27 décembre 2026) : la couleur de l'univers,
+   le blanc, les pointillés. L'image se réduit de la largeur du talon, elle n'est jamais rognée. Les filtres en portent
+   la miniature ; en cartes compactes, sans image, le talon se couche devant le type. */
+T*{--tal:var(--uni)}
+T*:is([data-g=residentevil],[data-g=mcu]){--tal:color-mix(in srgb,var(--uni) 78%,#fff)}
+T*{--n-m:"Essential";--n-i:"Important";--n-b:"Optional"}
+T*:lang(fr){--n-m:"Essentiel";--n-b:"Optionnel"}
+T*:lang(es){--n-m:"Esencial";--n-i:"Importante";--n-b:"Opcional"}
+T*:lang(pt){--n-m:"Essencial";--n-i:"Importante";--n-b:"Opcional"}
 T* .bu-tags{align-items:center}
-T* .bu-tags .lv{display:inline-flex;align-items:center;font:900 15px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase}
-T* .bu-tags .lv .ic{display:none}
-T* .bu-tags .lv::after{content:attr(title)}
-T* .bu-tags .lv.must{padding:4px 8px 3px;border-radius:2px;background:var(--uni);color:#0e0e10}
-T*:is([data-g=residentevil],[data-g=mcu]) .bu-tags .lv.must{background:color-mix(in srgb,var(--uni) 78%,#fff)}
-T* .bu-tags .lv.imp{color:color-mix(in srgb,var(--uni) 72%,#fff)}
-T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:"Optional";font:700 14px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,253,247,.7)}
-T*.cg-niv:lang(fr) .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:"Optionnel"}
-T*.cg-niv:is(:lang(es),:lang(pt)) .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:"Opcional"}
-T*.cg-niv .bu:has(.lv.must) .bu-side .bu-chk{box-shadow:0 0 0 4px #0e0e10,0 0 0 8px var(--uni)}
-T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-side .bu-chk{width:22px;height:22px;border-width:3px}
-T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-side .bu-chk::before{inset:-14px}
-T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-side .bu-chk svg{width:12px;height:12px}
+T*:not([data-cg-cp]) .bu-tags .lv{display:none}
+T*.cg-niv .bu:not([data-id^="p-"]) .bu-fig{--tw:20px;--tf:13px;aspect-ratio:auto;height:auto}
+T*.cg-niv .bu:has(.lv.imp) .bu-fig{--tw:26px;--tf:16px}
+T*.cg-niv .bu:has(.lv.must) .bu-fig{--tw:44px;--tf:30px}
+T*.cg-niv .bu:not([data-id^="p-"]) .bu-fig img{box-sizing:border-box;width:calc(100% - var(--tw));height:auto;aspect-ratio:16/9;margin-left:var(--tw);object-fit:cover}
+T*.cg-niv .bu:not([data-id^="p-"]) .bu-fig::before{content:var(--n-b);display:flex;align-items:center;justify-content:center;box-sizing:border-box;position:absolute;z-index:2;left:0;top:0;bottom:0;width:var(--tw);writing-mode:vertical-rl;transform:rotate(180deg);font:800 var(--tf)/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:#0e0e10;color:rgba(255,253,247,.8);border:2px dashed rgba(255,253,247,.42);border-left:0}
+T*.cg-niv .bu:has(.lv.imp) .bu-fig::before{content:var(--n-i);background:#fffdf7;color:#0e0e10;border:0;border-left:3px dotted #0e0e10}
+T*.cg-niv .bu:has(.lv.must) .bu-fig::before{content:var(--n-m);background:var(--tal);color:#0e0e10;border:0;border-left:5px dotted #0e0e10;font-weight:900}
+@media(max-width:1199px){T*.cg-niv .bu:has(.lv.must) .bu-fig{--tw:34px;--tf:23px}}
+@media(min-width:721px) and (max-width:1199px){T*.cg-niv .bu:has(.lv.must) .bu-fig{width:100%}}
+/* « terminé » se pose sur l'image, pas sur le talon */
+T*.cg-niv .bu:not([data-id^="p-"]) .bu-done{left:var(--tw)}
+@media(max-width:720px){
+T*.cg-niv .bu:not([data-id^="p-"]) .bu-fig{--tw:17px;--tf:11px}
+T*.cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-fig img{aspect-ratio:3/2}
+T*.cg-niv .bu:has(.lv.imp) .bu-fig{--tw:22px;--tf:14px}
+T*.cg-niv .bu:has(.lv.must) .bu-fig{--tw:38px;--tf:27px}
+}
+/* cartes compactes : le même talon, couché */
+T*[data-cg-cp] .bu-tags .lv .ic{display:none}
+T*[data-cg-cp] .bu-tags .lv,T*[data-cg-cp].cg-niv .bu:not(:has(.lv)):not([data-id^="p-"]) .bu-tags::before{content:var(--n-b);display:inline-flex;align-items:center;box-sizing:border-box;height:21px;padding:1px 7px 0;border:2px dashed rgba(255,253,247,.42);border-radius:0;background:none;font:800 14px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,253,247,.8)}
+T*[data-cg-cp] .bu-tags .lv::after{content:var(--n-i)}
+T*[data-cg-cp] .bu-tags .lv.must::after{content:var(--n-m)}
+T*[data-cg-cp] .bu-tags .lv.imp{border:0;background:#fffdf7;color:#0e0e10}
+T*[data-cg-cp] .bu-tags .lv.must{border:0;background:var(--tal);color:#0e0e10}
+/* les filtres, légende du talon */
 T* .fl button[data-lv] .ic{display:none}
-T* .fl button[data-lv]::before{content:"";flex:none;box-sizing:border-box;width:13px;height:13px;border:3px solid currentColor;border-radius:50%}
-T* .fl button[data-lv=must]::before{width:11px;height:11px;margin:0 5px;outline:2px solid currentColor;outline-offset:2px}
-T* .fl button[data-lv=bonus]::before{width:8px;height:8px;border-width:2px}
+T* .fl button[data-lv]::before{content:"";flex:none;box-sizing:border-box;width:9px;height:18px;background:currentColor}
+T* .fl button[data-lv=must]::before{width:14px;background:var(--tal)}
+T* .fl button[data-lv=bonus]::before{background:none;border:2px dashed currentColor}

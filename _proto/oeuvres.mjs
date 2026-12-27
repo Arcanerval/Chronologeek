@@ -630,6 +630,8 @@ function page({ cle, route, langue, m, ids, s, homonyme, site, urlDe, urlU, sAcc
   // « Où placer Assassin's Creed ? » : sans l'univers, le point d'interrogation suit le titre
   const fin = nb(t.fin(m.nom, !contient)), seul = fin.trim() === '?';
   const affiche = p.img ? `<img class="f-aff" src="${esc(p.img)}"${srcset(p.img, '(max-width:1000px) 100vw, 640px')} alt="" width="760" height="428" fetchpriority="high" decoding="async"/>` : '';
+  // le talon du billet, comme sur la timeline : le niveau debout au bord de l'image
+  const billet = affiche && lv ? `<div class="f-bil ${p.level === 'must' ? 'must' : p.level === 'bonus' ? 'opt' : 'imp'}"><span class="f-tal" aria-hidden="true">${esc(lv)}</span>${affiche}</div>` : affiche;
   const station1 = decode(lignes[0].era.title || '');
 
   const html = `<!doctype html>
@@ -669,7 +671,7 @@ ${header}
   <div class="ln-bg" style="background-image:none" aria-hidden="true">${dec ? `<img class="f-dec" src="${esc(decM)}"${decM !== dec ? ` srcset="${esc(decM)} 1000w, ${esc(dec)} 1920w" sizes="100vw"` : ''} alt="" decoding="async"/>` : ''}</div>
   <div class="wrap">
     <nav class="f-fil" aria-label="${t.fil}"><a href="${sAccueil}">${t.accueil}</a> › <a href="${urlU}">${esc(m.nom)}</a> › ${ligneU ? `<a href="${ligneU.url}">${esc(ligneU.nom)}</a> › ` : ''}${esc(titre)}</nav>
-    <div class="f-une${affiche ? '' : ' nu'}">${affiche}<div class="ln-head"><h1 class="disp" style="--lg:${lg}"><span class="tag">${t.tag}</span> <span class="nm${taille}">${esc(titre)}${seul ? (langue === 'fr' ? '\u00a0?' : '?') : ''}</span>${seul ? '' : ` <span class="f-fin">${esc(fin)}</span>`}</h1></div></div>
+    <div class="f-une${affiche ? '' : ' nu'}">${billet}<div class="ln-head"><h1 class="disp" style="--lg:${lg}"><span class="tag">${t.tag}</span> <span class="nm${taille}">${esc(nb(titre))}${seul ? (langue === 'fr' ? '\u00a0?' : '?') : ''}</span>${seul ? '' : ` <span class="f-fin">${esc(fin)}</span>`}</h1></div></div>
     <div class="ln-board stats f-board">${cases}</div>
     ${plan}
   </div>
