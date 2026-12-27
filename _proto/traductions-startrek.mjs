@@ -66,6 +66,8 @@ export const ST_IDENTIQUES = [
    d'abord — et chaque gabarit doit servir au moins une fois, sinon le
    script le signale. */
 export const ST_GABARITS = [
+  // Episode 2 → Épisode 2 : une série à une seule saison ne la nomme pas
+  [/^Episode(s?) (\d+(?:-\d+)?)$/, m => `Épisode${m[1]} ${m[2]}`],
   // les trois sous-items qui nomment un épisode entre parenthèses. Le
   // titre d'épisode reste en anglais : c'est celui que la page affiche
   // partout ailleurs, et Niko n'en donne pas la version française.

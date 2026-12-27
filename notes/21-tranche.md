@@ -24,6 +24,7 @@
 
 - Teinte ou bichromie sur une image, texte sur plaque noire, bandes de couleur sur l'accueil, défilement horizontal, écran coupé en deux.
 - Hauts de page Hublots, Départs, Billet, Jeu vidéo, Comic, « affiche » ; plan imprimé calé à gauche.
+- Niveaux : étoile et triangle, puis plaque / mot en couleur / station à double anneau (Niko, 27 décembre 2026).
 - Repères en cartes ou à feuilleter ; badges en jetons ronds, tampons, plaques émaillées ou billets.
 - Menu et réglages en plein écran blanc ; pied de page aux dix-neuf lignes ou en générique.
 - Accueil : index en rangées serrées, trois têtes de ligne en grand, premier écran sans images.

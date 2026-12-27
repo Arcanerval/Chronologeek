@@ -39,8 +39,12 @@ const MOTS = {
    « Saison 3 Épisodes 1-17 (Un Espion en Danger) », le nom d'arc derrière. */
 const RE_SOUS = /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+(?:\s*[-–]\s*\d+)*))?\s*(?:\(.*\))?\s*$/i;
 
+/* « Épisode 2 » sans saison : une série qui n'en a qu'une. */
+const RE_SEUL = /^\s*(?:Épisodes?|Episodes?)\s+(\d+(?:\s*[-–]\s*\d+)?)\s*(?:\(.*\))?\s*$/i;
+
 function lire(sous) {
-  const m = RE_SOUS.exec(sous);
+  const seul = RE_SEUL.exec(sous);
+  const m = RE_SOUS.exec(sous) || (seul && [sous, 1, seul[1]]);
   if (!m) return null;
   if (!m[2]) return { s: +m[1], a: null, b: null };
   /* « Season 1 Episodes 12-11 » : deux épisodes vus à l'envers. */
@@ -185,8 +189,10 @@ function morceauEpisodes(x, m, tous, BYID, M, U, RT) {
     (saisonsCarte.size > 1 && !new RegExp('-s' + s + '$').test(base) ? '-s' + s : '') +
     (entiere ? '' : '-e' + a + (a === b ? '' : '-' + b));
   const covers = [...new Set(m.flatMap(t => t.blocs))];
-  const libelle = entiere ? M.saison + ' ' + s
-    : M.saison + ' ' + s + ' ' + (a === b ? M.ep1 + ' ' + a : M.epN + ' ' + a + '-' + b);
+  /* le guide dit « Épisode 2 » sans saison : la carte de sortie aussi */
+  const seule = covers.every(i => (BYID[i].subitems || []).some(t => RE_SEUL.test(t)));
+  const eps = a === b ? M.ep1 + ' ' + a : M.epN + ' ' + a + '-' + b;
+  const libelle = seule ? eps : M.saison + ' ' + s + (entiere ? '' : ' ' + eps);
   const out = { id, covers, subitems: [libelle] };
   const blocs = covers.map(i => BYID[i]);
   const d = dateMonde(blocs);

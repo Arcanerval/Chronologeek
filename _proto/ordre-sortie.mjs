@@ -392,16 +392,19 @@ export async function api(chemin, cle) {
    c'est là qu'une saison recollée dit laquelle elle est. Rend aussi le
    premier épisode quand le libellé en nomme un : c'est lui qui date un
    morceau, jamais la saison. */
+// « Épisode 2 » sans saison : une série qui n'en a qu'une
+const LIT_SAISON = t => /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+)?.*)?\s*$/i.exec(t)
+  || (m => m && [t, 1, m[1]])(/^\s*(?:Épisodes?|Episodes?)\s+(\d+)(?:\s*[-–]\s*\d+)?\s*(?:\(.*\))?\s*$/i.exec(t));
 export function saisonDe(x, s) {
   for (const t of x.subitems || []) {
-    const m = /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+)?.*)?\s*$/i.exec(t);
+    const m = LIT_SAISON(t);
     if (m) return { n: +m[1], e: m[2] ? +m[2] : null };
   }
   if (s.season) return { n: s.season, e: null };
   for (const t of s.subitems || []) {
     /* « Season 9 Episodes 1-5 » aussi : The Walking Dead et Star Trek
        numérotent leurs blocs ainsi, et c'est la saison qui date. */
-    const m = /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+)?.*)?\s*$/i.exec(t);
+    const m = LIT_SAISON(t);
     if (m) return { n: +m[1], e: null };
   }
   return null;

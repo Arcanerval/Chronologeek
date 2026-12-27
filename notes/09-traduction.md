@@ -73,3 +73,7 @@ ES et PT : `notes/06-espagnol-portugais.md`.
 - Un manga : `k:"manga"`, `type:"Manga"` (type `manga` sur les timelines, manhua édité en manga compris). Pluriel : « Mangas » en français et en espagnol, « Mangás » en portugais, **« Manga » en anglais**. Titre français : BnF, par le titre anglais de la série.
 - Écartés par Niko, ne pas reproposer : adaptations d'œuvres déjà au guide (*The Book of Boba Fett*, mangas *The Mandalorian* et *Fallen Order*), *Beyond Victory*, one-shots sans histoire (*Life Day*, *Tales from the Rancor Pit*, *Tales from the Death Star*, *Jaxxon*, *Journey to Danger!*).
 - L'ordre est celui de Niko, pas celui de Wookieepedia (*Vague de Terreur* en 23 BBY).
+
+## Séries à une seule saison
+
+- **Une série qui n'a qu'une saison ne la nomme pas** (Niko) : « Épisodes 1-6 », jamais « Saison 1 Épisodes 1-6 », dans tous les univers. « Saison 1 » reste quand la carte tient la saison entière sans nommer d'épisodes. Les lecteurs (`series.mjs`, `ordre-sortie.mjs`, `detailler-sortie.mjs`, `runtime.py`) y lisent la saison 1. **Une saison 2 qui sort : remettre « Saison 1 »** (Starfleet Academy).

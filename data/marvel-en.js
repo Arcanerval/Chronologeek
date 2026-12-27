@@ -389,7 +389,7 @@ const DATA_MCU={
       {"ref":"mcu-sc","rel":"2021-09-03","drop":["faq.pourquoi"]},
       {"id":"mcu-wi1-rl-e5-9","covers":["mcu-wi1"],"subitems":["Season 1 Episodes 5-9"],"rt":177,"drop":["faq.pourquoi"],"rel":"2021-09-08/2021-10-06"},
       {"ref":"mcu-eternals","rel":"2021-11-05","drop":["faq.pourquoi"]},
-      {"id":"mcu-hawkeye-rl-e1-5","covers":["mcu-hawkeye"],"subitems":["Season 1 Episodes 1-5"],"rt":235,"drop":["faq.pourquoi"],"rel":"2021-11-24/2021-12-15"}
+      {"id":"mcu-hawkeye-rl-e1-5","covers":["mcu-hawkeye"],"subitems":["Episodes 1-5"],"rt":235,"drop":["faq.pourquoi"],"rel":"2021-11-24/2021-12-15"}
     ]},
     {title:"SPIDER-VERSE SEGMENT — before Spider-Man: No Way Home",saga:"Sony",special:"sv",entries:[
       {"ref":"mcu-smr1","rel":"2002-05-03","drop":["faq.pourquoi"]},
@@ -403,15 +403,15 @@ const DATA_MCU={
     ]},
     {title:"PHASE IV CONTINUED · 2021-2022",saga:"The Multiverse Saga",entries:[
       {"ref":"mcu-nwh","rel":"2021-12-17","drop":["faq.pourquoi"]},
-      {"id":"mcu-hawkeye-rl-e6","covers":["mcu-hawkeye"],"subitems":["Season 1 Episode 6"],"rt":62,"drop":["faq.pourquoi"],"rel":"2021-12-22"},
+      {"id":"mcu-hawkeye-rl-e6","covers":["mcu-hawkeye"],"subitems":["Episode 6"],"rt":62,"drop":["faq.pourquoi"],"rel":"2021-12-22"},
       {"ref":"mcu-mk","rel":"2022-03-30/2022-05-04","drop":["faq.pourquoi"]},
       {"ref":"mcu-mom","rel":"2022-05-06","drop":["faq.pourquoi"]},
-      {"id":"mcu-mm-rl-e1-5","covers":["mcu-mm"],"subitems":["Season 1 Episodes 1-5"],"rt":239,"drop":["faq.pourquoi"],"rel":"2022-06-08/2022-07-06"},
+      {"id":"mcu-mm-rl-e1-5","covers":["mcu-mm"],"subitems":["Episodes 1-5"],"rt":239,"drop":["faq.pourquoi"],"rel":"2022-06-08/2022-07-06"},
       {"ref":"mcu-thor4","rel":"2022-07-07","drop":["faq.pourquoi"]},
-      {"id":"mcu-mm-rl-e6","covers":["mcu-mm"],"subitems":["Season 1 Episode 6"],"rt":50,"drop":["faq.pourquoi"],"rel":"2022-07-13"},
-      {"id":"mcu-shehulk-rl-e1-8","covers":["mcu-shehulk"],"subitems":["Season 1 Episodes 1-8"],"rt":274,"drop":["faq.pourquoi"],"rel":"2022-08-18/2022-10-06"},
+      {"id":"mcu-mm-rl-e6","covers":["mcu-mm"],"subitems":["Episode 6"],"rt":50,"drop":["faq.pourquoi"],"rel":"2022-07-13"},
+      {"id":"mcu-shehulk-rl-e1-8","covers":["mcu-shehulk"],"subitems":["Episodes 1-8"],"rt":274,"drop":["faq.pourquoi"],"rel":"2022-08-18/2022-10-06"},
       {"ref":"mcu-wwbn","rel":"2022-10-07","drop":["faq.pourquoi"]},
-      {"id":"mcu-shehulk-rl-e9","covers":["mcu-shehulk"],"subitems":["Season 1 Episode 9"],"rt":35,"drop":["faq.pourquoi"],"rel":"2022-10-13"},
+      {"id":"mcu-shehulk-rl-e9","covers":["mcu-shehulk"],"subitems":["Episode 9"],"rt":35,"drop":["faq.pourquoi"],"rel":"2022-10-13"},
       {"ref":"mcu-bp2","rel":"2022-11-11","drop":["faq.pourquoi"]},
       {"ref":"mcu-gotgxmas","rel":"2022-11-25","drop":["faq.pourquoi"]}
     ]},
@@ -441,9 +441,9 @@ const DATA_MCU={
     ]},
     {title:"PHASE V CONTINUED · 2023-2025",saga:"The Multiverse Saga",entries:[
       {"ref":"mcu-dpw","rel":"2024-07-26","drop":["faq.pourquoi"]},
-      {"id":"mcu-agatha-rl-e1-7","covers":["mcu-agatha"],"subitems":["Season 1 Episodes 1-7"],"rt":288,"drop":["faq.pourquoi"],"rel":"2024-09-18/2024-10-23"},
+      {"id":"mcu-agatha-rl-e1-7","covers":["mcu-agatha"],"subitems":["Episodes 1-7"],"rt":288,"drop":["faq.pourquoi"],"rel":"2024-09-18/2024-10-23"},
       {"ref":"mcu-venom3","rel":"2024-10-25","drop":["faq.pourquoi"]},
-      {"id":"mcu-agatha-rl-e8-9","covers":["mcu-agatha"],"subitems":["Season 1 Episodes 8-9"],"rt":91,"drop":["faq.pourquoi"],"rel":"2024-10-30"},
+      {"id":"mcu-agatha-rl-e8-9","covers":["mcu-agatha"],"subitems":["Episodes 8-9"],"rt":91,"drop":["faq.pourquoi"],"rel":"2024-10-30"},
       {"ref":"mcu-wi3","rel":"2024-12-22/2024-12-29","drop":["faq.pourquoi"]},
       {"id":"mcu-vfsm-rl-e1-8","covers":["mcu-vfsm"],"subitems":["Season 1 Episodes 1-8"],"rt":253,"drop":["faq.pourquoi"],"rel":"2025-01-29/2025-02-12"},
       {"ref":"mcu-cabf","rel":"2025-02-14","drop":["faq.pourquoi"]},

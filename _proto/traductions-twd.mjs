@@ -84,6 +84,8 @@ export const TWD_IDENTIQUES = [
    « Épisode » prend sa majuscule : c'est ainsi que l'écrivent les
    sous-items des cinq autres univers, sans une seule exception. */
 export const TWD_GABARITS = [
+  // Episode 2 → Épisode 2 : une série à une seule saison ne la nomme pas
+  [/^Episode(s?) (\d+(?:-\d+)?)$/, m => `Épisode${m[1]} ${m[2]}`],
   // Season 1 Episodes 1-3  →  Saison 1 Épisodes 1-3
   [/^Season (\d+) Episodes ([\d\s,–-]+)$/, m => `Saison ${m[1]} Épisodes ${m[2].trim()}`],
   // Season 1 Episode 2  →  Saison 1 Épisode 2

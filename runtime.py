@@ -249,7 +249,7 @@ def parse_subitem(s):
     m = SUB_RE.search(s)
     if not m:
         # « Épisode 2 » sans saison : une serie qui n'en a qu'une (Tales of the Jedi)
-        seul = re.match(r"\s*(?:Episodes?|Épisodes?)\s+(\d+)(?:\s*[-–]\s*(\d+))?\s*$", s, re.I)
+        seul = re.match(r"\s*(?:Episodes?|Épisodes?)\s+(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:\(.*\))?\s*$", s, re.I)
         if not seul:
             return None
         a, b = int(seul.group(1)), int(seul.group(2) or seul.group(1))

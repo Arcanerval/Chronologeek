@@ -74,6 +74,8 @@ const MOIS = { January: 'janvier', February: 'février', March: 'mars', April: '
   October: 'octobre', November: 'novembre', December: 'décembre' };
 
 export const PK_GABARITS = [
+  // Episode 2 → Épisode 2 : une série à une seule saison ne la nomme pas
+  [/^Episode(s?) (\d+(?:-\d+)?)$/, m => `Épisode${m[1]} ${m[2]}`],
   [/^ERA (\d+)$/, m => 'ÈRE ' + m[1]],
   [/^Updated · (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,
     m => `Mis à jour · ${MOIS[m[1]]} ${m[2]}`],

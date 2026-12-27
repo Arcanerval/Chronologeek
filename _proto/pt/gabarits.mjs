@@ -18,6 +18,7 @@ export const GABARITS = [
 GABARITS.push([/^EARTH-([\dA-Z\/]+)$/, m => `TERRA-${m[1]}`]);
 /* « Season 1 Episode 7 (P.O.V.) » : le titre d'épisode reste anglais. */
 GABARITS.push([/^Seasons? (\d+) (Episodes?) ([\d\s,–-]+) \((.+)\)$/, m => `Temporada ${m[1]} ${m[2] === 'Episode' ? 'Episódio' : 'Episódios'} ${m[3]} (${m[4]})`]);
+GABARITS.push([/^Episode (\d+) \((.+)\)$/, m => `Episódio ${m[1]} (${m[2]})`]);
 
 /* Le suffixe d'un titre d'œuvre (« Thor: Ragnarok — First Post-Credits
    Scene ») : le titre reste anglais, seul ce qui suit le tiret se traduit. */

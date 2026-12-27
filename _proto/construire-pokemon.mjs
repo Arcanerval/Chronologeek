@@ -134,11 +134,9 @@ for (const l of LIGNES) {
      le titre est celui de la serie, les episodes vont dans `subitems`. */
   const ep = / – (Episode \d+)$/.exec(title);
   const e = { id: 'pkm-' + k, type, level, title: ap(ep ? title.slice(0, ep.index) : title), date };
+  /* une websérie n'a qu'une saison : « Episode 2 » seul (Niko, 27/12/2026) */
   /* les vagues d'un DLC aussi : une par ligne, les unes sous les autres (Niko) */
-  const sous = (ep ? [ep[1]] : (type === 'web' || type === 'dlc') && precision ? precision.split(' · ') : [])
-    /* « Season 1 Episode 2 », comme les Short Treks : c'est ce que lisent
-       series.mjs et la fiche pour les résumés d'épisodes TMDB (22/12/2026) */
-    .map(s => type === 'web' && /^Episodes? /.test(s) ? 'Season 1 ' + s : s);
+  const sous = (ep ? [ep[1]] : (type === 'web' || type === 'dlc') && precision ? precision.split(' · ') : []);
   if (sous.length) e.subitems = sous;
   const prec = type === 'web' || type === 'dlc' ? '' : precision;
   if (pendant) e.tags = ['parallel'];

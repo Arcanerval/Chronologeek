@@ -32,7 +32,7 @@ const ECRIT = new Set(['comic', 'manga', 'roman', 'livre', 'jeu', 'dlc', 'audio'
 const ALIAS = { residentevil: 're' };
 const RE_SOUS = /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+(?:\s*[-–]\s*\d+)*))?\s*(?:\(.*\))?\s*$/i;
 // « Épisode 2 » sans saison : une série qui n'en a qu'une (Tales of the Jedi)
-const RE_SEUL = /^\s*(?:Épisodes?|Episodes?)\s+(\d+(?:\s*[-–]\s*\d+)?)\s*$/i;
+const RE_SEUL = /^\s*(?:Épisodes?|Episodes?)\s+(\d+(?:\s*[-–]\s*\d+)?)\s*(?:\(.*\))?\s*$/i;
 
 function lire(t) {
   const m = RE_SOUS.exec(t) || (RE_SEUL.test(t) ? [t, 1, RE_SEUL.exec(t)[1]] : null);
