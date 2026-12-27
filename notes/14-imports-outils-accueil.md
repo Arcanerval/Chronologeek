@@ -31,7 +31,7 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 - Un bouton « FAQ · Spoilers » sous le guide, **au revisionnage et au rejouage seulement** (`parcours`), parce qu'elle dévoile l'histoire (Niko). Pas de `FAQPage`. L'option qui cache les bandes spoilers la retire (`fsp`).
 - Quatre langues dans `_proto/faq/<cle>.mjs`, hors chaînes de traduction. **Seules les FAQ de `VALIDEES` sont publiées.**
 - Propositions pas encore relues par Niko : `propositions.mjs`, français seul. `node _proto/faq-univers.mjs`, puis serveur `faq` (port 8952) : elles se lisent dans les pages, rien n'en va dans les fichiers du site.
-- **Des questions globales** (Niko) : un concept de l'univers, un trou du scénario, une chose racontée hors écran. Jamais le résumé d'un évènement ni le sort d'un personnage (« D'où vient le virus ? » oui, « Comment Maul a-t-il survécu ? » non).
+- **Des questions globales** (Niko) : un concept de l'univers, un trou du scénario, une chose racontée hors écran. Jamais le résumé d'un évènement ni le sort d'un personnage (« D'où vient le virus ? » oui, « Comment Maul a-t-il survécu ? » non). Ni une question dont la réponse est déjà claire dans l'œuvre : on répond à ce qu'elle laisse dehors.
 - VF de Marvel (Niko) : « **le** TVA », « **Être Agglomérateur** ».
 - Sans parcours de reprise, l'emplacement reste à trancher : l'aperçu l'affiche toujours.
 
