@@ -42,7 +42,7 @@ export default {
     ["¿De dónde sale la BSAA?",
      "Nace entre dos juegos, tras la caída de Umbrella. Entre sus fundadores hay supervivientes, como Chris y Jill, y al principio la financia la industria farmacéutica para limpiar su imagen. Después la asume la ONU. Village deja ver que se ha torcido, sin explicar cómo."],
     ["Virus, parásitos, moho: ¿qué diferencia hay?",
-     "El virus-T reanima a los muertos: esos son los zombis de verdad. El virus-G hace mutar sin fin. Las Plagas son parásitos: sus víctimas siguen vivas y obedecen. El virus-C mezcla varias cepas. El Mutamiceto es un hongo que copia los cuerpos y guarda la memoria de los muertos."],
+     "El virus-T reanima a los muertos: esos son los zombis de verdad. El virus-G hace mutar sin fin. Las Plagas son parásitos: sus víctimas siguen vivas y obedecen. El virus-C mezcla varias cepas. El Mutamycete es un hongo que copia los cuerpos y guarda la memoria de los muertos."],
     ["¿Por qué el mundo no supo la verdad sobre Raccoon City?",
      "No se puede esconder una ciudad arrasada, pero sí elegir a quién culpar. El gobierno estadounidense presentó el misil como la única forma de detener la epidemia, y a Umbrella como la única responsable. Sus propios lazos con la empresa quedaron en secreto, y de ahí salen varias historias."],
     ["¿Qué películas cuentan en la historia?",

@@ -19,7 +19,7 @@ export default {
   "You can watch the post-credits scene now, but I don't recommend it if this is your first MCU watch-through":
     "Você pode assistir à cena pós-créditos agora, mas não recomendo se esta for sua primeira passagem pelo MCU",
   "Season 2 still takes place outside of time and keeps following the story of Loki and the TVA":
-    "A temporada 2 continua se passando fora do tempo e segue a história de Loki e da TVA",
+    "A temporada 2 continua se passando fora do tempo e segue a história de Loki e da AVT",
   "Because this is where it falls chronologically (so to speak), but it's mostly important to watch after Ant-Man and the Wasp: Quantumania — and it could work after the end of The Marvels":
     "Porque é aqui que ela cai cronologicamente (por assim dizer), mas o importante é assisti-la depois de Ant-Man and the Wasp: Quantumania; e poderia funcionar depois do fim de The Marvels",
   "Episode 1 has an important post-credits scene; episode 5 also has one that isn't important but might please you":
@@ -67,7 +67,7 @@ export default {
 
   /* ── FAQ : suite de la Phase V et Phase VI ─────────────────────────── */
   "The movie takes place in the new post-Days of Future Past timeline, in 2024": "O filme se passa na nova cronologia posterior a Days of Future Past, em 2024",
-  "The movie takes place in a parallel universe but also features the TVA from Loki": "O filme se passa em um universo paralelo, mas também traz a TVA de Loki",
+  "The movie takes place in a parallel universe but also features the TVA from Loki": "O filme se passa em um universo paralelo, mas também traz a AVT de Loki",
   "Because the movie takes place after Loki season 2 and after the whole X-Men Verse mess": "Porque o filme se passa depois da temporada 2 de Loki e de toda a bagunça do universo X-Men",
   "The post-credits scene is a fun joke": "A cena pós-créditos é uma piada divertida",
   "The scene takes place after the movie, but there's no indication of how much time passed between the two":

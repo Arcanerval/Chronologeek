@@ -53,7 +53,7 @@ export default {
      "Porque as estações New-U, que trazem você de volta à vida, não contam na história. São uma mecânica de jogo, mesmo que a Hyperion faça piadas com elas. Quando um personagem morre em uma cena, está morto de verdade, e ninguém pergunta por que você não."],
     ["Quanto tempo passa entre os jogos?",
      "Cerca de cinco anos entre os dois primeiros, sete entre o segundo e o terceiro, e seis antes do quarto. The Pre-Sequel e Tales from the Borderlands preenchem parte das lacunas. O resto se adivinha: seus antigos personagens voltam com uma profissão, cicatrizes e poucas explicações."],
-    ["O que acontece com os Caçadores da Arca quando o jogo deles acaba?",
+    ["O que acontece com os Caça-Arcas quando o jogo deles acaba?",
      "Eles continuam sem você, e muitas vezes fora de cena. Os do primeiro jogo tiveram uma continuação de verdade. Os outros aparecem principalmente em gravações, DLCs ou histórias curtas, e alguns quase sumiram. É uma das críticas feitas à saga."],
     ["Por que Pandora é cheia de psicopatas?",
      "A empresa Dahl tinha enviado presos para lá para cavar suas minas, depois foi embora e os abandonou. Anos de isolamento, fauna hostil e experiências fizeram o resto. Quase tudo é contado em gravações fáceis de perder."],

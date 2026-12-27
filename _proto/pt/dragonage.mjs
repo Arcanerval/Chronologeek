@@ -19,7 +19,7 @@ export default {
   "This guide follows the order the works came out, from 2009 to today, but you can switch back to a chronological version higher up.":
     "Este guia segue a ordem em que as obras foram lançadas, de 2009 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "Three main calendars exist in this world but the most common is the Chantry calendar, which measures time in &quot;Ages&quot;. Each age lasts 100 years, the current Age is the Dragon Age (got it ?), the ninth since the founding of the Chantry and the crowning of Justinia I the first Divine giving the first Age its name.":
-    "Existem três calendários principais neste mundo, mas o mais comum é o da Capela, que mede o tempo em “Eras”. Cada era dura 100 anos; a atual é a Era do Dragão (sacou?), a nona desde a fundação da Capela e a coroação de Justinia I, a primeira Divina, que deu nome à primeira Era.",
+    "Existem três calendários principais neste mundo, mas o mais comum é o da Chantria, que mede o tempo em “Eras”. Cada era dura 100 anos; a atual é a Era do Dragão (sacou?), a nona desde a fundação da Chantria e a coroação de Justinia I, a primeira Divina, que deu nome à primeira Era.",
   "Flashbacks and DLC placement": "Flashbacks e posição dos DLC",
   "Some events work better as a FLASHBACK because they spoil details from the games or gives your character an unnatural omniscience that can break immersion.":
     "Alguns acontecimentos funcionam melhor como FLASHBACK porque revelam detalhes dos jogos ou dão ao seu personagem uma onisciência pouco natural que pode quebrar a imersão.",
@@ -45,7 +45,7 @@ export default {
   "The browser and mobile games are not available anymore, except The Last Court which is in the timeline.": "Os jogos de navegador e de celular não estão mais disponíveis, exceto The Last Court, que está na cronologia.",
   "Dragon Age: Vows and Vengeance is a narrative podcast available on YouTube, it's canon but lacking any images I'm struggling placing it here but if you want listen to it before playing DAV.":
     "Dragon Age: Vows and Vengeance é um podcast narrativo disponível no YouTube; é cânone, mas, como não tem imagens, tenho dificuldade de colocá-lo aqui. Se quiser, ouça antes de jogar DAV.",
-  "The Fifth Blight": "O Quinto Flagelo",
+  "The Fifth Blight": "A Quinta Podridão",
   "The Champion of Kirkwall": "O Campeão de Kirkwall",
   "The Mage-Templar War": "A guerra entre magos e templários",
   "The Inquisition": "A Inquisição",
@@ -90,7 +90,7 @@ export default {
   "The Golems of Amgarrak is DLC for Dragon Age: Origins. It's also possible to unlock three reward items that show up in Origins and Awakening.":
     "The Golems of Amgarrak é um DLC de Dragon Age: Origins. Também permite desbloquear três itens de recompensa que aparecem em Origins e Awakening.",
   "Witch Hunt is downloadable content for Dragon Age: Origins that explores the whereabouts of Morrigan, the Witch of the Wilds, who aided the Warden during the Fifth Blight.":
-    "Witch Hunt é um conteúdo para download de Dragon Age: Origins que investiga o paradeiro de Morrigan, a Bruxa das Terras Selvagens, que ajudou o Guardião durante o Quinto Flagelo.",
+    "Witch Hunt é um conteúdo para download de Dragon Age: Origins que investiga o paradeiro de Morrigan, a Bruxa das Terras Selvagens, que ajudou o Guardião durante a Quinta Podridão.",
   "The Exiled Prince is downloadable content for Dragon Age II, included in the signature edition or available separately from the Xbox Live Marketplace, PlayStation Network, and BioWare's site for the PC. It can be played at any time after reaching Kirkwall in the main campaign.":
     "The Exiled Prince é um conteúdo para download de Dragon Age II, incluído na Signature Edition ou disponível separadamente na Xbox Live Marketplace, na PlayStation Network e no site da BioWare para PC. Pode ser jogado a qualquer momento depois de chegar a Kirkwall na campanha principal.",
   "Mark of the Assassin is the final piece of story-driven downloadable content for Dragon Age II. It can be played at any time after reaching Kirkwall in the main campaign, though it takes place before the events of the game ending.":
@@ -114,7 +114,7 @@ export default {
   "It provides backstory for the mage-templar war, adds emotional context for the factions and doesn't spoil anything of the game unless the backstory of one companion but it's nothing really problematic.":
     "Conta os antecedentes da guerra entre magos e templários, dá contexto emocional às facções e não revela nada do jogo, a não ser o passado de um companheiro, mas nada realmente problemático.",
   "The Grey Wardens are heroes across Thedas once again: the Archdemon has been defeated with relative ease and the scattered darkspawn are being driven back underground. The Blight is over. Or so it seems. Valya, a young elven mage recently recruited into the Wardens, has been tasked with studying the historical record of previous Blights in order to gain insight into newly reported, and disturbing, darkspawn phenomena.":
-    "Os Guardiões Cinzentos voltam a ser heróis em toda Thedas: o Arquidemônio foi derrotado com relativa facilidade e as crias das trevas dispersas estão sendo empurradas de volta para o subsolo. O Flagelo acabou. Ou é o que parece. Valya, uma jovem maga élfica recém-recrutada pelos Guardiões, recebe a tarefa de estudar os registros dos Flagelos anteriores para entender novos e perturbadores fenômenos das crias das trevas.",
+    "Os Guardiões Cinzentos voltam a ser heróis em toda Thedas: o Arquidemônio foi derrotado com relativa facilidade e as crias das trevas dispersas estão sendo empurradas de volta para o subsolo. A Podridão acabou. Ou é o que parece. Valya, uma jovem maga élfica recém-recrutada pelos Guardiões, recebe a tarefa de estudar os registros das Podridões anteriores para entender novos e perturbadores fenômenos das crias das trevas.",
   "Dragon Age: The Last Court is a text-based, free-to-play browser game that serves as an interquel between Dragon Age II and Dragon Age: Inquisition":
     "Dragon Age: The Last Court é um jogo de navegador gratuito, baseado em texto, que faz a ponte entre Dragon Age II e Dragon Age: Inquisition",
   "Enter an overgrown wilderness filled with Avvar, fiercely independent hunters who settled in the southern mountains of Thedas.":
@@ -134,7 +134,7 @@ export default {
   "For Fenris' latest adventure, he is joined by Inquisition agents to prepare for an assault on an unbreakable fortress in yet another effort to save Thedas from unimaginable horrors.":
     "Na mais recente aventura de Fenris, agentes da Inquisição se juntam a ele para preparar o ataque a uma fortaleza inexpugnável, em mais uma tentativa de salvar Thedas de horrores inimagináveis.",
   "Ancient horrors. Marauding invaders. Powerful mages. And a world that refuses to stay fixed. Welcome to Thedas. From the stoic Grey Wardens to the otherworldly Mortalitasi necromancers, from the proud Dalish elves to the underhanded Antivan Crow assassins, Dragon Age is filled with monsters, magic, and memorable characters making their way through dangerous world whose only constant is change.":
-    "Horrores antigos. Invasores saqueadores. Magos poderosos. E um mundo que se recusa a ficar parado. Bem-vindo a Thedas. Dos estoicos Guardiões Cinzentos aos misteriosos necromantes mortalitasi, dos orgulhosos elfos dalishanos aos traiçoeiros assassinos dos Corvos de Antiva, Dragon Age está cheio de monstros, magia e personagens memoráveis abrindo caminho em um mundo perigoso cuja única constante é a mudança.",
+    "Horrores antigos. Invasores saqueadores. Magos poderosos. E um mundo que se recusa a ficar parado. Bem-vindo a Thedas. Dos estoicos Guardiões Cinzentos aos misteriosos necromantes mortalitasi, dos orgulhosos elfos dalish aos traiçoeiros assassinos dos Corvos de Antiva, Dragon Age está cheio de monstros, magia e personagens memoráveis abrindo caminho em um mundo perigoso cuja única constante é a mudança.",
   "Varric Tethras and Lace Harding descend into the abandoned Deep Roads beneath Marnas Pell in pursuit of a former friend.":
     "Varric Tethras e Lace Harding descem às Estradas Profundas abandonadas sob Marnas Pell em busca de um antigo amigo.",
   "Grey Warden": "Guardião Cinzento",

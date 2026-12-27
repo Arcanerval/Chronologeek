@@ -28,7 +28,7 @@ export default {
     "O calendário oficial de Borderlands nunca é informado: antigas páginas do Facebook falavam do ano 2854, vemos em um DLC um calendário que marca 109 AE (After Expansion? Actual Era?), mas em outro jogo descobrimos que um planeta tem humanos há pelo menos 1000 anos, então não dá para ter uma data real. Mas sabemos quanto tempo passa entre cada jogo, então vamos contar a partir do primeiro jogo, que se passa no Ano 0, e datar cada obra em anos depois dele.",
   "Character choices": "A escolha de personagens",
   "The 4 (sometimes more with the DLC) Vault Hunters that you can choose from at the beginning of each game are ALL canonically present through the events of the story, even if you play solo, they all participate in the official canon. You will cross over them multiple times so even if you play solo remind yourself of the other characters, some can be VERY important sometimes after (even the DLC ones!).":
-    "Os 4 Caçadores da Arca (às vezes mais, com os DLC) que você pode escolher no início de cada jogo estão TODOS presentes no cânone ao longo da história: mesmo jogando sozinho, todos fazem parte do cânone oficial. Você vai cruzar com eles várias vezes, então, mesmo jogando sozinho, lembre-se dos outros personagens: alguns podem ser MUITO importantes mais tarde (até os dos DLC!).",
+    "Os 4 Caça-Arcas (às vezes mais, com os DLC) que você pode escolher no início de cada jogo estão TODOS presentes no cânone ao longo da história: mesmo jogando sozinho, todos fazem parte do cânone oficial. Você vai cruzar com eles várias vezes, então, mesmo jogando sozinho, lembre-se dos outros personagens: alguns podem ser MUITO importantes mais tarde (até os dos DLC!).",
 
   "Borderlands movie": "O filme Borderlands",
   "Its own universe.": "Seu próprio universo.",
@@ -64,56 +64,56 @@ export default {
   "Moxxi sends the Siren Amara after a mysterious keepsake from her past, on a road trip across Pandora that nobody is quite prepared for.":
     "Moxxi manda a Sirene Amara atrás de uma misteriosa lembrança do seu passado, em uma viagem por Pandora para a qual ninguém está bem preparado.",
   "An official character short introducing Vex, one of the four new Vault Hunters, before the events of Borderlands 4.":
-    "Um curta oficial que apresenta Vex, uma dos quatro novos Caçadores da Arca, antes dos eventos de Borderlands 4.",
+    "Um curta oficial que apresenta Vex, uma dos quatro novos Caça-Arcas, antes dos eventos de Borderlands 4.",
   "An official character short introducing Rafa, one of the four new Vault Hunters, before the events of Borderlands 4.":
-    "Um curta oficial que apresenta Rafa, um dos quatro novos Caçadores da Arca, antes dos eventos de Borderlands 4.",
+    "Um curta oficial que apresenta Rafa, um dos quatro novos Caça-Arcas, antes dos eventos de Borderlands 4.",
   "An official character short introducing Amon, one of the four new Vault Hunters, before the events of Borderlands 4.":
-    "Um curta oficial que apresenta Amon, um dos quatro novos Caçadores da Arca, antes dos eventos de Borderlands 4.",
+    "Um curta oficial que apresenta Amon, um dos quatro novos Caça-Arcas, antes dos eventos de Borderlands 4.",
   "An official character short introducing Harlowe, one of the four new Vault Hunters, before the events of Borderlands 4.":
-    "Um curta oficial que apresenta Harlowe, uma dos quatro novos Caçadores da Arca, antes dos eventos de Borderlands 4.",
+    "Um curta oficial que apresenta Harlowe, uma dos quatro novos Caça-Arcas, antes dos eventos de Borderlands 4.",
   "An official character short introducing C4SH, the Vault Hunter of the first Borderlands 4 story pack.":
-    "Um curta oficial que apresenta C4SH, o Caçador da Arca do primeiro pacote de história de Borderlands 4.",
+    "Um curta oficial que apresenta C4SH, o Caça-Arcas do primeiro pacote de história de Borderlands 4.",
   "An official character short introducing Loveless, the Vault Hunter of the second Borderlands 4 story pack.":
-    "Um curta oficial que apresenta Loveless, a Caçadora da Arca do segundo pacote de história de Borderlands 4.",
+    "Um curta oficial que apresenta Loveless, a Caça-Arcas do segundo pacote de história de Borderlands 4.",
 
   "Sir Hammerlock and Wainwright Jakobs are getting married on a frozen planet, but the lodge they picked for the ceremony is haunted by a cult that worships an ancient Vault monster.":
     "Sir Hammerlock e Wainwright Jakobs vão se casar em um planeta congelado, mas o chalé escolhido para a cerimônia é assombrado por um culto que venera um antigo monstro da Arca.",
   "A Western on the desert planet Gehenna: the Vault Hunter rides into a frontier town that a ruthless gang, the Devil Riders, is trying to bring to its knees.":
-    "Um faroeste no planeta desértico Gehenna: o Caçador da Arca chega a uma cidade de fronteira que uma gangue implacável, os Devil Riders, quer pôr de joelhos.",
+    "Um faroeste no planeta desértico Gehenna: o Caça-Arcas chega a uma cidade de fronteira que uma gangue implacável, os Devil Riders, quer pôr de joelhos.",
   "The Vault Hunters dive into the fractured mind of Krieg the Psycho to dig up a secret buried deep inside it, fighting his inner demons along the way.":
-    "Os Caçadores da Arca mergulham na mente fraturada de Krieg, o Psicopata, para desenterrar um segredo escondido nela, enfrentando seus demônios interiores.",
+    "Os Caça-Arcas mergulham na mente fraturada de Krieg, o Psicopata, para desenterrar um segredo escondido nela, enfrentando seus demônios interiores.",
   "A new murder-mystery story mission, Mysteriouslier: Horror at Scryer’s Crypt, plus a Vault Card and behind-the-scenes content from the developers.":
     "Uma nova missão de história com um mistério de assassinato, Mysteriouslier: Horror at Scryer’s Crypt, além de um Vault Card e conteúdo de bastidores dos desenvolvedores.",
   "The first Borderlands 4 story pack: Mad Ellie drags the Vault Hunters into a cosmic-horror Vault, and a new Vault Hunter, C4SH, joins them.":
-    "O primeiro pacote de história de Borderlands 4: Mad Ellie arrasta os Caçadores da Arca para uma Arca de horror cósmico, e um novo Caçador, C4SH, se junta a eles.",
+    "O primeiro pacote de história de Borderlands 4: Mad Ellie arrasta os Caça-Arcas para uma Arca de horror cósmico, e um novo Caça-Arcas, C4SH, se junta a eles.",
   "The second Borderlands 4 story pack: FL4K is back, at the Last Resort, and a new Vault Hunter, Loveless, joins the roster.":
-    "O segundo pacote de história de Borderlands 4: FL4K está de volta, no Last Resort, e uma nova Caçadora da Arca, Loveless, entra para a equipe.",
+    "O segundo pacote de história de Borderlands 4: FL4K está de volta, no Last Resort, e uma nova Caça-Arcas, Loveless, entra para a equipe.",
 
   "Dr. Ned’s experiments have turned the people of Jakobs Cove into zombies, and the Vault Hunters are called in to clean up the mess.":
-    "Os experimentos do Dr. Ned transformaram os moradores de Jakobs Cove em zumbis, e os Caçadores da Arca são chamados para limpar a bagunça.",
+    "Os experimentos do Dr. Ned transformaram os moradores de Jakobs Cove em zumbis, e os Caça-Arcas são chamados para limpar a bagunça.",
   "Mad Moxxi opens her arenas: in three Underdomes, the Vault Hunters fight wave after wave of enemies for glory and loot.":
-    "Mad Moxxi abre suas arenas: em três Underdomes, os Caçadores da Arca enfrentam onda após onda de inimigos, pela glória e pelo saque.",
+    "Mad Moxxi abre suas arenas: em três Underdomes, os Caça-Arcas enfrentam onda após onda de inimigos, pela glória e pelo saque.",
   "The Vault Hunters set out to raid the secret armory of the Atlas corporation, guarded by General Knoxx and his Crimson Lance.":
-    "Os Caçadores da Arca partem para saquear o arsenal secreto da corporação Atlas, guardado pelo general Knoxx e sua Lança Carmesim.",
+    "Os Caça-Arcas partem para saquear o arsenal secreto da corporação Atlas, guardado pelo general Knoxx e sua Lança Carmesim.",
   "A rogue Claptrap leads a robot uprising across Pandora, and the Vault Hunters have to stop the revolution before every Claptrap joins in.":
-    "Um Claptrap fora de controle lidera uma revolta de robôs por Pandora, e os Caçadores da Arca precisam detê-la antes que todos os Claptraps se juntem a ela.",
+    "Um Claptrap fora de controle lidera uma revolta de robôs por Pandora, e os Caça-Arcas precisam detê-la antes que todos os Claptraps se juntem a ela.",
   "Captain Scarlett, a pirate queen of the sand seas, recruits the Vault Hunter to find a legendary treasure buried in the desert of Oasis.":
-    "A capitã Scarlett, rainha pirata dos mares de areia, recruta o Caçador da Arca para encontrar um tesouro lendário enterrado no deserto de Oasis.",
+    "A capitã Scarlett, rainha pirata dos mares de areia, recruta o Caça-Arcas para encontrar um tesouro lendário enterrado no deserto de Oasis.",
   "Mr. Torgue invites the Vault Hunter to a tournament of explosions and arena fights to crown the greatest badass on Pandora.":
-    "Mr. Torgue convida o Caçador da Arca para um torneio de explosões e lutas de arena que vai coroar o maior durão de Pandora.",
+    "Mr. Torgue convida o Caça-Arcas para um torneio de explosões e lutas de arena que vai coroar o maior durão de Pandora.",
   "Sir Hammerlock takes the Vault Hunter hunting in the swamps of Aegrus, where a mad professor has plans of his own.":
-    "Sir Hammerlock leva o Caçador da Arca para caçar nos pântanos de Aegrus, onde um professor louco tem os próprios planos.",
+    "Sir Hammerlock leva o Caça-Arcas para caçar nos pântanos de Aegrus, onde um professor louco tem os próprios planos.",
   "Tiny Tina runs a game of Bunkers & Badasses for Lilith, Mordecai and Brick: a fantasy adventure straight out of her imagination, with knights, dragons and skeletons.":
     "Tiny Tina comanda uma partida de Bunkers & Badasses para Lilith, Mordecai e Brick: uma aventura de fantasia saída direto da imaginação dela, com cavaleiros, dragões e esqueletos.",
   "The Vault Hunters are digitized and sent inside Claptrap’s mind, a world of glitches and buried memories, to retrieve a program hidden in it.":
-    "Os Caçadores da Arca são digitalizados e enviados para dentro da mente de Claptrap, um mundo de falhas e lembranças enterradas, para recuperar um programa escondido nela.",
+    "Os Caça-Arcas são digitalizados e enviados para dentro da mente de Claptrap, um mundo de falhas e lembranças enterradas, para recuperar um programa escondido nela.",
   "An arena challenge: the Vault Hunters face wave after wave of enemies in the Holodome, a holographic battle arena.":
-    "Um desafio de arena: os Caçadores da Arca enfrentam onda após onda de inimigos no Holodome, uma arena de combate holográfica.",
+    "Um desafio de arena: os Caça-Arcas enfrentam onda após onda de inimigos no Holodome, uma arena de combate holográfica.",
 
   "Rhys, a Hyperion company man with big ambitions, and Fiona, a Pandoran con artist, each tell their own version of the same deal gone wrong: a fake Vault Key, ten million dollars and a chase across Pandora.":
     "Rhys, um funcionário da Hyperion com grandes ambições, e Fiona, uma golpista de Pandora, contam cada um a sua versão do mesmo negócio que dá errado: uma Chave da Arca falsa, dez milhões de dólares e uma perseguição por Pandora.",
 
-  "Vault Hunter": "Caçador da Arca", "Welcome to Pandora completed": "Bem-vindo a Pandora concluído",
+  "Vault Hunter": "Caça-Arcas", "Welcome to Pandora completed": "Bem-vindo a Pandora concluído",
   "Sanctuary Citizen": "Cidadão de Sanctuary", "Handsome Jack completed": "Jack Bonitão concluído",
   "Crimson Raider": "Saqueador Carmesim", "Children of the Vault completed": "Filhos da Arca concluído",
   "Kairos Breakout": "Fuga de Kairos", "Kairos completed": "Kairos concluído",

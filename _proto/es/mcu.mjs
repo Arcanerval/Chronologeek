@@ -396,7 +396,7 @@ export default {
   "You can watch the post-credits scene now, but I don't recommend it if this is your first MCU watch-through":
     "Puedes ver la escena poscréditos ahora, pero no te lo recomiendo si es tu primer recorrido por el MCU",
   "Season 2 still takes place outside of time and keeps following the story of Loki and the TVA":
-    "La temporada 2 sigue transcurriendo fuera del tiempo y continúa la historia de Loki y la TVA",
+    "La temporada 2 sigue transcurriendo fuera del tiempo y continúa la historia de Loki y la AVT",
   "Because this is where it falls chronologically (so to speak), but it's mostly important to watch after Ant-Man and the Wasp: Quantumania — and it could work after the end of The Marvels":
     "Porque es aquí donde cae cronológicamente (por así decirlo), pero sobre todo importa verla después de Ant-Man and the Wasp: Quantumania; y podría funcionar después del final de The Marvels",
   "Episode 1 has an important post-credits scene; episode 5 also has one that isn't important but might please you":
@@ -444,7 +444,7 @@ export default {
 
   /* ── FAQ : suite de la Phase V et Phase VI ─────────────────────────── */
   "The movie takes place in the new post-Days of Future Past timeline, in 2024": "La película transcurre en la nueva cronología posterior a Days of Future Past, en 2024",
-  "The movie takes place in a parallel universe but also features the TVA from Loki": "La película transcurre en un universo paralelo, pero aparece también la TVA de Loki",
+  "The movie takes place in a parallel universe but also features the TVA from Loki": "La película transcurre en un universo paralelo, pero aparece también la AVT de Loki",
   "Because the movie takes place after Loki season 2 and after the whole X-Men Verse mess": "Porque la película transcurre después de la temporada 2 de Loki y de todo el lío del universo X-Men",
   "The post-credits scene is a fun joke": "La escena poscréditos es un chiste divertido",
   "The scene takes place after the movie, but there's no indication of how much time passed between the two":

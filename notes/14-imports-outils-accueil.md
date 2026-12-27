@@ -33,6 +33,7 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 - Propositions pas encore relues par Niko : `propositions.mjs`, français seul. `node _proto/faq-univers.mjs`, puis serveur `faq` (port 8952) : elles se lisent dans les pages, rien n'en va dans les fichiers du site.
 - **Des questions globales** (Niko) : un concept de l'univers, un trou du scénario, une chose racontée hors écran. Jamais le résumé d'un évènement ni le sort d'un personnage (« D'où vient le virus ? » oui, « Comment Maul a-t-il survécu ? » non). Ni une question dont la réponse est déjà claire dans l'œuvre : on répond à ce qu'elle laisse dehors.
 - VF de Marvel (Niko) : « **le** TVA », « **Être Agglomérateur** ».
+- **Noms officiels en espagnol et en portugais**, relevés chez les éditeurs (EA, 2K) et sur les wikis traduits ; les prendre aussi dans les textes de l'univers. Dragon Age : ES « el Más Allá », PT « Podridão », « Imaterial », « Chantria », « lírio ». Borderlands PT : « Caça-Arcas ». Marvel ES : « la AVT », « Ser de Anclaje », « Sagrada Línea del Tiempo » ; PT : « a AVT », « Dimensão Negra ». Pokémon : « Lt. Surge ». Avatar ES : « Mundo de los Espíritus », « leones tortuga ».
 - Sans parcours de reprise, elle s'affiche toujours : son bouton dit « Spoilers » et ses réponses sont repliées. Les 19 univers en ont une, dans les quatre langues.
 
 ## Intégrer (`embed.mjs`)
