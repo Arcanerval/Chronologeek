@@ -1,0 +1,92 @@
+/* ═══ L'AVIS EN QUATRE COULEURS (Niko, 28 décembre 2026) ═══
+   Moteur dans `e-app.js` (CG_AVIS), récapitulatif dans la fenêtre des badges (`cinema.js`).
+   La couleur n'est jamais seule : le mot l'accompagne partout. */
+P*{--av1:#c4202b;--av2:#f39a1e;--av3:#4cc864;--av4:#0b6b34}
+
+/* ── l'étiquette : blanche sans avis, jamais l'encre de l'univers ── */
+P* .bu.done :is(.bu-done span,.av-e){position:relative;pointer-events:auto;cursor:pointer;white-space:nowrap;background:#fffdf7;color:#0e0e10}
+P* .bu.done :is(.bu-done span,.av-e)::before{content:"";position:absolute;inset:-14px -12px -9px -9px}
+P* .bu.done :is(.bu-done span,.av-e)::after{content:"";display:inline-block;margin-left:.45em;vertical-align:.12em;border:.27em solid transparent;border-top-color:currentColor;border-bottom:0}
+P* .bu.done[data-avis="1"] :is(.bu-done span,.av-e){background:var(--av1);color:#fffdf7}
+P* .bu.done[data-avis="2"] :is(.bu-done span,.av-e){background:var(--av2);color:#0e0e10}
+P* .bu.done[data-avis="3"] :is(.bu-done span,.av-e){background:var(--av3);color:#0e0e10}
+P* .bu.done[data-avis="4"] :is(.bu-done span,.av-e){background:var(--av4);color:#fffdf7}
+P* .bu.av-pose :is(.bu-done span,.av-e){animation:av-pose .26s cubic-bezier(.2,.9,.3,1) both}
+@keyframes av-pose{from{clip-path:inset(-3px 100% -3px -3px)}to{clip-path:inset(-3px -3px -3px -3px)}}
+/* sans image (Dossier, cartes compactes), elle est sur la ligne des badges */
+P* .bu .av-e{display:none}
+P*:is([data-g=dossier-sw],[data-cg-cp]) .bu.done .bu-tags .av-e{display:inline-block;padding:3px 8px 2px;font:900 15px/1.1 var(--bs);letter-spacing:.01em;text-transform:none}
+/* petites vignettes au téléphone : le mot seul, à côté de la flèche de la fiche */
+@media(max-width:720px){
+P* .bu:not(:has(.lv.must)) .bu-done{padding:3px}
+P* .bu:not(:has(.lv.must)) .bu-done span{font-size:13px;padding:1px 5px;border-width:1px}
+P* .bu:not(:has(.lv.must)) .bu-done span::after{display:none}
+P*:is(:lang(es),:lang(pt)) .bu:not(:has(.lv.must)) .bu-done span{font-size:12px;padding:1px 3px}
+}
+
+/* ── les quatre touches, à la place de « Résumé et liens » ── */
+P* .av{display:flex;gap:2px;margin:0;padding:0;box-sizing:border-box;background:#0e0e10}
+P* .bu-card>.av{position:absolute;z-index:6}
+P* .av button{flex:1 1 auto;box-sizing:border-box;height:40px;min-width:0;margin:0;padding:1px 14px 0;border:0;border-radius:0;cursor:pointer;font:800 16px/1 var(--bs);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+P* .av button:first-child{border-radius:3px 0 0 3px}
+P* .av button:last-child{border-radius:0 3px 3px 0}
+P* .av [data-n="1"]{background:var(--av1);color:#fffdf7}
+P* .av [data-n="2"]{background:var(--av2);color:#0e0e10}
+P* .av [data-n="3"]{background:var(--av3);color:#0e0e10}
+P* .av [data-n="4"]{background:var(--av4);color:#fffdf7}
+P* .av [aria-pressed=true]{box-shadow:inset 0 -5px 0 currentColor}
+P* .av button:hover{box-shadow:inset 0 -5px 0 currentColor}
+P* .av button:focus-visible{outline:3px solid #fffdf7;outline-offset:2px;position:relative;z-index:1}
+P* .bu.av-on .bu-card{position:relative}
+P*:not([data-cg-cp]) .bu.av-on .bu-end{visibility:hidden}
+P* .bu-panel>.av{margin:0 0 18px;max-width:460px}
+P* .bu:not(.done) .av{display:none}
+@media(max-width:720px){
+P* .av button{height:44px;padding:1px 9px 0}
+P* .bu-panel>.av{max-width:none}
+P*:is(:lang(es),:lang(pt)) .av button{padding:1px 5px 0;font-size:14px;letter-spacing:0}
+}
+
+/* ── le récapitulatif ── */
+P* .mb .mb-v{grid-template-columns:repeat(3,1fr)}
+P* .av-t{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:18px 20px 6px}
+P* .av-t button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:10px 14px 12px;border:0;border-radius:0;cursor:pointer;font:800 18px/1 var(--bs);letter-spacing:.03em;text-transform:uppercase;text-align:left}
+P* .av-t button b{font:900 44px/.9 var(--bs);letter-spacing:0}
+P* .av-t [data-av="1"]{background:var(--av1);color:#fffdf7}
+P* .av-t [data-av="2"]{background:var(--av2);color:#0e0e10}
+P* .av-t [data-av="3"]{background:var(--av3);color:#0e0e10}
+P* .av-t [data-av="4"]{background:var(--av4);color:#fffdf7}
+P* .av-t [aria-pressed=true]{box-shadow:inset 0 -6px 0 currentColor}
+P* .av-t button:not(:disabled):hover{box-shadow:inset 0 -6px 0 currentColor}
+P* .av-t button:disabled{cursor:default}
+P* .av-t:has([aria-pressed=true]) [aria-pressed=false]{opacity:.45}
+P* :is(.av-t button,.av-l a,.bx-v button):focus-visible{outline:3px solid var(--hot);outline-offset:2px;position:relative;z-index:1}
+P* .av-l{list-style:none;margin:0 20px 14px;padding:0}
+P* .bx-a .av-l{margin-top:12px;margin-bottom:22px}
+P* .av-l li{margin:0;border-top:1px solid rgba(255,253,247,.18)}
+P* .av-l a{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:14px;min-height:46px;padding:5px 0;box-sizing:border-box;color:#fffdf7;text-decoration:none}
+P* .av-l a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+P* .av-l i{justify-self:start;padding:4px 8px 3px;font:900 16px/1 var(--bs);letter-spacing:.01em;white-space:nowrap}
+P* .av-l i[data-v="1"]{background:var(--av1);color:#fffdf7}
+P* .av-l i[data-v="2"]{background:var(--av2);color:#0e0e10}
+P* .av-l i[data-v="3"]{background:var(--av3);color:#0e0e10}
+P* .av-l i[data-v="4"]{background:var(--av4);color:#fffdf7}
+P* .av-l b{margin-right:4px;font:800 20px/1.1 var(--bs);letter-spacing:.01em}
+P* .av-l small{font:500 14px/1.3 var(--ch);color:rgba(255,253,247,.74)}
+P* .bx .bx-v{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 20px 18px}
+P* .bx.av-vue :is(.bx-g,.mb-tous,#bx-n){display:none}
+P* .bx.av-vue .bx-h button{margin-left:auto}
+P* .bx .bx-a[hidden]{display:none}
+@media(max-width:720px){
+P* .mb .mb-v{gap:5px}
+P* .mb .mb-v button{padding:0 4px;font-size:16px;letter-spacing:0}
+P* .mb-v small{margin-left:2px}
+P* .bx .bx-v{margin:0 12px 14px;padding-right:0}
+P* .av-t{margin:14px 12px 4px}
+P* .av-t button{padding:8px 8px 10px;font-size:15px;letter-spacing:0}
+P* .av-t button b{font-size:34px}
+P* .av-l{margin-left:12px;margin-right:12px}
+P* .av-l a{grid-template-columns:78px minmax(0,1fr);gap:10px}
+P* .av-l i{font-size:14px;padding:4px 6px 3px}
+P* .av-l b{font-size:18px}
+}

@@ -27,7 +27,7 @@ const TEXTE = {
         'Le site est un projet de fan indépendant, édité par une seule personne, sans publicité ni revente de données.'
       ]],
       ['Ce qui reste sur votre appareil', [
-        'Le site enregistre dans le stockage local de votre navigateur (<code>localStorage</code>) : les œuvres cochées et le jour où vous les avez cochées, les œuvres que vous avez ajoutées vous-même (image comprise), vos réglages, le parcours choisi sur chaque page, vos votes pour la prochaine ligne, et quelques préférences d’affichage. Un cache hors ligne (service worker) garde aussi une copie des pages.',
+        'Le site enregistre dans le stockage local de votre navigateur (<code>localStorage</code>) : les œuvres cochées et le jour où vous les avez cochées, votre avis sur elles, les œuvres que vous avez ajoutées vous-même (image comprise), vos réglages, le parcours choisi sur chaque page, vos votes pour la prochaine ligne, et quelques préférences d’affichage. Un cache hors ligne (service worker) garde aussi une copie des pages.',
         'Rien de cela ne quitte votre appareil, sauf si vous le faites vous-même : un fichier d’export, un lien de transfert (votre progression voyage dans le lien, sans passer par un serveur), ou la synchro Google Drive décrite plus bas.',
         'Pour tout effacer : supprimez les données du site dans les réglages de votre navigateur. Les fichiers que vous importez (export Chronologeek, export Letterboxd ou Trakt) sont lus dans votre navigateur et ne sont envoyés nulle part.'
       ]],
@@ -65,7 +65,7 @@ const TEXTE = {
         'The site is an independent fan project, run by one person, with no ads and no data resale.'
       ]],
       ['What stays on your device', [
-        'The site stores in your browser’s local storage (<code>localStorage</code>): the works you checked and the day you checked them, the works you added yourself (images included), your settings, the path chosen on each page, your votes for the next line, and a few display preferences. An offline cache (service worker) also keeps a copy of the pages.',
+        'The site stores in your browser’s local storage (<code>localStorage</code>): the works you checked and the day you checked them, your opinion of them, the works you added yourself (images included), your settings, the path chosen on each page, your votes for the next line, and a few display preferences. An offline cache (service worker) also keeps a copy of the pages.',
         'None of this leaves your device unless you do it yourself: an export file, a transfer link (your progress travels inside the link, with no server in between), or the Google Drive sync described below.',
         'To erase everything, clear the site’s data in your browser settings. Files you import (Chronologeek exports, Letterboxd or Trakt exports) are read in your browser and sent nowhere.'
       ]],
@@ -103,7 +103,7 @@ const TEXTE = {
         'El sitio es un proyecto fan independiente, llevado por una sola persona, sin publicidad y sin reventa de datos.'
       ]],
       ['Lo que se queda en tu dispositivo', [
-        'El sitio guarda en el almacenamiento local de tu navegador (<code>localStorage</code>): las obras que marcaste y el día en que las marcaste, las obras que añadiste tú (imágenes incluidas), tus ajustes, el recorrido elegido en cada página, tus votos para la próxima línea y algunas preferencias de visualización. Una caché sin conexión (service worker) guarda además una copia de las páginas.',
+        'El sitio guarda en el almacenamiento local de tu navegador (<code>localStorage</code>): las obras que marcaste y el día en que las marcaste, tu opinión sobre ellas, las obras que añadiste tú (imágenes incluidas), tus ajustes, el recorrido elegido en cada página, tus votos para la próxima línea y algunas preferencias de visualización. Una caché sin conexión (service worker) guarda además una copia de las páginas.',
         'Nada de esto sale de tu dispositivo salvo que lo hagas tú: un archivo exportado, un enlace de transferencia (tu progreso viaja dentro del enlace, sin servidor de por medio) o la sincronización con Google Drive descrita más abajo.',
         'Para borrarlo todo, elimina los datos del sitio en los ajustes de tu navegador. Los archivos que importas (exportaciones de Chronologeek, Letterboxd o Trakt) se leen en tu navegador y no se envían a ninguna parte.'
       ]],
@@ -141,7 +141,7 @@ const TEXTE = {
         'O site é um projeto independente de fã, mantido por uma só pessoa, sem publicidade e sem revenda de dados.'
       ]],
       ['O que fica no seu dispositivo', [
-        'O site guarda no armazenamento local do seu navegador (<code>localStorage</code>): as obras que você marcou e o dia em que marcou, as obras que você adicionou (imagens incluídas), suas configurações, o percurso escolhido em cada página, seus votos para a próxima linha e algumas preferências de exibição. Um cache offline (service worker) também guarda uma cópia das páginas.',
+        'O site guarda no armazenamento local do seu navegador (<code>localStorage</code>): as obras que você marcou e o dia em que marcou, sua opinião sobre elas, as obras que você adicionou (imagens incluídas), suas configurações, o percurso escolhido em cada página, seus votos para a próxima linha e algumas preferências de exibição. Um cache offline (service worker) também guarda uma cópia das páginas.',
         'Nada disso sai do seu dispositivo, a não ser que você mesmo faça isso: um arquivo exportado, um link de transferência (seu progresso viaja dentro do link, sem servidor no meio) ou a sincronização com o Google Drive descrita abaixo.',
         'Para apagar tudo, exclua os dados do site nas configurações do seu navegador. Os arquivos que você importa (exportações do Chronologeek, do Letterboxd ou do Trakt) são lidos no seu navegador e não são enviados para lugar nenhum.'
       ]],

@@ -2428,7 +2428,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
        fichier exporté avant cette séparation a tout dans `progress`, et
        l'import ci-dessous le recolle sans rien perdre. */
     var _p=parts();
-    var blob=new Blob([JSON.stringify({options:CG_OPT.ex(),dates:window.CG_DATES?CG_DATES():undefined,universe:'avatar',progress:_p.oeuvres,alt:_p.autres,mine:window.CGP?window.CGP.lis():[]},null,1)],
+    var blob=new Blob([JSON.stringify({options:CG_OPT.ex(),dates:window.CG_DATES?CG_DATES():undefined,avis:window.CG_AVIS?CG_AVIS():undefined,universe:'avatar',progress:_p.oeuvres,alt:_p.autres,mine:window.CGP?window.CGP.lis():[]},null,1)],
                       {type:'application/json'});
     var a=document.createElement('a');
     a.href=URL.createObjectURL(blob); a.download='chronologeek-avatar.json';

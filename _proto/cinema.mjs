@@ -34,7 +34,7 @@ const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
 
 /* ── La feuille ─────────────────────────────────────────────────────────── */
 
-const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'badges', 'descente', 'fiche', 'reglages'];
+const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'badges', 'avis', 'descente', 'fiche', 'reglages'];
 
 function regles(css) {
   return css.replace(/\{([^{}]*)\}/g, (_, b) => '{' + b.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean)
@@ -111,7 +111,7 @@ const elaguer = css => css.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel, corps) => {
 
 export function feuille(repli) {
   const etapes = { socle: scoper, c: scoper, h: variantes, ultime: variantes, epure: variantes,
-    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, badges: tetes, descente: tetes, fiche: tetes, reglages: tetes };
+    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, badges: tetes, avis: tetes, descente: tetes, fiche: tetes, reglages: tetes };
   const css = ORDRE.map(f => {
     const nu = lire(f + '.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ');
     return important((etapes[f] || (x => x))(nu));
@@ -124,13 +124,13 @@ export const script = () => lire('cinema.js');
 /* ── Les textes du bandeau, du pied et du haut de page ──────────────────── */
 
 const T = {
-  fr: { iti: 'Calculer mon itinéraire', partage: 'Partager la timeline', univers: 'Univers', menu: 'Menu', nav: 'Navigation', actu: 'Actualités', pages: 'Pages', reglages: 'Réglages', badges: 'Mes badges', pied: 'Pied de page', voie: 'Voie',
+  fr: { iti: 'Calculer mon itinéraire', partage: 'Partager la timeline', univers: 'Univers', menu: 'Menu', nav: 'Navigation', actu: 'Actualités', pages: 'Pages', reglages: 'Réglages', badges: 'Badges et avis', pied: 'Pied de page', voie: 'Voie',
     kofi: 'Soutenez-moi sur Ko-fi', filtres: 'Filtres et recherche', sources: ['Films et séries\u00a0:', 'Streaming\u00a0:', 'Jeux\u00a0:', 'Livres\u00a0:'] },
-  en: { iti: 'Plan my route', partage: 'Share this timeline', univers: 'Universes', menu: 'Menu', nav: 'Navigation', actu: 'News', pages: 'Pages', reglages: 'Settings', badges: 'My badges', pied: 'Footer', voie: 'Track',
+  en: { iti: 'Plan my route', partage: 'Share this timeline', univers: 'Universes', menu: 'Menu', nav: 'Navigation', actu: 'News', pages: 'Pages', reglages: 'Settings', badges: 'Badges & opinions', pied: 'Footer', voie: 'Track',
     kofi: 'Support me on Ko-fi', filtres: 'Filters and search', sources: ['Movies and series:', 'Streaming:', 'Games:', 'Books:'] },
-  es: { iti: 'Calcular mi itinerario', partage: 'Compartir la cronología', univers: 'Universos', menu: 'Menú', nav: 'Navegación', actu: 'Actualidad', pages: 'Páginas', reglages: 'Ajustes', badges: 'Mis insignias', pied: 'Pie de página', voie: 'Vía',
+  es: { iti: 'Calcular mi itinerario', partage: 'Compartir la cronología', univers: 'Universos', menu: 'Menú', nav: 'Navegación', actu: 'Actualidad', pages: 'Páginas', reglages: 'Ajustes', badges: 'Insignias y opiniones', pied: 'Pie de página', voie: 'Vía',
     kofi: 'Apóyame en Ko-fi', filtres: 'Filtros y búsqueda', sources: ['Películas y series:', 'Streaming:', 'Juegos:', 'Libros:'] },
-  pt: { iti: 'Calcular meu itinerário', partage: 'Compartilhar a cronologia', univers: 'Universos', menu: 'Menu', nav: 'Navegação', actu: 'Atualidades', pages: 'Páginas', reglages: 'Configurações', badges: 'Minhas conquistas', pied: 'Rodapé', voie: 'Via',
+  pt: { iti: 'Calcular meu itinerário', partage: 'Compartilhar a cronologia', univers: 'Universos', menu: 'Menu', nav: 'Navegação', actu: 'Atualidades', pages: 'Páginas', reglages: 'Configurações', badges: 'Conquistas e opiniões', pied: 'Rodapé', voie: 'Via',
     kofi: 'Me apoie no Ko-fi', filtres: 'Filtros e busca', sources: ['Filmes e séries:', 'Streaming:', 'Jogos:', 'Livros:'] },
 };
 const SV = (d, c = '') => `<svg${c ? ` class="${c}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;

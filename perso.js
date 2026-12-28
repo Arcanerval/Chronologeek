@@ -138,6 +138,7 @@ window.CG_REL = function (rel, mot) {
     return out;
   }
   O.garde = function(eras, D){
+    O.D = D;   // `e-app.js` y lit les `covers` des autres parcours (avis)
     O.titres(eras, D);
     eras = trajet(eras);
     if (!O.masque) return eras;

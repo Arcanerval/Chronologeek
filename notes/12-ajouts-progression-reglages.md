@@ -41,6 +41,16 @@ Presque tout vit dans `e-app.js` (une copie pour toutes les pages, bilingue par 
 
 `cg-dates` = `{id:"AAAA-MM-JJ"}`, la case cliquée seulement. Toujours la croiser avec la progression : une date peut survivre à sa coche. Exportée, le plus récent gagne ; absente du lien de transfert.
 
+## Avis (`CG_AVIS`, `cg-avis`, dessin `cinema/avis.css`)
+
+- Le système de Niko : **pas de note**, quatre couleurs et leur mot (pas aimé, moyen, aimé, adoré). Jamais la couleur seule, jamais sur la coche ni la ligne : Marvel est déjà rouge. « Terminé » sans avis est **blanc**, pour la même raison.
+- Le choix se pose à la place de « Résumé et liens », en absolu : rien ne doit se décaler quand on coche en série. Une plage (Maj) ou un clic rejoué ne demande rien.
+- `{id:[avis, jour, rang]}` ; `0` = avis retiré, gardé pour que la fusion ne le ramène pas ; le rang départage deux avis du même jour. À croiser avec la progression, comme les dates. Exporté (`avis`), fusionné à l'import et sur Drive, absent du lien de transfert.
+- Un parcours qui découpe autrement (`covers`) partage l'avis dans les deux sens (`jumeaux()`, qui lit `CG_OPT.D`) : le dernier donné gagne.
+- Sans image (Dossier, cartes compactes), l'étiquette est `.av-e`, sur la ligne des badges.
+- Récapitulatif « Mes avis » : fenêtre du trophée (tous les univers, Dossier et ajouts compris) et panneau « Badges et avis » d'une timeline. Titres lus dans `/search-<langue>.json`.
+- Mots des quatre langues dans `CG_AVIS.mots`, hors chaîne de traduction.
+
 ## Réglages (`reglages.mjs`, `cg-options`)
 
 - Options : types masqués, niveau minimum, VO, coches, titres originaux, univers masqués ou favoris, anti-spoil (synopsis ; bandes spoilers, `bs` ; affiches floutées ; **la FAQ reste**, sauf les questions qui se disent « spoilers »), cartes compactes, grand texte, contraste, `calme` (sans animations), `arrivee` (sans écran d'arrivée), pays, plateformes, consoles. Une valeur par défaut n'est pas écrite. `cg-opt2` marque l'ancien « calme » coupé en deux.

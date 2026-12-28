@@ -486,6 +486,216 @@ window.CG_DATES = function(entrants){
   }, true);
 })();
 
+/* ═══ L'AVIS EN QUATRE COULEURS ══════════════════════════════════════
+   Le système de Niko, validé le 28 décembre 2026 : pas de note, une couleur
+   et un mot. La coche et la ligne gardent l'encre de l'univers ; l'avis se
+   lit sur l'étiquette « Terminé » (blanche sans avis : rouge chez Marvel,
+   elle se lisait « Pas aimé »).
+
+   Le choix prend la place de « Résumé et liens » le temps de répondre :
+   **rien ne se décale**, la case suivante reste sous le doigt. Dépliant
+   ouvert, il est en tête du dépliant, où le clavier le trouve. Sans image
+   (Dossier, cartes compactes), l'étiquette est sur la ligne des badges.
+
+   `cg-avis` = `{id:[avis, "AAAA-MM-JJ", rang]}`, avis de 1 à 4. **0 = avis
+   retiré** : sans cette trace, la fusion le ferait revenir. Le rang compte
+   les changements et départage deux avis du même jour. Comme une date, un
+   avis ne vaut que si la coche existe : qui lit la clé la croise avec la
+   progression. Le lien de transfert ne le porte pas.
+
+   Un parcours qui découpe autrement (`covers`) reçoit l'avis de l'œuvre
+   couverte et le lui rend : le dernier donné gagne. Dessin : cinema/avis.css.
+   Récapitulatif : fenêtre des badges, `cinema.js`. */
+window.CG_AVIS = (function(){
+  'use strict';
+  var CLE = 'cg-avis';
+  function lis(){ try { return JSON.parse(localStorage.getItem(CLE) || '{}') || {}; } catch (_) { return {}; } }
+  function ecris(o){ try { localStorage.setItem(CLE, JSON.stringify(o)); } catch (_) {} }
+  function bon(a){ return Array.isArray(a) && a[0] >= 0 && a[0] <= 4 && a[0] % 1 === 0 && /^\d{4}-\d{2}-\d{2}$/.test(a[1]); }
+  function fusion(a, b){
+    var o = {};
+    [a, b].forEach(function(s){
+      if (s && typeof s === 'object') Object.keys(s).forEach(function(i){
+        var x = s[i], y = o[i];
+        if (bon(x) && (!y || x[1] > y[1] || (x[1] === y[1] && (x[2] || 1) > (y[2] || 1)))) o[i] = [x[0], x[1], +x[2] || 1];
+      });
+    });
+    return o;
+  }
+  function f(entrants){
+    var o = lis();
+    if (entrants && typeof entrants === 'object') { o = fusion(o, entrants); ecris(o); }
+    return o;
+  }
+  f.fusion = fusion;
+  f.note = function(ids, v){
+    var o = lis(), n = new Date();
+    var j = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    ids.forEach(function(i){ o[i] = [v, j, ((o[i] && +o[i][2]) || 0) + 1]; });
+    ecris(o);
+    return o;
+  };
+  f.mots = {
+    fr: ['Terminé', 'Pas aimé', 'Moyen', 'Aimé', 'Adoré', 'Votre avis'],
+    en: ['Completed', 'Disliked', 'So-so', 'Liked', 'Loved', 'Your opinion'],
+    es: ['Terminado', 'No me gustó', 'Regular', 'Me gustó', 'Me encantó', 'Tu opinión'],
+    pt: ['Concluído', 'Não gostei', 'Regular', 'Gostei', 'Adorei', 'Sua opinião']
+  }[document.documentElement.lang] || null;
+  if (!f.mots) f.mots = ['Completed', 'Disliked', 'So-so', 'Liked', 'Loved', 'Your opinion'];
+  return f;
+})();
+(function(){
+  'use strict';
+  if (!document.querySelector('[data-check]')) return;
+  var MOTS = window.CG_AVIS.mots, ouvert = null, COUV = null, DANS = null;
+
+  /* les mêmes œuvres, sous leur identifiant dans chaque parcours */
+  function jumeaux(id){
+    if (!COUV) {
+      COUV = {}; DANS = {};
+      var D = window.CG_OPT && CG_OPT.D || {};
+      [D.erasRewatch, D.erasRelease].forEach(function(eras, p){
+        (eras || []).forEach(function(era){ (era.entries || []).forEach(function(e){
+          if (!e.covers) return;
+          COUV[e.id] = { p: p, d: e.covers };
+          e.covers.forEach(function(d){ (DANS[d] = DANS[d] || []).push({ p: p, id: e.id }); });
+        }); });
+      });
+    }
+    var c = COUV[id], l = {};
+    l[id] = 1;
+    (c ? c.d : [id]).forEach(function(d){
+      l[d] = 1;
+      (DANS[d] || []).forEach(function(x){ if (!c || x.p !== c.p) l[x.id] = 1; });
+    });
+    return Object.keys(l);
+  }
+
+  function touches(bu){
+    var g = document.createElement('div'), v = +bu.getAttribute('data-avis') || 0, t = bu.querySelector('.bu-title');
+    g.className = 'av';
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-label', MOTS[5] + (t ? ', ' + t.textContent : ''));
+    for (var n = 1; n < 5; n++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-n', n);
+      b.setAttribute('aria-pressed', n === v ? 'true' : 'false');
+      b.textContent = MOTS[n];
+      g.appendChild(b);
+    }
+    return g;
+  }
+  function peins(bu, avis){
+    var a = avis[bu.getAttribute('data-id')], v = a && a[0] || 0, s = bu.querySelector('.bu-done span'), g = bu.querySelector('.bu-tags');
+    var e = g && g.querySelector('.av-e');
+    if (g && !e) { e = document.createElement('span'); e.className = 'av-e'; e.setAttribute('aria-hidden', 'true'); g.appendChild(e); }
+    if (v) bu.setAttribute('data-avis', v); else bu.removeAttribute('data-avis');
+    if (s) s.textContent = MOTS[v];
+    if (e) e.textContent = MOTS[v];
+    [].forEach.call(bu.querySelectorAll('.av button'), function(b){
+      b.setAttribute('aria-pressed', +b.getAttribute('data-n') === v ? 'true' : 'false');
+    });
+  }
+  function toutPeindre(){
+    var o = window.CG_AVIS();
+    [].forEach.call(document.querySelectorAll('.bu[data-id]'), function(bu){ peins(bu, o); });
+  }
+
+  /* à la place de « Résumé et liens », mesurée : elle change avec la taille
+     de la carte. Sans image, sur la ligne des badges. */
+  function place(){
+    if (!ouvert) return;
+    var c = ouvert.querySelector('.bu-card'), g = c.querySelector(':scope>.av');
+    var fig = ouvert.querySelector('.bu-fig'), nu = !fig || getComputedStyle(fig).display === 'none';
+    var e = (!nu && ouvert.querySelector('.bu-end')) || ouvert.querySelector('.bu-tags');
+    if (!g || !e) return;
+    var z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+    var rc = c.getBoundingClientRect(), re = e.getBoundingClientRect();
+    g.style.left = '0px'; g.style.top = '0px';
+    g.style.maxWidth = rc.width / z + 'px';
+    var x = Math.max(0, Math.min((re.left - rc.left) / z, rc.width / z - g.offsetWidth));
+    g.style.left = x + 'px';
+    g.style.top = ((nu ? re.bottom : re.top + re.height / 2) - rc.top) / z - g.offsetHeight / (nu ? 1 : 2) + 'px';
+  }
+  function ferme(){
+    if (!ouvert) return;
+    ouvert.classList.remove('av-on');
+    var g = ouvert.querySelector('.bu-card>.av');
+    if (g) g.remove();
+    ouvert = null;
+  }
+  function ouvre(bu){
+    ferme();
+    var h = bu.querySelector('.bu-head');
+    if (!h || h.getAttribute('aria-expanded') === 'true') return;
+    h.insertAdjacentElement('afterend', touches(bu));
+    bu.classList.add('av-on');
+    ouvert = bu;
+    place();
+  }
+
+  /* L'étiquette vit dans le bouton de la carte, sur l'image qui mène à la
+     fiche : on prend le clic avant eux. */
+  window.addEventListener('click', function(ev){
+    var s = ev.target.closest && ev.target.closest('.bu.done :is(.bu-done span,.av-e)');
+    if (!s) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    var bu = s.closest('.bu');
+    if (ouvert === bu) ferme(); else ouvre(bu);
+  }, true);
+
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t.closest) return;
+    var b = t.closest('.av button');
+    if (b) {
+      var bu = b.closest('.bu'), id = bu.getAttribute('data-id'), n = +b.getAttribute('data-n');
+      if (+bu.getAttribute('data-avis') === n) n = 0;
+      var ids = jumeaux(id), o = window.CG_AVIS.note(ids, n);
+      ids.forEach(function(i){
+        var x = i === id ? bu : document.getElementById(i);
+        if (x && x.classList.contains('bu')) peins(x, o);
+      });
+      bu.classList.remove('av-pose'); void bu.offsetWidth; bu.classList.add('av-pose');
+      setTimeout(function(){ bu.classList.remove('av-pose'); }, 400);
+      if (ouvert) { ferme(); if (!ev.detail) bu.querySelector('[data-check]').focus(); }
+      return;
+    }
+    var c = t.closest('[data-check]');
+    if (c) {
+      /* une plage (Maj) ou un clic rejoué ne demande rien */
+      if (!ev.isTrusted) return;
+      var art = c.closest('.bu'), maj = ev.shiftKey;
+      setTimeout(function(){
+        if (!maj && art && art.classList.contains('done')) ouvre(art); else ferme();
+      }, 0);
+      return;
+    }
+    var h = t.closest('.bu-head');
+    if (h) setTimeout(function(){
+      var bu = h.closest('.bu'), p = bu.querySelector('.bu-panel');
+      if (h.getAttribute('aria-expanded') !== 'true') return;
+      if (ouvert === bu) ferme();
+      if (p && !p.querySelector(':scope>.av')) p.insertBefore(touches(bu), p.firstChild);
+    }, 0);
+    if (ouvert && !ouvert.contains(t)) ferme();
+  });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') ferme(); });
+  window.addEventListener('resize', place);
+
+  /* l'import d'une page est à elle : même lecture à côté que pour les dates */
+  document.addEventListener('change', function(ev){
+    var f = ev.target && ev.target.id === 'import-file' && ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){ try { window.CG_AVIS(JSON.parse(r.result).avis); toutPeindre(); } catch (_) {} };
+    r.readAsText(f);
+  }, true);
+
+  toutPeindre();
+})();
+
 /* ═══ STOCKAGE PERSISTANT ═════════════════════════════════════════════
    Un navigateur peut effacer tout seul ce que le site a écrit, et le
    visiteur n'y est pour rien : Safari le fait après sept jours sans
@@ -2213,7 +2423,7 @@ function cgBillet(){
       coches += cles.filter(function(k){ return !PARCOURS.test(k); }).length;
       ajouts += m.length;
     });
-    return { universes: out, dates: window.CG_DATES(), options: window.CG_OPT ? CG_OPT.ex() : undefined,
+    return { universes: out, dates: window.CG_DATES(), avis: window.CG_AVIS(), options: window.CG_OPT ? CG_OPT.ex() : undefined,
              n: n, coches: coches, ajouts: ajouts };
   }
 
@@ -2740,7 +2950,7 @@ function cgBillet(){
     out.addEventListener('click', function(){
       var r = recolte();
       var f = { chronologeek: 1, kind: 'all', date: new Date().toISOString(),
-                universes: r.universes, dates: r.dates, options: r.options };
+                universes: r.universes, dates: r.dates, avis: r.avis, options: r.options };
       var last = lis('cg_last', null);
       if (last) f.last = last;
       var a = document.createElement('a');
@@ -2789,6 +2999,7 @@ function cgBillet(){
       });
       if (d.last && typeof d.last === 'object') pose('cg_last', d.last);
       window.CG_DATES(d.dates);
+      window.CG_AVIS(d.avis);
       if (d.options && window.CG_OPT && CG_OPT.ecrire) CG_OPT.ecrire(d.options);
 
       if (refus) return dit(T.plein);
@@ -2887,7 +3098,8 @@ function cgBillet(){
     }
     // l'union de ce qui est ici et de ce qui est sur Drive
     function union(ici, la){
-      var out = { chronologeek: 1, kind: 'all', date: new Date().toISOString(), universes: {}, dates: {}, options: ici.options };
+      var out = { chronologeek: 1, kind: 'all', date: new Date().toISOString(), universes: {}, dates: {},
+        avis: window.CG_AVIS.fusion(ici.avis, la && la.avis), options: ici.options };
       var U = {};
       Object.keys(ici.universes || {}).concat(Object.keys((la && la.universes) || {})).forEach(function(k){ U[k] = 1; });
       Object.keys(U).forEach(function(k){
@@ -2929,7 +3141,7 @@ function cgBillet(){
       gd.hidden = false;
       gd.addEventListener('pointerenter', function(){ gsi().catch(function(){}); }, { once: true });
       gd.addEventListener('click', function(){
-        var r = recolte(), ici = { universes: r.universes, dates: r.dates, options: r.options };
+        var r = recolte(), ici = { universes: r.universes, dates: r.dates, avis: r.avis, options: r.options };
         dit(T.driveEn);
         demandeJeton().then(trouve).then(function(id){
           var lecture = id ? api('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media')
@@ -2938,6 +3150,7 @@ function cgBillet(){
             var m = union(ici, la);
             return ecrit(id, m).then(function(nid){
               pose('cg-drive', { id: nid, quand: new Date().toISOString() });
+              window.CG_AVIS(m.avis);   // relus à l'ouverture de la fenêtre, sans rechargement
               // rien de neuf venu de Drive : pas de rechargement
               if (compte(m) === compte(ici)) { dit(T.driveOk(quand()), true); return; }
               applique(m, false);
