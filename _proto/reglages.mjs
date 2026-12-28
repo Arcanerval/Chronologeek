@@ -124,11 +124,11 @@ export const boutonReglages = langue => {
 const PLURIELS = {
   // [français, anglais, espagnol, portugais] — la troisième colonne depuis le
   // 14 novembre 2026, la quatrième depuis le 15
-  film: ['Films', 'Movies', 'Películas', 'Filmes'], filmanim: ['Films animés', 'Animated movies', 'Películas animadas', 'Filmes animados'], serie: ['Séries', 'Series', 'Series', 'Séries'],
-  anime: ['Séries animées', 'Animated series', 'Series animadas', 'Séries animadas'], jeu: ['Jeux vidéo', 'Video games', 'Videojuegos', 'Videogames'], dlc: ['DLC', 'DLC', 'DLC', 'DLC'],
-  comic: ['Comics', 'Comics', 'Cómics', 'Quadrinhos'], manga: ['Mangas', 'Manga', 'Mangas', 'Mangás'], roman: ['Romans', 'Novels', 'Novelas', 'Romances'], jeunesse: ['Romans jeune adulte', 'Young adult novels', 'Novelas juveniles', 'Romances juvenis'],
-  audio: ['Livres audio', 'Audiobooks', 'Audiolibros', 'Audiolivros'], short: ['Courts métrages', 'Short films', 'Cortometrajes', 'Curtas-metragens'], video: ['Vidéos', 'Videos', 'Videos', 'Vídeos'],
-  web: ['Webséries', 'Web series', 'Webseries', 'Websséries'], special: ['Spéciaux', 'Specials', 'Especiales', 'Especiais'],
+  film: ['Films', 'Movies', 'Películas', 'Filmes'], filmanim: ['Films animés', 'Animated movies', 'Películas animadas', 'Filmes animados'], serie: ['Séries', 'TV shows', 'Series', 'Séries'],
+  anime: ['Séries animées', 'Animated shows', 'Series animadas', 'Séries animadas'], jeu: ['Jeux', 'Games', 'Juegos', 'Jogos'], dlc: ['DLC', 'DLC', 'DLC', 'DLC'],
+  comic: ['Comics', 'Comics', 'Cómics', 'Quadrinhos'], manga: ['Mangas', 'Manga', 'Mangas', 'Mangás'], roman: ['Livres', 'Books', 'Libros', 'Livros'], jeunesse: ['Romans jeune adulte', 'Young adult novels', 'Novelas juveniles', 'Romances juvenis'],
+  audio: ['Livres audio', 'Audiobooks', 'Audiolibros', 'Audiolivros'], short: ['Courts métrages', 'Shorts', 'Cortos', 'Curtas'], video: ['Vidéos', 'Videos', 'Videos', 'Vídeos'],
+  web: ['Webséries', 'Web series', 'Webseries', 'Webséries'], special: ['Spéciaux', 'Specials', 'Especiales', 'Especiais'],
 };
 
 const casse = s => {

@@ -4,7 +4,7 @@
    `RE_IDENTIQUES` — ce qui ne se traduit pas. Rien n'y est écrit, donc
    rien n'en repart à la relecture. Les titres sans deux-points y sont
    tous : aucune œuvre du guide n'a de titre français, ni les jeux, ni les
-   films d'animation, ni les deux mangas.
+   films animés, ni les deux mangas.
 
    `RE_RETROUVES` — les titres d'exploitation française. Il n'y en a
    aucun ici, et c'est la seule page du site dans ce cas : Capcom n'a
@@ -135,7 +135,7 @@ export const RE_TRADUCTIONS = [
   ['During Outbreak and Resident Evil 2', 'Pendant Outbreak et Resident Evil 2'],
   ['Prequel demo for RE 7: Biohazard', 'Démo préquelle de RE 7 : Biohazard'],
   ['Prequel demo for RE: Village', 'Démo préquelle de RE : Village'],
-  ['Watch the video', 'Voir la vidéo'],
+  ['Watch on YouTube', 'Regarder sur YouTube'],
 
   /* ── les cinq badges ─────────────────────────────────────────────── */
   ['Raccoon City Survivor', 'Survivant de Raccoon City'],
@@ -153,10 +153,10 @@ export const RE_TRADUCTIONS = [
 
   /* ── le reste du gabarit, propre à cet univers ───────────────────── */
   ['Reset your Resident Evil progress?', 'Réinitialiser votre progression Resident Evil ?'],
-  ['Games · Movies · Show · Manga · Comics', 'Jeux · Films · Série · Mangas · Comics'],
-  ['Games · Movies · Show · Manga · Comics — the whole Resident Evil universe in its most '
+  ['Games · Animated movies · Animated show · Manga · Comics', 'Jeux · Films animés · Série animée · Mangas · Comics'],
+  ['Games · Animated movies · Animated show · Manga · Comics — the whole Resident Evil universe in its most '
    + 'optimized order.',
-   'Jeux · Films · Série · Mangas · Comics — tout l’univers Resident Evil dans son ordre le '
+   'Jeux · Films animés · Série animée · Mangas · Comics — tout l’univers Resident Evil dans son ordre le '
    + 'plus optimisé.'],
   ['Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
    + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of '

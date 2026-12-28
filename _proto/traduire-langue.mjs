@@ -262,6 +262,7 @@ export async function traduireLangue(L, argv = process.argv.slice(2)) {
     if (cle === 'date' && /^[+-] ~?[\dX].*\b(YEARS?|MONTHS|DAYS)\b/.test(o)) return traduit('date:' + o, `${chemin}`);
     /* « DURING BOTW », les DLC de Breath of the Wild (28 novembre 2026) */
     if (cle === 'date' && /^DURING /.test(o)) return traduit('date:' + o, `${chemin}`);
+    if (cle === 'special' && o === 'SPECIAL') return traduit(o, chemin);   // le badge, pas la clé de groupe d'une ère
     if (TECHNIQUES.has(cle) || IDENTIQUES_PAR_CHAMP.has(cle)) return o;
     /* Un champ qui porte du HTML (les accroches) se traduit nœud par nœud. */
     if (/<[a-z][^>]*>/i.test(o)) {

@@ -1,8 +1,8 @@
 /* The Walking Dead en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
   "Chronologeek — The Walking Dead (proto E)": "Chronologeek — The Walking Dead (proto E)",
-  "TV Shows · Web Series": "Series · Webseries",
-  "Web Series": "Webseries",
+  "TV shows · Web series": "Series · Webseries",
+  "Web series": "Webseries",
   "Phases": "Fases",
   "The Walking Dead line map": "Plano de la línea The Walking Dead",
   "End of The Walking Dead line ·": "Fin de la línea The Walking Dead ·",

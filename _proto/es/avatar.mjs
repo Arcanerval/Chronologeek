@@ -2,9 +2,9 @@
    anglais. AG / BG restent tels quels, comme BBY chez Star Wars. */
 export default {
   "Chronologeek — Avatar Legends (proto E)": "Chronologeek — Avatar Legends (proto E)",
-  "Animation · Comics · Books": "Animación · Cómics · Libros",
-  "Animation · Comics · Books — the whole Avatar Legends universe in its most optimized order.":
-    "Animación · Cómics · Libros: todo el universo Avatar Legends en su orden más optimizado.",
+  "Animated shows · Comics · Books": "Series animadas · Cómics · Libros",
+  "Animated shows · Comics · Books — the whole Avatar Legends universe in its most optimized order.":
+    "Series animadas · Cómics · Libros: todo el universo Avatar Legends en su orden más optimizado.",
   "Avatar Legends line map": "Plano de la línea Avatar Legends",
   "End of the Avatar Legends line ·": "Fin de la línea Avatar Legends ·",
   "Avatar Legends line complete": "Línea Avatar Legends completada",

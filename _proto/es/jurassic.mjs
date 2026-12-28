@@ -13,8 +13,8 @@ export default {
   ", they add a bit of lore to the Jurassic World movies.": ", añaden un poco de lore a las películas de Jurassic World.",
   "During Jurassic World: Dominion": "Durante Jurassic World: Dominion",
   "Chronologeek — Jurassic World (proto E)": "Chronologeek — Jurassic World (proto E)",
-  "Movies · Animated Shows · Books": "Películas · Series animadas · Libros",
-  "Movies · Animated Shows · Books — all the Jurassic World franchise in its most optimized order.":
+  "Movies · Animated shows · Books": "Películas · Series animadas · Libros",
+  "Movies · Animated shows · Books — all the Jurassic World franchise in its most optimized order.":
     "Películas · Series animadas · Libros: toda la franquicia Jurassic World en su orden más optimizado.",
   "Jurassic World line map": "Plano de la línea Jurassic World",
   "End of the Jurassic World line ·": "Fin de la línea Jurassic World ·",

@@ -8227,11 +8227,11 @@ window.CG_N = function(s){
   /* Le rappel nomme des familles, pas une carte : le pluriel des types connus,
      le libellé de la page pour les autres. Les mêmes que `reglages.mjs`. */
   var PLUR = {
-    film: ['Filmes', 'Movies'], filmanim: ['Filmes animados', 'Animated movies'], serie: ['Séries', 'Series'],
-    anime: ['Séries animadas', 'Animated series'], jeu: ['Videogames', 'Video games'], dlc: ['DLC', 'DLC'],
-    comic: ['Quadrinhos', 'Comics'], manga: ['Mangás', 'Manga'], roman: ['Romances', 'Novels'], jeunesse: ['Romances juvenis', 'Young adult novels'],
-    audio: ['Audiolivros', 'Audiobooks'], short: ['Curtas-metragens', 'Short films'], video: ['Vídeos', 'Videos'],
-    web: ['Websséries', 'Web series'], special: ['Especiais', 'Specials']
+    film: ['Filmes', 'Movies'], filmanim: ['Filmes animados', 'Animated movies'], serie: ['Séries', 'TV shows'],
+    anime: ['Séries animadas', 'Animated shows'], jeu: ['Jogos', 'Games'], dlc: ['DLC', 'DLC'],
+    comic: ['Quadrinhos', 'Comics'], manga: ['Mangás', 'Manga'], roman: ['Livros', 'Books'], jeunesse: ['Romances juvenis', 'Young adult novels'],
+    audio: ['Audiolivros', 'Audiobooks'], short: ['Curtas', 'Shorts'], video: ['Vídeos', 'Videos'],
+    web: ['Webséries', 'Web series'], special: ['Especiais', 'Specials']
   };
   function labels(){
     var CG = window.CG || {}, l = {};

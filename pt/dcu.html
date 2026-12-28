@@ -2133,7 +2133,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-map dc-net" id="ln-map" aria-label="Mapa da rede DC"></div><script>CG_VUE.poser("ln-map")</script>
 
     <div class="ln-board stats">
-      <div class="s" style="--k:var(--t-film)"><b id="s-film" class="pl" aria-label="5"><span class="w"><i style="--i:0">5</i></span></b><span>Longas-metragens</span></div>
+      <div class="s" style="--k:var(--t-film)"><b id="s-film" class="pl" aria-label="5"><span class="w"><i style="--i:0">5</i></span></b><span>Filmes</span></div>
       <div class="s" style="--k:var(--t-serie)"><b id="s-serie" class="pl" aria-label="3"><span class="w"><i style="--i:0">3</i></span></b><span>Séries</span></div>
       <div class="s" style="--k:var(--uni)"><b id="s-tot" class="pl" aria-label="9"><span class="w"><i style="--i:0">9</i></span></b><span>Paradas</span></div>
       <div class="s"><b id="s-h" class="pl" aria-label="29 h"><span class="w"><i style="--i:0">2</i><i style="--i:1">9</i></span> <span class="w"><i style="--i:2">h</i></span></b><span>Trajeto restante</span></div>
@@ -3267,7 +3267,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(panel.dataset.loaded) return;
     panel.dataset.loaded='1';
     var e=ALL.filter(function(x){return x.id===art.dataset.id;})[0]||{};
-    /* `media:"video"` couvre les one-shots et les scènes post-générique :
+    /* `media:"video"` couvre les one-shots et les scènes post-crédits :
        quand ils portent un identifiant TMDB, c'est celui d'un film. */
     var md=panel.dataset.media;
     var id=panel.dataset.tmdb, type=(md==='movie'||md==='video')?'movie':'tv';

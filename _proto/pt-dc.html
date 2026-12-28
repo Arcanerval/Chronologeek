@@ -2102,7 +2102,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-map dc-net" id="ln-map" aria-label="Mapa da rede DC"></div>
 
     <div class="ln-board stats">
-      <div class="s"><b id="s-film">25</b><span>Longas-metragens</span></div>
+      <div class="s"><b id="s-film">25</b><span>Filmes</span></div>
       <div class="s"><b id="s-serie">17</b><span>Séries</span></div>
       <div class="s"><b id="s-tot">147</b><span>Paradas</span></div>
       <div class="s"><b id="s-h">932 h</b><span>Trajeto restante</span></div>
@@ -3250,7 +3250,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(panel.dataset.loaded) return;
     panel.dataset.loaded='1';
     var e=ALL.filter(function(x){return x.id===art.dataset.id;})[0]||{};
-    /* `media:"video"` couvre les one-shots et les scènes post-générique :
+    /* `media:"video"` couvre les one-shots et les scènes post-crédits :
        quand ils portent un identifiant TMDB, c'est celui d'un film. */
     var md=panel.dataset.media;
     var id=panel.dataset.tmdb, type=(md==='movie'||md==='video')?'movie':'tv';

@@ -2,10 +2,10 @@
    Les sauts de paragraphe (\n) reprennent ceux de la source anglaise. */
 export default {
   "Chronologeek — Star Trek (proto E)": "Chronologeek — Star Trek (proto E)",
-  "Movies · TV Shows · Animated Shows · Shorts": "Películas · Series · Series animadas · Cortos",
-  "Movies · TV Shows · Animated Shows · Shorts — the whole saga from the 21st to the 43rd century.":
+  "Movies · TV shows · Animated shows · Shorts": "Películas · Series · Series animadas · Cortos",
+  "Movies · TV shows · Animated shows · Shorts — the whole saga from the 21st to the 43rd century.":
     "Películas · Series · Series animadas · Cortos: toda la saga del siglo XXI al XLIII.",
-  "Animated Shows": "Series animadas",
+  "Animated shows": "Series animadas",
   "Star Trek line map": "Plano de la línea Star Trek",
   "End of the Star Trek line ·": "Fin de la línea Star Trek ·",
   "Star Trek line complete": "Línea Star Trek completada",
@@ -66,8 +66,8 @@ export default {
     "Star Trek se centra entonces en la Federación y muestra sus épocas de expansión, declive, guerra y paz.",
   "This is our first \"Short Treks\" episode, which is an adaption of a (real) ancient African narrative told to a young girl we will later meet as an adult. These mini-episodes will sporadically occur throughout this list and are not associated with any particular period or location in the Star Trek franchise.":
     "Es nuestro primer episodio de «Short Treks», una adaptación de un relato africano antiguo (real) contado a una niña a la que conoceremos más tarde de adulta. Estos miniepisodios aparecerán de vez en cuando en esta lista y no están ligados a ninguna época ni lugar concretos de la franquicia.",
-  "In the Star Trek franchise, there are two primary \"universes\": the Prime timeline, which includes pretty much everything, and the Kelvin timeline, which consists of three feature films. Events that split the universe into the Kelvin and Prime timelines take place this year, 2233. In this viewing sequence, we will continue to use the Prime timeline for the time being, but we will consider the Kelvin timeline in the future. Note the existence of the \"Mirror\" universe, a third reality, and sporadic other timelines. Our travels there will, however, be integrated into the Prime episodes for simplicity's sake.":
-    "En la franquicia Star Trek hay dos «universos» principales: la línea temporal Prime, que lo incluye casi todo, y la línea temporal Kelvin, formada por tres largometrajes. Los hechos que separan el universo en las líneas Kelvin y Prime ocurren este año, 2233. En este recorrido seguiremos de momento en la línea Prime, pero más adelante veremos la Kelvin. Existe además el universo «Espejo», una tercera realidad, y otras líneas temporales ocasionales. Para simplificar, nuestros viajes allí quedan integrados en los episodios de la línea Prime.",
+  "In the Star Trek franchise, there are two primary \"universes\": the Prime timeline, which includes pretty much everything, and the Kelvin timeline, which consists of three movies. Events that split the universe into the Kelvin and Prime timelines take place this year, 2233. In this viewing sequence, we will continue to use the Prime timeline for the time being, but we will consider the Kelvin timeline in the future. Note the existence of the \"Mirror\" universe, a third reality, and sporadic other timelines. Our travels there will, however, be integrated into the Prime episodes for simplicity's sake.":
+    "En la franquicia Star Trek hay dos «universos» principales: la línea temporal Prime, que lo incluye casi todo, y la línea temporal Kelvin, formada por tres películas. Los hechos que separan el universo en las líneas Kelvin y Prime ocurren este año, 2233. En este recorrido seguiremos de momento en la línea Prime, pero más adelante veremos la Kelvin. Existe además el universo «Espejo», una tercera realidad, y otras líneas temporales ocasionales. Para simplificar, nuestros viajes allí quedan integrados en los episodios de la línea Prime.",
   "The USS Kelvin flies through space, exploring strange new worlds.": "La USS Kelvin surca el espacio explorando extraños mundos nuevos.",
   "In the Prime universe, nothing happens and all is well. This is the universe we will be staying in for now.":
     "En el universo Prime no pasa nada y todo va bien. Es el universo en el que nos quedamos por ahora.",

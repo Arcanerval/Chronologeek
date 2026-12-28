@@ -7,7 +7,7 @@ const AVATAR={
   id:"avatar",
   title:"Avatar Legends",
   subtitle:"Complete canon timeline",
-  description:"Animation · Comics · Books",
+  description:"Animated shows · Comics · Books",
   color:"#7dd3fc",
   glow:"rgba(125,211,252,.3)",
   tmdb_banner:{"type":"tv","id":"246"},

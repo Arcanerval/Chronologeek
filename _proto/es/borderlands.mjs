@@ -1,11 +1,11 @@
 /* Borderlands en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
   "Chronologeek — Borderlands (proto E)": "Chronologeek — Borderlands (proto E)",
-  "Games · DLC · Videos · Book · Comic": "Juegos · DLC · Vídeos · Novela · Cómic",
+  "Games · DLC · Videos · Book · Comic": "Juegos · DLC · Videos · Libro · Cómic",
   "Games · DLC · Videos · Book · Comic — the whole Borderlands saga in its most optimized order.":
-    "Juegos · DLC · Vídeos · Novela · Cómic: toda la saga Borderlands en su orden más optimizado.",
+    "Juegos · DLC · Videos · Libro · Cómic: toda la saga Borderlands en su orden más optimizado.",
   "Borderlands line map": "Plano de la línea Borderlands",
-  "Videos": "Vídeos",
+  "Videos": "Videos",
   "bau": "bau", "AUDIO": "AUDIO",
   "Podcast": "Podcast",
   "Listen on YouTube": "Escuchar en YouTube",

@@ -164,8 +164,8 @@ export const MV_TRADUCTIONS = [
 
   /* ── le reste du gabarit, propre à cet univers ───────────────────── */
   ['Reset your Monsterverse progress?', 'Réinitialiser votre progression Monsterverse ?'],
-  ['Movies · Shows · Comics · Game', 'Films · Séries · Comics · Jeu'],
-  ['Movies · Shows · Comics · Game — the whole Monsterverse in its most optimized order.',
+  ['Movies · TV shows · Comics · Game', 'Films · Séries · Comics · Jeu'],
+  ['Movies · TV shows · Comics · Game — the whole Monsterverse in its most optimized order.',
    'Films · Séries · Comics · Jeu — tout le Monsterverse dans son ordre le plus optimisé.'],
   ['Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
    + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon '
@@ -182,7 +182,7 @@ export const MV_TRADUCTIONS = [
    + 'sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan '
    + 'indépendant.'],
   /* les cases du tableau du premier écran */
-  ['Shows', 'Séries'],
+  ['TV shows', 'Séries'],
   ['Animated show', 'Série animée'],
   ['Game', 'Jeu'],
   // le plan de métro

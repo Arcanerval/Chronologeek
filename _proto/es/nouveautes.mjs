@@ -45,15 +45,15 @@ export default {
   "Added at the very end of the Marvel timeline: the pre-credits scene and both post-credits scenes of the re-release, before Avengers: Doomsday.":
     "Añadidas al final de la cronología Marvel: la escena precréditos y las dos escenas poscréditos del reestreno, antes de Avengers: Doomsday.",
   "The games, the DLC and the web series in chronological order — 48 works, three timelines: Classic, Modern and Remake.":
-    "Los juegos, los DLC y las series web en orden cronológico: 48 obras, tres cronologías: Clásica, Moderna y Remake.",
+    "Los juegos, los DLC y las webseries en orden cronológico: 48 obras, tres cronologías: Clásica, Moderna y Remake.",
   "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator.":
     "Las películas, la serie, los juegos, las novelas y los cómics en orden cronológico: 119 obras, tres cronologías: Alien, Predator y Alien vs. Predator.",
   "The games, the DLC, the comics, the book and the videos in chronological order — 17 works, from Sparta to Midgard.":
-    "Los juegos, el DLC, los cómics, el libro y los vídeos en orden cronológico: 17 obras, de Esparta a Midgard.",
+    "Los juegos, el DLC, los cómics, el libro y los videos en orden cronológico: 17 obras, de Esparta a Midgard.",
   "Every story game in chronological order — 22 games, one timeline that splits in three and comes back together.":
     "Todos los juegos con historia en orden cronológico: 22 juegos, una cronología que se divide en tres y luego vuelve a unirse.",
   "The games, the DLC, the videos, the novel and the comic in chronological order — 35 works, from Borderlands to Borderlands 4.":
-    "Los juegos, los DLC, los vídeos, la novela y el cómic en orden cronológico: 35 obras, de Borderlands a Borderlands 4.",
+    "Los juegos, los DLC, los videos, la novela y el cómic en orden cronológico: 35 obras, de Borderlands a Borderlands 4.",
   "The movies, the Monarch and Skull Island shows, the comics and the game in chronological order — 18 works, from Kong: Skull Island in 1973 to Godzilla x Kong: The New Empire.":
     "Las películas, las series Monarch y Skull Island, los cómics y el juego en orden cronológico: 18 obras, de Kong: Skull Island en 1973 a Godzilla x Kong: The New Empire.",
   "Added to the Star Wars Deep Dive — the comic, in 1 BBY, just after Rogue One: Chirrut & Baze and just before the movie.":
@@ -75,17 +75,17 @@ export default {
     "Los libros de Sapkowski y los juegos y cómics de CD Projekt RED, en dos columnas una al lado de la otra: 54 obras, de The Road of No Return a Blood Stone.",
   "Added to the Star Wars Deep Dive — the novel, in 6 BBY, at the end of the Empire era, just before the Rebellion era.":
     "Añadida al Expediente Star Wars: la novela, en 6 BBY, al final de la era del Imperio, justo antes de la era de la Rebelión.",
-  "From Jurassic Park to Rebirth — the seven movies, the two animated series, three books and a short film, for a first watch or a rewatch.":
-    "De Jurassic Park a Rebirth: las siete películas, las dos series animadas, tres libros y un cortometraje, para verla por primera vez o volver a verla.",
+  "From Jurassic Park to Rebirth — the seven movies, the two animated shows, three books and a short, for a first watch or a rewatch.":
+    "De Jurassic Park a Rebirth: las siete películas, las dos series animadas, tres libros y un corto, para verla por primera vez o volver a verla.",
   "Added to the Avatar Legends timeline, in ~95 AG, just after Season 2 Episode 17 of The Last Airbender.": "Añadido a la cronología Avatar Legends, en ~95 AG, justo después de la temporada 2, episodio 17 de The Last Airbender.",
-  "80 entries, from the DCAU to the DCAMU and the Arkhamverse — the animated series, the animated films and the games in a single thread.":
+  "80 entries, from the DCAU to the DCAMU and the Arkhamverse — the animated shows, the animated movies and the games in a single thread.":
     "80 obras, del DCAU al DCAMU y el Arkhamverse: las series animadas, las películas animadas y los juegos en un solo hilo.",
   "Added to the Star Wars Deep Dive — the young adult novel, in ~0-4 ABY, just after Battlefront II: Inferno Squad.": "Añadida al Expediente Star Wars: la novela juvenil, en ~0-4 ABY, justo después de Battlefront II: Inferno Squad.",
   "Added to the Star Wars timeline, in 19-18 BBY, just after Star Wars Jedi: Fallen Order.": "Añadido a la cronología Star Wars, en 19-18 BBY, justo después de Star Wars Jedi: Fallen Order.",
   "Added to the Dragon Age timeline, in 9:41, just after Last Flight.": "Añadido a la cronología Dragon Age, en 9:41, justo después de Last Flight.",
   "Added to the Avatar Legends timeline, in 290 BG, just after The Shadow of Kyoshi.": "Añadido a la cronología Avatar Legends, en 290 BG, justo después de The Shadow of Kyoshi.",
-  "111 entries, from Altaïr to the Animus Hub — the games and their DLC, the novels, the comics and the short films in a single thread.":
-    "111 obras, de Altaïr al Animus Hub: los juegos y sus DLC, las novelas, los cómics y los cortometrajes en un solo hilo.",
+  "111 entries, from Altaïr to the Animus Hub — the games and their DLC, the novels, the comics and the shorts in a single thread.":
+    "111 obras, de Altaïr al Animus Hub: los juegos y sus DLC, las novelas, los cómics y los cortos en un solo hilo.",
   "43 entries, from The Stolen Throne to The Veilguard — the games and their DLC, the books, the comics and the shows in a single thread.":
     "43 obras, de The Stolen Throne a The Veilguard: los juegos y sus DLC, los libros, los cómics y las series en un solo hilo.",
   "Added to the DC timeline, following Supergirl.": "Añadida a la cronología DC, después de Supergirl.",

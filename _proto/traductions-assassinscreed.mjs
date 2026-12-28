@@ -366,7 +366,7 @@ export const AC_TRADUCTIONS = [
   ['Who experiences the memories in the present days? SPOILERS',
     'Qui revit ces souvenirs à notre époque ? SPOILERS'],
   ['Reset your Assassin’s Creed progress?', 'Réinitialiser votre progression Assassin\'s Creed ?'],
-  ['Watch the video', 'Voir la vidéo'],
+  ['Watch on YouTube', 'Regarder sur YouTube'],
   ['Part 1', 'Partie 1'],
   ['Part 2', 'Partie 2'],
   ['Games · DLC · Books · Comics — the whole Assassin’s Creed universe in its most optimized order.',

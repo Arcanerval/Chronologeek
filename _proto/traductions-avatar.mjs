@@ -332,7 +332,7 @@ export const AVATAR_TRADUCTIONS = [
   ["Timeline Chronologique",
    "Chronological Timeline"],
   ["Séries animées · Comics · Livres",
-   "Animation · Comics · Books"],
+   "Animated shows · Comics · Books"],
   ["Effacer toute votre progression Avatar Legends ? Cette action est définitive.",
    "Erase all your Avatar Legends progress? This cannot be undone."],
   ["LIVRE",

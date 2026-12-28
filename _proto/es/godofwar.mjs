@@ -1,11 +1,11 @@
 /* God of War en espagnol neutre, tutoiement ; titres d'œuvres en anglais. */
 export default {
   "Chronologeek — God of War (proto E)": "Chronologeek — God of War (proto E)",
-  "Games · DLC · Comics · Book · Videos": "Juegos · DLC · Cómics · Libro · Vídeos",
+  "Games · DLC · Comics · Book · Videos": "Juegos · DLC · Cómics · Libro · Videos",
   "Games · DLC · Comics · Book · Videos — the whole God of War universe in its most optimized order.":
-    "Juegos · DLC · Cómics · Libro · Vídeos: todo el universo God of War en su orden más optimizado.",
+    "Juegos · DLC · Cómics · Libro · Videos: todo el universo God of War en su orden más optimizado.",
   "God of War line map": "Plano de la línea God of War",
-  "Videos": "Vídeos",
+  "Videos": "Videos",
   "First play": "Primera partida",
   "Playing again": "Volver a jugarla",
   "First play, playing again, or following the releases?": "¿Primera partida, volver a jugarla o seguir los estrenos?",
@@ -64,7 +64,7 @@ export default {
   "A six-issue series by Marv Wolfman and Andrea Sorrentino, published by Wildstorm, in which Kratos sets out on a new quest across Greece.":
     "Una serie de seis números de Marv Wolfman y Andrea Sorrentino, publicada por Wildstorm, en la que Kratos emprende una nueva búsqueda por Grecia.",
   "A Facebook game released ahead of Ascension, in which a Spartan warrior of your own pledges himself to a god of Olympus. The video tells its story.":
-    "Un juego de Facebook publicado antes de Ascension, en el que un guerrero espartano creado por ti se consagra a un dios del Olimpo. El vídeo cuenta su historia.",
+    "Un juego de Facebook publicado antes de Ascension, en el que un guerrero espartano creado por ti se consagra a un dios del Olimpo. El video cuenta su historia.",
   "Kratos is accused of a murder he did not commit and sets out across Greece to find the real culprit. A 2D action game made for the mobile phones of 2007: it is not sold anymore, but it can still be found on the internet and played with a Java phone emulator.":
     "Kratos es acusado de un asesinato que no cometió y recorre Grecia en busca del verdadero culpable. Un juego de acción en 2D hecho para los móviles de 2007: ya no se vende, pero todavía se puede encontrar en internet y jugar con un emulador de móviles Java.",
   "A 2D action game set in the hard years of Kratos’ Spartan training, alongside his brother Deimos, long before he ever became a god.":
@@ -74,7 +74,7 @@ export default {
   "A four-issue series by Chris Roberson and Tony Parker, published by Dark Horse, set in the Norse wilds where Kratos now lives.":
     "Una serie de cuatro números de Chris Roberson y Tony Parker, publicada por Dark Horse, ambientada en las tierras salvajes nórdicas donde ahora vive Kratos.",
   "A text adventure first released on Facebook Messenger, in which Atreus ventures alone into the wilds of Midgard for the first time. The video tells its story.":
-    "Una aventura de texto publicada primero en Facebook Messenger, en la que Atreus se adentra solo por primera vez en las tierras salvajes de Midgard. El vídeo cuenta su historia.",
+    "Una aventura de texto publicada primero en Facebook Messenger, en la que Atreus se adentra solo por primera vez en las tierras salvajes de Midgard. El video cuenta su historia.",
   "Atreus’ journal: an illustrated book where he records the creatures, places and stories of the Norse realms, in his own words.":
     "El diario de Atreus: un libro ilustrado en el que anota las criaturas, los lugares y las historias de los reinos nórdicos, con sus propias palabras.",
 
@@ -84,7 +84,7 @@ export default {
   "Hunter of Midgard": "Cazador de Midgard",
   "North Era completed": "Era nórdica completada",
   "Lorekeeper": "Guardián del lore",
-  "Every comic, book and video done": "Todos los cómics, libros y vídeos completados",
+  "Every comic, book and video done": "Todos los cómics, libros y videos completados",
   "God of War 100% completed": "God of War completado al 100 %",
 
   /* ── les dates : « Year N » se traduit, comme chez Borderlands ─────── */

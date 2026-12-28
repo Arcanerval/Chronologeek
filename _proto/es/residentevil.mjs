@@ -2,9 +2,9 @@
 export default {
   "Chronologeek — Resident Evil (proto E)": "Chronologeek — Resident Evil (proto E)",
   "Manga": "Mangas",
-  "Games · Movies · Show · Manga · Comics": "Juegos · Películas · Serie · Mangas · Cómics",
-  "Games · Movies · Show · Manga · Comics — the whole Resident Evil universe in its most optimized order.":
-    "Juegos · Películas · Serie · Mangas · Cómics: todo el universo Resident Evil en su orden más optimizado.",
+  "Games · Animated movies · Animated show · Manga · Comics": "Juegos · Películas animadas · Serie animada · Mangas · Cómics",
+  "Games · Animated movies · Animated show · Manga · Comics — the whole Resident Evil universe in its most optimized order.":
+    "Juegos · Películas animadas · Serie animada · Mangas · Cómics: todo el universo Resident Evil en su orden más optimizado.",
   "Resident Evil line map": "Plano de la línea Resident Evil",
   "End of the Resident Evil line ·": "Fin de la línea Resident Evil ·",
   "Resident Evil line complete": "Línea Resident Evil completada",

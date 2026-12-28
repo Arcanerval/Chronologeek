@@ -4,8 +4,8 @@ import { memes } from './outils.mjs';
 
 export default {
   ...memes(ES),
-  "TV Shows · Web Series": "Séries · Websséries",
-  "Web Series": "Websséries",
+  "TV shows · Web series": "Séries · Webséries",
+  "Web series": "Webséries",
   "Phases": "Fases",
   "The Walking Dead line map": "Mapa da linha The Walking Dead",
   "End of The Walking Dead line ·": "Fim da linha The Walking Dead ·",
@@ -39,7 +39,7 @@ export default {
   "Across the ocean": "Do outro lado do oceano",
   "New York": "Nova York",
   "THE ORIGINAL SERIES · 2010-2015": "A SÉRIE ORIGINAL · 2010-2015",
-  "FEAR AND THE WEB SERIES · 2015-2020": "FEAR E AS WEBSSÉRIES · 2015-2020",
+  "FEAR AND THE WEB SERIES · 2015-2020": "FEAR E AS WEBSÉRIES · 2015-2020",
   "THE ENDINGS · 2020-2023": "OS FINAIS · 2020-2023",
   "THE SPIN-OFFS · 2023-2026": "OS SPIN-OFFS · 2023-2026",
   "Los Angeles Survivor": "Sobrevivente de Los Angeles",

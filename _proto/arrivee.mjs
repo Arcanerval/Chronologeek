@@ -97,7 +97,7 @@ const BOOT_PHRASES = {
     'Réveil de la Force',
     'Chargement du cœur de distorsion',
     'Vérification du canon',
-    'Comptage des scènes post-générique',
+    'Comptage des scènes post-crédits',
     'Retour à l’épisode un',
     'Classement des retcons',
     'Recoupement des dates de sortie',

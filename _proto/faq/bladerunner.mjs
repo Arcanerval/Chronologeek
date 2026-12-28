@@ -4,7 +4,7 @@ export default {
     ["Deckard est-il un réplicant ?",
      "Ridley Scott dit oui, Harrison Ford a longtemps défendu le non, et les scénaristes voulaient que la question reste ouverte. Le Final Cut penche pour le oui, avec le rêve de la licorne. Blade Runner 2049 évite soigneusement de trancher. Il n’y a pas de réponse officielle, seulement des indices."],
     ["Que s’est-il passé pendant le Blackout de 2022 ?",
-     "C’est le grand vide entre les deux films, raconté dans un court-métrage animé. Une attaque a coupé le courant et effacé presque toutes les données du monde, dont le registre qui servait à traquer les réplicants. D’où les archives en ruine de 2049, et l’interdiction de la production."],
+     "C’est le grand vide entre les deux films, raconté dans un court métrage animé. Une attaque a coupé le courant et effacé presque toutes les données du monde, dont le registre qui servait à traquer les réplicants. D’où les archives en ruine de 2049, et l’interdiction de la production."],
     ["Comment Wallace a-t-il pris la place de Tyrell ?",
      "En nourrissant tout le monde. Ses protéines de synthèse ont mis fin à une famine mondiale dans les années 2020. Devenu intouchable, il a racheté ce qui restait de Tyrell, puis obtenu la fin de l’interdiction. Le deuxième film résume tout ça en quelques lignes de texte."],
     ["Comment un réplicant peut-il avoir un enfant ?",

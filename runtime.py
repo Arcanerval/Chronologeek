@@ -241,7 +241,7 @@ SUB_RE = re.compile(
 # Cle = debut du libelle, valeur = minutes pour le lot entier.
 SUB_MANUAL = {
     "Shorts 1-4": 12,           # Rebels : 4 shorts d'environ 3 min
-    "Courts-métrages 1-4": 12,  # idem, version FR
+    "Courts métrages 1-4": 12,  # idem, version FR
 }
 
 

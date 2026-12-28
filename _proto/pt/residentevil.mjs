@@ -5,8 +5,8 @@ import { memes } from './outils.mjs';
 export default {
   ...memes(ES),
   "Manga": "Mangás",
-  "Games · Movies · Show · Manga · Comics": "Jogos · Filmes · Série · Mangás · Quadrinhos",
-  "Games · Movies · Show · Manga · Comics — the whole Resident Evil universe in its most optimized order.": "Jogos · Filmes · Série · Mangás · Quadrinhos: todo o universo Resident Evil na ordem mais otimizada.",
+  "Games · Animated movies · Animated show · Manga · Comics": "Jogos · Filmes animados · Série animada · Mangás · Quadrinhos",
+  "Games · Animated movies · Animated show · Manga · Comics — the whole Resident Evil universe in its most optimized order.": "Jogos · Filmes animados · Série animada · Mangás · Quadrinhos: todo o universo Resident Evil na ordem mais otimizada.",
   "Resident Evil line map": "Mapa da linha Resident Evil",
   "End of the Resident Evil line ·": "Fim da linha Resident Evil ·",
   "Resident Evil line complete": "Linha Resident Evil concluída",

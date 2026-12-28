@@ -134,7 +134,7 @@ export const BL_TRADUCTIONS = [
   ['Children of the Vault', 'Descendants de l’Arche'],
   ['ERA 1', 'ÈRE 1'], ['ERA 2', 'ÈRE 2'], ['ERA 3', 'ÈRE 3'], ['ERA 4', 'ÈRE 4'],
 
-  ['Watch the video', 'Regarder la vidéo'],
+  ['Watch on YouTube', 'Regarder sur YouTube'],
   ['Listen on YouTube', 'Écouter sur YouTube'],
 
 
@@ -249,9 +249,9 @@ export const BL_TRADUCTIONS = [
 
   /* ── le reste du gabarit, propre à cet univers ───────────────────── */
   ['Reset your Borderlands progress?', 'Réinitialiser votre progression Borderlands ?'],
-  ['Games · DLC · Videos · Book · Comic', 'Jeux · DLC · Vidéos · Roman · Comic'],
+  ['Games · DLC · Videos · Book · Comic', 'Jeux · DLC · Vidéos · Livre · Comic'],
   ['Games · DLC · Videos · Book · Comic — the whole Borderlands saga in its most optimized order.',
-   'Jeux · DLC · Vidéos · Roman · Comic — toute la saga Borderlands dans son ordre le plus optimisé.'],
+   'Jeux · DLC · Vidéos · Livre · Comic — toute la saga Borderlands dans son ordre le plus optimisé.'],
   ['Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, '
    + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse and '
    + 'Borderlands are trademarks of their respective owners; Chronologeek is an independent fan project.',

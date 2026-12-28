@@ -287,13 +287,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
    cases du guide : « 0 Série », « 1 Jeux ». Une case à zéro se masque, un « 1 »
    passe au singulier. Un pluriel inconnu est rendu, pour que la publication le dise. */
 const SINGULIER = {
-  fr: { 'Films': 'Film', 'Longs métrages': 'Long métrage', 'Films animés': 'Film animé', 'Séries': 'Série', 'Séries animées': 'Série animée',
-        'Jeux': 'Jeu', 'Jeux vidéo': 'Jeu vidéo', 'Livres': 'Livre', 'Romans': 'Roman', 'Comics': 'Comic', 'Courts': 'Court', 'Spéciaux': 'Spécial' },
-  en: { 'Movies': 'Movie', 'Films': 'Film', 'Feature films': 'Feature film', 'Animated movies': 'Animated movie', 'Shows': 'Show', 'TV shows': 'TV show',
-        'Series': 'Series', 'Games': 'Game', 'Video games': 'Video game', 'Books': 'Book', 'Novels': 'Novel', 'Comics': 'Comic', 'Shorts': 'Short', 'Specials': 'Special' },
-  es: { 'Películas': 'Película', 'Largometrajes': 'Largometraje', 'Películas animadas': 'Película animada', 'Series': 'Serie', 'Series animadas': 'Serie animada',
-        'Juegos': 'Juego', 'Videojuegos': 'Videojuego', 'Libros': 'Libro', 'Novelas': 'Novela', 'Cómics': 'Cómic', 'Cortos': 'Corto', 'Especiales': 'Especial' },
-  pt: { 'Filmes': 'Filme', 'Longas-metragens': 'Longa-metragem', 'Filmes animados': 'Filme animado', 'Séries': 'Série', 'Séries animadas': 'Série animada',
+  fr: { 'Films': 'Film', 'Films animés': 'Film animé', 'Séries': 'Série', 'Séries animées': 'Série animée',
+        'Jeux': 'Jeu', 'Livres': 'Livre', 'Romans': 'Roman', 'Comics': 'Comic', 'Courts métrages': 'Court métrage', 'Webséries': 'Websérie', 'Spéciaux': 'Spécial' },
+  en: { 'Movies': 'Movie', 'Animated movies': 'Animated movie', 'TV shows': 'TV show', 'Animated shows': 'Animated show',
+        'Web series': 'Web series', 'Games': 'Game', 'Books': 'Book', 'Novels': 'Novel', 'Comics': 'Comic', 'Shorts': 'Short', 'Specials': 'Special' },
+  es: { 'Películas': 'Película', 'Películas animadas': 'Película animada', 'Series': 'Serie', 'Series animadas': 'Serie animada', 'Webseries': 'Webserie',
+        'Juegos': 'Juego', 'Libros': 'Libro', 'Novelas': 'Novela', 'Cómics': 'Cómic', 'Cortos': 'Corto', 'Especiales': 'Especial' },
+  pt: { 'Filmes': 'Filme', 'Filmes animados': 'Filme animado', 'Séries': 'Série', 'Séries animadas': 'Série animada', 'Webséries': 'Websérie',
         'Jogos': 'Jogo', 'Livros': 'Livro', 'Romances': 'Romance', 'Quadrinhos': 'Quadrinho', 'Curtas': 'Curta', 'Especiais': 'Especial' },
 };
 export function accorderBande(html, langue) {

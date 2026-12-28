@@ -18,10 +18,10 @@ export default {
   "Era": "Era",
   "Three timelines":
     "Três cronologias",
-  "Video games · DLC · Web series":
-    "Videogames · DLCs · Séries web",
+  "Games · DLC · Web series":
+    "Jogos · DLC · Webséries",
   "If you’re here it’s probably because you want to discover the unofficial timeline of the Pokémon games. Nintendo never released an official one so this is based on fan theories by exploring everything surrounding the games, like recurring characters, references to events or gameplay systems. This timeline only contains the main games, the webseries (only the episodes that follow the games and characters I chose to pick) and the RPGs spin-offs with a human protagonist. I didn’t include the Retro timeline because it only features Yellow and Crystal. This guide contains spoilers that are indicated.":
-    "Se você está aqui, provavelmente é porque quer descobrir a cronologia não oficial dos jogos de Pokémon. A Nintendo nunca lançou uma oficial, então esta se baseia em teorias de fãs que exploram tudo o que cerca os jogos, como personagens recorrentes, referências a acontecimentos ou sistemas de jogo. Esta cronologia contém apenas os jogos principais, as séries web (só os episódios que acompanham os jogos e os personagens que escolhi) e os spin-offs de RPG com um protagonista humano. Não incluí a cronologia Retro porque ela só tem Yellow e Crystal. Este guia contém spoilers, que estão sinalizados.",
+    "Se você está aqui, provavelmente é porque quer descobrir a cronologia não oficial dos jogos de Pokémon. A Nintendo nunca lançou uma oficial, então esta se baseia em teorias de fãs que exploram tudo o que cerca os jogos, como personagens recorrentes, referências a acontecimentos ou sistemas de jogo. Esta cronologia contém apenas os jogos principais, as webséries (só os episódios que acompanham os jogos e os personagens que escolhi) e os spin-offs de RPG com um protagonista humano. Não incluí a cronologia Retro porque ela só tem Yellow e Crystal. Este guia contém spoilers, que estão sinalizados.",
   "This guide works for first plays or replays. You’re on the three timelines side by side: you can follow one of them alone or the release order higher up.":
     "Este guia serve tanto para uma primeira jogatina quanto para rejogar. Você está nas três cronologias lado a lado: mais acima, você pode seguir só uma delas ou a ordem de lançamento.",
   "This guide works for first plays or replays. You’re on the Classic Timeline: you can switch to another timeline or the release order higher up.":
@@ -47,7 +47,7 @@ export default {
   "The specific years of events are not mentioned in the games themselves, but An Illustrated Book of POCKET MONSTERS implies that Pokémon Red and Green take place in 1995 or 1996, the latter being the year in which they were released; this year is also referenced in Pokémon Sun, Moon, Ultra Sun, and Ultra Moon on a well known character’s shirt, which features a symbol resembling the number “96”. Pokémon Gold and Silver are known to occur three years later, also aligning with their release in 1999. We also see different Nintendo consoles in the character’s bedroom, more or less modern technologies but these are not hints and just reflect the state of the real world while they developed the games. For the sake of understanding, we will use real world dates, don’t think too much about it like I did.":
     "Os anos exatos dos acontecimentos não são citados nos próprios jogos, mas An Illustrated Book of POCKET MONSTERS dá a entender que Pokémon Red e Green se passam em 1995 ou 1996, este último o ano em que foram lançados; esse ano também aparece em Pokémon Sun, Moon, Ultra Sun e Ultra Moon na camiseta de um personagem bem conhecido, com um símbolo parecido com o número “96”. Sabe-se que Pokémon Gold e Silver se passam três anos depois, o que também bate com o lançamento deles em 1999. Também vemos diferentes consoles da Nintendo no quarto do personagem e tecnologias mais ou menos modernas, mas não são pistas: só refletem o mundo real enquanto os jogos eram desenvolvidos. Para facilitar, vamos usar datas do mundo real; não pense demais nisso como eu pensei.",
   "Pokémon anime and movies, webseries not in the timeline":
-    "O anime e os filmes de Pokémon, as séries web que não estão na cronologia",
+    "O anime e os filmes de Pokémon, as webséries que não estão na cronologia",
   "Different universes.":
     "Universos diferentes.",
   "Manga series":
@@ -169,7 +169,7 @@ export default {
   "Before the events of Pokémon: Sword.":
     "Antes dos acontecimentos de Pokémon: Sword.",
   "An animated web series of short episodes set in the Galar region, each one following the people around its trainers and Gym Leaders.":
-    "Uma série web animada de episódios curtos ambientada na região de Galar, cada um acompanhando as pessoas ao redor dos seus treinadores e líderes de ginásio.",
+    "Uma websérie animada de episódios curtos ambientada na região de Galar, cada um acompanhando as pessoas ao redor dos seus treinadores e líderes de ginásio.",
   "Play Victor":
     "Jogue com Victor",
   "Zacian’s hero-warrior motif fits the Galar legend of the “Hero of Many Battles” cleanly, and Bea (Fighting-type Gym Leader) has a more prominent anime/spin-off presence than Allister.":
@@ -191,13 +191,13 @@ export default {
   "Set during the treasure hunt.":
     "Se passa durante a caça ao tesouro.",
   "A four-episode animated web series set in the Paldea region, following three students of the academy.":
-    "Uma série web animada de quatro episódios ambientada na região de Paldea, que acompanha três estudantes da academia.",
+    "Uma websérie animada de quatro episódios ambientada na região de Paldea, que acompanha três estudantes da academia.",
   "Wave 2 – Part 1: The Teal Mask":
     "Parte 2 – Episódio 1: The Teal Mask",
   "Wave 3 – Part 2: The Indigo Disk":
     "Parte 3 – Episódio 2: The Indigo Disk",
   "A three-episode animated web series set in the Hisui region, long before it became the Sinnoh region of the games.":
-    "Uma série web animada de três episódios ambientada na região de Hisui, muito antes de ela virar a região de Sinnoh dos jogos.",
+    "Uma websérie animada de três episódios ambientada na região de Hisui, muito antes de ela virar a região de Sinnoh dos jogos.",
   "Pick Brendan":
     "Escolha Brendan",
   "Team Magma and Groudon fit the “expanding landmass for human civilization” theme more logically than flooding the planet, and ORAS’s Zinnia/Delta Episode ties slightly more smoothly into the meteorite/land-shaping lore.":
@@ -276,12 +276,12 @@ export default {
     "Pokémon 100% concluído",
   "Reset your Pokémon progress?":
     "Zerar seu progresso de Pokémon?",
-  "Video games · DLC · Web series — the Classic, Modern and Remake timelines in their most optimized order.":
-    "Videogames · DLCs · Séries web: as cronologias Clássica, Moderna e Remake na ordem mais otimizada.",
+  "Games · DLC · Web series — the Classic, Modern and Remake timelines in their most optimized order.":
+    "Jogos · DLC · Webséries: as cronologias Clássica, Moderna e Remake na ordem mais otimizada.",
   "Pokémon network map":
     "Mapa da rede Pokémon",
   "Web series":
-    "Séries web",
+    "Webséries",
   "The three timelines or the release order?":
     "As três cronologias ou a ordem de lançamento?",
 };

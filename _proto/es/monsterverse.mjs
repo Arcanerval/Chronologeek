@@ -1,11 +1,11 @@
 /* Le Monsterverse en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
   "Chronologeek — Monsterverse (proto E)": "Chronologeek — Monsterverse (proto E)",
-  "Movies · Shows · Comics · Game": "Películas · Series · Cómics · Juego",
-  "Movies · Shows · Comics · Game — the whole Monsterverse in its most optimized order.":
+  "Movies · TV shows · Comics · Game": "Películas · Series · Cómics · Juego",
+  "Movies · TV shows · Comics · Game — the whole Monsterverse in its most optimized order.":
     "Películas · Series · Cómics · Juego: todo el Monsterverse en su orden más optimizado.",
   "Monsterverse line map": "Plano de la línea Monsterverse",
-  "Shows": "Series", "Game": "Juego",
+  "TV shows": "Series", "Game": "Juego",
   "End of the Monsterverse line ·": "Fin de la línea Monsterverse ·",
   "Monsterverse line complete": "Línea Monsterverse completada",
   "Reset your Monsterverse progress?": "¿Reiniciar tu progreso de Monsterverse?",

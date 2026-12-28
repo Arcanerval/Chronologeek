@@ -1,8 +1,8 @@
 /* Marvel — première partie : page, accroche, ères, badges, notes. */
 export default {
   /* ── page et descripteur ───────────────────────────────────────────── */
-  "Movies · TV Shows · Spider-Verse · Fox": "Filmes · Séries · Spider-Verse · Fox",
-  "Movies · Shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.": "Filmes · Séries · Spider-Verse · Fox: todo o multiverso na ordem mais otimizada.",
+  "Movies · TV shows · Spider-Verse · Fox": "Filmes · Séries · Spider-Verse · Fox",
+  "Movies · TV shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.": "Filmes · Séries · Spider-Verse · Fox: todo o multiverso na ordem mais otimizada.",
   "Specials": "Especiais",
   "Marvel line map": "Mapa da linha Marvel",
   "End of the Marvel line ·": "Fim da linha Marvel ·",

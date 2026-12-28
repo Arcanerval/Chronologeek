@@ -6,15 +6,15 @@ export default {
   'Season 4 Episode 16 (epilogue)': 'Temporada 4 Episodio 16 (epílogo)',
   /* ── page ──────────────────────────────────────────────────────────── */
   'Chronologeek — Star Wars (proto E)': 'Chronologeek — Star Wars (proto E)',
-  'Movies · TV Shows · Animation · Video Games — the whole saga in the order it happened.':
-    'Películas · Series · Animación · Videojuegos: toda la saga en el orden en que ocurrió.',
+  'Movies · TV shows · Animated shows · Games — the whole saga in the order it happened.':
+    'Películas · Series · Series animadas · Juegos: toda la saga en el orden en que ocurrió.',
   'Star Wars line map': 'Plano de la línea Star Wars',
   'End of the Star Wars line ·': 'Fin de la línea Star Wars ·',
   'Star Wars line complete': 'Línea Star Wars completada',
 
   /* ── descripteur ───────────────────────────────────────────────────── */
   'Complete canon timeline': 'Cronología canónica completa',
-  'Movies · TV Shows · Animation · Video Games': 'Películas · Series · Animación · Videojuegos',
+  'Movies · TV shows · Animated shows · Games': 'Películas · Series · Series animadas · Juegos',
 
   /* ── l'accroche ────────────────────────────────────────────────────── */
   "If you're here, it's because you want to explore the entire Star Wars cinematic universe in its most optimized order, thought through and studied over years. You'll find extra details by clicking on each media.":

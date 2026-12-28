@@ -1640,15 +1640,15 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <h1 class="disp"><span class="tag">Chronological watch order</span>
         <span class="nm">Marvel</span></h1>
     </div>
-    <p class="dek">Movies · Shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.
+    <p class="dek">Movies · TV shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.
       <b>Check off what you've completed — your progress is saved.</b></p>
     <p class="upd"><i aria-hidden="true"></i> Updated · December 2026</p>
 
     <div class="ln-map" id="ln-map" aria-label="Marvel line map"></div>
 
     <div class="ln-board stats">
-      <div class="s"><b id="s-film">61</b><span>Feature films</span></div>
-      <div class="s"><b id="s-serie">26</b><span>Series</span></div>
+      <div class="s"><b id="s-film">61</b><span>Movies</span></div>
+      <div class="s"><b id="s-serie">26</b><span>TV shows</span></div>
       <div class="s"><b>3</b><span>Specials</span></div>
       <div class="s"><b id="s-tot">124</b><span>Stops</span></div>
       <div class="s"><b id="s-h">489 h</b><span>Journey left</span></div>
@@ -2330,7 +2330,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(panel.dataset.loaded) return;
     panel.dataset.loaded='1';
     var e=ALL.filter(function(x){return x.id===art.dataset.id;})[0]||{};
-    /* `media:"video"` couvre les one-shots et les scènes post-générique :
+    /* `media:"video"` couvre les one-shots et les scènes post-crédits :
        quand ils portent un identifiant TMDB, c'est celui d'un film. */
     var md=panel.dataset.media;
     var id=panel.dataset.tmdb, type=(md==='movie'||md==='video')?'movie':'tv';

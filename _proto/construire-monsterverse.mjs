@@ -249,7 +249,7 @@ const DATA = {
   id: 'mv',
   title: 'Monsterverse',
   subtitle: 'Complete canon timeline',
-  description: 'Movies · Shows · Comics · Game',
+  description: 'Movies · TV shows · Comics · Game',
   /* le fuchsia des plaques dorsales de Godzilla dans The New Empire. Les bleus
      de son souffle atomique sont pris trois fois sur l'accueil (Star Wars,
      Avatar Legends, DC Animation), et les verts deux (Jurassic World, The

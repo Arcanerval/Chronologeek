@@ -5,9 +5,9 @@ import { memes } from './outils.mjs';
 
 export default {
   ...memes(ES),
-  "Animation · Comics · Books": "Animação · Quadrinhos · Livros",
-  "Animation · Comics · Books — the whole Avatar Legends universe in its most optimized order.":
-    "Animação · Quadrinhos · Livros: todo o universo Avatar Legends na ordem mais otimizada.",
+  "Animated shows · Comics · Books": "Séries animadas · Quadrinhos · Livros",
+  "Animated shows · Comics · Books — the whole Avatar Legends universe in its most optimized order.":
+    "Séries animadas · Quadrinhos · Livros: todo o universo Avatar Legends na ordem mais otimizada.",
   "Avatar Legends line map": "Mapa da linha Avatar Legends",
   "End of the Avatar Legends line ·": "Fim da linha Avatar Legends ·",
   "Avatar Legends line complete": "Linha Avatar Legends concluída",

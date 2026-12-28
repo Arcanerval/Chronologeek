@@ -7,7 +7,7 @@ export default {
   ...memes(ES),
   "Chronologeek — Star Wars Deep Dive (proto E)": "Chronologeek — Dossiê Star Wars (proto E)",
   "Novels &amp; Comics": "Romances e quadrinhos",
-  "The complete reading order for canon Star Wars novels, young-reader books and comics, placed within the movie and show chronology.": "A ordem de leitura completa dos romances, livros juvenis e quadrinhos canônicos de Star Wars, situados na cronologia dos filmes e das séries.",
+  "The complete reading order for canon Star Wars novels, young adult novels and comics, placed within the movie and show chronology.": "A ordem de leitura completa dos romances, romances juvenis e quadrinhos canônicos de Star Wars, situados na cronologia dos filmes e das séries.",
   "Audiobooks": "Audiolivros",
   "Audiobook": "Audiolivro",
   "Manga": "Mangá",

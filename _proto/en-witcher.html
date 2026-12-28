@@ -3471,7 +3471,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(panel.dataset.loaded) return;
     panel.dataset.loaded='1';
     var e=ALL.filter(function(x){return x.id===art.dataset.id;})[0]||{};
-    /* `media:"video"` couvre les one-shots et les scènes post-générique :
+    /* `media:"video"` couvre les one-shots et les scènes post-crédits :
        quand ils portent un identifiant TMDB, c'est celui d'un film. */
     var md=panel.dataset.media;
     var id=panel.dataset.tmdb, type=(md==='movie'||md==='video')?'movie':'tv';

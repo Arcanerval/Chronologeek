@@ -46,7 +46,7 @@ window.CG_NEWS = {
         href:"/fr/witcher#wc-voice", cta:"Voir dans la timeline" },
       { nat:"site", uni:"pokemon", kind:"timeline",
         title:"Nouvelle timeline : Pokémon",
-        txt:"Les jeux, les DLC et les séries web dans l'ordre chronologique "+
+        txt:"Les jeux, les DLC et les webséries dans l'ordre chronologique "+
             "— 48 œuvres, trois timelines : classique, moderne et des remakes.",
         img:"/images/pokemontimeline.webp",
         href:"/fr/pokemon", cta:"Ouvrir la timeline" },
@@ -176,7 +176,7 @@ window.CG_NEWS = {
 
       { nat:"site", uni:"residentevil", kind:"timeline",
         title:"Nouvelle timeline : Resident Evil",
-        txt:"Les jeux, les films d'animation et les mangas dans l'ordre "+
+        txt:"Les jeux, les films animés et les mangas dans l'ordre "+
             "chronologique — 30 œuvres, de l'épidémie de Raccoon City en "+
             "1998 à Shadows of Rose en 2037.",
         img:"/images/residentevil.webp",
@@ -285,7 +285,7 @@ window.CG_NEWS = {
 
       { nat:"site", uni:"startrek", kind:"timeline",
         title:"Nouvelle timeline : Star Trek",
-        txt:"248 entrées, du 21e au 43e siècle — séries, films, animés et "+
+        txt:"248 entrées, du 21e au 43e siècle — séries, films, séries animées et "+
             "Short Treks dans un seul fil.",
         href:"/fr/startrek", cta:"Ouvrir la timeline" }
 

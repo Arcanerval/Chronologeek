@@ -25,7 +25,7 @@
      y est pour ses badges de type : `filmanim`, `anime` et `video`
      viennent de lui ;
    - `MV_RETROUVES`, les titres d'exploitation française, pris chez TMDB
-     en fr-FR pour les films d'animation et la série.
+     en fr-FR pour les films animés et la série.
 
    Ce qui reste — l'accroche, les trois repères de lecture, ce qui est
    écarté, les quatre ères et les badges — est écrit, et vit dans

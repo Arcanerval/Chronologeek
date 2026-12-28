@@ -5,8 +5,8 @@ export default {
   /* ── page et descripteur ───────────────────────────────────────────── */
   "Chronologeek — Marvel (proto E)": "Chronologeek — Marvel (proto E)",
   "Marvel Cinematic Universe": "Marvel Cinematic Universe",
-  "Movies · TV Shows · Spider-Verse · Fox": "Películas · Series · Spider-Verse · Fox",
-  "Movies · Shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.": "Películas · Series · Spider-Verse · Fox: todo el multiverso en su orden más optimizado.",
+  "Movies · TV shows · Spider-Verse · Fox": "Películas · Series · Spider-Verse · Fox",
+  "Movies · TV shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.": "Películas · Series · Spider-Verse · Fox: todo el multiverso en su orden más optimizado.",
   "Specials": "Especiales",
   "Marvel line map": "Plano de la línea Marvel",
   "End of the Marvel line ·": "Fin de la línea Marvel ·",

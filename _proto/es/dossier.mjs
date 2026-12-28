@@ -3,8 +3,8 @@
 export default {
   "Chronologeek — Star Wars Deep Dive (proto E)": "Chronologeek — Expediente Star Wars (proto E)",
   "Novels &amp; Comics": "Novelas y cómics",
-  "The complete reading order for canon Star Wars novels, young-reader books and comics, placed within the movie and show chronology.":
-    "El orden de lectura completo de las novelas, los libros juveniles y los cómics canónicos de Star Wars, situados en la cronología de películas y series.",
+  "The complete reading order for canon Star Wars novels, young adult novels and comics, placed within the movie and show chronology.":
+    "El orden de lectura completo de las novelas, las novelas juveniles y los cómics canónicos de Star Wars, situados en la cronología de películas y series.",
   "Audiobooks": "Audiolibros", "Audiobook": "Audiolibro",
   "Entries": "Obras",
   "On screen — where the movies and shows fall. Not counted in your progress.": "En pantalla: dónde caen las películas y series. No cuenta en tu progreso.",

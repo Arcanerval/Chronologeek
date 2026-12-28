@@ -19,10 +19,10 @@ export default {
   "Era": "Era",
   "Three timelines":
     "Tres cronologías",
-  "Video games · DLC · Web series":
-    "Videojuegos · DLC · Series web",
+  "Games · DLC · Web series":
+    "Juegos · DLC · Webseries",
   "If you’re here it’s probably because you want to discover the unofficial timeline of the Pokémon games. Nintendo never released an official one so this is based on fan theories by exploring everything surrounding the games, like recurring characters, references to events or gameplay systems. This timeline only contains the main games, the webseries (only the episodes that follow the games and characters I chose to pick) and the RPGs spin-offs with a human protagonist. I didn’t include the Retro timeline because it only features Yellow and Crystal. This guide contains spoilers that are indicated.":
-    "Si estás aquí, seguramente es porque quieres descubrir la cronología no oficial de los juegos de Pokémon. Nintendo nunca publicó una oficial, así que esta se basa en teorías de fans que exploran todo lo que rodea a los juegos, como los personajes recurrentes, las referencias a acontecimientos o los sistemas de juego. Esta cronología solo contiene los juegos principales, las series web (solo los episodios que siguen los juegos y los personajes que elegí) y los spin-offs de rol con un protagonista humano. No incluí la cronología Retro porque solo tiene Yellow y Crystal. Esta guía contiene spoilers, que están señalados.",
+    "Si estás aquí, seguramente es porque quieres descubrir la cronología no oficial de los juegos de Pokémon. Nintendo nunca publicó una oficial, así que esta se basa en teorías de fans que exploran todo lo que rodea a los juegos, como los personajes recurrentes, las referencias a acontecimientos o los sistemas de juego. Esta cronología solo contiene los juegos principales, las webseries (solo los episodios que siguen los juegos y los personajes que elegí) y los spin-offs de rol con un protagonista humano. No incluí la cronología Retro porque solo tiene Yellow y Crystal. Esta guía contiene spoilers, que están señalados.",
   "This guide works for first plays or replays. You’re on the three timelines side by side: you can follow one of them alone or the release order higher up.":
     "Esta guía sirve tanto para una primera partida como para volver a jugar. Estás en las tres cronologías lado a lado: más arriba puedes seguir solo una de ellas o el orden de lanzamiento.",
   "This guide works for first plays or replays. You’re on the Classic Timeline: you can switch to another timeline or the release order higher up.":
@@ -48,7 +48,7 @@ export default {
   "The specific years of events are not mentioned in the games themselves, but An Illustrated Book of POCKET MONSTERS implies that Pokémon Red and Green take place in 1995 or 1996, the latter being the year in which they were released; this year is also referenced in Pokémon Sun, Moon, Ultra Sun, and Ultra Moon on a well known character’s shirt, which features a symbol resembling the number “96”. Pokémon Gold and Silver are known to occur three years later, also aligning with their release in 1999. We also see different Nintendo consoles in the character’s bedroom, more or less modern technologies but these are not hints and just reflect the state of the real world while they developed the games. For the sake of understanding, we will use real world dates, don’t think too much about it like I did.":
     "Los años exactos de los acontecimientos no se mencionan en los propios juegos, pero An Illustrated Book of POCKET MONSTERS da a entender que Pokémon Red y Green ocurren en 1995 o 1996, este último el año en que salieron; ese año también aparece en Pokémon Sun, Moon, Ultra Sun y Ultra Moon en la camiseta de un personaje muy conocido, con un símbolo que parece el número “96”. Se sabe que Pokémon Gold y Silver ocurren tres años después, lo que también coincide con su lanzamiento en 1999. También vemos distintas consolas de Nintendo en la habitación del personaje y tecnologías más o menos modernas, pero no son pistas: solo reflejan el mundo real mientras se desarrollaban los juegos. Para que se entienda, usaremos fechas del mundo real; no le des tantas vueltas como yo.",
   "Pokémon anime and movies, webseries not in the timeline":
-    "El anime y las películas de Pokémon, las series web que no están en la cronología",
+    "El anime y las películas de Pokémon, las webseries que no están en la cronología",
   "Different universes.":
     "Universos distintos.",
   "Manga series":
@@ -277,12 +277,12 @@ export default {
     "Pokémon completado al 100 %",
   "Reset your Pokémon progress?":
     "¿Reiniciar tu progreso de Pokémon?",
-  "Video games · DLC · Web series — the Classic, Modern and Remake timelines in their most optimized order.":
-    "Videojuegos · DLC · Series web: las cronologías Clásica, Moderna y Remake en su orden más optimizado.",
+  "Games · DLC · Web series — the Classic, Modern and Remake timelines in their most optimized order.":
+    "Juegos · DLC · Webseries: las cronologías Clásica, Moderna y Remake en su orden más optimizado.",
   "Pokémon network map":
     "Plano de la red Pokémon",
   "Web series":
-    "Series web",
+    "Webseries",
   "The three timelines or the release order?":
     "¿Las tres cronologías o el orden de lanzamiento?",
 };

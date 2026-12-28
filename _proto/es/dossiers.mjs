@@ -9,8 +9,8 @@ export default {
   "The guides that go beyond the timeline: reading orders, analyses and thematic paths, universe by universe.":
     "Las guías que van más allá de la cronología: órdenes de lectura, análisis y recorridos temáticos, universo por universo.",
   "Available": "Disponible",
-  "Novels · Young-reader books · Comics — the complete canon reading order, placed among the movies and shows.":
-    "Novelas · Libros juveniles · Cómics: el orden de lectura canónico completo, situado entre las películas y las series.",
+  "Novels · Young adult novels · Comics — the complete canon reading order, placed among the movies and shows.":
+    "Novelas · Novelas juveniles · Cómics: el orden de lectura canónico completo, situado entre las películas y las series.",
   "Soon": "Pronto",
   "What would you like to see here? More is on the way.": "¿Qué te gustaría ver aquí? Hay más en camino.",
   "Line under construction": "Línea en obras",

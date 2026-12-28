@@ -271,7 +271,7 @@ for (const [k, id] of Object.entries(RAWG)) {
 }
 fs.writeFileSync(CACHE_F, JSON.stringify(CACHE, null, 1) + '\n', 'utf8');
 for (const k of ORDRE) if (!E[k].media) { E[k].media = 'tv'; E[k].tmdb = '0'; }
-/* Les séries web chez TMDB, et le résumé de chaque épisode (pokemon-episodes.mjs) */
+/* Les webséries chez TMDB, et le résumé de chaque épisode (pokemon-episodes.mjs) */
 for (const k of ORDRE) {
   const s = SERIES[k.replace(/^(gen|evo)\d+$/, '$1')];
   if (s && E[k].type === 'web') E[k].tmdb = String(s);
@@ -516,7 +516,7 @@ const DATA = {
   id: 'pokemon',
   title: 'Pokémon',
   subtitle: 'Three timelines',
-  description: 'Video games · DLC · Web series',
+  description: 'Games · DLC · Web series',
   /* le bleu du logo Pokémon, a valider */
   color: '#ffcb05',
   glow: 'rgba(61,125,202,.35)',

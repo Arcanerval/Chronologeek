@@ -67,7 +67,7 @@
   {
     "ou": "BORDERLANDS.description",
     "en": "Games · DLC · Videos · Book · Comic",
-    "fr": "Jeux · DLC · Vidéos · Roman · Comic"
+    "fr": "Jeux · DLC · Vidéos · Livre · Comic"
   },
   {
     "ou": "BORDERLANDS.notes",
@@ -241,8 +241,8 @@
   },
   {
     "ou": "BORDERLANDS.eras[].entries[].links[].label",
-    "en": "Watch the video",
-    "fr": "Regarder la vidéo"
+    "en": "Watch on YouTube",
+    "fr": "Regarder sur YouTube"
   },
   {
     "ou": "BORDERLANDS.eras[].entries[].desc",
@@ -512,7 +512,7 @@
   {
     "ou": "page",
     "en": "Games · DLC · Videos · Book · Comic — the whole Borderlands saga in its most optimized order.",
-    "fr": "Jeux · DLC · Vidéos · Roman · Comic — toute la saga Borderlands dans son ordre le plus optimisé."
+    "fr": "Jeux · DLC · Vidéos · Livre · Comic — toute la saga Borderlands dans son ordre le plus optimisé."
   },
   {
     "ou": "attribut",

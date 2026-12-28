@@ -274,7 +274,7 @@ const CG = {
   universe: 'br',
   badgeLabels: {
     film: ['bf', 'MOVIE'], short: ['bh', 'SHORT'],
-    serie: ['bs', 'SERIES'], anime: ['ba', 'ANIMATED SHOW'], comic: ['bc', 'COMIC']
+    serie: ['bs', 'TV SHOW'], anime: ['ba', 'ANIMATED SHOW'], comic: ['bc', 'COMIC']
   },
   markLabels: { flashback: 'FLASHBACK' },
   badges: BADGES,
@@ -288,7 +288,7 @@ const DATA = {
   id: 'br',
   title: 'Blade Runner',
   subtitle: 'Complete canon timeline',
-  description: 'Movies · Shorts · Shows · Comics',
+  description: 'Movies · Shorts · TV shows · Comics',
   /* l'orange du logo Tyrell et des titres de 2049, demande par Niko. Il est
      pousse vers le vermillon et sature a fond : Dragon Age tient deja un
      orange brule (#e07b39), et deux oranges voisins ne se distingueraient

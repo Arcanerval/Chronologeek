@@ -1,11 +1,11 @@
 /* Blade Runner en espagnol neutre, tutoiement ; titres en anglais. */
 export default {
   "Chronologeek — Blade Runner (proto E)": "Chronologeek — Blade Runner (proto E)",
-  "Movies · Shorts · Shows · Comics": "Películas · Cortos · Series · Cómics",
-  "Movies · Shorts · Shows · Comics — the whole Blade Runner universe in its most optimized order.":
+  "Movies · Shorts · TV shows · Comics": "Películas · Cortos · Series · Cómics",
+  "Movies · Shorts · TV shows · Comics — the whole Blade Runner universe in its most optimized order.":
     "Películas · Cortos · Serie · Cómics: todo el universo Blade Runner en su orden más optimizado.",
   "Blade Runner line map": "Plano de la línea Blade Runner",
-  "Shorts": "Cortos", "Shows": "Series",
+  "Shorts": "Cortos", "TV shows": "Series",
   "End of the Blade Runner line ·": "Fin de la línea Blade Runner ·",
   "Blade Runner line complete": "Línea Blade Runner completada",
   "Reset your Blade Runner progress?": "¿Reiniciar tu progreso de Blade Runner?",

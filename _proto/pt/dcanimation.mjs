@@ -36,8 +36,8 @@ export default {
   "DCAU games, books and comics": "Jogos, livros e quadrinhos do DCAU",
   "Too much stuff already and canonicity too hard to confirm.": "Já tem coisa demais, e a canonicidade é difícil demais de confirmar.",
   "Even if they use the DCAU character designs they are not in continuity.": "Mesmo usando os designs de personagens do DCAU, não fazem parte da continuidade.",
-  "Lobo and Gotham Girls webseries": "As websséries Lobo e Gotham Girls",
-  "Flash animated webseries, just jokes with no consequences on continuity.": "Websséries animadas em Flash, só piadas sem consequências para a continuidade.",
+  "Lobo and Gotham Girls webseries": "As webséries Lobo e Gotham Girls",
+  "Flash animated webseries, just jokes with no consequences on continuity.": "Webséries animadas em Flash, só piadas sem consequências para a continuidade.",
   "Arkhamverse comics, novel, mobile games and Assault on Arkham animated movie": "Quadrinhos, romance e jogos de celular do Arkhamverse, e o filme animado Assault on Arkham",
   "Not canon or canonicity too hard to confirm.": "Não cânone ou de canonicidade difícil demais de confirmar.",
   "The events of the DCAU and DCAMU have no official timeline so this is created on observations and research. BTAS and STAS episodes release order is not the chronological one and it doesn't even exist anywhere, so this is fan-made based on in-universe events. For the other series the DVD/Blu-Ray ordering of the episodes should be fine. The Arkhamverse is in chronological order and may be a little hard for first time plays going from a more modern and open world game to an older and linear game, but if you play them for the story it's better this way.":

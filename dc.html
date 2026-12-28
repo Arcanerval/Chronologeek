@@ -2133,8 +2133,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     <div class="ln-map dc-net" id="ln-map" aria-label="DC network map"></div><script>CG_VUE.poser("ln-map")</script>
 
     <div class="ln-board stats">
-      <div class="s" style="--k:var(--t-film)"><b id="s-film" class="pl" aria-label="25"><span class="w"><i style="--i:0">2</i><i style="--i:1">5</i></span></b><span>Feature films</span></div>
-      <div class="s" style="--k:var(--t-serie)"><b id="s-serie" class="pl" aria-label="17"><span class="w"><i style="--i:0">1</i><i style="--i:1">7</i></span></b><span>Series</span></div>
+      <div class="s" style="--k:var(--t-film)"><b id="s-film" class="pl" aria-label="25"><span class="w"><i style="--i:0">2</i><i style="--i:1">5</i></span></b><span>Movies</span></div>
+      <div class="s" style="--k:var(--t-serie)"><b id="s-serie" class="pl" aria-label="17"><span class="w"><i style="--i:0">1</i><i style="--i:1">7</i></span></b><span>TV shows</span></div>
       <div class="s" style="--k:var(--uni)"><b id="s-tot" class="pl" aria-label="148"><span class="w"><i style="--i:0">1</i><i style="--i:1">4</i><i style="--i:2">8</i></span></b><span>Stops</span></div>
       <div class="s"><b id="s-h" class="pl" aria-label="939 h"><span class="w"><i style="--i:0">9</i><i style="--i:1">3</i><i style="--i:2">9</i></span> <span class="w"><i style="--i:3">h</i></span></b><span>Journey left</span></div>
     </div><script>(function(){var s=document.currentScript,B=s.previousElementSibling,g=0,D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');addEventListener('click',function(){g=1},{capture:true,once:true});[].forEach.call(B.querySelectorAll('.s>b'),function(b){Object.defineProperty(b,'textContent',{configurable:true,get:function(){return D.get.call(b)},set:function(v){b.cgEcrit=1;v=String(v).trim();if(!v||v===b.getAttribute('aria-label'))return;var i=0;b.setAttribute('aria-label',v);D.set.call(b,'');v.split(/\s+/).forEach(function(m,k){if(k)b.appendChild(document.createTextNode(' '));var w=document.createElement('span');w.className='w';Array.from(m).forEach(function(c){var e=document.createElement('i');e.textContent=c;if(/['’.:!,\-\u2011/–~]/.test(c))e.className='pt';else if(/[mw]/i.test(c))e.className='lg';e.style.setProperty('--i',i++);w.appendChild(e)});b.appendChild(w)});b.classList.toggle('vif',!!g)}})});})()</script><script>CG_VUE.poser("stats")</script>
@@ -3267,7 +3267,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(panel.dataset.loaded) return;
     panel.dataset.loaded='1';
     var e=ALL.filter(function(x){return x.id===art.dataset.id;})[0]||{};
-    /* `media:"video"` couvre les one-shots et les scènes post-générique :
+    /* `media:"video"` couvre les one-shots et les scènes post-crédits :
        quand ils portent un identifiant TMDB, c'est celui d'un film. */
     var md=panel.dataset.media;
     var id=panel.dataset.tmdb, type=(md==='movie'||md==='video')?'movie':'tv';

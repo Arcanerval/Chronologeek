@@ -2167,7 +2167,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <h1 class="disp"><span class="tag">Trois timelines</span>
         <span class="nm">Pokémon</span></h1>
     </div>
-    <p class="dek">Jeux vidéo · DLC · Séries web — les timelines classique, moderne et des remakes dans leur ordre le plus optimisé.
+    <p class="dek">Jeux · DLC · Webséries — les timelines classique, moderne et des remakes dans leur ordre le plus optimisé.
       <b>Cochez ce que vous avez complété, votre progression est sauvegardée.</b></p>
     <p class="upd"><i aria-hidden="true"></i> Mis à jour · décembre 2026</p>
 
@@ -2178,7 +2178,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
            jeux n'a pas de temps (regle de Niko, Zelda). -->
       <div class="s"><b id="s-jeu">0</b><span>Jeux</span></div>
       <div class="s"><b id="s-dlc">0</b><span>DLC</span></div>
-      <div class="s"><b id="s-web">0</b><span>Séries web</span></div>
+      <div class="s"><b id="s-web">0</b><span>Webséries</span></div>
       <div class="s"><b>3</b><span>Timelines</span></div>
       <div class="s"><b id="s-tot">0</b><span>Arrêts</span></div>
     </div>
@@ -3478,7 +3478,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(panel.dataset.loaded) return;
     panel.dataset.loaded='1';
     var e=ALL.filter(function(x){return x.id===art.dataset.id;})[0]||{};
-    /* `media:"video"` couvre les one-shots et les scènes post-générique :
+    /* `media:"video"` couvre les one-shots et les scènes post-crédits :
        quand ils portent un identifiant TMDB, c'est celui d'un film. */
     var md=panel.dataset.media;
     var id=panel.dataset.tmdb, type=(md==='movie'||md==='video')?'movie':'tv';

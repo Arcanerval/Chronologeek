@@ -230,7 +230,7 @@ const TRADUCTIONS = [
    'The movie takes place across 2016 and 2017, Stephen Strange\'s training at Kamar-Taj spanning several months'],
   ['La première scène est un extrait de Thor Ragnarok que vous pouvez passer, la deuxième n\'a toujours pas de résolu à ce jour mais vous pouvez la regarder',
    'The first scene is a clip from Thor: Ragnarok that you can skip; the second still has no resolution to this day, but you can watch it'],
-  // Thunderbolts* — la fiche portait la FAQ de sa scène post-générique
+  // Thunderbolts* — la fiche portait la FAQ de sa scène post-crédits
   ['Le film se déroule en 2027', 'The movie takes place in 2027'],
   /* Réécrite par Niko le 16 décembre 2026, mot pour mot : la deuxième scène a
      quitté la timeline, c'est une scène de Doomsday. */
@@ -286,7 +286,7 @@ const TRADUCTIONS = [
    "Season 2 still takes place outside of time and keeps following the story of Loki and the TVA"],
   ["Le film se passe dans un univers parallèle mais fait aussi apparaître le TVA de Loki",
    "The movie takes place in a parallel universe but also features the TVA from Loki"],
-  ['La série elle-même est remplie de fillers et peu importante, les courts-métrages encore moins.',
+  ['La série elle-même est remplie de fillers et peu importante, les courts métrages encore moins.',
    'The series itself is full of fillers and not very important, the shorts are even less.'],
 
   /* ── Forces of Destiny, neuf courts entrés à la timeline Star Wars le
@@ -294,7 +294,9 @@ const TRADUCTIONS = [
      celui de Lucasfilm ; le lien change de langue par `LIENS_EN`. Trois
      blocs se coupent pour les recevoir (The Clone Wars 21 BBY, Rebels
      saison 1 et saison 2) : leurs FAQ réécrites sont ici aussi. */
-  ['Voir la vidéo', 'Watch the video'],
+  ['Regarder la vidéo', 'Watch the video'],
+  ['Courts métrages 1-4 (La Machine dans le Ghost, Attaque Artistique, Confusion, Propriété d\'Ezra Bridger)',
+   'Shorts 1-4 (The Machine in the Ghost, Art Attack, Entanglement, Property of Ezra Bridger)'],
   ['VIDÉO', 'VIDEO'],
   ['Forces du Destin', 'Forces of Destiny'],
   ['Forces du Destin — Te former, je vais', 'Forces of Destiny — Teach You, I Will'],
@@ -329,19 +331,19 @@ const TRADUCTIONS = [
   ['STAR WARS : LES AVENTURES DES PETITS JEDI — S3E5-7 · POUR L&#x27;AMITIÉ', 'STAR WARS: YOUNG JEDI ADVENTURES — S3E5-7 · MAKING FRIENDS'],
   ['Pendant La Lumière des Jedi', 'During Light of the Jedi'],
   ['Épilogue après La Chute de l&#x27;Étoile', 'Epilogue after The Fallen Star'],
-  ['Le court-métrage se déroule entre les épisodes 9 et 10 de la saison 3 de The Clone Wars',
+  ['Le court métrage se déroule entre les épisodes 9 et 10 de la saison 3 de The Clone Wars',
    'The short takes place between episodes 9 and 10 of The Clone Wars season 3'],
-  ['Le court-métrage se déroule entre la saison 1 et la saison 2 de Rebels',
+  ['Le court métrage se déroule entre la saison 1 et la saison 2 de Rebels',
    'The short takes place between Rebels season 1 and season 2'],
-  ['Le court-métrage se déroule entre les épisodes 10 et 11 de la saison 2 de Rebels',
+  ['Le court métrage se déroule entre les épisodes 10 et 11 de la saison 2 de Rebels',
    'The short takes place between episodes 10 and 11 of Rebels season 2'],
-  ['Le court-métrage se déroule entre les épisodes 15 et 16 de la saison 2 de Rebels',
+  ['Le court métrage se déroule entre les épisodes 15 et 16 de la saison 2 de Rebels',
    'The short takes place between episodes 15 and 16 of Rebels season 2'],
-  ['Le court-métrage se déroule en 2 BBY, pendant la saison 3 de Rebels',
+  ['Le court métrage se déroule en 2 BBY, pendant la saison 3 de Rebels',
    'The short takes place in 2 BBY, during Rebels season 3'],
-  ['Le court-métrage se déroule entre L\x27Empire Contre-Attaque et Le Retour du Jedi',
+  ['Le court métrage se déroule entre L\x27Empire Contre-Attaque et Le Retour du Jedi',
    'The short takes place between The Empire Strikes Back and Return of the Jedi'],
-  ['Le court-métrage se déroule juste après Le Retour du Jedi',
+  ['Le court métrage se déroule juste après Le Retour du Jedi',
    'The short takes place just after Return of the Jedi'],
   ['Au Temple Jedi, Yoda prend en main l\x27entraînement d\x27Ahsoka, qui peine encore à manier ses deux sabres.',
    'At the Jedi Temple, Yoda takes over the training of Ahsoka, who still struggles to wield two lightsabers.'],
@@ -363,7 +365,7 @@ const TRADUCTIONS = [
    'After the Battle of Endor, the Ewoks prepare a feast with stormtroopers on the menu, and Leia disagrees.'],
   ['Saison 2 Épisode 10 (L\x27Avenir de la Force)', 'Season 2 Episode 10 (The Future of the Force)'],
   ['Saison 2 Épisodes 11-15 (L\x27Appel)', 'Season 2 Episodes 11-15 (The Call)'],
-  ['Les courts-métrages et la première saison se déroulent entre 5 et 4 BBY',
+  ['Les courts métrages et la première saison se déroulent entre 5 et 4 BBY',
    'The shorts and the first season take place between 5 and 4 BBY'],
   ['Le début de la saison 2 se déroule en 4 BBY', 'The beginning of season 2 takes place in 4 BBY'],
   ['La suite de la saison 2 se déroule en 3 BBY', 'The rest of season 2 takes place in 3 BBY'],
@@ -417,7 +419,7 @@ const TRADUCTIONS = [
   ['Nouvelle timeline : Avatar Legends', 'New timeline: Avatar Legends'],
   // whats-new.html · « 69 entries, from the Yangchen, Kyoshi and Roku
   // novels all the way to the Korra era. »
-  ['248 entrées, du 21e au 43e siècle — séries, films, animés et Short Treks dans un seul fil.',
+  ['248 entrées, du 21e au 43e siècle — séries, films, séries animées et Short Treks dans un seul fil.',
    '248 entries, from the 21st to the 43rd century — series, movies, animation and Short Treks in a single thread.'],
   // whats-new.html · « July 2026 », « June 2026 »
   ['Août 2026', 'August 2026'],
@@ -447,7 +449,7 @@ const TRADUCTIONS = [
      l'Animus Hub la ferme, et ni l'un ni l'autre ne se traduit. */
   ['Nouvelle timeline : Assassin’s Creed', 'New timeline: Assassin’s Creed'],
   ['111 entrées, d\'Altaïr à l\'Animus Hub — les jeux et leurs DLC, les romans, les comics et les courts métrages dans un seul fil.',
-   '111 entries, from Altaïr to the Animus Hub — the games and their DLC, the novels, the comics and the short films in a single thread.'],
+   '111 entries, from Altaïr to the Animus Hub — the games and their DLC, the novels, the comics and the shorts in a single thread.'],
 
   /* ── la carte DC Animation, écrite le 4 septembre 2026 ─────────
      Neuvième univers, même situation que les quatre précédents. Les trois
@@ -455,7 +457,7 @@ const TRADUCTIONS = [
      Arkhamverse —, et aucune ne se traduit. */
   ['Nouvelle timeline : DC Animation', 'New timeline: DC Animation'],
   ['80 entrées, du DCAU au DCAMU et à l\'Arkhamverse — les séries animées, les films animés et les jeux dans un seul fil.',
-   '80 entries, from the DCAU to the DCAMU and the Arkhamverse — the animated series, the animated films and the games in a single thread.'],
+   '80 entries, from the DCAU to the DCAMU and the Arkhamverse — the animated shows, the animated movies and the games in a single thread.'],
 
   /* ── la carte Jurassic World, écrite le 11 septembre 2026 ────────
      Dixième univers, source anglaise : rien à retrouver en prod. Les deux
@@ -565,7 +567,7 @@ const TRADUCTIONS = [
    "Added to The Witcher timeline, on the CD Projekt Red side — the comic, in 1253, right after The Witcher. It is included in The Witcher: The Last Wish – The Complete Collection."],
   /* ── la carte Pokémon du 21 décembre 2026 ─────────────────────── */
   ['Nouvelle timeline : Pokémon', 'New timeline: Pokémon'],
-  ["Les jeux, les DLC et les séries web dans l'ordre chronologique — 48 œuvres, trois timelines : classique, moderne et des remakes.",
+  ["Les jeux, les DLC et les webséries dans l'ordre chronologique — 48 œuvres, trois timelines : classique, moderne et des remakes.",
    "The games, the DLC and the web series in chronological order — 48 works, three timelines: Classic, Modern and Remake."],
   ["Les films, la série, les jeux, les romans et les comics dans l'ordre chronologique — 119 œuvres, trois timelines : Alien, Predator et Alien vs. Predator.",
    "The movies, the TV show, the games, the novels and the comics in chronological order — 119 works, three timelines: Alien, Predator and Alien vs. Predator."],
@@ -605,7 +607,7 @@ const TRADUCTIONS = [
      Aucune œuvre de la saga n'a de titre français : Raccoon City, Shadows
      of Rose et les mangas gardent le leur des deux côtés. */
   ['Nouvelle timeline : Resident Evil', 'New timeline: Resident Evil'],
-  ["Les jeux, les films d'animation et les mangas dans l'ordre chronologique — 30 œuvres, de l'épidémie de Raccoon City en 1998 à Shadows of Rose en 2037.",
+  ["Les jeux, les films animés et les mangas dans l'ordre chronologique — 30 œuvres, de l'épidémie de Raccoon City en 1998 à Shadows of Rose en 2037.",
    'The games, the animated movies and the manga in chronological order — 30 works, from the Raccoon City outbreak in 1998 to Shadows of Rose in 2037.'],
 
   /* ── la carte The Witcher du 20 septembre 2026 ──────────────────
@@ -618,7 +620,7 @@ const TRADUCTIONS = [
 
   ['Nouvelle timeline : Jurassic World', 'New timeline: Jurassic World'],
   ['De Jurassic Park à Renaissance — les sept films, les deux séries animées, trois romans et un court métrage, en première vision comme en revisionnage.',
-   'From Jurassic Park to Rebirth — the seven movies, the two animated series, three books and a short film, for a first watch or a rewatch.'],
+   'From Jurassic Park to Rebirth — the seven movies, the two animated shows, three books and a short, for a first watch or a rewatch.'],
 
   /* ── la carte Jet du 9 septembre 2026 ───────────────────────────
      Le journal n'annonce que le comic. La scission de la page en deux
@@ -819,6 +821,9 @@ const PERIMES = new Map([
      5 septembre 2026, « Complete canon timeline » le 9. La clé reste
      celle de la prod, qui ne bouge pas ; seule la valeur suit. */
   ['Canon Timeline', 'Complete canon timeline'],
+  /* le vocabulaire des badges, 28 décembre 2026 */
+  ['Movies · TV Shows · Animation · Video Games', 'Movies · TV shows · Animated shows · Games'],
+  ['Movies · TV Shows · Spider-Verse · Fox', 'Movies · TV shows · Spider-Verse · Fox'],
   ['Optimized Multiverse Timeline', 'Chronological watch order'],
   ['Star Wars, Marvel, DC and Avatar are trademarks of their respective owners;'
    + ' Chronologeek is an independent fan project.',
@@ -996,6 +1001,9 @@ const RETOUCHES = [
    prod l'avait (`commeEnProd`), et `RETOUCHES` corrige ensuite l'anglais.
    Les deux vont ensemble, comme pour les liens enrobés. */
 const REECRITS = [
+  /* le vocabulaire harmonisé le 28 décembre 2026 : « films animés », comme les badges */
+  { ou: 'DC', neuf: 'tous les films et séries animés', ancien: 'tous les films et séries d\'animation' },
+  { ou: 'DC', neuf: 'tous les jeux vidéo.', ancien: 'tous les jeux-vidéo.' },
   { ou: 'DC', neuf: 'se passent sur la Terre-1 et la Terre-TUD13.',
     ancien: 'se passent sur la Terre-Prime et la Terre-1.' },
   { ou: 'DC', neuf: 'le début du DCEU sur la Terre-TUD13.',
@@ -1470,6 +1478,13 @@ function blocEres(l, nom, eras, dernier) {
   l.push(dernier ? '  ]' : '  ],');
 }
 
+/* Deux libellés que le français ne peut pas donner : une vidéo anglaise n'est
+   pas toujours sur YouTube quand la française l'est (Dailymotion, Facebook), et
+   la clé `special` est technique ailleurs, son badge sortait donc en français. */
+const libellesEN = s => s
+  .replace(/("href":"https?:\/\/(?!(?:www\.)?youtu)[^"]*","label":")Watch on YouTube"/g, '$1Watch the video"')
+  .replace('["bsp","SPÉCIAL"]', '["bsp","SPECIAL"]');
+
 /* ═══ LES TROIS TIMELINES ═══════════════════════════════════════════ */
 const TIMELINES = [
   { nom: 'SW', proto: '_proto/data.js', sortie: '_proto/data-en.js',
@@ -1708,7 +1723,7 @@ for (const T of TIMELINES) {
     const rt = RTsrc ? `const RT=${js(RTsrc)};\n` : '';
     const queue = `window.${T.varWin}=${T.varData};\n${RTsrc ? 'window.RT=RT;\n' : ''}`;
     fs.writeFileSync(path.join(RACINE, T.sortie),
-      entete + cg + serialiseTimeline(T.varData, sortie) + '\n' + rt + queue, 'utf8');
+      libellesEN(entete + cg + serialiseTimeline(T.varData, sortie) + '\n' + rt + queue), 'utf8');
   }
 }
 

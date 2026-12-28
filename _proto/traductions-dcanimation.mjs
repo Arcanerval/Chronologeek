@@ -636,7 +636,7 @@ export const DCA_TRADUCTIONS = [
   ["Flash animated webseries, just jokes with no consequences on continuity.",
    "Des webséries en animation Flash, de simples gags sans conséquence sur la continuité."],
   ["Arkhamverse comics, novel, mobile games and Assault on Arkham animated movie",
-   "Les comics, le roman, les jeux mobiles de l'Arkhamverse et le film d'animation Assault on Arkham"],
+   "Les comics, le roman, les jeux mobiles de l'Arkhamverse et le film animé Assault on Arkham"],
   ["Not canon or canonicity too hard to confirm.",
    "Non canoniques, ou canonicité trop difficile à confirmer."],
   ["The events of the DCAU and DCAMU have no official timeline so this is created on observations and research. BTAS and STAS episodes release order is not the chronological one and it doesn't even exist anywhere, so this is fan-made based on in-universe events. For the other series the DVD/Blu-Ray ordering of the episodes should be fine. The Arkhamverse is in chronological order and may be a little hard for first time plays going from a more modern and open world game to an older and linear game, but if you play them for the story it's better this way.",

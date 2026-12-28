@@ -74,6 +74,23 @@ ES et PT : `notes/06-espagnol-portugais.md`.
 - Écartés par Niko, ne pas reproposer : adaptations d'œuvres déjà au guide (*The Book of Boba Fett*, mangas *The Mandalorian* et *Fallen Order*), *Beyond Victory*, one-shots sans histoire (*Life Day*, *Tales from the Rancor Pit*, *Tales from the Death Star*, *Jaxxon*, *Journey to Danger!*).
 - L'ordre est celui de Niko, pas celui de Wookieepedia (*Vague de Terreur* en 23 BBY).
 
+## Vocabulaire : un support, un mot (Niko, 28 décembre 2026)
+
+Le badge des cartes fait foi, le reste du site suit (bande, accroche, accueil, réglages, SEO).
+
+| FR | EN | ES | PT |
+|---|---|---|---|
+| Films, Films animés | Movies, Animated movies | Películas, Películas animadas | Filmes, Filmes animados |
+| Séries, Séries animées, Webséries | TV shows, Animated shows, Web series | Series, Series animadas, Webseries | Séries, Séries animadas, Webséries |
+| Courts métrages (sans trait d'union) | Shorts | Cortos | Curtas |
+| Jeux (badge : Jeu vidéo) | Games | Juegos | Jogos |
+| Livres | Books | Libros | Livros |
+| Vidéos | Videos | Videos (jamais « vídeo ») | Vídeos |
+
+- Jamais : longs métrages, animés, séries web, films d'animation, scènes post-générique (post-crédits), « Timeline chronologique » (Ordre chronologique).
+- « Romans » ne sert qu'au Dossier, à À venir et aux Nouveautés, qui le distinguent de « Romans jeune adulte » ; dans une phrase, un roman reste un roman.
+- Lien vidéo : « Regarder sur YouTube » si c'est YouTube, « Regarder la vidéo » sinon. L'adresse anglaise peut différer de la française (`libellesEN`, `traduire.mjs`).
+
 ## Séries à une seule saison
 
 - **Une série qui n'a qu'une saison ne la nomme pas** (Niko) : « Épisodes 1-6 », jamais « Saison 1 Épisodes 1-6 », dans tous les univers. « Saison 1 » reste quand la carte tient la saison entière sans nommer d'épisodes. Les lecteurs (`series.mjs`, `ordre-sortie.mjs`, `detailler-sortie.mjs`, `runtime.py`) y lisent la saison 1. **Une saison 2 qui sort : remettre « Saison 1 »** (Starfleet Academy).

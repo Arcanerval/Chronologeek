@@ -8227,10 +8227,10 @@ window.CG_N = function(s){
   /* Le rappel nomme des familles, pas une carte : le pluriel des types connus,
      le libellé de la page pour les autres. Les mêmes que `reglages.mjs`. */
   var PLUR = {
-    film: ['Películas', 'Movies'], filmanim: ['Películas animadas', 'Animated movies'], serie: ['Series', 'Series'],
-    anime: ['Series animadas', 'Animated series'], jeu: ['Videojuegos', 'Video games'], dlc: ['DLC', 'DLC'],
-    comic: ['Cómics', 'Comics'], manga: ['Mangas', 'Manga'], roman: ['Novelas', 'Novels'], jeunesse: ['Novelas juveniles', 'Young adult novels'],
-    audio: ['Audiolibros', 'Audiobooks'], short: ['Cortometrajes', 'Short films'], video: ['Videos', 'Videos'],
+    film: ['Películas', 'Movies'], filmanim: ['Películas animadas', 'Animated movies'], serie: ['Series', 'TV shows'],
+    anime: ['Series animadas', 'Animated shows'], jeu: ['Juegos', 'Games'], dlc: ['DLC', 'DLC'],
+    comic: ['Cómics', 'Comics'], manga: ['Mangas', 'Manga'], roman: ['Libros', 'Books'], jeunesse: ['Novelas juveniles', 'Young adult novels'],
+    audio: ['Audiolibros', 'Audiobooks'], short: ['Cortos', 'Shorts'], video: ['Videos', 'Videos'],
     web: ['Webseries', 'Web series'], special: ['Especiales', 'Specials']
   };
   function labels(){

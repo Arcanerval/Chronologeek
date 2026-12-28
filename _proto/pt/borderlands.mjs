@@ -4,12 +4,12 @@ import { memes } from './outils.mjs';
 
 export default {
   ...memes(ES),
-  "Games · DLC · Videos · Book · Comic": "Jogos · DLC · Vídeos · Romance · Quadrinho",
+  "Games · DLC · Videos · Book · Comic": "Jogos · DLC · Vídeos · Livro · Quadrinho",
   "Games · DLC · Videos · Book · Comic — the whole Borderlands saga in its most optimized order.":
-    "Jogos · DLC · Vídeos · Romance · Quadrinho: toda a saga Borderlands na ordem mais otimizada.",
+    "Jogos · DLC · Vídeos · Livro · Quadrinho: toda a saga Borderlands na ordem mais otimizada.",
   "Borderlands line map": "Mapa da linha Borderlands",
   "Videos": "Vídeos",
-  "bau": "bau", "AUDIO": "AUDIO",
+  "bau": "bau", "AUDIO": "ÁUDIO",
   "Podcast": "Podcast",
   "Listen on YouTube": "Ouvir no YouTube",
   "Gearbox’s first scripted audio drama. Watts, a bored DAHL ECHO operator, earns a little extra by selling the secrets he finds in undeliverable ECHO logs, until Junie, a stranger with a past she would rather keep quiet, turns his side hustle into something much more dangerous.":

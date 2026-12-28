@@ -4,10 +4,10 @@ import { memes } from './outils.mjs';
 
 export default {
   ...memes(ES),
-  "Movies · Shows · Comics · Game": "Filmes · Séries · Quadrinhos · Jogo",
-  "Movies · Shows · Comics · Game — the whole Monsterverse in its most optimized order.": "Filmes · Séries · Quadrinhos · Jogo: todo o Monsterverse na ordem mais otimizada.",
+  "Movies · TV shows · Comics · Game": "Filmes · Séries · Quadrinhos · Jogo",
+  "Movies · TV shows · Comics · Game — the whole Monsterverse in its most optimized order.": "Filmes · Séries · Quadrinhos · Jogo: todo o Monsterverse na ordem mais otimizada.",
   "Monsterverse line map": "Mapa da linha Monsterverse",
-  "Shows": "Séries",
+  "TV shows": "Séries",
   "Game": "Jogo",
   "End of the Monsterverse line ·": "Fim da linha Monsterverse ·",
   "Monsterverse line complete": "Linha Monsterverse concluída",

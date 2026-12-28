@@ -326,8 +326,8 @@ const TRADUCTIONS = [
      version anglaise à retrouver, et son énumération de types reprend
      celle de sa propre page. Le slot verrouillé, lui, n'annonce plus
      Star Trek : il est sorti des univers à venir. */
-  ['Films · Séries · Séries animées · Courts métrages · Timeline chronologique complète',
-   'Movies · TV Shows · Animated Shows · Shorts · Full chronological timeline'],
+  ['Films · Séries · Séries animées · Courts métrages · Ordre chronologique complet',
+   'Movies · TV shows · Animated shows · Shorts · Full chronological order'],
   ['/ 248 vus', '/ 248 watched'],
 
   /* Le mois des six cases de l'accueil. La prod anglaise écrit « Updated ·
@@ -370,7 +370,7 @@ const TRADUCTIONS = [
      des univers à venir, comme Star Trek avant lui. */
   ['The Walking Dead', 'The Walking Dead'],
   ['Séries · Webséries · Ordre chronologique complet',
-   'TV Shows · Web Series · Full chronological order'],
+   'TV shows · Web series · Full chronological order'],
   ['/ 45 vus', '/ 45 watched'],
   /* ── la case Dragon Age ─────────────────────────────────────────
      Septième univers, même situation que Star Trek et The Walking Dead :
@@ -383,8 +383,8 @@ const TRADUCTIONS = [
      Le slot verrouillé n'annonce plus Dragon Age : il est sorti des univers
      à venir, comme Star Trek et The Walking Dead avant lui. */
   ['Dragon Age', 'Dragon Age'],
-  ['Jeux · DLC · Romans · Comics · Séries · Ordre chronologique complet',
-   'Games · DLC · Books · Comics · TV Shows · Full chronological order'],
+  ['Jeux · DLC · Livres · Comics · Séries · Ordre chronologique complet',
+   'Games · DLC · Books · Comics · TV shows · Full chronological order'],
   ['/ 43 joués', '/ 43 played'],
   /* ── la case Assassin's Creed ─────────────────────────────────
      Huitième univers, même situation que les trois précédents : rien à
@@ -396,8 +396,8 @@ const TRADUCTIONS = [
      Le slot verrouillé n'annonce plus Assassin's Creed : il est sorti des
      univers à venir, comme les trois autres avant lui. */
   ['Assassin’s Creed', 'Assassin’s Creed'],
-  ['Jeux · DLC · Romans · Comics · Courts métrages · Ordre chronologique complet',
-   'Games · DLC · Books · Comics · Short Films · Full chronological order'],
+  ['Jeux · DLC · Livres · Comics · Courts métrages · Ordre chronologique complet',
+   'Games · DLC · Books · Comics · Shorts · Full chronological order'],
   ['/ 111 joués', '/ 111 played'],
   /* ── la case DC Animation ─────────────────────────────────────
      Neuvième univers, même situation que les quatre précédents : rien à
@@ -408,7 +408,7 @@ const TRADUCTIONS = [
      quatre-vingts entrées sont des séries, des films et des courts. */
   ['DC Animation', 'DC Animation'],
   ['Séries animées · Films animés · Jeux · DLC · Courts métrages · Ordre chronologique complet',
-   'Animated Series · Animated Films · Games · DLC · Short Films · Full chronological order'],
+   'Animated shows · Animated movies · Games · DLC · Shorts · Full chronological order'],
   ['/ 80 vus', '/ 80 watched'],
   /* ── la case Jurassic World ───────────────────────────────────
      Dixième univers, source anglaise comme les cinq précédents : rien à
@@ -425,13 +425,13 @@ const TRADUCTIONS = [
   ['Resident Evil', 'Resident Evil'],
   /* ── la case Blade Runner de l'accueil, 12 octobre 2026 ──────── */
   ['Blade Runner', 'Blade Runner'],
-  ['Films · Séries · Comics · Des origines à 2099', 'Movies · Shows · Comics · From the origins to 2099'],
+  ['Films · Séries · Comics · Des origines à 2099', 'Movies · TV shows · Comics · From the origins to 2099'],
   ['Dix-neuf chronologies tenues à jour, en français, anglais, espagnol et portugais.',
    'Nineteen timelines kept up to date, in English, French, Spanish and Portuguese.'],
   /* ── la case Monsterverse de l'accueil, 7 novembre 2026 ──────── */
   ['Monsterverse', 'Monsterverse'],
   ['Films · Séries · Comics · De Skull Island au Nouvel Empire',
-   'Movies · Shows · Comics · From Skull Island to The New Empire'],
+   'Movies · TV shows · Comics · From Skull Island to The New Empire'],
   /* ── la case Borderlands de l'accueil, 16 novembre 2026 ──────── */
   ['Borderlands', 'Borderlands'],
   ['Jeux · DLC · Vidéos · De Pandore à Kairos',
@@ -446,13 +446,13 @@ const TRADUCTIONS = [
    'Games · Comics · Book · From Sparta to Midgard'],
   /* ── la case Alien / Predator de l'accueil, 13 décembre 2026 ──── */
   ['Alien / Predator', 'Alien / Predator'],
-  ['Films · Série · Jeux · Romans · Comics · Trois timelines',
-   'Movies · TV Show · Games · Novels · Comics · Three timelines'],
+  ['Films · Série · Jeux · Livres · Comics · Trois timelines',
+   'Movies · TV show · Games · Books · Comics · Three timelines'],
   /* ── la case Pokémon de l'accueil, 21 décembre 2026 ───────────── */
   ['Pokémon', 'Pokémon'],
-  ['Jeux · Séries web · Trois timelines', 'Games · Web series · Three timelines'],
-  ['Jeux · Films · Mangas · De Raccoon City à Requiem',
-   'Games · Movies · Manga · From Raccoon City to Requiem'],
+  ['Jeux · Webséries · Trois timelines', 'Games · Web series · Three timelines'],
+  ['Jeux · Films animés · Mangas · De Raccoon City à Requiem',
+   'Games · Animated movies · Manga · From Raccoon City to Requiem'],
   ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator et Pokémon sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
    '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator and Pokémon are trademarks of their respective owners; Chronologeek is an independent fan project.'],
 
@@ -468,7 +468,7 @@ const TRADUCTIONS = [
   ['. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World et The Witcher sont des marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.',
    '. Star Wars, Marvel, DC, Avatar Legends, Star Trek, The Walking Dead, Dragon Age, Assassin’s Creed, Jurassic World and The Witcher are trademarks of their respective owners; Chronologeek is an independent fan project.'],
   ['Films · Séries animées · Livres · Court métrage · Ordre chronologique complet',
-   'Movies · Animated Series · Books · Short Film · Full chronological order'],
+   'Movies · Animated shows · Books · Short · Full chronological order'],
   ['/ 13 vus', '/ 13 watched'],
   /* La ligne des sources du radar. La prod anglaise en portait trois ;
      le wiki Assassin's Creed est la quatrième depuis le 25 août 2026. */
@@ -507,7 +507,7 @@ const TRADUCTIONS = [
   ['Fermer le menu', 'Close menu'],        // pendant de CG.t.menu : Open menu
   ['film complet', 'full movie'],
   ['Films · Séries · Spider-Verse · Fox — tout le multivers dans son ordre le plus optimisé.',
-   'Movies · Shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.'],
+   'Movies · TV shows · Spider-Verse · Fox — the whole multiverse in its most optimized order.'],
   ['Guide du Multivers', 'Multiverse Guide'],   // dc.html · <h1>
   // l'intitulé des onglets de branche, lu par les lecteurs d'écran
   ['Choisir une branche', 'Choose a branch'],
@@ -527,8 +527,8 @@ const TRADUCTIONS = [
   ['Sélection du dossier', 'Deep Dive selection'],
   ['Les guides qui vont plus loin que la timeline : ordres de lecture, analyses et parcours thématiques, univers par univers.',
    'The guides that go beyond the timeline: reading orders, analyses and thematic paths, universe by universe.'],
-  ['Romans · Romans jeunesse · Comics — l\'ordre de lecture complet du canon, replacé entre les films et les séries.',
-   'Novels · Young-reader books · Comics — the complete canon reading order, placed among the movies and shows.'],
+  ['Romans · Romans jeune adulte · Comics — l\'ordre de lecture complet du canon, replacé entre les films et les séries.',
+   'Novels · Young adult novels · Comics — the complete canon reading order, placed among the movies and shows.'],
   // Le décompte a quitté le bandeau de la case le 18 août 2026 : la carte
   // le donne déjà deux lignes plus haut, en score. Reste la date de mise
   // à jour, et sa traduction est celle de la ligne « À jour · août 2026 »
@@ -538,6 +538,20 @@ const TRADUCTIONS = [
    'What would you like to see here? More is on the way.'],
   ['Dans le Dossier Star Wars', 'In the Star Wars Deep Dive'],
   ['Romans jeune adulte', 'Young adult novels'],
+  /* ── le vocabulaire harmonisé, 28 décembre 2026 (Niko) : celui des badges ── */
+  ['Films', 'Movies'],
+  ['Séries', 'TV shows'],
+  ['Jeux', 'Games'],
+  ['Films · Séries · Séries animées · Jeux · Ordre chronologique complet',
+   'Movies · TV shows · Animated shows · Games · Full chronological order'],
+  ['Films · Séries · Séries animées · Autres réalités · Ordre chronologique complet',
+   'Movies · TV shows · Animated shows · Other realities · Full chronological order'],
+  ['Le Dernier Maître de l\'Air · Korra · Comics · Livres · Ordre chronologique',
+   'The Last Airbender · Korra · Comics · Books · Chronological order'],
+  ['Films · Séries · Séries animées · Jeux — toute la saga dans l’ordre où ça s’est passé.',
+   'Movies · TV shows · Animated shows · Games — the whole saga in the order it happened.'],
+  ['L’ordre de lecture complet des romans, romans jeune adulte et comics Star Wars canon, replacé dans la chronologie des films et séries.',
+   'The complete reading order for canon Star Wars novels, young adult novels and comics, placed within the movie and show chronology.'],
   /* Le singulier est le badge de type du journal, posé dans KIND le
      1er septembre 2026 avec la carte de Hiding from the Dark. Le
      Dossier écrit déjà « Young adult novel » sur ses 31 entrées. */
@@ -689,8 +703,8 @@ const TRADUCTIONS = [
      et « Books ». */
   ['Timeline Chronologique', 'Chronological Timeline'],
   ['Séries animées · Comics · Livres — tout l’univers Avatar Legends dans son ordre le plus optimisé.',
-   'Animation · Comics · Books — the whole Avatar Legends universe in its most optimized order.'],
-  ['Séries animées', 'Animated series'],
+   'Animated shows · Comics · Books — the whole Avatar Legends universe in its most optimized order.'],
+  ['Séries animées', 'Animated shows'],
   ['Livres', 'Books'],
   // le compteur de départ, avant que le JS ne le recalcule
   ['69 / 69 affichées', '69 / 69 shown'],
@@ -1282,6 +1296,7 @@ function redirigeSources(html) {
    Ces clés sont donc retirées du lexique avant qu'il ne serve. Elles
    retombent alors sur `identiques`, où le nouveau nom est déclaré. */
 for (const cle of ['Avatar Legends']) table.delete(cle);
+table.set('Séries', 'TV shows');   // la prod disait « Series », les badges « TV SHOW »
 
 /* le lexique est complet : on peut en tirer ses deux index dérivés —
    à la casse près, et aux nombres près */

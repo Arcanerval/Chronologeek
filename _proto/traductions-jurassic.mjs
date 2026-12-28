@@ -92,8 +92,8 @@ export const JW_TRADUCTIONS = [
   ['Reset your Jurassic World progress?', 'Réinitialiser votre progression Jurassic World ?'],
 
   /* l'univers et l'accroche */
-  ['Movies · Animated Shows · Books', 'Films · Séries animées · Livres'],
-  ['Movies · Animated Shows · Books — all the Jurassic World franchise in its most optimized order.',
+  ['Movies · Animated shows · Books', 'Films · Séries animées · Livres'],
+  ['Movies · Animated shows · Books — all the Jurassic World franchise in its most optimized order.',
    'Films · Séries animées · Livres — toute la franchise Jurassic World dans son ordre le plus optimisé.'],
   ['If you&#x27;re here, it&#x27;s because you want to discover or rediscover all the Jurassic World franchise in its most optimized order, a mix of chronological order and release order.',
    'Si vous êtes ici c&#x27;est que vous souhaitez découvrir ou redécouvrir toute la franchise Jurassic World dans son ordre le plus optimisé, un mélange d&#x27;ordre chronologique et d&#x27;ordre de sortie.'],

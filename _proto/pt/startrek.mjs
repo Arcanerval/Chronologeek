@@ -6,10 +6,10 @@ import { memes } from './outils.mjs';
 
 export default {
   ...memes(ES),
-  "Movies · TV Shows · Animated Shows · Shorts": "Filmes · Séries · Séries animadas · Curtas",
-  "Movies · TV Shows · Animated Shows · Shorts — the whole saga from the 21st to the 43rd century.":
+  "Movies · TV shows · Animated shows · Shorts": "Filmes · Séries · Séries animadas · Curtas",
+  "Movies · TV shows · Animated shows · Shorts — the whole saga from the 21st to the 43rd century.":
     "Filmes · Séries · Séries animadas · Curtas: a saga inteira do século XXI ao XLIII.",
-  "Animated Shows": "Séries animadas",
+  "Animated shows": "Séries animadas",
   "Star Trek line map": "Mapa da linha Star Trek",
   "End of the Star Trek line ·": "Fim da linha Star Trek ·",
   "Star Trek line complete": "Linha Star Trek concluída",
@@ -69,8 +69,8 @@ export default {
     "Star Trek passa então a se concentrar na Federação e mostra suas épocas de expansão, declínio, guerra e paz.",
   "This is our first \"Short Treks\" episode, which is an adaption of a (real) ancient African narrative told to a young girl we will later meet as an adult. These mini-episodes will sporadically occur throughout this list and are not associated with any particular period or location in the Star Trek franchise.":
     "É o nosso primeiro episódio de “Short Treks”, uma adaptação de um antigo relato africano (real) contado a uma menina que vamos conhecer mais tarde, já adulta. Estes miniepisódios aparecem de vez em quando nesta lista e não estão ligados a nenhuma época nem lugar específicos da franquia.",
-  "In the Star Trek franchise, there are two primary \"universes\": the Prime timeline, which includes pretty much everything, and the Kelvin timeline, which consists of three feature films. Events that split the universe into the Kelvin and Prime timelines take place this year, 2233. In this viewing sequence, we will continue to use the Prime timeline for the time being, but we will consider the Kelvin timeline in the future. Note the existence of the \"Mirror\" universe, a third reality, and sporadic other timelines. Our travels there will, however, be integrated into the Prime episodes for simplicity's sake.":
-    "Na franquia Star Trek há dois “universos” principais: a linha temporal Prime, que inclui praticamente tudo, e a linha temporal Kelvin, formada por três longas-metragens. Os acontecimentos que dividem o universo nas linhas Kelvin e Prime ocorrem neste ano, 2233. Neste percurso, seguimos por enquanto na linha Prime, mas veremos a Kelvin mais adiante. Existe ainda o universo “Espelho”, uma terceira realidade, e outras linhas temporais ocasionais. Para simplificar, nossas viagens até lá ficam integradas aos episódios da linha Prime.",
+  "In the Star Trek franchise, there are two primary \"universes\": the Prime timeline, which includes pretty much everything, and the Kelvin timeline, which consists of three movies. Events that split the universe into the Kelvin and Prime timelines take place this year, 2233. In this viewing sequence, we will continue to use the Prime timeline for the time being, but we will consider the Kelvin timeline in the future. Note the existence of the \"Mirror\" universe, a third reality, and sporadic other timelines. Our travels there will, however, be integrated into the Prime episodes for simplicity's sake.":
+    "Na franquia Star Trek há dois “universos” principais: a linha temporal Prime, que inclui praticamente tudo, e a linha temporal Kelvin, formada por três filmes. Os acontecimentos que dividem o universo nas linhas Kelvin e Prime ocorrem neste ano, 2233. Neste percurso, seguimos por enquanto na linha Prime, mas veremos a Kelvin mais adiante. Existe ainda o universo “Espelho”, uma terceira realidade, e outras linhas temporais ocasionais. Para simplificar, nossas viagens até lá ficam integradas aos episódios da linha Prime.",
   "The USS Kelvin flies through space, exploring strange new worlds.": "A USS Kelvin cruza o espaço explorando estranhos novos mundos.",
   "In the Prime universe, nothing happens and all is well. This is the universe we will be staying in for now.":
     "No universo Prime nada acontece e tudo vai bem. É o universo em que ficamos por enquanto.",

@@ -12,7 +12,7 @@ export default {
   "Deep Dive selection": "Seleção de Dossiês",
   "The guides that go beyond the timeline: reading orders, analyses and thematic paths, universe by universe.": "Os guias que vão além da cronologia: ordens de leitura, análises e percursos temáticos, universo por universo.",
   "Available": "Disponível",
-  "Novels · Young-reader books · Comics — the complete canon reading order, placed among the movies and shows.": "Romances · Livros juvenis · Quadrinhos: a ordem de leitura canônica completa, situada entre os filmes e as séries.",
+  "Novels · Young adult novels · Comics — the complete canon reading order, placed among the movies and shows.": "Romances · Romances juvenis · Quadrinhos: a ordem de leitura canônica completa, situada entre os filmes e as séries.",
   "Soon": "Em breve",
   "What would you like to see here? More is on the way.": "O que você gostaria de ver aqui? Tem mais a caminho.",
   "Line under construction": "Linha em obras",

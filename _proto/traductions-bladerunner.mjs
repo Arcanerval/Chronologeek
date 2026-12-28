@@ -185,8 +185,8 @@ export const BR_TRADUCTIONS = [
 
   /* ── le reste du gabarit, propre à cet univers ───────────────────── */
   ['Reset your Blade Runner progress?', 'Réinitialiser votre progression Blade Runner ?'],
-  ['Movies · Shorts · Shows · Comics', 'Films · Courts métrages · Séries · Comics'],
-  ['Movies · Shorts · Shows · Comics — the whole Blade Runner universe in its most optimized '
+  ['Movies · Shorts · TV shows · Comics', 'Films · Courts métrages · Séries · Comics'],
+  ['Movies · Shorts · TV shows · Comics — the whole Blade Runner universe in its most optimized '
    + 'order.',
    'Films · Courts métrages · Séries · Comics — tout l’univers Blade Runner dans son ordre le '
    + 'plus optimisé.'],
@@ -203,8 +203,8 @@ export const BR_TRADUCTIONS = [
    + 'Assassin’s Creed, Jurassic World, The Witcher, Resident Evil, Blade Runner, Monsterverse, Borderlands, The Legend of Zelda, God of War, Alien / Predator et Pokémon sont des '
    + 'marques de leurs ayants droit respectifs ; Chronologeek est un projet de fan indépendant.'],
   /* les cases du tableau du premier écran */
-  ['Shorts', 'Courts'],
-  ['Shows', 'Séries'],
+  ['Shorts', 'Courts métrages'],
+  ['TV shows', 'Séries'],
   // le plan de métro
   ['Blade Runner line map', 'Plan de la ligne Blade Runner'],
   ['Blade Runner line complete', 'Ligne Blade Runner terminée'],

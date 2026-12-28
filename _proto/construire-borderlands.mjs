@@ -133,7 +133,7 @@ const vignette = (local, id) => {
   return undefined;
 };
 
-const YT = id => [{ href: 'https://www.youtube.com/watch?v=' + id, label: 'Watch the video' }];
+const YT = id => [{ href: 'https://www.youtube.com/watch?v=' + id, label: 'Watch on YouTube' }];
 
 /* ── Les trente-cinq entrees ─────────────────────────────────────────── */
 const E = [

@@ -13,7 +13,7 @@
    1. Un titre d'œuvre n'est pas traduit, il est repris de son
       exploitation française — et **aucune des quinze œuvres de cet
       univers n'a de titre français**. AMC les a toutes diffusées sous
-      leur titre d'origine, séries web comprises. Elles sont donc
+      leur titre d'origine, webséries comprises. Elles sont donc
       déclarées identiques, et ne repartent pas à la relecture.
    2. La prose est de Niko, et se traduit au plus près. Pas de
       raccourci, pas d'ajout, pas d'« amélioration ».
@@ -39,7 +39,7 @@
    rapport de relecture — il n'y a rien à y relire. */
 export const TWD_IDENTIQUES = [
   // les quinze œuvres. Aucune n'a de titre français : « Fear the
-  // Walking Dead », « Dead City » et les huit séries web ont été
+  // Walking Dead », « Dead City » et les huit webséries ont été
   // diffusées telles quelles.
   'The Walking Dead',
   'Fear the Walking Dead',
@@ -208,8 +208,8 @@ export const TWD_TRADUCTIONS = [
   // se dit pas. Le badge est au singulier, il porte une entrée ; la case
   // des statistiques et la description en comptent huit.
   ['WEB SERIES', 'WEBSÉRIE'],
-  ['Web Series', 'Webséries'],
-  ['TV Shows · Web Series', 'Séries · Webséries'],
+  ['Web series', 'Webséries'],
+  ['TV shows · Web series', 'Séries · Webséries'],
   ['Chronological Order', 'Ordre chronologique'],
   // le rail des phases, quand une phase n'a pas de numéro : « Era 3 / 14 »
   ['Era', 'Ère'],
