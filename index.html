@@ -506,11 +506,6 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
           mask:radial-gradient(circle 9px at 88px 0,#0000 98%,#000) top/100% 51% no-repeat,
                radial-gradient(circle 9px at 88px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
 .ticket:focus-visible{transform:rotate(0) translateY(-2px)}@media(hover:hover) and (pointer:fine){.ticket:hover{transform:rotate(0) translateY(-2px)}}
-.t-stub{align-self:stretch;width:88px;display:grid;place-items:center;margin:-12px 0;
-  background:var(--c);border-right:2px dashed var(--ink)}
-.t-stub span{font-family:'Big Shoulders Display','BSD repli',sans-serif;font-weight:900;font-size:28px;
-  letter-spacing:.03em;color:var(--ink)}
-.t-stub.w span{color:#fff}
 .t-txt{display:flex;flex-direction:column;min-width:0}
 .t-k{font-family:'Big Shoulders Display','BSD repli',sans-serif;font-weight:800;font-size:12px;
   letter-spacing:.2em;text-transform:uppercase;color:#6b6480}
@@ -579,12 +574,10 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
   .m-leg{gap:6px 14px}
   .ticket{gap:12px;padding-right:12px;flex-wrap:nowrap}
   .ticket{-webkit-mask-position:top,bottom;mask-position:top,bottom}
-  .t-stub{width:62px}
   .ticket{-webkit-mask:radial-gradient(circle 8px at 62px 0,#0000 98%,#000) top/100% 51% no-repeat,
                radial-gradient(circle 8px at 62px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
           mask:radial-gradient(circle 8px at 62px 0,#0000 98%,#000) top/100% 51% no-repeat,
                radial-gradient(circle 8px at 62px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
-  .t-stub span{font-size:21px}
   .t-nm{font-size:22px}
   .t-st{font-size:11.5px}
   .t-pc{font-size:28px;padding-left:12px}
@@ -1258,9 +1251,6 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
     var a=document.getElementById('resume-link');
     a.href=x.href+'#reprendre';
     a.style.setProperty('--c','var('+x.c+')');
-    var st=document.getElementById('t-stub');
-    st.className='t-stub'+(WHITE[x.u]?' w':'');
-    st.firstChild.textContent=x.code;
     document.getElementById('t-nm').textContent=x.name;
     document.getElementById('t-st').textContent='Station '+(st_+1)+' · '+nice(era[0]);
     document.getElementById('t-pc').textContent=Math.round(head.p.done/x.total*100)+'%';
@@ -1348,7 +1338,6 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
   <span class="plq"><b>Nexus</b> · <span>Central Station</span></span>
   <a class="ticket" id="resume-link" href="#">
     <span class="bil-im"></span>
-    <span class="t-stub" id="t-stub"><span>SW</span></span>
     <span class="t-txt"><span class="t-k">Next departure</span><span class="t-nm" id="t-nm"></span><span class="t-st" id="t-st"></span></span>
     <span class="t-pc" id="t-pc"></span>
     <span class="t-go">Resume ▸</span>

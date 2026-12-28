@@ -32,7 +32,9 @@ T* .ln-hero .ln-map{width:100%;box-sizing:border-box;margin-bottom:0}
 T* .lm-lb{font-size:17px}
 T* :is(.lm-dep,.lm-cnt){color:#fffdf7}
 T* .lm-lb small{display:block;letter-spacing:0;text-transform:none;font:600 13px/1.2 var(--ch);color:#fffdf7}
-T1 .lm-track{height:6px;border-radius:0;box-shadow:none;background:#a5a3a0}
+/* ce qui reste à parcourir : blanc cerné de noir, sur une ligne comme sur un réseau */
+T1 .lm-track{height:6px;border-radius:0;box-shadow:0 0 0 2px #0e0e10;background:#fffdf7}
+T* .net-svg .r{stroke:#fffdf7}
 T1 .lm-st{border-width:4px;background:#0e0e10;border-color:#fffdf7;box-shadow:none}
 T1 .lm-st.v{background:var(--uni)}
 T1 .lm-st.cur{border-color:var(--hot);box-shadow:none}

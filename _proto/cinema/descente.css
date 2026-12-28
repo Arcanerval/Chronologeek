@@ -60,9 +60,6 @@ Z* .gare .ticket::before,Z* .gare .ticket::after{display:none}
 Z* .gare .ticket :is(.t-k,.t-nm,.t-st,.t-pc){color:var(--k);opacity:1}
 .bil-im{grid-row:1/3;grid-column:1;align-self:stretch;position:relative;border-right:3px solid #0e0e10;overflow:hidden;background:#1b1b20}
 .bil-im img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--cad,center 25%)}
-Z* .gare .ticket .t-stub{grid-row:1/3;grid-column:1;place-self:end start;z-index:1;width:58px;height:34px;margin:0 0 10px 10px;border:3px solid #0e0e10;border-radius:3px;background:var(--c)}
-Z* .gare .ticket .t-stub span{font-size:21px;color:var(--k)}
-Z* .gare .ticket .t-stub::after,Z* .gare .ticket .t-stub::before{display:none}
 Z* .gare .ticket .t-txt{grid-column:2;align-self:end;padding:14px 0 0}
 Z* .gare .ticket .t-nm{font-size:34px;line-height:.95;margin:3px 0 4px}
 Z* .gare .ticket .t-st{white-space:normal;text-wrap:balance}
@@ -70,8 +67,9 @@ Z* .gare .ticket .t-pc{grid-column:3;align-self:end;justify-self:end;margin:0;fo
 Z* .gare .ticket .t-go{grid-column:3;grid-row:2;align-self:center;min-height:42px;margin:8px 0 12px}
 .prg{grid-column:2;grid-row:2;display:flex;align-items:center;height:44px}
 .prg svg{display:block;width:100%;height:auto;overflow:visible}
-.prg .ql{stroke:var(--k)}
-.prg .qr{stroke:var(--c);opacity:.68}
+/* parcouru en noir, à parcourir en blanc cerné de noir : lisible sur les dix-neuf couleurs */
+.prg .ql{stroke:#0e0e10}
+.prg .qr{stroke:#fffdf7;opacity:1;stroke-width:4.5px}
 
 .plan .ici{position:relative;padding-bottom:84px}
 .rgd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--L) minmax(0,1fr);padding-top:var(--ry)}
@@ -135,9 +133,8 @@ Z* .tete .m-bg,.tete::after{bottom:44px}
 .tete .outils{margin-top:16px}
 .plan{--ph:46px}.plan:has(.gare[hidden]){--ph:58px;--bw:100%}.gare[hidden] .plq{font-size:19px}Z* .outils .gare.ticket-row{margin-top:18px}.plq{font-size:17px;padding:2px 16px 0}.plq::before,.plq::after{height:7px;border-width:2px 0}
 Z* .gare .ticket,Z* .gare .ticket:hover{grid-template-columns:100px minmax(0,1fr) auto;gap:0 11px;min-height:112px;padding:0 14px 0 0}
-Z* .gare .ticket .t-stub{width:40px;height:25px;margin:0 0 7px 7px;border-width:2px}Z* .gare .ticket .t-stub span{font-size:15px}
 Z* .gare .ticket .t-txt{padding-top:11px}Z* .gare .ticket .t-nm{font-size:25px}Z* .gare .ticket .t-pc{font-size:33px}Z* .gare .ticket .t-go{display:none}
-.prg{grid-column:2/4;height:36px}
+.prg{grid-column:2/4;height:36px}.prg .qr{stroke-width:3px}
 .cel .cd{width:34px;height:21px;font-size:13px;border-width:2px}
 .cel .tx{display:block;margin-top:0}
 .cel.g .tx{text-align:right}
