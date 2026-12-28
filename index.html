@@ -1063,11 +1063,12 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
       '<rect class="m-nose" x="'+(w*.2)+'" y="'+(-h*.3)+'" width="'+(w*.18)+'" height="'+(h*.6)+'" rx="2"/></g>';
   }
 
-  var VEH={sw:['faucon',195,146],mcu:['helicarrier',250,128],dc:['batmobile',250,93],dcanimation:['batmobile',250,93],
-    avatar:['appa',250,143],startrek:['enterprise',202,100],twd:['campingcar',250,119],dragonage:['griffon',212,146],
-    assassinscreed:['aigle',123,146],jurassic:['jeep',250,146],witcher:['ablette',174,146],residentevil:['helicoptere',250,107],
-    bladerunner:['spinner',204,74],monsterverse:['porteavions',250,138],borderlands:['helios',88,146],zelda:['paravoile',222,146],
-    godofwar:['barque',250,110],pokemon:['velo',173,146],avp:['nostromo',217,146]};
+  /* le quatrième nombre : la part de la hauteur dont on remonte l'image pour que le corps du véhicule, et non son cadre, soit sur la ligne */
+  var VEH={sw:['faucon',195,146],mcu:['helicarrier',250,128],dc:['batmobile',250,93,.07],dcanimation:['batmobile',250,93,.07],
+    avatar:['appa',250,143],startrek:['enterprise',202,100],twd:['campingcar',250,119],dragonage:['griffon',212,146,-.05],
+    assassinscreed:['aigle',123,146,.08],jurassic:['jeep',250,146,.06],witcher:['ablette',174,146,-.04],residentevil:['helicoptere',250,107,.1],
+    bladerunner:['spinner',204,74,.08],monsterverse:['porteavions',250,138,.25],borderlands:['helios',88,146],zelda:['paravoile',222,146],
+    godofwar:['barque',250,110,.22],pokemon:['velo',173,146,.1],avp:['nostromo',217,146]};
   var ici=box.querySelector('.ici'), CASE={};
   [].forEach.call(ici.querySelectorAll('.slot'),function(s){
     var d=s.querySelector('.tl-d').innerHTML, t=s.querySelectorAll('.tl-meta>span');
@@ -1089,15 +1090,18 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
   function dit(x,p){ return esc(x.name+' — '+E[x.u].length+' '+MOTS[1]+', '+x.total+' '+MOTS[0]+', '+p.done+' '+MOTS[2]); }
   /* une ligne et ses stations : `sens` -1 quand elle part vers la gauche, `av` la place du code au départ */
   function quai(x,p,L,lw,k,sens,av,fond,aire){
+    var v=aire&&VEH[x.u], vh=0, vw=0, res=0;
+    /* même surface pour tous, sans déborder sur l'image ni sur le nom ; sa place est gardée au départ, avant la première station */
+    if(v){ vh=Math.min(Math.sqrt(aire*v[2]/v[1]),Math.sqrt(aire)*(v[1]<v[2]*.9?.98:.85)); vw=vh*v[1]/v[2]; res=vw+5; av+=res; }
     var eras=E[x.u], m=eras.length, l=L-av-4, st=stations(eras,l,k), sp=parcouru(p,st,m,l);
+    var vx=p.done?Math.max(vw/2+7-res,Math.min(l-vw/2-2,sp)):vw/2+7-res;
     var h=Math.max(lw,19*k)+6, y=h/2, X=function(v){ return f1(sens<0?L-v:v); }, s='';
     if(fond) s+='<line class="ql" x1="0" x2="'+f1(L)+'" y1="'+y+'" y2="'+y+'" stroke-width="'+lw+'"/>';
     if(p.done&&sp<l) s+='<line class="qr" x1="'+X(av+sp)+'" x2="'+X(L)+'" y1="'+y+'" y2="'+y+'" stroke-width="'+(lw+.6)+'"/>';
-    eras.forEach(function(e,j){ s+='<circle class="m-st'+(p.done&&st.p[j]<=sp?' v':'')+'" data-j="'+j+'" cx="'+X(av+st.p[j])+'" cy="'+y+'" r="'+f1(st.rad[j])+'"/>'; });
-    var v=aire&&VEH[x.u];
+    eras.forEach(function(e,j){ if(v&&Math.abs(st.p[j]-vx)<vw/2+st.rad[j]) return;   /* une station à demi cachée fait une tache */
+      s+='<circle class="m-st'+(p.done&&st.p[j]<=sp?' v':'')+'" data-j="'+j+'" cx="'+X(av+st.p[j])+'" cy="'+y+'" r="'+f1(st.rad[j])+'"/>'; });
     /* le véhicule de l'univers roule sur sa ligne : au départ tant que rien n'est coché, puis là où l'on en est */
-    if(v){ var vh=Math.sqrt(aire*v[2]/v[1]), vw=vh*v[1]/v[2], vx=+X(av+Math.max(vw/2+7,Math.min(l-vw/2-2,sp)));
-      s+='<g transform="translate('+f1(vx)+' '+f1(y-vh/2)+')'+(sens<0?' scale(-1 1)':'')+'"><image href="/images/vehicules/'+v[0]+'.webp" x="'+f1(-vw/2)+'" width="'+f1(vw)+'" height="'+f1(vh)+'"/></g>'; }
+    if(v) s+='<g transform="translate('+X(av+vx)+' '+f1(y-vh*(.5+(v[3]||0)))+')'+(sens<0?' scale(-1 1)':'')+'"><image href="/images/vehicules/'+v[0]+'.webp" x="'+f1(-vw/2)+'" width="'+f1(vw)+'" height="'+f1(vh)+'"/></g>';
     else if(aire||p.done&&sp<l) s+=train(+X(av+Math.max(aire?20*k:8,Math.min(l-12*k,sp))),y,sens<0?Math.PI:0,k*.95);
     return {h:h,s:'<svg class="qu" viewBox="0 0 '+f1(L)+' '+h+'" width="'+f1(L)+'" height="'+h+'" aria-hidden="true">'+s+'</svg>'};
   }

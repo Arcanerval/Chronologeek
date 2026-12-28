@@ -68,3 +68,4 @@ Il ne s'ouvre seul que sur les pages qui proposent découvrir **et** revoir ; `#
 - **Exporter, importer, installer** (`boutons.css`, `cgBillet()`) : un seul bouton plein par endroit, en or ; son pendant cerné de blanc, le reste en retrait.
 - **Barres d'installation et de sauvegarde** (`.cgbar`) : elles descendent avec la barre du bas quand celle-ci est rentrée (`.haut`), sinon elles flottent au-dessus du vide.
 - **Fenêtres** (`fenetres.css`) : toute fenêtre neuve passe par `cgFen({c,t,x,h,b})` (`e-app.js`), qui donne la coque, la croix et la fermeture au clic dehors. Une classe de racine courte peut déjà servir ailleurs (`.cx`) : la vérifier avant.
+- **Véhicules de l'accueil** (`VEH`, `quai()` dans `e-accueil.html`) : le quatrième nombre remonte le corps sur le trait ; la place du véhicule est gardée avant la première station, et une station qu'il couvre ne se dessine pas (à demi cachée, elle fait une tache).
