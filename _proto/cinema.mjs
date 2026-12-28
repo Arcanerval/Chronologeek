@@ -47,7 +47,7 @@ function important(css) {
   return out + regles(css.slice(i));
 }
 
-const GARDE = /^(\.(bu(?!-tags|-sub|-note)|faq|en-faq|expand|wt|iti-fiche|stn|rows|terminus|era-sec)|#totop|body|:is)/;
+const GARDE = /^(\.(bu(?!-tags|-sub|-note)|faq|en-faq|expand|wt|iti-fiche|stn|rows|terminus|era-sec)|body|:is)/;
 const scoper = css => css.replace(/(html(?:\[data-da=c\]|:not\(\[data-da="0"\]\))) ([^\s,{>]+)/g,
   (t, a, b) => GARDE.test(b) ? t : `${a}:not([data-h]) ${b}`);
 function variantes(css) {

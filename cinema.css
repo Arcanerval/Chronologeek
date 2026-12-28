@@ -2,11 +2,9 @@
 html[lang]{--doux:rgba(255,253,247,.72)!important;--filet:rgba(255,253,247,.14)!important;--bs:'Big Shoulders Display','BSD repli',sans-serif!important;--ch:'Chivo','Chivo repli',sans-serif!important}
 html[lang] .bu-n,html[lang] .stn-meta,html[lang] .stn-k,html[lang] .bu-meta .dur,html[lang] .terminus span{font-family:var(--ch)!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important;font-size:13px!important}
 html[lang] .stn-meta b{color:inherit!important;font-weight:700!important}
-html[lang] #totop{width:72px!important;height:72px!important}
 html[lang] .stn-saga{font:500 15px/1.4 var(--ch)!important;letter-spacing:0!important;text-transform:none!important;color:var(--paper)!important}
 html[lang] .stn-saga::before{display:none!important}
  @media(max-width:720px){html[lang] .stn-nm{line-height:.98!important}
-html[lang] #totop{width:56px!important;height:56px!important}
  }
 html[lang] .faq{border-left:0!important;border-top:1px solid var(--filet)!important;background:none!important;border-radius:0!important}
 html[lang] .faq>summary{padding:12px 0!important;font-size:15px!important;font-weight:600!important}
@@ -292,9 +290,7 @@ html[lang]:not(#z#y#x) .rows>:is(.fil,.v-on).va{transition:clip-path .5s cubic-b
 html[lang]:not(#z#y#x) .bu-tags .b,html[lang]:not(#z#y#x) .bu-tags .ft,html[lang]:not(#z#y#x) .bu-tags>span:not(.b):not(.lv):not(.ft){font-size:11px!important}
 html[lang]:not(#z#y#x) .stn{height:100lvh!important}
 html[lang]:not(#z#y#x) .stn-txt{bottom:calc(100lvh - 100svh + var(--hud-h,50px) + 30px)!important}
- @media(max-width:720px),(max-height:500px){html[lang]:not(#z#y#x) #totop{transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1)!important}
-html[lang]:not(#z#y#x) .hud{transition:transform .3s cubic-bezier(.16,1,.3,1)!important}
-html.bas[lang]:not(#z#y#x) #totop{opacity:0!important;transform:translateY(14px)!important;pointer-events:none!important}
+ @media(max-width:720px),(max-height:500px){html[lang]:not(#z#y#x) .hud{transition:transform .3s cubic-bezier(.16,1,.3,1)!important}
 html.haut[lang]:not(#z#y#x) .hud:not(:has([aria-expanded=true])){transform:translateY(105%)!important}
 html[lang]:not(#z#y#x) .bu-head:active .bu-fig img,html[lang]:not(#z#y#x) a.slot:active .tl-img img{filter:brightness(.72)!important}
 html[lang]:not(#z#y#x) .bu-head:active .bu-title,html[lang]:not(#z#y#x) a.slot:active .tl-nm{color:var(--c,var(--uni))!important}
@@ -356,7 +352,7 @@ html[lang]:not(#z#y#x) .stn-txt{gap:6px!important}
 html[lang]:not(#z#y#x) .bu:has(.lv.must){padding:10px 0!important}
 html[lang]:not(#z#y#x) .wrap{padding-left:max(20px,env(safe-area-inset-left,0px))!important;padding-right:max(20px,env(safe-area-inset-right,0px))!important}
  }
- @media(prefers-reduced-motion:reduce){html[lang]:not(#z#y#x) #totop,html[lang]:not(#z#y#x) .hud{transition:none!important}}
+ @media(prefers-reduced-motion:reduce){html[lang]:not(#z#y#x) .hud{transition:none!important}}
 html[lang]:not(#z#y#x) .bu-tags .b{white-space:nowrap!important}
  @media(max-width:720px){html[lang]:not(#z#y#x) .keys{align-items:flex-start!important}
 html[lang]:not(#z#y#x) .ln-hero .lm-now{margin-bottom:0!important;padding-bottom:0!important}
@@ -372,8 +368,6 @@ html[lang]:not(#z#y#x),html[lang]:not(#z#y#x) .field{background-color:#0e0e10!im
  @media(max-height:500px) and (min-width:560px){html[lang]:not(#z#y#x) .stn{padding-left:0!important;padding-right:0!important}
  }
 html[lang]:not(#z#y#x) .lines{margin-top:32px!important}
-html[lang]:not(#z#y#x) #totop span{width:100%!important;height:100%!important}
-html[lang]:not(#z#y#x) #totop{display:none!important}
 html[lang]:not(#z#y#x) .tseg{display:inline-block!important;max-width:100%!important}
 html[lang]:not(#z#y#x) .brk .tsep{display:none!important}
 html[lang]:not(#z#y#x) .ln-hero .dek b{display:none!important}

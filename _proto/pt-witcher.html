@@ -781,7 +781,6 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
   font-size:11.5px;color:rgba(255,253,247,.5);line-height:1.6}
 .legal a{font-size:11.5px;color:rgba(255,253,247,.62);text-decoration:underline}
 
-/* ══ le bat-signal : le retour en haut ═════════════════════════════ */
 /* Sans trame ni désaturation : l'effet des visuels le salissait.
    La géométrie est celle de la prod (cg.css:951-967), et elle n'est pas
    décorative : les deux images n'ont pas le même cadrage. Le signal au
@@ -791,17 +790,6 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
    et le décalait du premier. Chacun garde donc sa taille propre, et
    l'image de survol déborde du bouton — d'où `max-width:none`, que la
    règle globale `img{max-width:100%}` annulerait sinon. */
-#totop{position:fixed;right:18px;bottom:calc(var(--hud-h,50px) + 38px);z-index:75;width:100px;height:114px;padding:0;
-  background:none;border:0;cursor:pointer;opacity:0;pointer-events:none;
-  transform:translateY(10px);transition:opacity .2s,transform .2s}
-#totop.on{opacity:1;pointer-events:auto;transform:none}
-#totop span{position:relative;display:block;width:100px;height:114px}
-#totop img{position:absolute;object-fit:contain;max-width:none;transition:opacity .25s}
-#totop .nl{width:100px;height:114px;left:0;top:0;opacity:1}
-#totop .hv{width:100px;height:114px;left:0;top:0;opacity:0}
-#totop.on:hover{transform:scale(1.08)}
-#totop:hover .nl{opacity:0}
-#totop:hover .hv{opacity:1}
 
 /* ══ barre de bas d'écran, dépliable : où j'en suis ═════════════════ */
 .hud{position:fixed;bottom:0;left:0;right:0;z-index:80;background:var(--ink);
@@ -1081,11 +1069,7 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
   .dw-site a{padding:13px 20px}
   .sieve .last{margin-left:0}
   .pacts{margin-left:0}
-  #totop{width:70px;height:80px;bottom:calc(var(--hud-h,84px) + 20px);right:12px}
-  #totop span{width:70px;height:80px}
-  #totop .nl{width:70px;height:80px}
-  #totop .hv{width:70px;height:80px;left:0;top:0}
-  /* pleine largeur, et posé au-dessus du bat-signal, qui suit la barre */
+  /* pleine largeur */
   .bpop{left:12px;right:12px;max-width:none;bottom:calc(var(--hud-h,84px) + 112px);transform:translateY(18px)}
   .bpop.o{transform:translateY(0)}
 }
@@ -2306,9 +2290,6 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   </div>
 </footer>
 
-<button id="totop" aria-label="Voltar ao topo" title="Voltar ao topo">
-  <span><img class="nl" src="/images/witop1.webp" alt=""/><img class="hv" src="/images/witop2.webp" alt=""/></span>
-</button>
 
 <div class="hud" id="hud">
   <button class="hud-bar" type="button" id="hud-btn" aria-expanded="false" aria-controls="hud-panel">
@@ -3876,10 +3857,6 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(ev.target===this){ this.classList.remove('o'); this.hidden=true; }
   });
 
-  /* le bat-signal */
-  var tt=$('#totop');
-  tt.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); });
-  addEventListener('scroll',function(){ tt.classList.toggle('on',scrollY>400); },{passive:true});
 
   /* la hauteur du bandeau, donnée au collant : posée en dur, elle laissait
      un filet de fond défiler entre les deux. Un pixel de moins glisse la
