@@ -44,6 +44,7 @@ Presque tout vit dans `e-app.js` (une copie pour toutes les pages, bilingue par 
 ## Avis (`CG_AVIS`, `cg-avis`, dessin `cinema/avis.css`)
 
 - Le système de Niko : **pas de note**, quatre couleurs et leur mot (pas aimé, moyen, aimé, adoré). Jamais la couleur seule, jamais sur la coche ni la ligne : Marvel est déjà rouge. « Terminé » sans avis est **blanc**, pour la même raison.
+- **Noter reste facultatif** (Niko) : rien ne retient, ne relance ni ne retarde celui qui coche sans noter. « Masquer les terminés » cache donc la carte aussitôt, c'est voulu.
 - Le choix se pose à la place de « Résumé et liens », en absolu : rien ne doit se décaler quand on coche en série. Une plage (Maj) ou un clic rejoué ne demande rien.
 - `{id:[avis, jour, rang]}` ; `0` = avis retiré, gardé pour que la fusion ne le ramène pas ; le rang départage deux avis du même jour. À croiser avec la progression, comme les dates. Exporté (`avis`), fusionné à l'import et sur Drive, absent du lien de transfert.
 - Un parcours qui découpe autrement (`covers`) partage l'avis dans les deux sens (`jumeaux()`, qui lit `CG_OPT.D`) : le dernier donné gagne.
