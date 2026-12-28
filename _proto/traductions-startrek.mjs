@@ -59,6 +59,7 @@ export const ST_IDENTIQUES = [
   'chronologeek-startrek.json',
   '#b48cf2',
   'rv" id="bn',
+  '" style="--k:var(--m-',
 ];
 
 /* Les formes, plutôt que des tables : « Season 6 Episodes 1-4 » n'a rien

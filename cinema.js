@@ -13,22 +13,30 @@
       court:{vf:'Seulement en français',vus:'Masquer mes terminés',vo:'Titres originaux',sp:'Cacher les synopsis',bs:'Cacher les bandes spoilers',flou:'Flouter les affiches',cp:'Sans vignettes',txt:'Texte plus grand',ctr:'Contraste renforcé',arrivee:'Sans intro à l’accueil',calme:'Sans animations',droit:'Toujours vertical'},
       vues:{u:'Mes univers',pf:'Mes plateformes',cs:'Mes consoles'},pays:'Mon pays',retour:'Retour aux réglages',tous:'Tous',choisir:'Choisir',masquer:'masquer',
       favori:['favori','favoris'],masque:['masqué','masqués'],medias:'Médias affichés',niveau:'Niveau',contenu:'Contenu',spoil:'Anti-spoil',
-      va:'Vous quittez la Terre-616',reste:'Toujours hors de la Terre-616',change:'Changement d’univers',revient:'Vous revenez sur la',t616:'Terre-616',hors:'Hors de la Terre-616'},
+      va:'Vous quittez la Terre-616',reste:'Toujours hors de la Terre-616',change:'Changement d’univers',revient:'Vous revenez sur la',t616:'Terre-616',hors:'Hors de la Terre-616',
+      prime:{va:'Vous quittez la chronologie Prime',revient:'Vous revenez sur la',t616:'Chronologie Prime'},
+      lore:{sans:'Sans spoil',mineur:'Spoils mineurs',majeur:'Spoils majeurs',medias:'Autres médias'}},
     en:{affichage:'Display',tout:'Show everything',trajet:'My journey',sauver:'Save',iti:'Itinerary',
       court:{vf:'In French only',vus:'Hide what I finished',vo:'Original titles',sp:'Hide synopses',bs:'Hide spoiler banners',flou:'Blur posters',cp:'No thumbnails',txt:'Larger text',ctr:'High contrast',arrivee:'No home intro',calme:'No animations',droit:'Always portrait'},
       vues:{u:'My universes',pf:'My platforms',cs:'My consoles'},pays:'My country',retour:'Back to settings',tous:'All',choisir:'Choose',masquer:'hide',
       favori:['favorite','favorites'],masque:['hidden','hidden'],medias:'Media shown',niveau:'Level',contenu:'Content',spoil:'Anti-spoiler',
-      va:'You are leaving Earth-616',reste:'Still away from Earth-616',change:'Change of universe',revient:'You are back on',t616:'Earth-616',hors:'Away from Earth-616'},
+      va:'You are leaving Earth-616',reste:'Still away from Earth-616',change:'Change of universe',revient:'You are back on',t616:'Earth-616',hors:'Away from Earth-616',
+      prime:{va:'You are leaving the Prime timeline',revient:'You are back in the',t616:'Prime timeline'},
+      lore:{sans:'No spoilers',mineur:'Minor spoilers',majeur:'Major spoilers',medias:'Other media'}},
     es:{affichage:'Vista',tout:'Mostrar todo',trajet:'Mi trayecto',sauver:'Guardar',iti:'Itinerario',
       court:{vf:'Solo en español',vus:'Ocultar lo terminado',vo:'Títulos en español',sp:'Ocultar sinopsis',bs:'Ocultar avisos de spoilers',flou:'Difuminar pósteres',cp:'Sin miniaturas',txt:'Texto más grande',ctr:'Alto contraste',arrivee:'Sin intro en el inicio',calme:'Sin animaciones',droit:'Siempre en vertical'},
       vues:{u:'Mis universos',pf:'Mis plataformas',cs:'Mis consolas'},pays:'Mi país',retour:'Volver a los ajustes',tous:'Todos',choisir:'Elegir',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras mostradas',niveau:'Nivel',contenu:'Contenido',spoil:'Antispoilers',
-      va:'Sales de la Tierra-616',reste:'Sigues fuera de la Tierra-616',change:'Cambio de universo',revient:'Vuelves a la',t616:'Tierra-616',hors:'Fuera de la Tierra-616'},
+      va:'Sales de la Tierra-616',reste:'Sigues fuera de la Tierra-616',change:'Cambio de universo',revient:'Vuelves a la',t616:'Tierra-616',hors:'Fuera de la Tierra-616',
+      prime:{va:'Sales de la línea temporal Prime',revient:'Vuelves a la',t616:'Línea temporal Prime'},
+      lore:{sans:'Sin spoilers',mineur:'Spoilers menores',majeur:'Spoilers mayores',medias:'Otras obras'}},
     pt:{affichage:'Exibição',tout:'Mostrar tudo',trajet:'Meu trajeto',sauver:'Salvar',iti:'Itinerário',
       court:{vf:'Só em português',vus:'Ocultar o que concluí',vo:'Títulos em português',sp:'Ocultar sinopses',bs:'Ocultar avisos de spoiler',flou:'Desfocar pôsteres',cp:'Sem miniaturas',txt:'Texto maior',ctr:'Alto contraste',arrivee:'Sem intro no início',calme:'Sem animações',droit:'Sempre na vertical'},
       vues:{u:'Meus universos',pf:'Minhas plataformas',cs:'Meus consoles'},pays:'Meu país',retour:'Voltar às configurações',tous:'Todos',choisir:'Escolher',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras exibidas',niveau:'Nível',contenu:'Conteúdo',spoil:'Antispoiler',
-      va:'Você está saindo da Terra-616',reste:'Ainda fora da Terra-616',change:'Mudança de universo',revient:'Você está de volta à',t616:'Terra-616',hors:'Fora da Terra-616'}
+      va:'Você está saindo da Terra-616',reste:'Ainda fora da Terra-616',change:'Mudança de universo',revient:'Você está de volta à',t616:'Terra-616',hors:'Fora da Terra-616',
+      prime:{va:'Você está saindo da linha temporal Prime',revient:'Você está de volta à',t616:'Linha temporal Prime'},
+      lore:{sans:'Sem spoilers',mineur:'Spoilers leves',majeur:'Spoilers pesados',medias:'Outras obras'}}
   };
   var T=L[H.lang]||L.en,FR=H.lang==='fr';
   var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
@@ -366,14 +374,57 @@
     document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab],[data-dep],[data-go],.nt-code'))setTimeout(demander,30)});
   })();
 
-  // Marvel : la voie des autres univers. La ligne quitte la Terre-616 à 45°, roule à côté, et y revient ;
+  // Les bandeaux d'histoire (lore.mjs) : un panneau court, son texte replié dessous. Ni coche, ni décompte.
+  // Ceux de Star Trek et de Zelda (`.bn`) et de DC (`.crisis-spoil`, `.sep`) sont dans leur page : même dessin, même texte.
+  (function(){
+    if(!TL)return;
+    var M=document.body.dataset.parcours||'first',P=[],W=T.lore,CL={sans:'free',mineur:'minor',majeur:'major'};
+    // n : niveau, q : la petite ligne, e : le titre, d : l'œuvre dévoilée
+    function batir(n,q,e,d){
+      var x=fait('details','lore '+CL[n],'<summary><span class="lo-i">'+SV('<path d="M12 3v17M5 13l7 7 7-7"/>')+'</span><span class="lo-t"></span></summary><div class="lo-b"></div>'),t=$('.lo-t',x);
+      if(q)t.appendChild(fait('small','')).textContent=q;
+      t.appendChild(fait('b','')).textContent=e;
+      var k=t.appendChild(fait('span','lo-k','<strong>'+W[n]+'</strong>\u00a0'+SV('<path d="m6 9 6 6 6-6"/>')));if(d)k.childNodes[1].nodeValue=' '+d+'\u00a0';
+      return x}
+    function poser(){
+      (window.CG_LORE||[]).forEach(function(x,i){
+        var b=x.a[M]&&id(x.a[M]);if(!b||(P[i]&&P[i].isConnected))return;
+        var d=P[i]=batir(x.n,x.q,x.e,x.d),z=$('.lo-b',d);
+        x.t.forEach(function(p){z.appendChild(fait('p','')).textContent=p});
+        if(x.m){z.appendChild(fait('h4','')).textContent=W.medias;var ul=z.appendChild(fait('ul',''));
+          x.m.forEach(function(m){var li=ul.appendChild(fait('li','')),e=m[1]?li.appendChild(fait('a','')):li;e.textContent=m[0];if(m[1])e.href=m[1]})}
+        b.parentNode.insertBefore(d,b)});
+      $$('details.bn',TL).forEach(function(o){
+        var c=o.classList,sans=c.contains('plain'),j=$(sans?'.bn-k':'.bn-d',o).textContent,l=(window.CG_LORE_Q||{})[j]||{},d=batir(sans?'sans':c.contains('major')?'majeur':'mineur',l.q,j,l.d),z=$('.lo-b',d);
+        $$('.bn-body>p',o).forEach(function(p){if(FR)p.textContent=p.textContent.replace(/« /g,'«\u00a0').replace(/ (?=[»:;?!])/g,'\u00a0');z.appendChild(p)});if(o.id)d.id=o.id;P.push(d);o.replaceWith(d);
+        // le bandeau qui ouvre une autre chronologie en est aussi l'aiguillage
+        var dm=l.v&&$('.bu.dev .dim',TL);
+        if(dm){d.classList.add('voie');$('.lo-i svg',d).innerHTML='<path d="M5 2v5l13 13M18 10v10H8"/>';$('.lo-t b',d).textContent=dm.textContent;
+          $('.lo-t',d).insertBefore(fait('small',''),$('.lo-t b',d)).textContent=T.prime.va}});
+      $$('details.crisis-spoil',TL).forEach(function(o){
+        var d=batir('majeur','',$('summary',o).textContent.replace(/^[^\p{L}]+/u,'').split(/ — |: /)[0].trim()),p=$('.lo-b',d).appendChild(fait('p',''));
+        $$('.crisis-spoil-content',o).forEach(function(c){while(c.firstChild)p.appendChild(c.firstChild)});d.classList.add('seul');o.replaceWith(d)});
+      // « Plus de retour en arrière » : un conseil, pas une histoire ; ouvert d'office, sinon on le rate
+      $$('.sep-row>.sep',TL).forEach(function(o){
+        var d=batir('sans',$('.d',o).textContent,$('.t',o).textContent),p=$('p',o);if(p)$('.lo-b',d).appendChild(p);d.open=true;o.replaceWith(d)});
+      trier()}
+    // une recherche ne garde que les œuvres trouvées ; une ère vidée emporte ses bandeaux avec elle
+    function trier(){var q=id('q'),c=!!(q&&q.value.trim());P.forEach(function(d){if(!d)return;
+      // un aiguillage sans œuvre au bout ne mène nulle part
+      var h=c||(d.classList.contains('voie')&&!$('.bu.dev:not([hidden])',TL));if(d.hidden!==h)d.hidden=h})}
+    suite.push(poser);
+    new MutationObserver(trier).observe(TL,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  })();
+
+  // Marvel, et Star Trek (Kelvin) : la voie des autres univers. La ligne quitte la Terre-616 à 45°, roule à côté, et y revient ;
   // un panneau le dit à chaque aiguillage. Le train suit le tracé, jamais la première œuvre de l'ère.
   (function(){
-    if(!TL||!$('.era-sec.seg .stn-k .emb,.bu.dev',TL)||!$('.bu.dev',TL)||H.dataset.g!=='mcu')return;
-    H.classList.add('multi');
+    if(!TL||!$('.era-sec.seg .stn-k .emb,.bu.dev',TL)||!$('.bu.dev',TL))return;
+    var ST=H.dataset.g==='startrek',N=ST?T.prime:T;if(!ST&&H.dataset.g!=='mcu')return;
+    if(!ST)H.classList.add('multi');
     var IC={va:'<path d="M5 2v5l13 13M18 10v10H8"/>',autre:'<path d="M12 3v17M5 13l7 7 7-7"/>',retour:'<path d="M19 2v5L6 20M6 10v10h10"/>'};
     var IC_K={va:IC.va,reste:IC.autre,change:IC.autre,retour:IC.retour};
-    var DIT={va:T.va,reste:T.reste,change:T.change,retour:T.revient};
+    var DIT={va:N.va,reste:T.reste,change:T.change,retour:N.revient};
     function panneau(k,nom){var p=fait('div','aig-p '+k,'<span class="ai">'+SV(IC_K[k])+'</span>'),t=fait('span','at');
       t.appendChild(fait('small','')).textContent=DIT[k];t.appendChild(fait('b','')).textContent=nom;p.appendChild(t);return p}
     function vus(r){return [].filter.call(r.children,function(b){return b.classList.contains('bu')&&!b.hidden})}
@@ -382,31 +433,33 @@
       return d.textContent.trim().replace(/(\d)[A-Z](\/[A-Z])*$/,'$1')}
     $$('.era-sec.seg .stn-k .emb',TL).forEach(function(e){var h=fait('span','hors');h.textContent=T.hors;e.parentNode.insertBefore(h,e.nextSibling)});
 
+    // le bandeau d'histoire qui sert d'aiguillage, s'il est affiché : l'option anti-spoil et la recherche le cachent
+    function bandeau(r){var l=$(':scope>.lore.voie',r);return l&&getComputedStyle(l).display!=='none'?l:null}
     // les panneaux, refaits quand les filtres changent ce qui est affiché
     var signe='';
     function aiguiller(){
       var R=$$('.era-sec:not([hidden]) .rows',TL).map(function(r){return {r:r,v:vus(r)}}).filter(function(x){return x.v.length});
-      var s=R.map(function(x){return x.v.map(function(b){return b.id}).join()}).join('|');if(s===signe)return;signe=s;
+      var s=R.map(function(x){return (bandeau(x.r)?'*':'')+x.v.map(function(b){return b.id}).join()}).join('|');if(s===signe)return;signe=s;
       $$('.aig-p',TL).forEach(function(p){p.remove()});
       var av='';
       R.forEach(function(x,i){
         var debut=av;x.r._deb=!!av;
         x.v.forEach(function(b,j){var t=terre(b);
-          if(t!==av||(j===0&&t))x.r.insertBefore(t?panneau(!av?'va':j===0?'reste':'change',t):panneau('retour',T.t616),b);av=t});
+          if((t!==av||(j===0&&t))&&!(t&&!av&&bandeau(x.r)))x.r.insertBefore(t?panneau(!av?'va':j===0?'reste':'change',t):panneau('retour',N.t616),b);av=t});
         // une ère qui finit ailleurs ne rejoint la ligne que si la suivante y roule
-        if(av&&!(R[i+1]&&terre(R[i+1].v[0]))){x.v[x.v.length-1].after(panneau('retour',T.t616));av=''}
+        if(av&&!(R[i+1]&&terre(R[i+1].v[0]))){x.v[x.v.length-1].after(panneau('retour',N.t616));av=''}
         var aig=!!(debut||$('.aig-p',x.r));x.r.classList.toggle('aig',aig);
         if(!aig){x.r._voie=null;$$('.v-tr',x.r).forEach(function(n){n.remove()})}
         else{var f=$(':scope>.fil',x.r);if(f)f.remove();tracer(x.r);ro.observe(x.r)}});
       colorer();defil();
     }
-    var ro=new ResizeObserver(function(l){l.forEach(function(e){if(e.target.classList.contains('aig'))tracer(e.target)});colorer();defil()});
+    var ro=new ResizeObserver(function(l){aiguiller();l.forEach(function(e){if(e.target.classList.contains('aig'))tracer(e.target)});colorer();defil()});
 
     // le tracé d'une ère : [x, y, hors de la ligne]
     function tracer(r){
       var cs=getComputedStyle(r),x0=parseFloat(cs.getPropertyValue('--rail'))/2,off=parseFloat(cs.getPropertyValue('--off')),H=r.offsetHeight,d=r._deb,P=[[d?x0+off:x0,0]],T=[];
-      $$('.aig-p',r).forEach(function(p){var va=p.classList.contains('va'),re=p.classList.contains('retour');if(!va&&!re)return;
-        var c=p.offsetTop+p.offsetHeight/2,a=c-off/2,z=c+off/2;P.push([P[P.length-1][0],a],[va?x0+off:x0,z])});
+      $$('.aig-p,.lore.voie',r).forEach(function(p){var lo=p.classList.contains('voie'),va=lo||p.classList.contains('va'),re=p.classList.contains('retour');if((!va&&!re)||(lo&&p!==bandeau(r)))return;
+        var c=p.offsetTop+(lo?p.firstElementChild:p).offsetHeight/2,a=c-off/2,z=c+off/2;P.push([P[P.length-1][0],a],[va?x0+off:x0,z])});
       P.push([P[P.length-1][0],H]);
       // chaque tronçon a sa couleur : la ligne, ou la voie des autres univers (diagonales comprises)
       for(var i=1;i<P.length;i++){var h=P[i][0]>x0||P[i-1][0]>x0,q=T[T.length-1];if(!q||q.h!==h)T.push(q={h:h,d:'M'+P[i-1][0]+' '+P[i-1][1]});q.d+=' L'+P[i][0]+' '+P[i][1]}

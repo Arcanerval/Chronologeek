@@ -83,6 +83,7 @@ export default {
   "Parallel universes — some connect to the other columns": "Universos paralelos: alguns se conectam às outras colunas",
   "EARTH-?": "TERRA-?",
   "Watch in order — these shows interweave episode by episode": "Assista em ordem: estas séries se entrelaçam episódio a episódio",
+  "No turning back": "Sem volta",
   "If you were planning to watch the DCEU (at least up to and including Justice League) and the two Batman and Superman origins (the Important entries), do it before going on with the Arrowverse.":
     "Se você pretendia assistir ao DCEU (pelo menos até Justice League, inclusive) e às duas origens do Batman e do Superman (as obras Importantes), faça isso antes de continuar com o Arrowverse.",
   "Independent from the Arrowverse — watch alongside whenever you like": "Independente do Arrowverse: assista em paralelo quando quiser",

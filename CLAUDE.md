@@ -21,7 +21,7 @@ Le détail est dans `notes/`. **Lire la note du sujet avant d'y toucher, et elle
 | menu, h1, pied de page, contact, Ko-fi | `notes/11-menu-h1-pied.md` |
 | Suggérer, Mes ajouts, export, sauvegarde, réglages | `notes/12-ajouts-progression-reglages.md` |
 | Où regarder / jouer / lire, synopsis de jeux, encart, recherche | `notes/13-fiche-tmdb-encart-recherche.md` |
-| imports, « Que regarder avant… », FAQ, widgets, récap, vote, Drive, confidentialité, agenda, partage | `notes/14-imports-outils-accueil.md` |
+| imports, « Que regarder avant… », FAQ, bandeaux d'histoire, widgets, récap, vote, Drive, confidentialité, agenda, partage | `notes/14-imports-outils-accueil.md` |
 | Star Wars : Resistance, Forces of Destiny ; repère EN PARALLÈLE | `notes/15-star-wars-ajouts-parallele.md` |
 | plan de métro, billet, train, véhicules | `notes/16-plan-de-metro.md` |
 | style plat, taille des cartes, coche, images | `notes/17-aplats-images.md` |

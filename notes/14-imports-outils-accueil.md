@@ -36,6 +36,18 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 - **Noms officiels en espagnol et en portugais**, relevés chez les éditeurs (EA, 2K) et sur les wikis traduits ; les prendre aussi dans les textes de l'univers. Dragon Age : ES « el Más Allá », PT « Podridão », « Imaterial », « Chantria », « lírio ». Borderlands PT : « Caça-Arcas ». Marvel ES : « la AVT », « Ser de Anclaje », « Sagrada Línea del Tiempo » ; PT : « a AVT », « Dimensão Negra ». Pokémon : « Lt. Surge ». Avatar ES : « Mundo de los Espíritus », « leones tortuga ».
 - **Une question ne dévoile jamais rien, le spoil n'est que dans la réponse** (Niko) : la liste des questions se lit dès la découverte. « Qu'est-il arrivé aux clones ? », pas « Pourquoi ont-ils trahi ? ». Les 19 univers en ont une, dans les quatre langues.
 
+## Bandeaux d'histoire (`lore.mjs`, textes dans `_proto/lore/`)
+
+- Le panneau « Vous quittez… » de Marvel et le dépliant de Star Trek en une pièce (Niko, 28 décembre 2026) : d'où l'on vient, où l'on entre, puis le niveau (« Sans spoil », « Spoils mineurs », « Spoils majeurs ») **suivi de l'œuvre dévoilée** (`de`) et le texte replié. Star Wars, Star Trek, Jurassic (avant Jurassic World), Zelda et DC (la Crise, « Plus de retour en arrière »), **pas les autres univers d'office** : partout, ce serait un wiki.
+- Quatre langues dans `_proto/lore/<cle>.mjs`, hors chaînes de traduction, posés au bout de `/data/*.js` et dessinés par `cinema.js` (`lore.css`). Ni coche, ni décompte.
+- `avant` nomme l'œuvre qui suit, **une par parcours** : le premier arrêt change au revisionnage. Pas de bandeau dans l'ordre de sortie, l'histoire n'y suit pas les dates.
+- **Panneau court comme celui de Marvel, jamais relié à la ligne ; le niveau en texte de couleur, pas en plaque** (Niko). Le texte s'ouvre dessous, en pleine largeur : le panneau ne bouge pas.
+- **Pas de trou, pas de bandeau** : il répond à « qu'est-ce que j'ai raté entre ces deux œuvres ? ». « Vous quittez… » seulement quand on quitte vraiment, sinon « Pendant ce temps ».
+- Star Trek, Zelda et DC : le texte reste dans leurs données ou leur page (`note`, `spoil`, `crisis`, `crisis-start`), `cinema.js` le reprend dans le même dessin ; `lore/startrek.mjs` ajoute « Vous quittez… » et les œuvres dévoilées, par `id`. « Plus de retour en arrière » est ouvert d'office : c'est un conseil, replié on le rate.
+- `medias` (« Autres médias ») : exception pour Star Wars (Niko), les romans et comics mènent au Dossier.
+- Le titre fermé ne spoile jamais lui-même (« Leia Organa », pas « Ben Solo »).
+- Les trois niveaux sont définis dans la FAQ de l'accueil : la relire si l'un change.
+
 ## Intégrer (`embed.mjs`)
 
 - Bouton du panneau de la barre du bas : iframe **et lien en clair** (`CREDIT`), c'est le lien qui sert au référencement. Pas au Dossier.

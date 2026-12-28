@@ -1,0 +1,88 @@
+/* Les bandeaux d'histoire de Star Wars. Le français est le texte de Niko, sauf l'Épisode VII, écrit par Claude à sa demande. */
+const D = { fr: '/fr/dossiers/star-wars#', en: '/deep-dives/star-wars#', es: '/es/expedientes/star-wars#', pt: '/pt/dossies/star-wars#' };
+/* [nom, l'ère ou l'œuvre du Dossier où il mène] */
+const M = (l, ...noms) => noms.map(([nom, ou]) => ou ? [nom, D[l] + ou] : [nom]);
+const ici = id => ({ first: id, rewatch: id });
+
+const DATHOMIR = '19-bby-darth-maul-son-of-dathomir-1-4', DISCIPLE = '19-bby-dark-disciple', VADOR17 = '19-bby-darth-vader-2017-1-5',
+  SW5 = '0-aby-star-wars-2015-5', VADOR6 = '0-aby-darth-vader-2015-6', ABATTU = '0-aby-vader-down', VADOR20 = '3-aby-darth-vader-2020-1',
+  LIENS = '28-aby-bloodline', KYLO = '28-aby-the-rise-of-kylo-ren-1-4';
+
+export default [
+  {
+    avant: ici('sw-ep3'), niveau: 'majeur',
+    fr: { de: 'The Clone Wars, The Bad Batch, Tales of the Underworld', quitte: 'Pendant ce temps', entre: 'Maul & Asajj Ventress',
+      texte: ['Certains des scripts annulés de la saison 6 ont été adaptés en comics et romans et expliquent des éléments importants non montrés à l’écran comme l’évasion de Maul de la prison de Sidious, la capture de Dooku et Grievous, la mort de Mère Talzin ou la mission de Quinlan Vos et Asajj Ventress menant à son sacrifice et plus tard à sa résurrection.'],
+      medias: M('fr', ['Dark Maul : Fils de Dathomir', DATHOMIR], ['Sombre Apprenti', DISCIPLE]) },
+    en: { de: 'The Clone Wars, The Bad Batch, Tales of the Underworld', quitte: 'Meanwhile', entre: 'Maul & Asajj Ventress',
+      texte: ['Some of the canceled season 6 scripts were adapted into comics and novels, and explain important events never shown on screen, such as Maul’s escape from Sidious’s prison, the capture of Dooku and Grievous, the death of Mother Talzin, or Quinlan Vos and Asajj Ventress’s mission, which leads to her sacrifice and, later, her resurrection.'],
+      medias: M('en', ['Darth Maul: Son of Dathomir', DATHOMIR], ['Dark Disciple', DISCIPLE]) },
+    es: { de: 'The Clone Wars, The Bad Batch, Tales of the Underworld', quitte: 'Mientras tanto', entre: 'Maul & Asajj Ventress',
+      texte: ['Algunos de los guiones cancelados de la temporada 6 se adaptaron en cómics y novelas, y explican hechos importantes que no se muestran en pantalla, como la fuga de Maul de la prisión de Sidious, la captura de Dooku y Grievous, la muerte de la Madre Talzin o la misión de Quinlan Vos y Asajj Ventress, que lleva al sacrificio de ella y, más tarde, a su resurrección.'],
+      medias: M('es', ['Darth Maul: Son of Dathomir', DATHOMIR], ['Dark Disciple', DISCIPLE]) },
+    pt: { de: 'The Clone Wars, The Bad Batch, Tales of the Underworld', quitte: 'Enquanto isso', entre: 'Maul & Asajj Ventress',
+      texte: ['Alguns dos roteiros cancelados da 6ª temporada foram adaptados em quadrinhos e livros, e explicam fatos importantes que não aparecem na tela, como a fuga de Maul da prisão de Sidious, a captura de Dooku e Grievous, a morte da Mãe Talzin ou a missão de Quinlan Vos e Asajj Ventress, que leva ao sacrifício dela e, mais tarde, à sua ressurreição.'],
+      medias: M('pt', ['Darth Maul: Son of Dathomir', DATHOMIR], ['Dark Disciple', DISCIPLE]) },
+  },
+  {
+    avant: ici('sw-kenobi'), niveau: 'sans',
+    fr: { quitte: 'Pendant ce temps', entre: 'Dark Vador',
+      texte: ['Entre 19 BBY et 12 BBY, Vador s’habitue à sa nouvelle armure, obtient son sabre rouge, prend la tête de l’Inquisitorius et construit sa forteresse sur Mustafar.'],
+      medias: M('fr', ['Dark Vador : Le Seigneur Noir des Sith', VADOR17]) },
+    en: { quitte: 'Meanwhile', entre: 'Darth Vader',
+      texte: ['Between 19 BBY and 12 BBY, Vader gets used to his new armor, obtains his red lightsaber, takes command of the Inquisitorius and builds his fortress on Mustafar.'],
+      medias: M('en', ['Darth Vader (2017)', VADOR17]) },
+    es: { quitte: 'Mientras tanto', entre: 'Darth Vader',
+      texte: ['Entre 19 BBY y 12 BBY, Vader se acostumbra a su nueva armadura, obtiene su sable rojo, toma el mando del Inquisitorius y construye su fortaleza en Mustafar.'],
+      medias: M('es', ['Darth Vader (2017)', VADOR17]) },
+    pt: { quitte: 'Enquanto isso', entre: 'Darth Vader',
+      texte: ['Entre 19 BBY e 12 BBY, Vader se acostuma com sua nova armadura, obtém seu sabre vermelho, assume o comando do Inquisitorius e constrói sua fortaleza em Mustafar.'],
+      medias: M('pt', ['Darth Vader (2017)', VADOR17]) },
+  },
+  {
+    avant: ici('sw-ep5'), niveau: 'mineur',
+    fr: { de: 'Épisode V', quitte: 'Pendant ce temps', entre: 'Dark Vador',
+      texte: ['Vador engage Boba Fett pour traquer le pilote ayant détruit l’Étoile de la Mort et découvre avec stupeur que le rebelle s’appelle Skywalker. Il décide de le traquer.'],
+      medias: M('fr', ['Star Wars (2015) 5-6', SW5], ['Dark Vador (2015) 6', VADOR6], ['Vador Abattu', ABATTU]) },
+    en: { de: 'Episode V', quitte: 'Meanwhile', entre: 'Darth Vader',
+      texte: ['Vader hires Boba Fett to track down the pilot who destroyed the Death Star, and is stunned to discover that the rebel’s name is Skywalker. He decides to hunt him down.'],
+      medias: M('en', ['Star Wars (2015) 5-6', SW5], ['Darth Vader (2015) 6', VADOR6], ['Vader Down', ABATTU]) },
+    es: { de: 'Episodio V', quitte: 'Mientras tanto', entre: 'Darth Vader',
+      texte: ['Vader contrata a Boba Fett para rastrear al piloto que destruyó la Estrella de la Muerte y descubre, atónito, que el rebelde se llama Skywalker. Decide darle caza.'],
+      medias: M('es', ['Star Wars (2015) 5-6', SW5], ['Darth Vader (2015) 6', VADOR6], ['Vader Down', ABATTU]) },
+    pt: { de: 'Episódio V', quitte: 'Enquanto isso', entre: 'Darth Vader',
+      texte: ['Vader contrata Boba Fett para rastrear o piloto que destruiu a Estrela da Morte e descobre, perplexo, que o rebelde se chama Skywalker. Ele decide caçá-lo.'],
+      medias: M('pt', ['Star Wars (2015) 5-6', SW5], ['Darth Vader (2015) 6', VADOR6], ['Vader Down', ABATTU]) },
+  },
+  {
+    avant: ici('sw-ep6'), niveau: 'majeur',
+    fr: { de: 'Épisode IX', quitte: 'Pendant ce temps', entre: 'Dark Vador',
+      texte: ['Vador mène une enquête en rapport avec Luke, découvre le tombeau de Padmé sur Naboo et se rend sur Exegol où Palpatine lui révèle sa flotte de destroyers et ses cuves de clonage.'],
+      medias: M('fr', ['Dark Vador (2020)', VADOR20]) },
+    en: { de: 'Episode IX', quitte: 'Meanwhile', entre: 'Darth Vader',
+      texte: ['Vader conducts an investigation connected to Luke, discovers Padmé’s tomb on Naboo and travels to Exegol, where Palpatine reveals his fleet of Star Destroyers and his cloning vats to him.'],
+      medias: M('en', ['Darth Vader (2020)', VADOR20]) },
+    es: { de: 'Episodio IX', quitte: 'Mientras tanto', entre: 'Darth Vader',
+      texte: ['Vader lleva a cabo una investigación relacionada con Luke, descubre la tumba de Padmé en Naboo y viaja a Exegol, donde Palpatine le revela su flota de destructores estelares y sus tanques de clonación.'],
+      medias: M('es', ['Darth Vader (2020)', VADOR20]) },
+    pt: { de: 'Episódio IX', quitte: 'Enquanto isso', entre: 'Darth Vader',
+      texte: ['Vader conduz uma investigação ligada a Luke, descobre o túmulo de Padmé em Naboo e vai a Exegol, onde Palpatine lhe revela sua frota de destróieres estelares e seus tanques de clonagem.'],
+      medias: M('pt', ['Darth Vader (2020)', VADOR20]) },
+  },
+  {
+    // le titre fermé ne nomme que Leia : « Ben Solo » serait déjà un spoil
+    avant: ici('sw-ep7'), niveau: 'majeur',
+    fr: { de: 'Épisodes VII et VIII', quitte: 'Pendant ce temps', entre: 'Leia Organa',
+      texte: ['En 28 ABY, le Sénat apprend que Leia est la fille de Dark Vador. Sa carrière politique s’effondre, et elle fonde la Résistance pour surveiller le Premier Ordre.', 'Son fils, Ben Solo, découvre lui aussi qui était son grand-père. La même année, le temple Jedi de Luke est détruit : Ben rejoint Snoke, prend la tête des Chevaliers de Ren et devient Kylo Ren.'],
+      medias: M('fr', ['Liens du Sang', LIENS], ['L’Ascension de Kylo Ren', KYLO]) },
+    en: { de: 'Episodes VII and VIII', quitte: 'Meanwhile', entre: 'Leia Organa',
+      texte: ['In 28 ABY, the Senate learns that Leia is Darth Vader’s daughter. Her political career collapses, and she founds the Resistance to keep watch on the First Order.', 'Her son, Ben Solo, also finds out who his grandfather was. That same year, Luke’s Jedi temple is destroyed: Ben joins Snoke, takes command of the Knights of Ren and becomes Kylo Ren.'],
+      medias: M('en', ['Bloodline', LIENS], ['The Rise of Kylo Ren', KYLO]) },
+    es: { de: 'Episodios VII y VIII', quitte: 'Mientras tanto', entre: 'Leia Organa',
+      texte: ['En 28 ABY, el Senado se entera de que Leia es la hija de Darth Vader. Su carrera política se hunde, y ella funda la Resistencia para vigilar a la Primera Orden.', 'Su hijo, Ben Solo, también descubre quién era su abuelo. Ese mismo año, el templo Jedi de Luke queda destruido: Ben se une a Snoke, se pone al frente de los Caballeros de Ren y se convierte en Kylo Ren.'],
+      medias: M('es', ['Bloodline', LIENS], ['The Rise of Kylo Ren', KYLO]) },
+    pt: { de: 'Episódios VII e VIII', quitte: 'Enquanto isso', entre: 'Leia Organa',
+      texte: ['Em 28 ABY, o Senado descobre que Leia é filha de Darth Vader. Sua carreira política desmorona, e ela funda a Resistência para vigiar a Primeira Ordem.', 'Seu filho, Ben Solo, também descobre quem era seu avô. No mesmo ano, o templo Jedi de Luke é destruído: Ben se junta a Snoke, assume a liderança dos Cavaleiros de Ren e se torna Kylo Ren.'],
+      medias: M('pt', ['Bloodline', LIENS], ['The Rise of Kylo Ren', KYLO]) },
+  },
+];

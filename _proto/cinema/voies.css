@@ -1,10 +1,12 @@
-/* ═══ MARVEL : la voie des autres univers ═══ */
+/* ═══ MARVEL, et la chronologie Kelvin de STAR TREK : la voie des autres univers ═══ */
 T*{--off:52px;--hu:#a99fff}
+T*[data-g=startrek]{--hu:#7dd3fc}
 T* .rows.aig::before,T* .rows.aig::after{display:none}
 T* .rows>.v-tr{position:absolute;z-index:0;left:0;top:0;bottom:0;width:calc(var(--rail) + var(--off));pointer-events:none;font-style:normal}
 T* .v-tr svg{display:block;overflow:visible}
 T* .v-tr path{fill:none;stroke-width:6;stroke-linejoin:round;stroke:#87868a}
 T* .v-tr path.h{stroke:#5d5790}
+T*[data-g=startrek] .v-tr:not(.v-on) path.h{stroke:#3d6f87}
 T* .v-on path.l{stroke:var(--uni)}
 T* .v-on path.h{stroke:var(--hu)}
 T* .rows .bu.dev,T* .era-sec.seg .rows .bu.dev{margin-left:var(--off)}
@@ -76,6 +78,8 @@ T* .aig-p.change{min-height:50px}
 T* .aig-p.change b{font-size:22px}
 T* .bu.dev .bu-fig{outline-offset:3px}
 T* .bu.dev .bu-tags .dim{font-size:14px;padding:4px 7px}
+/* « Linha temporal Kelvin » : plus long que « Terre-10005 », il passe à la ligne plutôt que sous le bord */
+T*[data-g=startrek] .bu.dev .bu-tags .dim{font-size:13px;letter-spacing:0;padding:4px 5px;white-space:normal}
 /* au téléphone, les voies s'empilent et une seule ligne les relie */
 T* .ask-in{padding:22px 16px 20px}
 T* .ask-u{font-size:16px}

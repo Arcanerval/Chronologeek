@@ -27,6 +27,7 @@ Le dessin est recouvert par « Cinéma » (`notes/22-cinema.md`). Ici, la struct
 - **Écartés** : les onglets seuls, les colonnes côte à côte avec un train par voie.
 - **DC Animation** (DCAU / DCAMU / ARK) et **The Witcher** (SAP / CDPR) : univers **indépendants**, un terminus par voie, pas de parallélisme (Niko). New 52 et Tomorrowverse sont des sous-stations (`.sep-row.sub`).
 - Marvel : une œuvre `dim` roule sur une voie déviée à 45° (`dev-a` / `dev-z`) ; la ligne principale n'existe pas le long de la déviation.
+- **Star Trek** : même voie pour la chronologie Kelvin (tag `kelvin` : `dev` et `dim` dans `row()`), dans les deux parcours, en bleu `--hu`. En ordre chronologique, le bandeau d’histoire de 2387 (`voie: true` dans `lore/startrek.mjs`) sert d’aiguillage ; caché par l’anti-spoil ou la recherche, un panneau nu le remplace.
 
 ## Particularités par page
 

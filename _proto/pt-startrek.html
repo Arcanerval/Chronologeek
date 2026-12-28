@@ -2053,7 +2053,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
   function marks(e){
     return (e.tags||[]).map(function(t){
-      return '<span class="ft" style="--k:var(--m-'+t+')">'+esc(CFG.markLabels[t]||t)+'</span>';
+      return '<span class="'+(t==='kelvin'?'dim':'ft')+'" style="--k:var(--m-'+t+')">'+esc(CFG.markLabels[t]||t)+'</span>';
     }).join('');
   }
 
@@ -2079,10 +2079,12 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     '</details>';
   }
 
+  /* Les films Kelvin quittent la ligne Prime : `dev` et `dim`, comme les
+     autres univers de Marvel, et cinema.js trace la voie. */
   function row(e){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
-    var d=rt(e);
-    return '<article class="bu rv'+(prog[e.id]?' done':'')+'" id="'+e.id+'" data-id="'+e.id+'">'+
+    var d=rt(e), dev=(e.tags||[]).indexOf('kelvin')>-1;
+    return '<article class="bu rv'+(prog[e.id]?' done':'')+(dev?' dev':'')+'" id="'+e.id+'" data-id="'+e.id+'">'+
       '<span class="bu-side">'+
         '<button type="button" class="bu-chk" role="checkbox" aria-checked="'+
           (prog[e.id]?'true':'false')+'" data-check aria-label="'+

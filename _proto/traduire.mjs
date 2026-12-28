@@ -395,7 +395,7 @@ const TRADUCTIONS = [
      Elseworlds. On traduit donc le texte neuf, mais la clause du DCEU
      reprend mot pour mot celle de la prod, déjà relue. */
   ['Plus de retour en arrière', 'No turning back'],
-  ['Si vous comptiez regarder le DCEU (au moins jusqu\'à Justice League inclus) et les deux origines de Batman et Superman (les éléments Important) faites le avant de continuer l\'Arrowverse.',
+  ['Si vous comptiez regarder le DCEU (au moins jusqu\'à Justice League inclus) et les deux origines de Batman et Superman (les éléments Important) faites-le avant de continuer l\'Arrowverse.',
    'If you were planning to watch the DCEU (at least up to and including Justice League) and the two Batman and Superman origins (the Important entries), do it before going on with the Arrowverse.'],
   /* ── les Terres, corrigées par Niko le 28 septembre 2026 ──
      Le DCEU passe de la Terre-1 à la Terre-TUD13, et l'Arrowverse d'avant
