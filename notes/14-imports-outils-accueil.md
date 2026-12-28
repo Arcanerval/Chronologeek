@@ -48,6 +48,7 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 ## Vote pour la prochaine ligne
 
 - `CANDIDATS`, choisis par Niko. **Un univers publié quitte le vote.** La clé ne bouge plus après des votes (événement GoatCounter `vote-<clé>`, `cg-votes`). Libellés ES et PT dans `_proto/<langue>/moteur.mjs`.
+- **Nombre de votants** : événement `vote-votants`, un par navigateur (`cg-votant`), lu par Niko dans GoatCounter et **jamais affiché** sur le site. Compté depuis le 28 décembre 2026, donc trop bas au début.
 - Résultats publics, choix de Niko. Un 403 = option « Allow adding visitor counts » décochée chez GoatCounter.
 
 ## Synchro Google Drive

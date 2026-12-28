@@ -3848,6 +3848,16 @@ function cgBillet(){
     return false;
   }
 
+  /* Les votants, pour Niko seul : un événement `vote-votants`, une fois par
+     navigateur (`cg-votant`). Rien ne l'affiche sur le site. Qui avait voté
+     avant le 28 décembre 2026 est compté en rouvrant la fenêtre. */
+  function votant(){
+    try {
+      if (localStorage.getItem('cg-votant') || !Object.keys(lis()).length) return;
+      if (envoie(['votants', 'votants (un par navigateur)'])) localStorage.setItem('cg-votant', '1');
+    } catch (_) {}
+  }
+
   var dlg = null, RES = null;
   function dessine(){
     var v = lis(), ol = dlg.querySelector('ol'), tot = 0, max = 0;
@@ -3890,12 +3900,14 @@ function cgBillet(){
         if (!c) return;
         if (!envoie(c)) { dlg.querySelector('.vt-e').hidden = false; return; }
         var v = lis(); v[c[0]] = 1; garde(v);
+        votant();
         if (RES) RES[c[0]] = (RES[c[0]] || 0) + 1;
         dessine();
       });
     }
     dessine();
     dlg.showModal();
+    votant();
     // les résultats, une fois par visite
     if (!RES) Promise.all(CANDIDATS.map(function(c){ return compte(c[0]); })).then(function(ns){
       if (ns.every(function(n){ return n === null; })) return;

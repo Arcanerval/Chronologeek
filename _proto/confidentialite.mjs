@@ -33,7 +33,7 @@ const TEXTE = {
       ]],
       ['Mesure d’audience', [
         'Je compte les visites avec <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, un outil libre qui <b>ne pose aucun cookie et ne conserve pas votre adresse IP</b>. Il relève la page vue, le site d’où vous venez, la taille de l’écran, le navigateur et le pays approximatif, sans pouvoir vous identifier ni vous suivre d’un site à l’autre.',
-        'Un vote pour la prochaine ligne est compté de la même façon, comme un événement anonyme. Les totaux des votes sont publics.',
+        'Un vote pour la prochaine ligne est compté de la même façon, comme un événement anonyme. Les totaux des votes sont publics. Le nombre de votants est compté à part, un par navigateur, sans savoir qui a voté.',
         'Un bloqueur de publicité qui coupe GoatCounter ne gêne rien sur le site, sauf le vote.'
       ]],
       ['Hébergement', [
@@ -71,7 +71,7 @@ const TEXTE = {
       ]],
       ['Audience measurement', [
         'I count visits with <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, an open-source tool that <b>sets no cookies and does not keep your IP address</b>. It records the page viewed, the referring site, screen size, browser and approximate country, without being able to identify you or follow you from site to site.',
-        'A vote for the next line is counted the same way, as an anonymous event. Vote totals are public.',
+        'A vote for the next line is counted the same way, as an anonymous event. Vote totals are public. The number of voters is counted separately, one per browser, without knowing who voted.',
         'An ad blocker that blocks GoatCounter breaks nothing on the site, except voting.'
       ]],
       ['Hosting', [
@@ -109,7 +109,7 @@ const TEXTE = {
       ]],
       ['Medición de audiencia', [
         'Cuento las visitas con <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, una herramienta de código abierto que <b>no pone cookies ni guarda tu dirección IP</b>. Registra la página vista, el sitio de procedencia, el tamaño de pantalla, el navegador y el país aproximado, sin poder identificarte ni seguirte de un sitio a otro.',
-        'Un voto para la próxima línea se cuenta igual, como un evento anónimo. Los totales de votos son públicos.',
+        'Un voto para la próxima línea se cuenta igual, como un evento anónimo. Los totales de votos son públicos. El número de votantes se cuenta aparte, uno por navegador, sin saber quién votó.',
         'Un bloqueador de anuncios que bloquee GoatCounter no rompe nada del sitio, salvo los votos.'
       ]],
       ['Alojamiento', [
@@ -147,7 +147,7 @@ const TEXTE = {
       ]],
       ['Medição de audiência', [
         'Conto as visitas com o <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, uma ferramenta de código aberto que <b>não usa cookies nem guarda seu endereço IP</b>. Ele registra a página vista, o site de origem, o tamanho da tela, o navegador e o país aproximado, sem conseguir identificar você nem segui-lo de um site para outro.',
-        'Um voto para a próxima linha é contado do mesmo jeito, como um evento anônimo. Os totais de votos são públicos.',
+        'Um voto para a próxima linha é contado do mesmo jeito, como um evento anônimo. Os totais de votos são públicos. O número de votantes é contado à parte, um por navegador, sem saber quem votou.',
         'Um bloqueador de anúncios que bloqueie o GoatCounter não quebra nada no site, exceto os votos.'
       ]],
       ['Hospedagem', [

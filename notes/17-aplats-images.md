@@ -11,7 +11,7 @@ Le dessin est dans `_proto/cinema/` (`notes/22-cinema.md`). Le style plat, lui, 
 
 ## La liste
 
-- La taille d'une carte suit son niveau (essentiel, important, optionnel) : bloc en tête d'`e-app.js`, `cg-niv`, `:has()` sur `.lv`. L'optionnel garde son image. Le Dossier n'est pas concerné, les cartes compactes l'emportent.
+- La taille d'une carte suit son niveau (essentiel, important, optionnel) : bloc en tête d'`e-app.js`, `cg-niv`, `:has()` sur `.lv`. L'optionnel garde son image, à 220 px au moins sur ordinateur : en dessous, l'étiquette d'avis et « Fiche » se chevauchent au survol. Le Dossier n'est pas concerné, les cartes compactes l'emportent.
 - **Coche** (`e-app.js`, « Badges, coche, véhicule, filtres en bas ») : rond rempli, embranchement, média validé de gauche à droite. Rien ne joue au chargement (`cg-vpret`), sous « Sans animations » ni en mouvement réduit.
 - Sous 720 px, les filtres sont dans la barre du bas.
 - Pas de chiffres tabulaires, Big Shoulders n'en a pas.
