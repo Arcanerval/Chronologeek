@@ -1,11 +1,11 @@
 /* La FAQ d'un univers : un bouton de plus sous le guide, à côté du calendrier et de
  * « Ce qui est écarté ». Demandée par Niko le 27 décembre 2026.
  *
- * Elle raconte l'histoire : elle ne s'affiche que dans les parcours de `parcours`
- * (revisionnage, rejouage), se dit « Spoilers » et ses réponses restent repliées.
+ * Elle raconte l'histoire : son bouton dit « Spoilers » en rouge et ses réponses restent
+ * repliées. Elle est dans tous les parcours, donc une question ne dévoile jamais rien.
  *
  * Même chemin que « En bref » (bref.mjs) : dans l'accroche pré-rendue et au bout de
- * `/data/*.js`. `cinema.js` en fait un bouton, ou la retire si le parcours ne s'y prête pas.
+ * `/data/*.js`. `cinema.js` en fait un bouton.
  * Les textes sont dans `_proto/faq/`, quatre langues par fichier, hors chaînes de traduction.
  *
  * `node _proto/faq-univers.mjs` écrit l'aperçu des FAQ proposées, non publiées
@@ -54,7 +54,7 @@ const texte = (s, langue) => esc(langue === 'fr' ? s.replace(/ (?=[?!:;»])/g, '
 function html(F, langue) {
   const qr = F && F[langue];
   if (!qr || !qr.length) return '';
-  return `<details class="cuts faq-u"${F.parcours ? ` data-pc="${F.parcours.join(' ')}"` : ''}><summary>FAQ</summary>` +
+  return `<details class="cuts faq-u"><summary>FAQ</summary>` +
     `<div class="cuts-body"><p>${texte(AVIS[langue], langue)}</p><div class="faq-l">` +
     qr.map(([q, r]) => `<details><summary>${texte(q, langue)}</summary>` +
       r.split('\n').map(p => `<p>${texte(p, langue)}</p>`).join('') + '</details>').join('') +

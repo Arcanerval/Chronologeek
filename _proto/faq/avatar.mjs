@@ -1,6 +1,5 @@
 /* FAQ de l'univers « avatar », validée par Niko le 28 décembre 2026 ; il corrige au cas par cas. */
 export default {
-  parcours: ['rewatch'],
   fr: [
     ["Comment fonctionne le cycle de l’Avatar ?",
      "À sa mort, l’Avatar renaît dans la nation suivante, toujours dans le même ordre : Feu, Air, Eau, Terre. C’est aussi l’ordre dans lequel il apprend les éléments, en partant du sien. Il n’y en a qu’un à la fois, et chaque nation a sa façon de le retrouver, avec plus ou moins de réussite."],

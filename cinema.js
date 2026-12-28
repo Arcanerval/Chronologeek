@@ -230,8 +230,6 @@
     $$('.keys .key',it).sort(function(x,y){return x.classList.contains('cg-kl')-y.classList.contains('cg-kl')}).forEach(function(k){
       var h=$('.key-h',k);if(!h)return;if(k.classList.contains('fsp')){k.remove();return}var v=$('svg',h),d=fait('div','rp-t'),s=v?v.outerHTML:'';if(v)v.remove();var n=h.textContent.trim();h.remove();while(k.firstChild)d.appendChild(k.firstChild);reps.push([n,d,s])});
     $$('.nx-hote .cuts').forEach(function(c){var q=c.classList.contains('faq-u');
-      // la FAQ dévoile l'histoire : elle n'existe que dans les parcours qu'elle nomme
-      if(q&&c.dataset.pc&&c.dataset.pc.split(' ').indexOf(document.body.dataset.parcours)<0){c.remove();return}
       var s=$('summary',c),n=$('.n',s);if(n)n.remove();var d=$('.cuts-body',c);d.classList.add('rp-t');reps.push([s.textContent.trim(),d,SV(q?IC.faq:c.classList.contains('bref')?IC.bref:IC.non),q]);c.remove()});
     $$('.keys,.keys-title',it).forEach(function(n){n.remove()});
     var g=fait('div','rpg');

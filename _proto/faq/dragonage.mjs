@@ -1,6 +1,5 @@
 /* FAQ de l'univers « dragonage », validée par Niko le 28 décembre 2026 ; il corrige au cas par cas. */
 export default {
-  parcours: ['replay'],
   fr: [
     ["Qu’est-ce qu’un Enclin ?",
      "Une invasion d’engeances venues des Tréfonds. Elles cherchent sans fin les Anciens Dieux, des dragons endormis sous terre ; quand elles en trouvent un, leur souillure le change en Archidémon, qui les mène à la surface. Entre deux Enclins, elles ne disparaissent pas : ce sont les nains qui les subissent."],

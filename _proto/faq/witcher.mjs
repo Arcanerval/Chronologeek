@@ -15,8 +15,8 @@ export default {
      "Les paysans y voient des spectres qui annoncent la guerre. Ce sont en fait des cavaliers elfes, les Aen Elle, venus d’un autre monde. Leur peuple a perdu le pouvoir de voyager librement, et ils n’envoient souvent que leur image. Ils enlèvent des humains pour en faire des esclaves."],
     ["Que veut Nilfgaard ?",
      "Tout. L’Empire du sud s’étend parce que son économie et ses nobles vivent de la conquête, et il se considère comme le seul peuple civilisé. Ses guerres contre les Royaumes du Nord servent de décor à toute l’histoire. Les livres montrent surtout que les deux camps se valent."],
-    ["Comment les jeux peuvent-ils continuer après la fin des livres ?",
-     "Sapkowski laisse un final ouvert, et les jeux s’y glissent. L’amnésie de Geralt, au début du premier, permet de présenter le monde aux nouveaux joueurs sans contredire ce qui précède. Ses souvenirs reviennent peu à peu, et le deuxième jeu explique où il était passé entre-temps."],
+    ["Quel est le lien entre les jeux et les livres ?",
+     "Les jeux sont une suite : Sapkowski laisse un final ouvert, et ils s’y glissent. L’amnésie de Geralt, au début du premier, permet de présenter le monde aux nouveaux joueurs sans contredire ce qui précède. Ses souvenirs reviennent peu à peu, et le deuxième jeu explique où il était passé entre-temps."],
   ],
   en: [
     ["What is the Conjunction of the Spheres?",
@@ -33,8 +33,8 @@ export default {
      "Peasants see it as specters announcing war. They are actually elven riders, the Aen Elle, from another world. Their people lost the power to travel freely, and they often send only their image. They abduct humans to turn them into slaves."],
     ["What does Nilfgaard want?",
      "Everything. The southern Empire expands because its economy and its nobles live off conquest, and it considers itself the only civilized people. Its wars against the Northern Kingdoms are the backdrop to the whole story. The books mostly show that both sides are as bad as each other."],
-    ["How can the games continue after the end of the books?",
-     "Sapkowski leaves an open ending, and the games slip into it. Geralt's amnesia, at the start of the first one, makes it possible to introduce the world to new players without contradicting what came before. His memories come back little by little, and the second game explains where he had been in the meantime."],
+    ["How are the games connected to the books?",
+     "The games are a sequel: Sapkowski leaves an open ending, and they slip into it. Geralt's amnesia, at the start of the first one, makes it possible to introduce the world to new players without contradicting what came before. His memories come back little by little, and the second game explains where he had been in the meantime."],
   ],
   es: [
     ["¿Qué es la Conjunción de las Esferas?",
@@ -51,8 +51,8 @@ export default {
      "Los campesinos ven en ella espectros que anuncian la guerra. En realidad son jinetes elfos, los Aen Elle, llegados de otro mundo. Su pueblo perdió el poder de viajar libremente, y a menudo solo envían su imagen. Secuestran a humanos para convertirlos en esclavos."],
     ["¿Qué quiere Nilfgaard?",
      "Todo. El Imperio del sur se expande porque su economía y sus nobles viven de la conquista, y se considera el único pueblo civilizado. Sus guerras contra los Reinos del Norte son el telón de fondo de toda la historia. Los libros muestran sobre todo que ningún bando es mejor que el otro."],
-    ["¿Cómo pueden continuar los juegos tras el final de los libros?",
-     "Sapkowski deja un final abierto, y los juegos se cuelan por ahí. La amnesia de Geralt, al principio del primero, permite presentar el mundo a los nuevos jugadores sin contradecir lo anterior. Sus recuerdos vuelven poco a poco, y el segundo juego explica dónde había estado entretanto."],
+    ["¿Qué relación hay entre los juegos y los libros?",
+     "Los juegos son una continuación: Sapkowski deja un final abierto, y ellos se cuelan por ahí. La amnesia de Geralt, al principio del primero, permite presentar el mundo a los nuevos jugadores sin contradecir lo anterior. Sus recuerdos vuelven poco a poco, y el segundo juego explica dónde había estado entretanto."],
   ],
   pt: [
     ["O que é a Conjunção das Esferas?",
@@ -69,7 +69,7 @@ export default {
      "Os camponeses veem nela espectros que anunciam a guerra. São, na verdade, cavaleiros elfos, os Aen Elle, vindos de outro mundo. O povo deles perdeu o poder de viajar livremente, e muitas vezes eles só enviam sua imagem. Sequestram humanos para transformá-los em escravos."],
     ["O que Nilfgaard quer?",
      "Tudo. O Império do sul se expande porque sua economia e seus nobres vivem da conquista, e se considera o único povo civilizado. Suas guerras contra os Reinos do Norte servem de pano de fundo a toda a história. Os livros mostram principalmente que nenhum dos lados é melhor que o outro."],
-    ["Como os jogos podem continuar depois do fim dos livros?",
-     "Sapkowski deixa um final aberto, e os jogos se encaixam nele. A amnésia de Geralt, no começo do primeiro, permite apresentar o mundo aos novos jogadores sem contradizer o que veio antes. Suas lembranças voltam aos poucos, e o segundo jogo explica onde ele esteve nesse meio-tempo."],
+    ["Qual é a ligação entre os jogos e os livros?",
+     "Os jogos são uma continuação: Sapkowski deixa um final aberto, e eles se encaixam nele. A amnésia de Geralt, no começo do primeiro, permite apresentar o mundo aos novos jogadores sem contradizer o que veio antes. Suas lembranças voltam aos poucos, e o segundo jogo explica onde ele esteve nesse meio-tempo."],
   ],
 };

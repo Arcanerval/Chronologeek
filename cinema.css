@@ -602,8 +602,7 @@ html[lang][lang]:not(#z#y#x) .rp-t .cut{display:block!important;border:0!importa
 html[lang][lang]:not(#z#y#x) .rp-t .cut dt{text-wrap:balance!important;font:800 21px/1.15 var(--bs)!important;color:#fffdf7!important;text-align:center!important;margin:0 0 3px!important}
 html[lang][lang]:not(#z#y#x) .rp-t .cut dd{font-size:16px!important;line-height:1.55!important;color:rgba(255,253,247,.84)!important;text-align:center!important;text-wrap:pretty!important;margin:0!important;max-width:none!important}
 html[lang][lang]:not(#z#y#x) .rp-t .bref-l{list-style-position:inside!important;text-align:center!important;padding:0!important;margin:12px 0!important}
-html[lang][lang]:not(#z#y#x) .rpb small{margin-top:-5px!important;font:500 14px/1 var(--ch)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(255,253,247,.76)!important}
-html[lang][lang]:not(#z#y#x) .rpb[aria-expanded=true] small{color:#0e0e10!important}
+html[lang][lang]:not(#z#y#x) .rpb small{margin-top:-5px!important;padding:3px 8px 2px!important;border-radius:3px!important;background:#0e0e10!important;font:900 20px/1 var(--bs)!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#ff3b30!important}
 html[lang][lang]:not(#z#y#x) .rp-t .faq-l{margin:14px 0 0!important;text-align:left!important;interpolate-size:allow-keywords!important}
 html[lang][lang]:not(#z#y#x) .faq-l details{position:relative!important;margin:0!important;padding:0 0 0 58px!important;border:0!important;background:none!important}
 html[lang][lang]:not(#z#y#x) .faq-l details::before{content:''!important;position:absolute!important;left:11px!important;top:0!important;bottom:0!important;width:6px!important;background:var(--uni)!important}

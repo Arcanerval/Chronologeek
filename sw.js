@@ -1,6 +1,7 @@
 // Chronologeek Service Worker — zéro maintenance
 // Stratégie : réseau d'abord pour tout le code (toujours frais en ligne),
-// cache = filet de sécurité hors-ligne. Images et polices : la copie d'abord. Rien à bumper.
+// cache = filet de sécurité hors-ligne. Polices : la copie d'abord. Images : la copie si elle est
+// encore la bonne, d'après `images-versions.json` (écrit par publier.mjs). Rien à bumper.
 const CACHE = 'cg-app';
 const IMG_CACHE = 'cg-img';
 // `addAll` est tout ou rien : un seul 404 fait echouer l'installation entiere
@@ -71,6 +72,40 @@ const PRECACHE = [
   '/data/news-pt.js', '/data/dossier-star-wars-pt.js'
 ];
 
+// Le contenu de chaque image, en empreinte : une image remplacée sous le même nom se voit tout de
+// suite. Relu à chaque page ouverte ; sans réseau, ou s'il traîne, la dernière liste connue.
+const LISTE = '/images-versions.json';
+let versions = null;
+function lireVersions(neuf) {
+  if (versions && !neuf) return versions;
+  const connue = () => caches.open(CACHE).then(c => c.match(LISTE)).then(r => r ? r.json() : {});
+  const net = fetch(LISTE, { cache: 'no-cache' }).then(r => {
+    if (!r.ok) throw new Error(r.status);
+    const copie = r.clone();
+    return r.json().then(t => caches.open(CACHE).then(c => c.put(LISTE, copie)).then(() => t));
+  });
+  const tard = new Promise((_, non) => setTimeout(non, 3000));
+  return versions = Promise.race([net, tard]).catch(connue).catch(() => ({}));
+}
+
+async function image(e, url, v) {
+  const c = await caches.open(CACHE), cle = url.pathname + '?v=' + v;
+  const r = await c.match(cle);
+  if (r) return r;
+  try {
+    const fr = await fetch(e.request, { cache: 'no-cache' });
+    if (fr.ok) {
+      const copie = fr.clone();
+      e.waitUntil(c.delete(url.pathname, { ignoreSearch: true }).then(() => c.put(cle, copie)).catch(() => {}));
+    }
+    return fr;
+  } catch (err) {
+    const vieille = await c.match(url.pathname, { ignoreSearch: true });
+    if (vieille) return vieille;
+    throw err;
+  }
+}
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
@@ -86,6 +121,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
+  if (e.request.mode === 'navigate') e.waitUntil(lireVersions(true));
 
   // Code & pages (HTML, JS, JSON même origine) : RÉSEAU D'ABORD → jamais périmé en ligne
   const isCode = url.origin === location.origin &&
@@ -115,17 +151,17 @@ self.addEventListener('fetch', e => {
   // APIs de données : réseau pur, on ne touche pas
   if (url.hostname.includes('themoviedb.org') || url.hostname.includes('openlibrary.org')) return;
 
-  // Images et polices du site : la copie tout de suite. Passé un jour, elle se rafraîchit derrière :
-  // une image remplacée sous le même nom se voit donc à la visite d'après.
+  // Images et polices du site : la copie tout de suite. Ce que la liste ne connaît pas (polices,
+  // affiches du radar) se rafraîchit derrière, passé un jour.
   if (url.origin === location.origin && /\.(webp|avif|png|jpe?g|gif|svg|woff2)$/.test(url.pathname)) {
     e.respondWith(
-      caches.open(CACHE).then(c => c.match(e.request).then(r => {
+      lireVersions().then(t => t[url.pathname] ? image(e, url, t[url.pathname]) : caches.open(CACHE).then(c => c.match(e.request).then(r => {
         if (r && Date.now() - new Date(r.headers.get('date') || 0) < 864e5) return r;
         const net = fetch(e.request).then(fr => { if (fr.ok) c.put(e.request, fr.clone()); return fr; });
         if (!r) return net;
         e.waitUntil(net.catch(() => {}));
         return r;
-      }))
+      })))
     );
     return;
   }

@@ -23,7 +23,8 @@
 //
 // `--check` n'écrit rien et affiche le bilan.
 
-import { readFileSync, writeFileSync as poser, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync as poser, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { survol, TACTILE } from './tactile.mjs';
 import { alleger } from './images-legeres.mjs';
 import { CONTRASTES } from './contrastes.mjs';
@@ -1321,6 +1322,16 @@ const DEMENAGEES = { starwars: [
 
 const plan = sitemap({ racine: RACINE, site: SITE, routes: [...ROUTES, ...ROUTES_LIGNES], sources: sourcesDe, oeuvres: [...OEUVRES.plan, ...AVANT_PLAN] });
 if (!CHECK) writeFileSync(join(RACINE, 'sitemap.xml'), plan);
+
+// L'empreinte de chaque image, lue par sw.js : une image remplacée sous le même nom se voit
+// aussitôt. Le radar pose ses affiches sans passer ici, elles n'y sont donc pas.
+if (!CHECK) {
+  const table = {};
+  for (const f of readdirSync(join(RACINE, 'images'), { recursive: true }).map(f => f.replace(/\\/g, '/')).sort())
+    if (/\.(webp|avif|png|jpe?g|gif|svg)$/.test(f) && !/^(originaux|radar)\//.test(f))
+      table['/images/' + f] = createHash('sha1').update(readFileSync(join(RACINE, 'images', f))).digest('hex').slice(0, 8);
+  writeFileSync(join(RACINE, 'images-versions.json'), JSON.stringify(table, null, 0).replace(/,/g, ',\n') + '\n');
+}
 const urls = (plan.match(/<loc>/g) || []).length;
 const pagesAttendues = [...ROUTES, ...ROUTES_LIGNES].reduce((n, r) => n + LANGUES.filter(l => r[l]).length, 0) + (OEUVRES.plan.length + AVANT_PLAN.length) * LANGUES.length;
 if (urls !== pagesAttendues) {

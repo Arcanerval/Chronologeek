@@ -13,8 +13,8 @@ export default {
      "Des siècles, parfois des millénaires, séparent les épisodes, et le royaume a été détruit et refondé plusieurs fois. Ça explique une partie des différences, pas une montagne qui change de côté. Pour le reste, Nintendo dessine d’abord le jeu, et la chronologie s’adapte."],
     ["Est-ce toujours le même Link ?",
      "Non, presque jamais. Il y a un héros par époque, avec le même courage et souvent le même nom, et quelques-uns seulement ont plusieurs jeux. Skyward Sword a donné la raison après coup : une malédiction fait renaître sans fin le mal, et avec lui ceux qui doivent l’arrêter."],
-    ["La fondation d’Hyrule dans Tears of the Kingdom contredit-elle les autres jeux ?",
-     "En apparence, oui : Skyward Sword raconte déjà les origines du royaume, avec d’autres personnages. L’explication la plus courante est qu’il s’agit d’un nouvel Hyrule, fondé bien après la chute de l’ancien. Nintendo a laissé entendre que c’était possible, sans le confirmer."],
+    ["Quand Hyrule a-t-il été fondé ?",
+     "Les jeux se contredisent. Tears of the Kingdom montre la fondation du royaume, mais Skyward Sword en racontait déjà les origines, avec d’autres personnages. L’explication la plus courante est qu’il s’agit d’un nouvel Hyrule, fondé bien après la chute de l’ancien. Nintendo a laissé entendre que c’était possible, sans le confirmer."],
   ],
   en: [
     ["Why does the timeline split in three?",
@@ -29,8 +29,8 @@ export default {
      "Centuries, sometimes millennia, separate the games, and the kingdom has been destroyed and refounded several times. That explains some of the differences, not a mountain switching sides. As for the rest, Nintendo designs the game first, and the timeline adapts."],
     ["Is it always the same Link?",
      "No, almost never. There is one hero per era, with the same courage and often the same name, and only a few have several games. Skyward Sword gave the reason after the fact: a curse makes evil return endlessly, and with it those who must stop it."],
-    ["Does the founding of Hyrule in Tears of the Kingdom contradict the other games?",
-     "It seems so: Skyward Sword already tells the origins of the kingdom, with other characters. The most common explanation is that this is a new Hyrule, founded long after the fall of the old one. Nintendo has hinted that it's possible, without confirming it."],
+    ["When was Hyrule founded?",
+     "The games contradict each other. Tears of the Kingdom shows the founding of the kingdom, but Skyward Sword already told its origins, with other characters. The most common explanation is that this is a new Hyrule, founded long after the fall of the old one. Nintendo has hinted that it's possible, without confirming it."],
   ],
   es: [
     ["¿Por qué se divide la cronología en tres?",
@@ -45,8 +45,8 @@ export default {
      "Entre los juegos hay siglos, a veces milenios, y el reino se ha destruido y refundado varias veces. Eso explica parte de las diferencias, no que una montaña cambie de lado. Por lo demás, Nintendo diseña primero el juego y la cronología se adapta."],
     ["¿Es siempre el mismo Link?",
      "No, casi nunca. Hay un héroe por época, con el mismo valor y a menudo el mismo nombre, y solo unos pocos tienen varios juegos. Skyward Sword dio el motivo a posteriori: una maldición hace renacer el mal sin fin, y con él a quienes deben detenerlo."],
-    ["¿La fundación de Hyrule en Tears of the Kingdom contradice a los demás juegos?",
-     "En apariencia, sí: Skyward Sword ya cuenta los orígenes del reino, con otros personajes. La explicación más habitual es que se trata de un nuevo Hyrule, fundado mucho después de la caída del antiguo. Nintendo ha dejado entender que es posible, sin confirmarlo."],
+    ["¿Cuándo se fundó Hyrule?",
+     "Los juegos se contradicen. Tears of the Kingdom muestra la fundación del reino, pero Skyward Sword ya contaba sus orígenes, con otros personajes. La explicación más habitual es que se trata de un nuevo Hyrule, fundado mucho después de la caída del antiguo. Nintendo ha dejado entender que es posible, sin confirmarlo."],
   ],
   pt: [
     ["Por que a linha do tempo se divide em três?",
@@ -61,7 +61,7 @@ export default {
      "Séculos, às vezes milênios, separam os jogos, e o reino foi destruído e refundado várias vezes. Isso explica parte das diferenças, não uma montanha que muda de lado. Quanto ao resto, a Nintendo cria primeiro o jogo, e a cronologia se adapta."],
     ["É sempre o mesmo Link?",
      "Não, quase nunca. Há um herói por época, com a mesma coragem e muitas vezes o mesmo nome, e só alguns têm vários jogos. Skyward Sword deu o motivo depois: uma maldição faz o mal renascer sem fim, e com ele aqueles que devem detê-lo."],
-    ["A fundação de Hyrule em Tears of the Kingdom contradiz os outros jogos?",
-     "Aparentemente, sim: Skyward Sword já conta as origens do reino, com outros personagens. A explicação mais comum é que se trata de uma nova Hyrule, fundada muito depois da queda da antiga. A Nintendo deu a entender que é possível, sem confirmar."],
+    ["Quando Hyrule foi fundada?",
+     "Os jogos se contradizem. Tears of the Kingdom mostra a fundação do reino, mas Skyward Sword já contava as origens dele, com outros personagens. A explicação mais comum é que se trata de uma nova Hyrule, fundada muito depois da queda da antiga. A Nintendo deu a entender que é possível, sem confirmar."],
   ],
 };

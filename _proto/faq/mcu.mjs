@@ -1,7 +1,6 @@
 /* FAQ de Marvel. Le français est le texte de Niko (Desktop/FAQ.txt, 27 décembre 2026),
  * mot pour mot, orthographe corrigée. Un \n sépare deux paragraphes. */
 export default {
-  parcours: ['rewatch'],
   fr: [
     ["Qu'est-ce que le Multivers ?",
      "Le multivers est un ensemble d'univers parallèles coexistant simultanément. Il inclut l'univers en lui-même ainsi que les dimensions adjacentes (Ta Lo, K'un-Lun, Valhalla, Dimension Noire...) qui existent donc pour la grande majorité (sauf certaines dimensions uniques au multivers comme le Royaume Quantique, le Néant ou le TVA) en une infinité de variations, chacun avec ses propres lois, sa propre chronologie (des univers peuvent avoir leur présent se déroulant en décalé des autres) et ses propres habitants."],

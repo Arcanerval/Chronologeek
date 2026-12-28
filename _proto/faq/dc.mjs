@@ -3,8 +3,8 @@ export default {
   fr: [
     ["Comment fonctionne le Multivers DC ?",
      "Une infinité de Terres occupent le même espace en vibrant à des fréquences différentes, ce qui les rend invisibles les unes aux autres. Il faut une brèche, une machine ou une très grande vitesse pour passer. Chacune a sa version des héros, parfois avec le même visage, parfois sans aucun rapport."],
-    ["Pourquoi le Multivers a-t-il été détruit, puis recréé ?",
-     "Chaque chose y a son contraire : à l’univers de matière du Monitor répond l’Anti-Monitor, qui veut que rien d’autre n’existe. Crisis on Infinite Earths raconte la fin des anciennes Terres et la naissance des nouvelles. Certaines ont fusionné, d’autres ont changé d’histoire, et c’est ce qui coupe cette timeline en deux."],
+    ["Qu’est-ce que Crisis on Infinite Earths ?",
+     "La destruction du Multivers, puis sa renaissance. Chaque chose y a son contraire : à l’univers de matière du Monitor répond l’Anti-Monitor, qui veut que rien d’autre n’existe. Crisis on Infinite Earths raconte la fin des anciennes Terres et la naissance des nouvelles. Certaines ont fusionné, d’autres ont changé d’histoire, et c’est ce qui coupe cette timeline en deux."],
     ["Qu’est-ce que la Force Véloce ?",
      "L’énergie dont les bolides tirent leur vitesse. Elle permet aussi de traverser la matière, de changer de Terre et de remonter le temps. Ce n’est pas une simple réserve : elle a une forme de volonté, et elle fait payer ceux qui en abusent."],
     ["Que se passe-t-il quand un bolide change le passé ?",
@@ -21,8 +21,8 @@ export default {
   en: [
     ["How does the DC Multiverse work?",
      "Countless Earths share the same space, vibrating at different frequencies, which makes them invisible to one another. It takes a breach, a machine or very high speed to cross over. Each one has its own version of the heroes, sometimes with the same face, sometimes with nothing in common."],
-    ["Why was the Multiverse destroyed, then recreated?",
-     "Everything in it has its opposite: the Monitor's universe of matter is answered by the Anti-Monitor, who wants nothing else to exist. Crisis on Infinite Earths tells the end of the old Earths and the birth of the new ones. Some merged, others changed history, and that's what splits this timeline in two."],
+    ["What is Crisis on Infinite Earths?",
+     "The destruction of the Multiverse, then its rebirth. Everything in it has its opposite: the Monitor's universe of matter is answered by the Anti-Monitor, who wants nothing else to exist. Crisis on Infinite Earths tells the end of the old Earths and the birth of the new ones. Some merged, others changed history, and that's what splits this timeline in two."],
     ["What is the Speed Force?",
      "The energy speedsters draw their speed from. It also lets them pass through matter, change Earths and travel back in time. It isn't just a reservoir: it has a will of sorts, and it makes those who abuse it pay."],
     ["What happens when a speedster changes the past?",
@@ -39,8 +39,8 @@ export default {
   es: [
     ["¿Cómo funciona el Multiverso DC?",
      "Infinitas Tierras ocupan el mismo espacio vibrando a frecuencias distintas, lo que las hace invisibles entre sí. Hace falta una brecha, una máquina o una velocidad enorme para pasar. Cada una tiene su versión de los héroes, a veces con la misma cara, a veces sin nada que ver."],
-    ["¿Por qué se destruyó el Multiverso y luego se recreó?",
-     "Todo tiene en él su contrario: al universo de materia del Monitor le responde el Anti-Monitor, que quiere que no exista nada más. Crisis on Infinite Earths cuenta el fin de las antiguas Tierras y el nacimiento de las nuevas. Unas se fusionaron, otras cambiaron de historia, y eso es lo que parte en dos esta cronología."],
+    ["¿Qué es Crisis on Infinite Earths?",
+     "La destrucción del Multiverso y su renacimiento. Todo tiene en él su contrario: al universo de materia del Monitor le responde el Anti-Monitor, que quiere que no exista nada más. Crisis on Infinite Earths cuenta el fin de las antiguas Tierras y el nacimiento de las nuevas. Unas se fusionaron, otras cambiaron de historia, y eso es lo que parte en dos esta cronología."],
     ["¿Qué es la Fuerza de la Velocidad?",
      "La energía de la que los velocistas sacan su rapidez. También permite atravesar la materia, cambiar de Tierra y retroceder en el tiempo. No es una simple reserva: tiene una especie de voluntad, y se lo hace pagar a quien abusa de ella."],
     ["¿Qué pasa cuando un velocista cambia el pasado?",
@@ -57,8 +57,8 @@ export default {
   pt: [
     ["Como funciona o Multiverso DC?",
      "Infinitas Terras ocupam o mesmo espaço vibrando em frequências diferentes, o que as torna invisíveis umas para as outras. É preciso uma brecha, uma máquina ou uma velocidade enorme para passar. Cada uma tem sua versão dos heróis, às vezes com o mesmo rosto, às vezes sem nada em comum."],
-    ["Por que o Multiverso foi destruído e depois recriado?",
-     "Tudo nele tem seu contrário: ao universo de matéria do Monitor responde o Antimonitor, que quer que nada mais exista. Crisis on Infinite Earths conta o fim das antigas Terras e o nascimento das novas. Algumas se fundiram, outras mudaram de história, e é isso que divide esta cronologia em duas."],
+    ["O que é Crisis on Infinite Earths?",
+     "A destruição do Multiverso e seu renascimento. Tudo nele tem seu contrário: ao universo de matéria do Monitor responde o Antimonitor, que quer que nada mais exista. Crisis on Infinite Earths conta o fim das antigas Terras e o nascimento das novas. Algumas se fundiram, outras mudaram de história, e é isso que divide esta cronologia em duas."],
     ["O que é a Força de Aceleração?",
      "A energia de onde os velocistas tiram sua velocidade. Ela também permite atravessar a matéria, mudar de Terra e voltar no tempo. Não é uma simples reserva: tem uma espécie de vontade, e cobra de quem abusa dela."],
     ["O que acontece quando um velocista muda o passado?",

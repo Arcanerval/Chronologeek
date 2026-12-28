@@ -21,7 +21,7 @@ Le dessin est dans `_proto/cinema/` (`notes/22-cinema.md`). Le style plat, lui, 
 
 - **Une image neuve se pose en WebP à sa taille d'affichage ×4**, jamais agrandie : vignette d'entrée 760 px, bannière et décor 1 920 px. `icon-192`, `icon-512` et `icon-maskable-512` restent en PNG. Originaux dans `images/originaux/`, non versionné.
 - Les versions légères se fabriquent seules à la publication (`images-legeres.py` et `.mjs`) : `images/p` (400 px), `images/m` (1 000 px), `images/h` (carré du haut au téléphone), `images/n` (360 px, menu Univers). **Les commiter avec l'original**, et `images-legeres.json`.
-- **Images d'avance** (`cinema.js`) : la page chargée, celles du menu puis six écrans de timeline, trois à la fois ; rien en économie de données. `sw.js` sert la copie d'abord et la rafraîchit passé un jour : **une image remplacée sous le même nom se voit à la visite d'après**.
+- **Images d'avance** (`cinema.js`) : la page chargée, celles du menu puis six écrans de timeline, trois à la fois ; rien en économie de données. `sw.js` sert la copie si son empreinte est celle d'`images-versions.json` (écrit par `publier.mjs`, à commiter) : **une image remplacée sous le même nom se voit tout de suite**, à condition de publier.
 - Une image part une seule fois à la bonne taille (`TAILLES`) : une vignette remplacée ensuite par l'original se télécharge deux fois.
 - Un script du `<head>` passe avant `<meta viewport>` : `matchMedia` y répond « ordinateur » sur un téléphone, lire `screen.width`.
 - Un gabarit d'image réécrit dans une source (`'<img src="'+e.img+'"`) ne correspond plus à `GABARITS` : la page sert alors l'original, sans erreur.
