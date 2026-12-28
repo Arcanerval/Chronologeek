@@ -9,47 +9,60 @@
 <style>
 @font-face{font-family:'Big Shoulders Display';font-weight:100 900;font-display:swap;src:url(/fonts/bigshoulders-latin.woff2) format('woff2')}
 @font-face{font-family:'Chivo';font-weight:100 900;font-display:swap;src:url(/fonts/chivo-latin.woff2) format('woff2')}
-:root{--ink:#131215;--plaque:#1c1b20;--paper:#fffdf7;--mute:rgba(255,253,247,.62);--line:rgba(255,253,247,.14);--hot:#f0c97c;--uni:#e07b39}
-html.clair{--ink:#fffdf7;--plaque:#f3efe4;--paper:#131215;--mute:rgba(19,18,21,.62);--line:rgba(19,18,21,.14);--hot:#8a6a12}
+:root{--ink:#0e0e10;--paper:#fffdf7;--mute:#b5b2aa;--rail:#4a4950;--hot:#f0c97c;--sur:#1c1b20;--uni:#e07b39}
+html.clair{--ink:#fffdf7;--paper:#0e0e10;--mute:#5b5962;--rail:#c9c4b6;--hot:#0e0e10;--sur:#f1ecdf}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--ink);color:var(--paper);font:14px/1.4 'Chivo',sans-serif;display:flex;flex-direction:column;overflow:hidden}
 a{color:inherit}
-.hd{flex:none;border-bottom:3px solid var(--uni);padding:12px 14px 10px;display:flex;align-items:center;gap:10px}
-.code{font:900 15px/1 'Big Shoulders Display',sans-serif;letter-spacing:.04em;background:var(--uni);color:#131215;padding:5px 7px;border-radius:3px}
-.hd h1{font:900 20px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;min-width:0}
+a:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+/* le billet : souche à la couleur de l'univers, perforation, compteur */
+.hd{flex:none;margin:12px 12px 0;display:flex;align-items:stretch;background:#fffdf7;color:#0e0e10;min-height:68px}
+html.clair .hd{background:#0e0e10;color:#fffdf7}
+.code{flex:none;display:flex;align-items:center;padding:0 16px;font:900 26px/1 'Big Shoulders Display',sans-serif;background:var(--uni);color:#0e0e10;position:relative;border-right:2px dashed #0e0e10}
+.code::before,.code::after{content:"";position:absolute;right:-9px;width:16px;height:8px;background:var(--ink)}
+.code::before{top:0;border-radius:0 0 8px 8px}
+.code::after{bottom:0;border-radius:8px 8px 0 0}
+.hd h1{flex:1;align-self:center;padding:8px 12px 8px 18px;font:900 26px/.95 'Big Shoulders Display',sans-serif;text-transform:uppercase;min-width:0}
 .hd h1 a{text-decoration:none}
-.hd h1 small{display:block;font:600 11px/1.3 'Chivo',sans-serif;text-transform:none;color:var(--mute);margin-top:3px}
-.nb{margin-left:auto;text-align:right;font:800 12px/1.2 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.nb b{display:block;font-size:22px;color:var(--hot);letter-spacing:0}
-.ln{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 0 14px}
-.st{margin:10px 12px 4px;background:var(--era);color:#fffdf7;padding:7px 10px;border-radius:3px;display:flex;align-items:baseline;gap:8px}
-.st b{font:900 15px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
-.st span{margin-left:auto;font:800 11px/1 'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85;white-space:nowrap}
-.ar{display:grid;grid-template-columns:64px 26px minmax(0,1fr);align-items:center;min-height:34px;padding-right:12px;text-decoration:none}
-@media(hover:hover) and (pointer:fine){.ar:hover{background:var(--plaque)}}
-.ar .d{text-align:right;font:800 12.5px/1 'Big Shoulders Display',sans-serif;letter-spacing:.03em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover) and (pointer:fine){.hd h1 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
+.hd h1 small{display:block;font:600 12px/1.3 'Chivo',sans-serif;text-transform:none;color:#5b5962;margin-top:4px}
+html.clair .hd h1 small{color:#b5b2aa}
+.nb{flex:none;margin:7px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#0e0e10;color:#f0c97c;font:800 11.5px/1.2 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+html.clair .nb{background:#fffdf7;color:#0e0e10}
+.nb b{display:block;font-size:26px;line-height:1;color:#fffdf7;letter-spacing:0}
+html.clair .nb b{color:#0e0e10}
+.ln{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 0 16px;margin-top:10px;scrollbar-width:thin;scrollbar-color:var(--rail) transparent}
+.st{position:sticky;top:0;z-index:2;background:var(--ink);padding:12px 14px 7px;display:flex;align-items:baseline;gap:10px}
+.st b{font:900 21px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;min-width:0}
+.st span{margin-left:auto;font:800 12px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.ar{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;min-height:36px;padding-right:14px;text-decoration:none}
+@media(hover:hover) and (pointer:fine){.ar:hover{background:var(--sur)}}
+.ar .d{padding-left:12px;font:700 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.02em;color:var(--mute);white-space:nowrap}
 .ar .v{position:relative;align-self:stretch}
-.ar .v::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--uni)}
-.ar .v i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:3px solid var(--uni)}
-.ar.must .v i{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--hot);border-color:var(--hot)}
-.ar.bonus .v i{width:8px;height:8px;margin:-4px 0 0 -4px;border-width:2px}
-.ar .t{display:flex;align-items:baseline;gap:7px;min-width:0;padding:6px 0}
-.ar .t em{font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ar .t em small{font-weight:400;color:var(--mute);font-size:12px}
-.ar.bonus .t em{font-weight:400;color:var(--mute)}
-.ar .t s{text-decoration:none;flex:none;font:800 9.5px/1 'Big Shoulders Display',sans-serif;letter-spacing:.08em;padding:3px 4px 2px;border-radius:2px;color:#131215;background:var(--k)}
-.pd{flex:none;border-top:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
-.pd a{margin-left:auto;font:800 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--hot);color:#131215;padding:7px 10px;border-radius:3px;white-space:nowrap}
-@media(hover:hover) and (pointer:fine){.pd a:hover{background:var(--paper);color:var(--ink)}}
-.pd .lg{font:900 13px/1 'Big Shoulders Display',sans-serif;letter-spacing:.05em;color:var(--paper);text-decoration:none}
-@media(max-width:420px){.ar{grid-template-columns:50px 22px minmax(0,1fr)}.pd .x{display:none}.nb{display:none}}
+.ar .v::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--uni)}
+.st+.ar .v::before{top:50%}
+.ar.fin .v::before{bottom:50%}
+.ar .v i{position:absolute;left:21px;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);border:3px solid var(--paper)}
+.ar.must .v i{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--uni)}
+.ar.bonus .v i{width:10px;height:10px;margin:-5px 0 0 -5px;border-width:2px}
+.ar .t{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 0 6px 6px}
+.ar .t em{font:700 16px/1.2 'Big Shoulders Display',sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar.must .t em{font-weight:900}
+.ar .t em small{font-weight:600;color:var(--mute);font-size:13.5px}
+.ar.bonus .t em{font-weight:600;color:var(--mute)}
+.ar .t s{text-decoration:none;flex:none;font:800 10px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;color:#0e0e10;background:var(--k)}
+.pd{flex:none;border-top:2px dashed var(--rail);padding:10px 12px 12px 14px;display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--mute)}
+.pd .lg{font:900 15px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;color:var(--paper);text-decoration:none}
+.pd .go{margin-left:auto;font:900 15px/1 'Big Shoulders Display',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;background:#f0c97c;color:#0e0e10;padding:11px 14px;border-radius:2px;white-space:nowrap}
+@media(hover:hover) and (pointer:fine){.pd .go:hover{background:var(--paper);color:var(--ink)}}
+@media(max-width:480px){.pd .x{display:none}.nb i{display:none}.code{padding:0 12px;font-size:22px}.hd h1{font-size:22px}.ar .t s{display:none}}
 </style>
 </head>
 <body>
 <header class="hd"><span class="code">DA</span><h1><a id="nom" href="https://chronologeek.app/dragonage" target="_blank" rel="noopener">Dragon Age</a><small id="sous"></small></h1><div class="nb" id="nb"></div></header>
 <div class="ln" id="ln"></div>
-<footer class="pd"><a class="lg" href="https://chronologeek.app/dragonage" target="_blank" rel="noopener" style="background:none;padding:0;margin:0;color:var(--paper)">CHRONOLOGEEK</a><span class="x">Updated with every release.</span><a id="lien" href="https://chronologeek.app/dragonage" target="_blank" rel="noopener">Track your progress →</a></footer>
+<footer class="pd"><a class="lg" href="https://chronologeek.app/dragonage" target="_blank" rel="noopener">CHRONOLOGEEK</a><span class="x">Updated with every release.</span><a class="go" id="lien" href="https://chronologeek.app/dragonage" target="_blank" rel="noopener">Track your progress →</a></footer>
 <script>
 var D={"f":[["The Fifth Blight","#7a2222",[["da-origins-1","Dragon Age: Origins","","9:30","jeu","must"],["da-stone-1","The Stone Prisoner","","9:30","dlc","important"],["da-keep-1","Warden's Keep","","9:30","dlc","important"],["da-origins-2","Dragon Age: Origins","","9:30","jeu","must"],["da-leliana-1","Leliana's Song","","9:28","dlc","important"],["da-origins-3","Dragon Age: Origins","","9:30","jeu","must"],["da-ostagar-1","Return to Ostagar","","9:30","dlc","important"],["da-origins-4","Dragon Age: Origins","","9:30","jeu","must"],["da-throne-1","Dragon Age: The Stolen Throne","","8:96-8:99","roman","bonus"],["da-calling-1","Dragon Age: The Calling","","~9:10","roman","bonus"],["da-wfall-1","Dragon Age: Warden's Fall","","9:31","video","bonus"],["da-awakening-1","Dragon Age: Origins - Awakening","","9:31","dlc","must"],["da-amgarrak-1","The Golems of Amgarrak","","~9:31","dlc","important"],["da-witch-1","Witch Hunt","","~9:32","dlc","must"]]],["The Champion of Kirkwall","#7a5a16",[["da-da2-1","Dragon Age II","","9:30-9:31","jeu","must"],["da-exiled-1","The Exiled Prince","","9:30-9:37","dlc","important"],["da-da2-2","Dragon Age II","","9:34","jeu","must"],["da-assassin-1","Mark of the Assassin","","9:35","dlc","important"],["da-redemption-1","Dragon Age: Redemption","","~9:31-9:34","web","bonus"],["da-da2-3","Dragon Age II","","9:37","jeu","must"],["da-legacy-1","Legacy","","9:37","dlc","must"],["da-da2-4","Dragon Age II","","9:37","jeu","must"],["da-seeker-1","Dragon Age: Dawn of the Seeker","","9:22","filmanim","bonus"]]],["The Mage-Templar War","#5c2233",[["da-grove-1","Dragon Age: The Silent Grove","","9:38","comic","bonus"],["da-speak-1","Dragon Age: Those Who Speak","","9:38","comic","bonus"],["da-sleep-1","Dragon Age: Until We Sleep","","9:38","comic","bonus"],["da-asunder-1","Dragon Age: Asunder","","9:40","roman","bonus"],["da-lastflight-1","Dragon Age: Last Flight","","5:20-9:41","roman","bonus"],["da-lastcourt-1","Dragon Age: The Last Court","","9:41","jeu","bonus"]]],["The Inquisition","#14515c",[["da-inquisition-1","Dragon Age: Inquisition","","9:41","jeu","must"],["da-hakkon-1","Jaws of Hakkon","","9:42","dlc","important"],["da-descent-1","The Descent","","9:42","dlc","important"],["da-inquisition-2","Dragon Age: Inquisition","","9:42","jeu","must"],["da-masked-1","Dragon Age: The Masked Empire","","9:40","roman","bonus"],["da-trespasser-1","Trespasser","","9:44","dlc","must"]]],["The Dread Wolf Rises","#4a3566",[["da-magekiller-1","Dragon Age: Magekiller","","~9:41","comic","bonus"],["da-errant-1","Dragon Age: Knight Errant","","9:44","comic","bonus"],["da-deception-1","Dragon Age: Deception","","~9:44","comic","bonus"],["da-wraith-1","Dragon Age: Blue Wraith","","9:45","comic","bonus"],["da-fortress-1","Dragon Age: Dark Fortress","","9:45","comic","bonus"],["da-tevinter-1","Tevinter Nights","","9:41-9:45","roman","bonus"],["da-absolution-1","Dragon Age: Absolution","","9:45","anime","bonus"],["da-missing-1","Dragon Age: The Missing","","9:52","comic","important"],["da-veilguard-1","Dragon Age: The Veilguard","","9:52","jeu","must"]]]],"r":[["THE ORIGINS YEARS","#7a2222",[["da-throne-1","Dragon Age: The Stolen Throne","","2009","roman","bonus"],["da-calling-1","Dragon Age: The Calling","","2009","roman","bonus"],["da-origins-1","Dragon Age: Origins","","2009","jeu","must"],["da-stone-1","The Stone Prisoner","","2009","dlc","important"],["da-keep-1","Warden's Keep","","2009","dlc","important"],["da-ostagar-1","Return to Ostagar","","2010","dlc","important"],["da-awakening-1","Dragon Age: Origins - Awakening","","2010","dlc","must"],["da-wfall-1","Dragon Age: Warden's Fall","","2010","video","bonus"],["da-leliana-1","Leliana's Song","","2010","dlc","important"],["da-amgarrak-1","The Golems of Amgarrak","","2010","dlc","important"],["da-witch-1","Witch Hunt","","2010","dlc","must"]]],["THE DRAGON AGE II YEARS","#7a5a16",[["da-da2-1","Dragon Age II","","2011","jeu","must"],["da-exiled-1","The Exiled Prince","","2011","dlc","important"],["da-legacy-1","Legacy","","2011","dlc","must"],["da-redemption-1","Dragon Age: Redemption","","2011","web","bonus"],["da-assassin-1","Mark of the Assassin","","2011","dlc","important"],["da-asunder-1","Dragon Age: Asunder","","2011","roman","bonus"],["da-grove-1","Dragon Age: The Silent Grove","","2012","comic","bonus"],["da-seeker-1","Dragon Age: Dawn of the Seeker","","2012","filmanim","bonus"],["da-speak-1","Dragon Age: Those Who Speak","","2012","comic","bonus"],["da-sleep-1","Dragon Age: Until We Sleep","","2013","comic","bonus"]]],["THE INQUISITION YEARS","#5c2233",[["da-masked-1","Dragon Age: The Masked Empire","","2014","roman","bonus"],["da-lastflight-1","Dragon Age: Last Flight","","2014","roman","bonus"],["da-lastcourt-1","Dragon Age: The Last Court","","2014","jeu","bonus"],["da-inquisition-1","Dragon Age: Inquisition","","2014","jeu","must"],["da-hakkon-1","Jaws of Hakkon","","2015","dlc","important"],["da-descent-1","The Descent","","2015","dlc","important"],["da-trespasser-1","Trespasser","","2015","dlc","must"],["da-magekiller-1","Dragon Age: Magekiller","","2015-16","comic","bonus"],["da-errant-1","Dragon Age: Knight Errant","","2017","comic","bonus"],["da-deception-1","Dragon Age: Deception","","2018","comic","bonus"],["da-wraith-1","Dragon Age: Blue Wraith","#1-2","2020","comic","bonus"],["da-tevinter-1","Tevinter Nights","","2020","roman","bonus"],["da-wraith-1","Dragon Age: Blue Wraith","#3","2020","comic","bonus"],["da-fortress-1","Dragon Age: Dark Fortress","","2021","comic","bonus"]]],["THE VEILGUARD YEARS","#14515c",[["da-absolution-1","Dragon Age: Absolution","","2022","anime","bonus"],["da-missing-1","Dragon Age: The Missing","","2023","comic","important"],["da-veilguard-1","Dragon Age: The Veilguard","","2024","jeu","must"]]]],"k":{"jeu":"VIDEO GAME","dlc":"DLC","roman":"BOOK","comic":"COMIC","video":"VIDEO","web":"WEB SERIES","filmanim":"ANIMATED MOVIE","anime":"ANIMATED SHOW"}},T={"chrono":"Chronological order","sortie":"Release order","must":"essentials only","imp":"without bonus content","arrets":"stops","arret":"stop","st":"stations","st1":"station","pied":"Updated with every release.","lien":"Track your progress →"},SITE="https://chronologeek.app/dragonage";
 (function(){
@@ -66,16 +79,16 @@ var D={"f":[["The Fifth Blight","#7a2222",[["da-origins-1","Dragon Age: Origins"
       if(N==='must'&&a[5]!=='must')return;
       if(N==='important'&&a[5]==='bonus')return;
       k++;
-      rows+='<a class="ar '+a[5]+'" href="'+SITE+'#'+e(a[0])+'" target="_blank" rel="noopener"><span class="d">'+e(a[3])+
-        '</span><span class="v"><i></i></span><span class="t"><em>'+e(a[1])+(a[2]?' <small>'+e(a[2])+'</small>':'')+'</em>'+
-        (D.k[a[4]]?'<s style="--k:'+(KC[a[4]]||'#bbb')+'">'+e(D.k[a[4]])+'</s>':'')+'</span></a>';
+      rows+='<a class="ar '+a[5]+'" href="'+SITE+'#'+e(a[0])+'" target="_blank" rel="noopener"><span class="v"><i></i></span><span class="t"><em>'+e(a[1])+(a[2]?' <small>'+e(a[2])+'</small>':'')+'</em>'+
+        (D.k[a[4]]?'<s style="--k:'+(KC[a[4]]||'#bbb')+'">'+e(D.k[a[4]])+'</s>':'')+'</span><span class="d">'+e(a[3])+'</span></a>';
     });
     if(!k)return;
     n+=k;st++;
-    h+='<div class="st" style="--era:'+era[1]+'"><b>'+e(era[0])+'</b><span>'+k+' '+(k>1?T.arrets:T.arret)+'</span></div>'+rows;
+    var der=rows.lastIndexOf('class="ar ');rows=rows.slice(0,der)+'class="ar fin '+rows.slice(der+10);
+    h+='<div class="st"><b>'+e(era[0])+'</b><span>'+k+' '+(k>1?T.arrets:T.arret)+'</span></div>'+rows;
   });
   document.getElementById('ln').innerHTML=h;
-  document.getElementById('nb').innerHTML='<b>'+n+'</b>'+(n>1?T.arrets:T.arret)+' · '+st+' '+(st>1?T.st:T.st1);
+  document.getElementById('nb').innerHTML='<b>'+n+'</b><span>'+(n>1?T.arrets:T.arret)+'<i style="font-style:normal"> · '+st+' '+(st>1?T.st:T.st1)+'</i></span>';
   document.getElementById('sous').textContent=(R?T.sortie:T.chrono)+(N==='must'?' · '+T.must:N==='important'?' · '+T.imp:'');
   if(R)document.getElementById('lien').href=SITE+'#release';
 })();

@@ -34,7 +34,7 @@ const lire = f => readFileSync(join(ICI, 'cinema', f), 'utf8');
 
 /* ── La feuille ─────────────────────────────────────────────────────────── */
 
-const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'badges', 'avis', 'descente', 'fiche', 'reglages'];
+const ORDRE = ['socle', 'b', 'c', 'n', 'h', 'ultime', 'epure', 'tops', 'menus', 'lignes', 'voies', 'cartes', 'pages', 'accueil', 'boutons', 'badges', 'fenetres', 'avis', 'descente', 'fiche', 'reglages'];
 
 function regles(css) {
   return css.replace(/\{([^{}]*)\}/g, (_, b) => '{' + b.split(/;(?![^(]*\))/).map(d => d.trim()).filter(Boolean)
@@ -111,7 +111,7 @@ const elaguer = css => css.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel, corps) => {
 
 export function feuille(repli) {
   const etapes = { socle: scoper, c: scoper, h: variantes, ultime: variantes, epure: variantes,
-    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, badges: tetes, avis: tetes, descente: tetes, fiche: tetes, reglages: tetes };
+    tops: tetes, menus: tetes, lignes: tetes, voies: tetes, cartes: tetes, pages: tetes, accueil: tetes, boutons: tetes, badges: tetes, fenetres: tetes, avis: tetes, descente: tetes, fiche: tetes, reglages: tetes };
   const css = ORDRE.map(f => {
     const nu = lire(f + '.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ');
     return important((etapes[f] || (x => x))(nu));

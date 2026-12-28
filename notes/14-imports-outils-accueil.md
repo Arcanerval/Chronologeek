@@ -74,3 +74,8 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 - **« Partager la timeline »** : le lien de la page et de son parcours, à côté de « Calculer mon itinéraire », car l'appli n'a pas de barre d'adresse. Au Dossier, dans le panneau. À ne pas confondre avec « Partager », l'image de la progression.
 - **Carte** (canvas) : lit le HUD, ne recalcule rien. **Affiche** : toute la ligne en JPEG 2 400 px, relue dans la page (`window.CG_CARTE`, `PREFIXE`), parcours affiché en haut à droite. **Impression** : `@media print`, `window.CG_IMPRIME`, tout en `!important`, la règle de masquage en dernier ; un `<button>` ne se met pas en `inline` sous Chrome, d'où le flex.
 - L'affiche du plan général du réseau a été **écartée par Niko**.
+
+## Images et impression
+- Billet, affiche et récap de l'année se dessinent avec `CG_CARTE` (`haut()`, `charge()`, `ajuste()`, `releve()`) : le même haut de page partout. Une image reste sous 16,7 millions de pixels, limite d'un canvas sur iPhone.
+- L'impression est un document à part (`.cg-imp`, `CG_IMPRIME()`), le reste de la page est caché : habiller la page rognait les colonnes et perdait des titres.
+- Une police encore en route s'imprime en blanc : `polices()` la demande d'avance avec les caractères de la page. Contrôler sur un vrai PDF, pas à l'écran.

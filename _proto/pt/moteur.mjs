@@ -254,7 +254,7 @@ export default {
   'Last stop': 'Última parada',
   'Time to go': 'Tempo restante',
   'Line': 'Linha',
-  'Ticket · My progress': 'Bilhete · Meu progresso',
+  'My progress': 'Meu progresso',
   'Preparing the poster…': 'Preparando o pôster…',
   'line on Chronologeek': 'no Chronologeek',
   'Printed': 'Impresso em',

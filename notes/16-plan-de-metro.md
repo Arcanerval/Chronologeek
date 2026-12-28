@@ -45,7 +45,7 @@ Générateurs d'Assassin's Creed, Dragon Age, TWD, Resident Evil (`construire-*`
 
 ## Un véhicule par univers
 
-- `VEHICULES` en tête d'`e-app.js`, par route : plan du haut, barre du bas, « Vous en êtes là ». La carte de partage et les wagons gardent le train.
+- `VEHICULES` en tête d'`e-app.js`, par route : plan du haut, barre du bas, « Vous en êtes là ». Le billet à partager et l'affiche prennent le véhicule de l'univers (`CG_VEH`) ; les wagons gardent le train.
 - **Silhouettes fournies par Niko** (`images/vehicules/*.webp`, 250 × 146 px au plus) : nez à droite, coque or `#f0c97c`, détails comblés à l'encre `#131215` (Niko ne veut pas voir à travers), contour d'encre de 5 px cuit dans l'image. Jamais d'image filigranée ou payante.
 - Même surface pour tous (`taille(aire, lmax, hmax)`) ; `dy`, quatrième argument de `v()`, décale en hauteur (porte-avions du Monsterverse).
 - `<span class="veh">`, **jamais un `<i>`** : `.hud .bar i` l'écraserait.
