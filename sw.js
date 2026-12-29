@@ -106,6 +106,16 @@ async function image(e, url, v) {
   }
 }
 
+// GitHub Pages laisse le navigateur garder un fichier dix minutes : juste après une publication,
+// l'appli montrait l'ancienne feuille de style. On redemande donc toujours (un 304 le plus souvent),
+// et l'en-tête rendu empêche la mémoire de la page de resservir sa copie sans passer par ici.
+const frais = req => fetch(req, { cache: 'no-cache' }).then(r => {
+  if (!r.ok || r.redirected || req.mode === 'navigate') return r;
+  const h = new Headers(r.headers);
+  h.set('Cache-Control', 'no-cache');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+});
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
@@ -128,7 +138,7 @@ self.addEventListener('fetch', e => {
     (e.request.mode === 'navigate' || /\.(html|js|json)$/.test(url.pathname) || url.pathname === '/');
   if (isCode) {
     e.respondWith(
-      fetch(e.request).then(r => {
+      frais(e.request).then(r => {
         const copy = r.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
         return r;
@@ -169,7 +179,7 @@ self.addEventListener('fetch', e => {
   // Le reste du site (feuilles de style, flux) : réseau d'abord
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(e.request).then(r => {
+      frais(e.request).then(r => {
         if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return r;
       }).catch(() => caches.match(e.request))

@@ -21,6 +21,7 @@
 ## 3. PWA
 
 - L'en-tête prend `env(safe-area-inset-top)` (bloc `PWA`) : ne pas retirer `black-translucent` sans y penser, le menu iPhone tomberait sous la Dynamic Island.
+- **`sw.js` redemande toujours pages, scripts et feuilles (`frais()`)** : GitHub Pages les laisse dix minutes en cache, et l'appli installée montrait l'ancien dessin juste après une publication.
 - `PRECACHE` de `sw.js` est tout ou rien : ni l'index de recherche ni le radar n'y entrent.
 
 ## 4. Données structurées (`jsonld.mjs`)
