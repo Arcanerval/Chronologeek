@@ -19,7 +19,7 @@
 - **Segment « Autres univers »** en tête de l'ordre de sortie Marvel.
 - **Mangas d'adaptation et one-shots sans histoire** au Dossier : liste dans `notes/09`.
 - **The Batman et The Penguin** sur la timeline DC, retirés par Niko (29 décembre 2026) ; la suite est exclue du radar (`EXCLUDE`).
-- **Les animes japonais** (Dragon Ball, One Piece) et les sagas de livres ou de films qui se suivent simplement dans l'ordre : seulement du transmédia ou une chronologie à démêler (Niko, 29 décembre 2026 ; dit dans la FAQ de l'accueil).
+- **Les animes japonais** (Dragon Ball, One Piece) et les sagas de livres ou de films qui se suivent simplement dans l'ordre : seulement du transmédia ou une chronologie à démêler. L'anime ou le manga d'une franchise transmédia, lui, entre, sauf simple réadaptation (Niko, 29 décembre 2026 ; dit dans la FAQ de l'accueil).
 - **Le film Zelda** (non canon), les Hyrule Warriors, les crossovers DC du Monsterverse et ceux d'Alien / Predator.
 
 ## Refusé en dessin
