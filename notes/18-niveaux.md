@@ -9,4 +9,5 @@
   - **Star Wars** : The Bad Batch et Maul `important`.
   - **Resident Evil** : les quatorze jeux principaux `must` ; films d'animation, Infinite Darkness, Outbreak et Chronicles `important` ; le reste `bonus`, démos comprises.
   - **Jurassic World** : films `must`, séries `important`, romans et court `bonus`.
+  - **DC** : Smallville `bonus` (29 décembre 2026).
   - Lignes DC seules : `NIVEAUX` d'`e-dc.html`.

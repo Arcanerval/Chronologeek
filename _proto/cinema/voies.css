@@ -1,4 +1,4 @@
-/* ═══ MARVEL, et la chronologie Kelvin de STAR TREK : la voie des autres univers ═══ */
+/* ═══ MARVEL, la chronologie Kelvin de STAR TREK et DC : la voie des autres univers ═══ */
 T*{--off:52px;--hu:#a99fff}
 T*[data-g=startrek]{--hu:#7dd3fc}
 T* .rows.aig::before,T* .rows.aig::after{display:none}
@@ -20,6 +20,8 @@ T* .aig-p small{font:600 14px/1.2 var(--ch);letter-spacing:0;text-transform:none
 T* .aig-p b{font:900 29px/1 var(--bs);letter-spacing:.015em;text-transform:uppercase;color:var(--hu)}
 T* .aig-p.change{min-height:54px}
 T* .aig-p.change b{font-size:25px}
+/* DC, Elseworlds : la ligne reste droite, le panneau se pose juste à côté */
+T* .rows[data-libre] .aig-p{margin-left:calc(var(--rail) + 12px)}
 T* .aig-p.retour{border-color:#fffdf7}
 T* .aig-p.retour .ai{background:#fffdf7}
 T* .aig-p.retour b{color:#fffdf7}
@@ -70,6 +72,7 @@ T* .ask-n{margin:22px 0 0;text-align:center;font:500 15px/1.4 var(--ch);color:rg
 @media(max-width:720px){
 T*{--off:26px}
 T* .aig-p{grid-template-columns:46px auto;min-height:58px;margin:4px 0 4px calc(var(--rail) + var(--off) + 10px);max-width:calc(100% - var(--rail) - var(--off) - 22px)}
+T* .rows[data-libre] .aig-p{margin-left:calc(var(--rail) + 10px)}
 T* .aig-p svg{width:28px;height:28px}
 T* .aig-p .at{padding:7px 14px 8px 12px}
 T* .aig-p small{font-size:13.5px}

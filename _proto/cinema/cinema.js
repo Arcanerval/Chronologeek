@@ -14,6 +14,7 @@
       vues:{u:'Mes univers',pf:'Mes plateformes',cs:'Mes consoles'},pays:'Mon pays',retour:'Retour aux réglages',tous:'Tous',choisir:'Choisir',masquer:'masquer',
       favori:['favori','favoris'],masque:['masqué','masqués'],medias:'Médias affichés',niveau:'Niveau',contenu:'Contenu',spoil:'Anti-spoil',
       va:'Vous quittez la Terre-616',reste:'Toujours hors de la Terre-616',change:'Changement d’univers',revient:'Vous revenez sur la',t616:'Terre-616',hors:'Hors de la Terre-616',
+      dc:{va:'Vous quittez la Terre-1',revient:'Vous revenez sur la',t616:'Terre-1'},
       prime:{va:'Vous quittez la chronologie Prime',revient:'Vous revenez sur la',t616:'Chronologie Prime'},
       lore:{sans:'Sans spoil',mineur:'Spoils mineurs',majeur:'Spoils majeurs',medias:'Autres médias'}},
     en:{affichage:'Display',tout:'Show everything',trajet:'My journey',sauver:'Save',iti:'Itinerary',
@@ -21,6 +22,7 @@
       vues:{u:'My universes',pf:'My platforms',cs:'My consoles'},pays:'My country',retour:'Back to settings',tous:'All',choisir:'Choose',masquer:'hide',
       favori:['favorite','favorites'],masque:['hidden','hidden'],medias:'Media shown',niveau:'Level',contenu:'Content',spoil:'Anti-spoiler',
       va:'You are leaving Earth-616',reste:'Still away from Earth-616',change:'Change of universe',revient:'You are back on',t616:'Earth-616',hors:'Away from Earth-616',
+      dc:{va:'You are leaving Earth-1',revient:'You are back on',t616:'Earth-1'},
       prime:{va:'You are leaving the Prime timeline',revient:'You are back in the',t616:'Prime timeline'},
       lore:{sans:'No spoilers',mineur:'Minor spoilers',majeur:'Major spoilers',medias:'Other media'}},
     es:{affichage:'Vista',tout:'Mostrar todo',trajet:'Mi trayecto',sauver:'Guardar',iti:'Itinerario',
@@ -28,6 +30,7 @@
       vues:{u:'Mis universos',pf:'Mis plataformas',cs:'Mis consolas'},pays:'Mi país',retour:'Volver a los ajustes',tous:'Todos',choisir:'Elegir',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras mostradas',niveau:'Nivel',contenu:'Contenido',spoil:'Antispoilers',
       va:'Sales de la Tierra-616',reste:'Sigues fuera de la Tierra-616',change:'Cambio de universo',revient:'Vuelves a la',t616:'Tierra-616',hors:'Fuera de la Tierra-616',
+      dc:{va:'Sales de la Tierra-1',revient:'Vuelves a la',t616:'Tierra-1'},
       prime:{va:'Sales de la línea temporal Prime',revient:'Vuelves a la',t616:'Línea temporal Prime'},
       lore:{sans:'Sin spoilers',mineur:'Spoilers menores',majeur:'Spoilers mayores',medias:'Otras obras'}},
     pt:{affichage:'Exibição',tout:'Mostrar tudo',trajet:'Meu trajeto',sauver:'Salvar',iti:'Itinerário',
@@ -35,6 +38,7 @@
       vues:{u:'Meus universos',pf:'Minhas plataformas',cs:'Meus consoles'},pays:'Meu país',retour:'Voltar às configurações',tous:'Todos',choisir:'Escolher',masquer:'ocultar',
       favori:['favorito','favoritos'],masque:['oculto','ocultos'],medias:'Obras exibidas',niveau:'Nível',contenu:'Conteúdo',spoil:'Antispoiler',
       va:'Você está saindo da Terra-616',reste:'Ainda fora da Terra-616',change:'Mudança de universo',revient:'Você está de volta à',t616:'Terra-616',hors:'Fora da Terra-616',
+      dc:{va:'Você está saindo da Terra-1',revient:'Você está de volta à',t616:'Terra-1'},
       prime:{va:'Você está saindo da linha temporal Prime',revient:'Você está de volta à',t616:'Linha temporal Prime'},
       lore:{sans:'Sem spoilers',mineur:'Spoilers leves',majeur:'Spoilers pesados',medias:'Outras obras'}}
   };
@@ -365,7 +369,7 @@
           if($('.dep-im',d))return;
           // l'affiche d'une ligne : sa première œuvre incontournable, et jamais deux fois la même
           var c=cols[+d.dataset.dep],l=c?$$('.bu:has(.lv.must) .bu-fig img',c).concat($$('.bu .bu-fig img',c)).map(function(i){return i.getAttribute('src').replace(/\/images\/[pm]\//,'/images/')}):[];
-          var u=l.filter(function(s){return vues.indexOf(s)<0})[0]||l[0];
+          var u=d.dataset.im||l.filter(function(s){return vues.indexOf(s)<0})[0]||l[0];
           var im=fait('span','dep-im'),tx=fait('span','dep-tx'),inf=fait('span','dep-inf');im.setAttribute('aria-hidden','true');
           if(u){vues.push(u);im.style.setProperty('--im','url("'+u+'")')}
           d.insertBefore(im,d.firstChild);tx.appendChild($('.dep-nm',d));['.dep-dir','.dep-n'].forEach(function(s){var e=$(s,d);if(e)inf.appendChild(e)});tx.appendChild(inf);d.insertBefore(tx,$('.dep-bar',d))})});
@@ -416,12 +420,14 @@
     new MutationObserver(trier).observe(TL,{subtree:true,attributes:true,attributeFilter:['hidden']});
   })();
 
-  // Marvel, et Star Trek (Kelvin) : la voie des autres univers. La ligne quitte la Terre-616 à 45°, roule à côté, et y revient ;
+  // Marvel, Star Trek (Kelvin) et l'Arrowverse de DC : la voie des autres univers. La ligne quitte la Terre-616 à 45°, roule à côté, et y revient ;
   // un panneau le dit à chaque aiguillage. Le train suit le tracé, jamais la première œuvre de l'ère.
   (function(){
-    if(!TL||!$('.era-sec.seg .stn-k .emb,.bu.dev',TL)||!$('.bu.dev',TL))return;
-    var ST=H.dataset.g==='startrek',N=ST?T.prime:T;if(!ST&&H.dataset.g!=='mcu')return;
-    if(!ST)H.classList.add('multi');
+    // DC : chaque colonne est une ligne à elle seule ; celles des Elseworlds (`data-libre`) n'ont pas de Terre où revenir
+    var DC=H.dataset.g==='dc';
+    if(!TL||!$(DC?'.bu.dev,.rows[data-libre]':'.bu.dev',TL))return;
+    var ST=H.dataset.g==='startrek',N=ST?T.prime:DC?T.dc:T;if(!ST&&!DC&&H.dataset.g!=='mcu')return;
+    if(!ST&&!DC)H.classList.add('multi');
     var IC={va:'<path d="M5 2v5l13 13M18 10v10H8"/>',autre:'<path d="M12 3v17M5 13l7 7 7-7"/>',retour:'<path d="M19 2v5L6 20M6 10v10h10"/>'};
     var IC_K={va:IC.va,reste:IC.autre,change:IC.autre,retour:IC.retour};
     var DIT={va:N.va,reste:T.reste,change:T.change,retour:N.revient};
@@ -443,11 +449,13 @@
       $$('.aig-p',TL).forEach(function(p){p.remove()});
       var av='';
       R.forEach(function(x,i){
+        if(x.r.hasAttribute('data-libre')){
+          x.v.reduce(function(a,b){var d=$('.dim',b),t=d?d.textContent.trim():a;if(a&&t!==a)x.r.insertBefore(panneau('change',t),b);return t},'');return}
         var debut=av;x.r._deb=!!av;
         x.v.forEach(function(b,j){var t=terre(b);
           if((t!==av||(j===0&&t))&&!(t&&!av&&bandeau(x.r)))x.r.insertBefore(t?panneau(!av?'va':j===0?'reste':'change',t):panneau('retour',N.t616),b);av=t});
         // une ère qui finit ailleurs ne rejoint la ligne que si la suivante y roule
-        if(av&&!(R[i+1]&&terre(R[i+1].v[0]))){x.v[x.v.length-1].after(panneau('retour',N.t616));av=''}
+        if(av&&(DC||!(R[i+1]&&terre(R[i+1].v[0])))){x.v[x.v.length-1].after(panneau('retour',N.t616));av=''}
         var aig=!!(debut||$('.aig-p',x.r));x.r.classList.toggle('aig',aig);
         if(!aig){x.r._voie=null;$$('.v-tr',x.r).forEach(function(n){n.remove()})}
         else{var f=$(':scope>.fil',x.r);if(f)f.remove();tracer(x.r);ro.observe(x.r)}});

@@ -1230,6 +1230,7 @@ html[lang][lang]:not(#z#y#x) .aig-p small{font:600 14px/1.2 var(--ch)!important;
 html[lang][lang]:not(#z#y#x) .aig-p b{font:900 29px/1 var(--bs)!important;letter-spacing:.015em!important;text-transform:uppercase!important;color:var(--hu)!important}
 html[lang][lang]:not(#z#y#x) .aig-p.change{min-height:54px!important}
 html[lang][lang]:not(#z#y#x) .aig-p.change b{font-size:25px!important}
+html[lang][lang]:not(#z#y#x) .rows[data-libre] .aig-p{margin-left:calc(var(--rail) + 12px)!important}
 html[lang][lang]:not(#z#y#x) .aig-p.retour{border-color:#fffdf7!important}
 html[lang][lang]:not(#z#y#x) .aig-p.retour .ai{background:#fffdf7!important}
 html[lang][lang]:not(#z#y#x) .aig-p.retour b{color:#fffdf7!important}
@@ -1275,6 +1276,7 @@ html[lang][lang]:not(#z#y#x) .ask .ask-b button:hover .vn{background:var(--hot)!
 html[lang][lang]:not(#z#y#x) .ask-n{margin:22px 0 0!important;text-align:center!important;font:500 15px/1.4 var(--ch)!important;color:rgba(255,253,247,.88)!important;text-shadow:0 1px 2px rgba(8,8,10,.9)!important}
  @media(max-width:720px){html[lang][lang]:not(#z#y#x){--off:26px!important}
 html[lang][lang]:not(#z#y#x) .aig-p{grid-template-columns:46px auto!important;min-height:58px!important;margin:4px 0 4px calc(var(--rail) + var(--off) + 10px)!important;max-width:calc(100% - var(--rail) - var(--off) - 22px)!important}
+html[lang][lang]:not(#z#y#x) .rows[data-libre] .aig-p{margin-left:calc(var(--rail) + 10px)!important}
 html[lang][lang]:not(#z#y#x) .aig-p svg{width:28px!important;height:28px!important}
 html[lang][lang]:not(#z#y#x) .aig-p .at{padding:7px 14px 8px 12px!important}
 html[lang][lang]:not(#z#y#x) .aig-p small{font-size:13.5px!important}

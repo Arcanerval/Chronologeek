@@ -18,6 +18,7 @@
 - **Affiche du plan général** du réseau, **✕ par arrêt** sur les fiches.
 - **Segment « Autres univers »** en tête de l'ordre de sortie Marvel.
 - **Mangas d'adaptation et one-shots sans histoire** au Dossier : liste dans `notes/09`.
+- **The Batman et The Penguin** sur la timeline DC, retirés par Niko (29 décembre 2026).
 - **Le film Zelda** (non canon), les Hyrule Warriors, les crossovers DC du Monsterverse et ceux d'Alien / Predator.
 
 ## Refusé en dessin

@@ -2561,13 +2561,18 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      ligne de sa couleur. Une zone à plusieurs colonnes est une station
      de correspondance, où l'on choisit sa ligne aux onglets ; l'événement
      majeur est le nœud où toutes se rejoignent. */
-  function row(e){
+  /* La Terre d'une ligne est celle de sa première œuvre ; ce qui se passe
+     ailleurs prend la voie d'à côté (`cinema.js`), comme chez Marvel. Les
+     Elseworlds n'ont pas de Terre à eux : `data-libre`, un panneau à chaque
+     changement, et la ligne reste droite. */
+  function terreDe(era){ return era.branch==='elseworlds'?'':(real(era)[0]||{}).dim||''; }
+  function row(e,chez){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
     var fb=(e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '';
     var sc=e.softcanon ? '<span class="sc">CANON BLANDO</span>' : '';
     var dim=e.dim ? '<span class="dim">'+esc(e.dim)+'</span>' : '';
     var d=rt(e);
-    return '<article class="bu rv'+(prog[e.id]?' done':'')+
+    return '<article class="bu rv'+(prog[e.id]?' done':'')+(chez&&e.dim&&e.dim!==chez?' dev':'')+
       '" id="'+e.id+'" data-id="'+e.id+'">'+
       '<span class="bu-side">'+
         '<button type="button" class="bu-chk" role="checkbox" aria-checked="'+
@@ -2628,8 +2633,13 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      première œuvre la plus haute de la zone */
   /* une ligne seule a ses propres stations : le rang de zone n'est plus
      le même, la table non plus */
-  var ARTS={all:['/images/dcorigins.webp','/images/majorevent.webp','/images/arrowverseafterevent.webp','/images/dcu.webp'],
-    arrowverse:['','/images/majorevent.webp','/images/arrowverseafterevent.webp'],dceu:[],dcu:['/images/dcu.webp']}[MODE];
+  var ARTS={all:['/images/dcorigins.webp','/images/majoreventdc.webp','/images/aftertheeventdc.webp','/images/dcu.webp'],
+    arrowverse:['/images/arrowverse.webp','/images/majoreventdc.webp','/images/arrowverseafterevent.webp'],
+    dceu:['/images/dceu.webp'],dcu:['/images/dcu.webp']}[MODE];
+  /* l'affiche de chaque ligne au tableau des départs, au même rang que `CODES` */
+  var AFFICHES=['/images/supermanorigins.webp','/images/batmanorigins.webp','/images/arrowverse.webp','/images/dceu.webp','',
+    '/images/arrowverseafterevent.webp','/images/elseworldsafterevent.webp','/images/dcu.webp'];
+  function affiche(i){ var e=D.eras[i]; return AFFICHES[e&&e.rang!=null?e.rang:i]||''; }
   function artZone(z,zi){
     if(ARTS[zi]) return ARTS[zi];
     var a=''; z.cols.some(function(c){ a=eraArt(c.era); return !!a; });
@@ -2652,7 +2662,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<p class="zdep-k"><span>Salidas</span>Elige tu línea: circulan en paralelo</p>'+
       '<div class="zdep-g">'+z.cols.map(function(c,ci){
         var list=real(c.era);
-        return '<button type="button" class="dep" data-dep="'+ci+'" style="--k:'+brC(c.era)+'">'+
+        return '<button type="button" class="dep" data-dep="'+ci+'" data-im="'+affiche(c.i)+'" style="--k:'+brC(c.era)+'">'+
           '<span class="dep-top"><span class="ln-code">'+code(c.i)+'</span>'+
             '<span class="dep-n"><b data-done="'+c.i+'">0</b> / '+list.length+'</span></span>'+
           '<span class="dep-nm">'+esc(c.era.title)+'</span>'+
@@ -2845,8 +2855,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
               '<span class="col-n"><b data-done="'+c.i+'">0</b> / '+list.length+' terminadas</span>'+
             '</div>'+
             (hint?'<p class="col-hint">'+esc(hint)+'</p>':'')+
-            '<div class="rows">'+c.era.entries.map(function(e){
-              return isSep(e)? sepRow(e) : row(e); }).join('')+'</div>'+
+            '<div class="rows"'+(c.era.branch==='elseworlds'?' data-libre':'')+'>'+c.era.entries.map(function(e){
+              return isSep(e)? sepRow(e) : row(e,terreDe(c.era)); }).join('')+'</div>'+
             (multi?finLigne(z,zi,c,ci):'')+
           '</section>';
         }).join('');
