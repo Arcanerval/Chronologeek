@@ -27,6 +27,7 @@ import { readFileSync, readdirSync, writeFileSync as poser, mkdirSync, existsSyn
 import { createHash } from 'node:crypto';
 import { survol, TACTILE } from './tactile.mjs';
 import { alleger } from './images-legeres.mjs';
+import { defauts as cadragesPerimes } from './cadrages.mjs';
 import { CONTRASTES } from './contrastes.mjs';
 // tout ce qui sort passe par là : les `:hover` y sont réservés à la souris
 function writeFileSync(f, c, ...o) {
@@ -806,6 +807,7 @@ const bilan = [];
 // données. Voir `decomptes.mjs` : chaque ajout de média en faisait autant de
 // retouches à la main.
 const DECOMPTES = decomptes(RACINE);
+problemes.push(...cadragesPerimes());
 
 function publier(route, langue) {
   const c = route[langue];

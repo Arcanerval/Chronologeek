@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { survolCss } from './tactile.mjs';
 import { decode } from './jsonld.mjs';
 import { version } from './images-legeres.mjs';
+import { css as cadrages } from './cadrages.mjs';
 import { tete as vueTete, poser, vehicule, feuilles, toutDeSuite, ATTENDRE, PRET } from './empreinte.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -117,7 +118,7 @@ export function feuille(repli) {
     return important((etapes[f] || (x => x))(nu));
   }).join('');
   return '/* Produit par publier.mjs depuis _proto/cinema/ : ne pas éditer. */\n' +
-    repli(survolCss(elaguer(css))).out.replace(/\}(?=[^}])/g, '}\n');
+    repli(survolCss(elaguer(css))).out.replace(/\}(?=[^}])/g, '}\n') + '\n' + cadrages();
 }
 export const script = () => lire('cinema.js');
 

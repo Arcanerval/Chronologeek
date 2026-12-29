@@ -26,7 +26,7 @@ html[data-da=c] .stn-rail{display:none!important}
 html[data-da=c] .stn-plate{border:0!important;border-radius:0!important;background:var(--ink)!important;overflow:visible!important;display:block!important}
 html[data-da=c] .stn-img{position:relative!important;display:block!important;inset:auto!important;width:100%!important;height:min(66vh,46vw)!important;max-width:none!important;border:0!important;opacity:1!important;z-index:0!important;overflow:hidden!important}
 html[data-da=c] .stn-img::before{display:none!important}
-html[data-da=c] .stn-img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important}
+html[data-da=c] .stn-img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--cx,50%) 35%!important}
 html[data-da=c] .stn-txt{max-width:none!important;padding:0 20px!important;margin-top:calc(-.44*clamp(46px,10.6vw,168px))!important;align-items:center!important;text-align:center!important;gap:14px!important;z-index:1!important}
 html[data-da=c] .stn-nm{font-size:clamp(46px,10.6vw,168px)!important;line-height:.8!important;text-wrap:balance!important}
 html[data-da=c] .stn-k{order:2!important;color:var(--doux)!important;font-size:16px!important}
@@ -1107,7 +1107,7 @@ html[lang][lang]:not(#z#y#x) .stn-sub .sep-sig i{width:30px!important;height:30p
 html[lang][lang]:not(#z#y#x) #timeline{padding-top:0!important}
 html[lang][lang]:not(#z#y#x) .stn-sub .stn-plate{position:relative!important;height:auto!important;margin:0 0 0 calc(var(--rail) + 12px)!important;border:0!important;background:none!important;box-shadow:none!important;overflow:hidden!important}
 html[lang][lang]:not(#z#y#x) .stn-sub .stn-img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:21/9!important;opacity:1!important;overflow:hidden!important}
-html[lang][lang]:not(#z#y#x) .stn-sub .stn-img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+html[lang][lang]:not(#z#y#x) .stn-sub .stn-img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--cx,50%) 50%!important}
 html[lang][lang]:not(#z#y#x) .stn-sub .stn-img::after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(transparent 34%,rgba(14,14,16,.9))!important}
 html[lang][lang]:not(#z#y#x) .stn-sub .stn-txt{position:absolute!important;left:0!important;right:0!important;bottom:22px!important;margin:0!important;padding:0 16px!important;gap:8px!important;opacity:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
 html[lang][lang]:not(#z#y#x) .stn-sub .stn-txt::before{display:none!important}
@@ -2203,7 +2203,7 @@ html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .chantier .sg-p{display:flex!importan
 .cel.g .sg-p{justify-content:flex-end!important}
  @media(max-width:719px){html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .chantier .sg-p{display:block!important}}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=fiche] .f-hero .ln-bg{overflow:hidden!important;height:100%!important}
-html[lang][lang]:not(#z#y#x#w#v)[data-g=fiche] .f-dec{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%!important}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=fiche] .f-dec{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--cx,50%) 30%!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=fiche] .ln-bg::after{background:linear-gradient(rgba(14,14,16,.5),rgba(14,14,16,.56) 45%,rgba(14,14,16,.78) 74%,#0e0e10 99%)!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=fiche] .ln-hero>.wrap{max-width:1220px!important;min-height:0!important;padding:112px 20px 0!important;justify-content:flex-start!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=fiche] .f-fil{margin:0 0 18px!important;font-size:14px!important;color:#fffdf7!important;text-shadow:0 1px 2px rgba(8,8,10,.9)!important}
@@ -2413,3 +2413,106 @@ html[lang][lang]:not(#z#y#x#w#v#u)[data-cg-calme] :is(*,*::before,*::after){anim
 html[lang][lang]:not(#z#y#x#w#v#u)[data-cg-calme] *::before,html[lang][lang]:not(#z#y#x#w#v#u)[data-cg-calme] *::after{animation:none!important;transition:none!important}
 html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
  
+:is(.stn-img img,.f-dec)[src*="/21century.webp"]{--cx:55%}
+:is(.stn-img img,.f-dec)[src*="/22century.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/23century.webp"]{--cx:64%}
+:is(.stn-img img,.f-dec)[src*="/24century.webp"]{--cx:67%}
+:is(.stn-img img,.f-dec)[src*="/31century.webp"]{--cx:58%}
+:is(.stn-img img,.f-dec)[src*="/32century.webp"]{--cx:55%}
+:is(.stn-img img,.f-dec)[src*="/43century.webp"]{--cx:51%}
+:is(.stn-img img,.f-dec)[src*="/afterumbrella.webp"]{--cx:45%}
+:is(.stn-img img,.f-dec)[src*="/aliendistantfutureera.webp"]{--cx:12%}
+:is(.stn-img img,.f-dec)[src*="/altair.webp"]{--cx:41%}
+:is(.stn-img img,.f-dec)[src*="/arrowverse.webp"]{--cx:25%}
+:is(.stn-img img,.f-dec)[src*="/arrowverseafterevent.webp"]{--cx:49%}
+:is(.stn-img img,.f-dec)[src*="/assassinstroughhistory.webp"]{--cx:52%}
+:is(.stn-img img,.f-dec)[src*="/atlanta.webp"]{--cx:37%}
+:is(.stn-img img,.f-dec)[src*="/backtohorror.webp"]{--cx:22%}
+:is(.stn-img img,.f-dec)[src*="/batmantas.webp"]{--cx:12%}
+:is(.stn-img img,.f-dec)[src*="/blackoutera.webp"]{--cx:30%}
+:is(.stn-img img,.f-dec)[src*="/bookonewater.webp"]{--cx:16%}
+:is(.stn-img img,.f-dec)[src*="/bookthreefire.webp"]{--cx:16%}
+:is(.stn-img img,.f-dec)[src*="/booktwoearth.webp"]{--cx:12%}
+:is(.stn-img img,.f-dec)[src*="/childrenofthevaultera.webp"]{--cx:59%}
+:is(.stn-img img,.f-dec)[src*="/colonialmarinesera.webp"]{--cx:40%}
+:is(.stn-img img,.f-dec)[src*="/crm.webp"]{--cx:44%}
+:is(.stn-img img,.f-dec)[src*="/dcanimation.webp"]{--cx:51%}
+:is(.stn-img img,.f-dec)[src*="/dceu.webp"]{--cx:49%}
+:is(.stn-img img,.f-dec)[src*="/dcorigins.webp"]{--cx:48%}
+:is(.stn-img img,.f-dec)[src*="/dcu.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/eraofdecline.webp"]{--cx:3%}
+:is(.stn-img img,.f-dec)[src*="/eraofhyrulesrebirth.webp"]{--cx:64%}
+:is(.stn-img img,.f-dec)[src*="/eraoflightanddark.webp"]{--cx:49%}
+:is(.stn-img img,.f-dec)[src*="/eraofthegreatsea.webp"]{--cx:54%}
+:is(.stn-img img,.f-dec)[src*="/eraofthegreatvoyage.webp"]{--cx:64%}
+:is(.stn-img img,.f-dec)[src*="/eraofthewilds.webp"]{--cx:59%}
+:is(.stn-img img,.f-dec)[src*="/ezio.webp"]{--cx:57%}
+:is(.stn-img img,.f-dec)[src*="/firstorderera.webp"]{--cx:25%}
+:is(.stn-img img,.f-dec)[src*="/flashpoint.webp"]{--cx:55%}
+:is(.stn-img img,.f-dec)[src*="/forceera.webp"]{--cx:39%}
+:is(.stn-img img,.f-dec)[src*="/foxversemcu.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/georgia1.webp"]{--cx:24%}
+:is(.stn-img img,.f-dec)[src*="/georgia2.webp"]{--cx:21%}
+:is(.stn-img img,.f-dec)[src*="/godzillareturnsera.webp"]{--cx:63%}
+:is(.stn-img img,.f-dec)[src*="/gowgreekera.webp"]{--cx:26%}
+:is(.stn-img img,.f-dec)[src*="/gownorthera.webp"]{--cx:45%}
+:is(.stn-img img,.f-dec)[src*="/handsomejackera.webp"]{--cx:86%}
+:is(.stn-img img,.f-dec)[src*="/helixsaga.webp"]{--cx:59%}
+:is(.stn-img img,.f-dec)[src*="/herooftime.webp"]{--cx:20%}
+:is(.stn-img img,.f-dec)[src*="/highrepublic.webp"]{--cx:51%}
+:is(.stn-img img,.f-dec)[src*="/hollowearthera.webp"]{--cx:86%}
+:is(.stn-img img,.f-dec)[src="https://media.rawg.io/media/resize/1920/-/games/087/08727beb32c364d30e8b2a1aa8595f8e.jpg"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src="https://media.rawg.io/media/resize/1920/-/games/cc1/cc196a5ad763955d6532cdba236f730c.jpg"]{--cx:31%}
+:is(.stn-img img,.f-dec)[src="https://media.rawg.io/media/resize/1920/-/screenshots/c75/c75f83d346ded0cb785e0649e0ac10cd.jpg"]{--cx:64%}
+:is(.stn-img img,.f-dec)[src*="/ingenislands.webp"]{--cx:64%}
+:is(.stn-img img,.f-dec)[src*="/inquisitionera.webp"]{--cx:56%}
+:is(.stn-img img,.f-dec)[src*="/kairosera.webp"]{--cx:26%}
+:is(.stn-img img,.f-dec)[src*="/kenway.webp"]{--cx:52%}
+:is(.stn-img img,.f-dec)[src*="/kirkwall.webp"]{--cx:63%}
+:is(.stn-img img,.f-dec)[src*="/korraera.webp"]{--cx:80%}
+:is(.stn-img img,.f-dec)[src*="/kyoshiera.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/laylahassan.webp"]{--cx:68%}
+:is(.stn-img img,.f-dec)[src*="/losangelesmexico.webp"]{--cx:34%}
+:is(.stn-img img,.f-dec)[src*="/magetemplarwar.webp"]{--cx:52%}
+:is(.stn-img img,.f-dec)[src*="/majoreventdc.webp"]{--cx:46%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase2.webp"]{--cx:0%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase3.webp"]{--cx:40%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase4.webp"]{--cx:53%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase4continued.webp"]{--cx:56%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase5.webp"]{--cx:30%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase5continued.webp"]{--cx:40%}
+:is(.stn-img img,.f-dec)[src*="/mcuphase6.webp"]{--cx:43%}
+:is(.stn-img img,.f-dec)[src*="/newera.webp"]{--cx:55%}
+:is(.stn-img img,.f-dec)[src*="/newrepublicera.webp"]{--cx:48%}
+:is(.stn-img img,.f-dec)[src*="/newyork.webp"]{--cx:44%}
+:is(.stn-img img,.f-dec)[src*="/ontheroad.webp"]{--cx:83%}
+:is(.stn-img img,.f-dec)[src*="/othersideofocean.webp"]{--cx:23%}
+:is(.stn-img img,.f-dec)[src*="/parkreopens.webp"]{--cx:36%}
+:is(.stn-img img,.f-dec)[src*="/pavinisha.webp"]{--cx:49%}
+:is(.stn-img img,.f-dec)[src*="/perfectorganismera.webp"]{--cx:73%}
+:is(.stn-img img,.f-dec)[src*="/pokemonfirered.webp"]{--cx:31%}
+:is(.stn-img img,.f-dec)[src*="/pokemonkantoera.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/pokemonletsgopikachu.webp"]{--cx:19%}
+:is(.stn-img img,.f-dec)[src*="/pokemonplatinum.webp"]{--cx:49%}
+:is(.stn-img img,.f-dec)[src*="/pokemony.webp"]{--cx:24%}
+:is(.stn-img img,.f-dec)[src*="/predatorhuntingera.webp"]{--cx:71%}
+:is(.stn-img img,.f-dec)[src*="/raccooncity.webp"]{--cx:77%}
+:is(.stn-img img,.f-dec)[src*="/rebellionera.webp"]{--cx:82%}
+:is(.stn-img img,.f-dec)[src*="/republicera.webp"]{--cx:53%}
+:is(.stn-img img,.f-dec)[src*="/rokuera.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/skullislandera.webp"]{--cx:12%}
+:is(.stn-img img,.f-dec)[src*="/skyera.webp"]{--cx:51%}
+:is(.stn-img img,.f-dec)[src*="/spiderversemcu.webp"]{--cx:53%}
+:is(.stn-img img,.f-dec)[src*="/texas1.webp"]{--cx:36%}
+:is(.stn-img img,.f-dec)[src*="/texas2.webp"]{--cx:60%}
+:is(.stn-img img,.f-dec)[src*="/threetimelineszelda.webp"]{--cx:58%}
+:is(.stn-img img,.f-dec)[src*="/titansawakensera.webp"]{--cx:67%}
+:is(.stn-img img,.f-dec)[src*="/tyrellera.webp"]{--cx:30%}
+:is(.stn-img img,.f-dec)[src*="/virginia1.webp"]{--cx:67%}
+:is(.stn-img img,.f-dec)[src*="/virginia2.webp"]{--cx:39%}
+:is(.stn-img img,.f-dec)[src*="/virginia3.webp"]{--cx:42%}
+:is(.stn-img img,.f-dec)[src*="/virginia4.webp"]{--cx:67%}
+:is(.stn-img img,.f-dec)[src*="/welcometopandoraera.webp"]{--cx:38%}
+:is(.stn-img img,.f-dec)[src*="/witcher.webp"]{--cx:51%}
+:is(.stn-img img,.f-dec)[src*="/worldofdinosaurs.webp"]{--cx:45%}
+:is(.stn-img img,.f-dec)[src*="/yangchenera.webp"]{--cx:62%}

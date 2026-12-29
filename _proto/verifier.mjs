@@ -37,6 +37,7 @@
      · tout lien interne mène à un fichier qui existe. */
 
 import { chromium } from 'playwright-core';
+import { noms } from './cadrages.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname, extname, normalize } from 'node:path';
@@ -44,6 +45,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = dirname(ICI);
+const CADREES_ = noms();
 const FILTRES = process.argv.slice(2).filter(a => !a.startsWith('--'));
 
 /* ── Les URL, lues dans ROUTES de publier.mjs ─────────────────────────── */
@@ -113,7 +115,7 @@ function serveur() {
 
 /* Exécuté dans le navigateur. Rend une liste de problèmes, et la liste des
    liens internes à contrôler côté disque. */
-async function relever(largeur) {
+async function relever({ largeur, CADREES }) {
   const P = [];
   const ici = location.origin;
 
@@ -133,6 +135,10 @@ async function relever(largeur) {
     const src = i.currentSrc || i.src;
     P.push({ grave: src.startsWith(ici), quoi: 'image morte : ' + src.replace(ici, '') });
   }
+
+  /* Une bannière d'ère sans cadrage : au téléphone, le personnage sort de l'écran. */
+  for (const n of new Set(imgs.filter(i => i.closest('.stn-img')).map(i => i.getAttribute('src')).map(u => /^https:/.test(u) ? u : (/([\w.-]+)\.webp/.exec(u) || [])[1])))
+    if (n && !CADREES.includes(n)) P.push({ grave: true, quoi: `bannière d'ère sans cadrage : node _proto/cadrages.mjs ${n} <0-100>` });
 
   // Le texte, replié compris : innerText ignore les <details> fermés, on y
   // ajoute leur textContent sans les ouvrir (l'ouverture déclenche TMDB).
@@ -347,7 +353,7 @@ async function verifier(nav, base, url, vue) {
     await page.goto(base + url, { waitUntil: 'load', timeout: 30000 });
     await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
     await page.waitForTimeout(400);
-    res = await page.evaluate(relever, vue.width);
+    res = await page.evaluate(relever, { largeur: vue.width, CADREES: CADREES_ });
     P.push(...res.P);
   } catch (e) {
     P.push({ grave: true, quoi: 'chargement impossible : ' + String(e.message).split('\n')[0] });

@@ -4,7 +4,7 @@
 
 /* ── LE HAUT ── */
 P*[data-g=fiche] .f-hero .ln-bg{overflow:hidden;height:100%}
-P*[data-g=fiche] .f-dec{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+P*[data-g=fiche] .f-dec{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--cx,50%) 30%}
 P*[data-g=fiche] .ln-bg::after{background:linear-gradient(rgba(14,14,16,.5),rgba(14,14,16,.56) 45%,rgba(14,14,16,.78) 74%,#0e0e10 99%)}
 P*[data-g=fiche] .ln-hero>.wrap{max-width:1220px;min-height:0;padding:112px 20px 0;justify-content:flex-start}
 P*[data-g=fiche] .f-fil{margin:0 0 18px;font-size:14px;color:#fffdf7;text-shadow:0 1px 2px rgba(8,8,10,.9)}
