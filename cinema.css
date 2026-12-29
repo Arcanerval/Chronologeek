@@ -1721,8 +1721,6 @@ html[lang][lang]:not(#z#y#x#w#v) .duo .sy-act>.sy-b:focus-visible{outline-offset
 html[lang][lang]:not(#z#y#x#w#v) .duo .sy-act>#sy-lb circle{stroke:none!important;fill:#ff8000!important}
 html[lang][lang]:not(#z#y#x#w#v) .duo .sy-act>#sy-lb circle:nth-of-type(2){fill:#00c030!important}
 html[lang][lang]:not(#z#y#x#w#v) .duo .sy-act>#sy-lb circle:nth-of-type(3){fill:#40bcf4!important}
-html[lang][lang]:not(#z#y#x#w#v) .duo .sy-act>#sy-tk svg{color:#ff5b61!important}
-html[lang][lang]:not(#z#y#x#w#v) .duo .sy-act>#sy-tk svg path{stroke:currentColor!important}
 html[lang][lang]:not(#z#y#x#w#v) .hud .pacts{gap:10px!important;padding:16px!important;box-sizing:border-box!important}
 html[lang][lang]:not(#z#y#x#w#v) .hud .pacts>*{flex-direction:row!important;gap:10px!important;min-height:56px!important;padding:6px 10px!important;border:2px solid rgba(255,253,247,.24)!important;border-radius:3px!important;background:#1d1d23!important;font-size:19px!important;letter-spacing:.015em!important;text-transform:none!important}
 html[lang][lang]:not(#z#y#x#w#v) .hud .pacts>* svg{width:22px!important;height:22px!important;flex:none!important;stroke-width:2.4!important}

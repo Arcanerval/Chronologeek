@@ -17,12 +17,10 @@ P* .duo .sy-act>#sy-out[disabled] svg{stroke:rgba(255,253,247,.6)}
 P* .duo .sy-act>.sy-b:is(:hover,[aria-expanded=true]):not([disabled]){background:#fffdf7;border-color:#fffdf7;color:#0e0e10}
 P* .duo .sy-act>.sy-b:is(:hover,[aria-expanded=true]):not([disabled]) svg{stroke:#0e0e10;color:#0e0e10}
 P* .duo .sy-act>.sy-b:focus-visible{outline-offset:3px}
-/* les trois points de Letterboxd, le rouge de Trakt : on les reconnaît avant de lire */
+/* les vrais logos : on les reconnaît avant de lire. Drive et Trakt portent leurs couleurs dans le dessin */
 P* .duo .sy-act>#sy-lb circle{stroke:none;fill:#ff8000}
 P* .duo .sy-act>#sy-lb circle:nth-of-type(2){fill:#00c030}
 P* .duo .sy-act>#sy-lb circle:nth-of-type(3){fill:#40bcf4}
-P* .duo .sy-act>#sy-tk svg{color:#ff5b61}
-P* .duo .sy-act>#sy-tk svg path{stroke:currentColor}
 
 /* ── « Mon trajet », au bas des timelines ── */
 P* .hud .pacts{gap:10px;padding:16px;box-sizing:border-box}

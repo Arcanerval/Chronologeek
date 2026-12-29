@@ -22,6 +22,8 @@ Dessin actuel du menu et du pied : `notes/22-cinema.md`. Ici, le fonctionnement 
 
 - Sous 720 px, les deux listes sont côte à côte. Liens tactiles : `.foot li a` en `inline-block` (pas `.foot a`, qui gonflerait la mention légale).
 - **Ko-fi** (`ko-fi.com/chronologeek`) : bouton officiel servi depuis `images/kofi-button.svg`, posé par `e-app.js`, **au pied de page seulement**. Sélecteur `.foot a.kofi`, `rel="noopener"` sans `noreferrer`, pas de `loading="lazy"`. **Rien de flottant**, refusé par Niko.
+- **Comptes** : YouTube, X (`@chronologeekapp`, 29 décembre 2026), Instagram, TikTok, table `COMPTES` d'`e-app.js`. Leurs bannières sortent de `node _proto/bannieres.mjs` (→ `promo/bannieres/`, non versionné) : un univers neuf s'y ajoute à la main.
+- Les boutons Google Drive et Trakt portent les vrais logos (Niko), pris aux sources officielles : celui de Drive a changé en mai 2026.
 - Le coin bas de l'écran se partage `--hud-h` et `--cg-bar-h` : tout élément neuf s'y cale.
 
 ## Contact

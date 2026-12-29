@@ -2783,7 +2783,15 @@ function cgFen(o){
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>' +
             '<span></span></button>' +
           '<button type="button" class="sy-b alt" id="sy-gd" hidden>' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 11-4 7H6l-4-7z"/><path d="M8 3l10 18M16 3 6 21M2 14h20"/></svg>' +
+            /* le logo officiel, celui de mai 2026 : trois pans découpés dans un triangle arrondi */
+            '<svg viewBox="12.9 18 166.2 154" stroke="none" aria-hidden="true"><defs>' +
+            '<clipPath id="gd-t"><path d="M63.09 37c14.626-25.333 51.193-25.334 65.819 0l45.033 78c14.626 25.334-3.657 57.001-32.91 57.001H50.967c-29.253 0-47.536-31.667-32.91-57.001Z"/></clipPath>' +
+            '<linearGradient id="gd-j" x1="193.6" x2="103.09" y1="165.6" y2="111.21" gradientUnits="userSpaceOnUse"><stop offset=".09" stop-color="#ffe921"/><stop offset="1" stop-color="#fec700"/></linearGradient>' +
+            '<linearGradient id="gd-b" x1="114.4" x2="15.53" y1="181.61" y2="121.8" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#a9a8ff"/><stop offset=".33" stop-color="#6d97ff"/><stop offset=".48" stop-color="#3186ff"/></linearGradient>' +
+            '<linearGradient id="gd-v" x1="128.88" x2="28.7" y1="37.88" y2="84.64" gradientUnits="userSpaceOnUse"><stop offset=".55" stop-color="#0ebc5f"/><stop offset=".85" stop-color="#78c9ff"/></linearGradient></defs>' +
+            '<g clip-path="url(#gd-t)" stroke="none"><path fill="url(#gd-j)" d="M206.905 172.02h-91.888l-19.015-32.934 45.944-79.578Z"/>' +
+            '<path fill="url(#gd-b)" d="M-14.919 172.006 50.04 59.494v.002L31.032 92.422h38.02L115 172.004l-129.918.001Z"/>' +
+            '<path fill="url(#gd-v)" d="M96.007-20.085 141.954 59.5l-19.011 32.928H31.048Z"/></g></svg>' +
             '<span></span></button>' +
           '<input type="file" accept="application/json,.json" id="sy-f" hidden/>' +
         '</div>' +
@@ -3649,8 +3657,10 @@ function cgFen(o){
     var f = act.querySelector('input[type=file]');
     act.insertBefore(bouton('sy-lb', 'lb', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/>' +
       '<circle cx="12" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></svg>'), f || null);
-    act.insertBefore(bouton('sy-tk', 'tk', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z' +
-      'M9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8l5 2.5-5 2.5z"/></svg>'), f || null);
+    /* le logo officiel de Trakt (dépôt public trakt/trakt-web, LogoMark) */
+    act.insertBefore(bouton('sy-tk', 'tk', '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10.8" fill="#6438d0" stroke="none"/>' +
+      '<g transform="translate(9.6 9.6) scale(.47213)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M56 38.95A27.5 27.5 0 1 1 36.19 3.2"/>' +
+      '<path d="M16.93 27.11 35.82 42.96M29.92 34.75 53.89 6.17M56.69 18.31 42.49 35.24M26.88 22.41 23.36 19.45"/></g></svg>'), f || null);
   }
 
   if (document.readyState === 'loading')
@@ -6411,16 +6421,17 @@ window.CG_KO = function(box, relance){
 })();
 
 /* ══════════════════════════════════════════════════════════════════
-   LES TROIS COMPTES, DANS LE PIED DE PAGE
+   LES QUATRE COMPTES, DANS LE PIED DE PAGE
    ──────────────────────────────────────────────────────────────────
-   YouTube, Instagram et TikTok, ouverts le 6 septembre 2026. Ils vivent
+   YouTube, Instagram et TikTok, ouverts le 6 septembre 2026, puis X le
+   29 décembre. Ils vivent
    ici et non dans les protos pour la raison qui vaut déjà au Ko-fi, au
    formulaire de contact et aux deux « Suggérer » : écrits dans le HTML,
    il y en aurait vingt-huit copies à tenir, et leur intitulé passerait
    par `traduire-pages.mjs` alors qu'un nom de plateforme ne se traduit
    pas.
 
-   **Une seule ligne, trois icônes, dans la liste qui porte Contact.**
+   **Une seule ligne, quatre icônes, dans la liste qui porte Contact.**
    C'est là que Niko les a demandés, et c'est la forme qui ne rallonge
    pas le pied : trois `<li>` de texte auraient rendu les soixante-dix
    pixels que la refonte du 6 septembre venait de lui retirer sur
@@ -6448,6 +6459,8 @@ window.CG_KO = function(box, relance){
   var COMPTES = [
     ['YouTube',   'https://www.youtube.com/@arcanerval',
      'M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z'],
+    ['X',         'https://x.com/chronologeekapp',
+     'M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z'],
     ['Instagram', 'https://www.instagram.com/chronologeek.app/',
      'M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.06 1.17-.26 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.07.36-2.24.41-1.27.06-1.65.07-4.86.07s-3.59-.01-4.86-.07c-1.17-.06-1.82-.26-2.24-.42-.57-.22-.96-.48-1.38-.9-.42-.42-.69-.82-.9-1.38-.16-.42-.36-1.06-.42-2.23-.04-1.26-.06-1.65-.06-4.84s.02-3.59.06-4.86c.06-1.17.26-1.81.42-2.23.21-.57.48-.96.9-1.38.42-.42.81-.69 1.38-.9.42-.17 1.05-.36 2.22-.42 1.27-.05 1.65-.06 4.86-.06zM12 0C8.74 0 8.33.02 7.05.07c-1.28.06-2.15.26-2.91.56-.79.3-1.46.72-2.13 1.38C1.34 2.68.93 3.35.63 4.14c-.3.77-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.02 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.77.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.02 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.77.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.02-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.77-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z'],
     ['TikTok',    'https://www.tiktok.com/@chronologeek',
