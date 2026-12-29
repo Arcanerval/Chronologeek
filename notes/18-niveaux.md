@@ -6,6 +6,7 @@
 - L'optionnel n'a pas de `.lv` : beaucoup de sélecteurs lisent `:not(:has(.lv))`.
 - Niko tranche les niveaux. Déjà fixés :
   - **Star Trek** : essentiels TOS, TNG, films I à VI, Generations, First Contact, Insurrection, Nemesis, Picard ; importants Enterprise, Discovery, Strange New Worlds, DS9, Voyager ; optionnels Short Treks, TAS, Lower Decks, Prodigy, films Kelvin, Section 31, Starfleet Academy.
+  - **Star Wars** : The Bad Batch et Maul `important`.
   - **Resident Evil** : les quatorze jeux principaux `must` ; films d'animation, Infinite Darkness, Outbreak et Chronicles `important` ; le reste `bonus`, démos comprises.
   - **Jurassic World** : films `must`, séries `important`, romans et court `bonus`.
   - Lignes DC seules : `NIVEAUX` d'`e-dc.html`.
