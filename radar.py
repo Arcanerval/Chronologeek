@@ -195,7 +195,10 @@ EXCLUDE = {
     # Krypto Saves the Day! (9 octobre 2026, à la demande de Niko) : des
     # courts métrages animés pour enfants autour du chien de Superman, même
     # règle que Teen Titans Go! — de l'animation hors des continuités suivies.
-    "dc":       [r"\blego\b", r"\bknightfall\b",
+    #
+    # The Batman et sa suite : Niko a retiré The Batman et The Penguin de la
+    # timeline DC le 29 décembre 2026, la suite sort donc du radar.
+    "dc":       [r"\blego\b", r"\bknightfall\b", r"\bthe batman\b",
                  r"\bteen titans go\b", r"\bmy adventures with superman\b",
                  r"\bget jiro\b", r"\bkrypto\b"],
     # Le guide Star Trek ne couvre que l'Alpha Canon — films et séries. Niko

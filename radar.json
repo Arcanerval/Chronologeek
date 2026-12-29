@@ -606,26 +606,6 @@
   "media": "movie"
  },
  {
-  "universe": "dc",
-  "title": "The Batman: Part II",
-  "date_sort": "2028-02-18",
-  "date_txt": "18/02/2028",
-  "kind": "Film",
-  "source": "TMDB",
-  "precision": "day",
-  "era": "",
-  "syn": "Sequel to the 2022 film The Batman.",
-  "wiki": "",
-  "syn_fr": "La suite du film The Batman de 2022.",
-  "kindKey": "film",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": "",
-  "poster": "/r5fl4aMsmTjgc8DdDqQaM84roWp.jpg",
-  "tmdb": 806704,
-  "media": "movie"
- },
- {
   "universe": "starwars",
   "title": "Reign of the Empire: From the Ashes",
   "date_sort": "2028-02-22",

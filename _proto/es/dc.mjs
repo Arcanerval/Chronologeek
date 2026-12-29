@@ -58,8 +58,8 @@ export default {
   "Flash (1990), Lois &amp; Clark, Lucifer, Pennyworth, Swamp-Thing, Doom Patrol, Powerless, Birds of Prey (2002).":
     "Flash (1990), Lois &amp; Clark, Lucifer, Pennyworth, Swamp-Thing, Doom Patrol, Powerless, Birds of Prey (2002).",
   "The movies": "Las películas",
-  "Constantine (2005), the Watchmen movie and show, both Joker movies, the Green Lantern movie, the Catwoman movie.":
-    "Constantine (2005), la película y la serie de Watchmen, las dos películas de Joker, la película de Green Lantern y la de Catwoman.",
+  "Constantine (2005), the Watchmen movie and show, both Joker movies, the Green Lantern movie, the Catwoman movie, The Batman movie and The Penguin show.":
+    "Constantine (2005), la película y la serie de Watchmen, las dos películas de Joker, la película de Green Lantern, la de Catwoman, la película The Batman y la serie The Penguin.",
   "The rest": "El resto",
   "Plenty of other lesser-known movies and shows,": "Muchas otras películas y series menos conocidas,",
   "almost every animated movie and show": "casi todas las películas y series animadas",

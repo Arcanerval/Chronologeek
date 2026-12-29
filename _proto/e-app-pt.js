@@ -3691,7 +3691,8 @@ function cgFen(o){
     ['runeterra', 'Runeterra (League of Legends)'], ['indiana-jones', 'Indiana Jones'],
     ['pixar', 'Pixar Theory'], ['firefly', 'Firefly'],
     ['middle-earth', FR ? 'Terra-média (os livros e os filmes)' : 'Middle-earth (Books and Movies)'],
-    ['divinity', 'Divinity'], ['the-expanse', 'The Expanse']
+    ['divinity', 'Divinity'], ['the-expanse', 'The Expanse'],
+    ['halo', 'Halo'], ['doctor-who', 'Doctor Who']
   ];
   var T = FR ? {
     bouton: 'Vote na próxima linha', titre: 'A próxima linha',

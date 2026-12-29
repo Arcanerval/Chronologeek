@@ -368,17 +368,6 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:8e49e24018cb9934170b-en@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20280218
-DTEND;VALUE=DATE:20280219
-SUMMARY:DC · The Batman: Part II
-DESCRIPTION:Sequel to the 2022 film The Batman.\n\nhttps://chronologeek.app
- /upcoming
-URL:https://chronologeek.app/upcoming
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:f22ca36cb85489e44af7-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20280222

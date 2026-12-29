@@ -56,8 +56,8 @@ export default {
   "Every media released before 1989.": "Todas as obras lançadas antes de 1989.",
   "The shows": "As séries",
   "The movies": "Os filmes",
-  "Constantine (2005), the Watchmen movie and show, both Joker movies, the Green Lantern movie, the Catwoman movie.":
-    "Constantine (2005), o filme e a série de Watchmen, os dois filmes do Joker, o filme do Green Lantern e o da Catwoman.",
+  "Constantine (2005), the Watchmen movie and show, both Joker movies, the Green Lantern movie, the Catwoman movie, The Batman movie and The Penguin show.":
+    "Constantine (2005), o filme e a série de Watchmen, os dois filmes do Joker, o filme do Green Lantern, o da Catwoman, o filme The Batman e a série The Penguin.",
   "The rest": "O resto",
   "Plenty of other lesser-known movies and shows,": "Muitos outros filmes e séries menos conhecidos,",
   "almost every animated movie and show": "quase todos os filmes e séries animados",

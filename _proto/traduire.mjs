@@ -1001,6 +1001,9 @@ const RETOUCHES = [
    prod l'avait (`commeEnProd`), et `RETOUCHES` corrige ensuite l'anglais.
    Les deux vont ensemble, comme pour les liens enrobés. */
 const REECRITS = [
+  /* The Batman et The Penguin quittent la timeline (Niko, 29 décembre 2026) */
+  { ou: 'DC', neuf: 'le film Green Lantern, le film Catwoman, le film The Batman et la série The Penguin.',
+    ancien: 'le film Green Lantern, le film Catwoman.' },
   /* le vocabulaire harmonisé le 28 décembre 2026 : « films animés », comme les badges */
   { ou: 'DC', neuf: 'tous les films et séries animés', ancien: 'tous les films et séries d\'animation' },
   { ou: 'DC', neuf: 'tous les jeux vidéo.', ancien: 'tous les jeux-vidéo.' },
@@ -1023,6 +1026,9 @@ function commeEnProd(s, ou) {
   return s;
 }
 RETOUCHES.push(
+  { quoi: 'DC · « Ce qui est écarté » cite The Batman et The Penguin', ou: 'DC',
+    de: 'the Green Lantern movie, the Catwoman movie.',
+    a: 'the Green Lantern movie, the Catwoman movie, The Batman movie and The Penguin show.' },
   { quoi: 'DC · l’accroche nomme la Terre-1 et la Terre-TUD13', ou: 'DC',
     de: 'take place on <strong>Earth-Prime</strong> and <strong>Earth-1</strong>.',
     a: 'take place on <strong>Earth-1</strong> and <strong>Earth-TUD13</strong>.' },
