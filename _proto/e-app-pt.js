@@ -457,18 +457,50 @@ window.CG_DATES = function(entrants){
   }
   return d;
 };
+/* ── les univers dans l'ordre où l'on y a coché ─────────────────────────
+   `cg-derniers` = `[["mcu","AAAA-MM-JJ"], …]`, le plus récent en tête : le
+   jour vient des dates, l'ordre départage deux univers du même jour. L'accueil
+   en tire le « Prochain départ ». `cg_last` ne retient qu'un nom : cet univers
+   terminé, l'accueil retombait sur le plus coché de tous. */
+window.CG_JOUR = function(){
+  var n = new Date();
+  return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+};
+window.CG_DERNIERS = function(u){
+  var l = [];
+  try { l = JSON.parse(localStorage.getItem('cg-derniers') || '[]'); } catch (_) {}
+  if (!Array.isArray(l)) l = [];
+  if (u) {
+    l = [[u, window.CG_JOUR()]].concat(l.filter(function(x){ return x && x[0] !== u; }));
+    try { localStorage.setItem('cg-derniers', JSON.stringify(l)); } catch (_) {}
+  }
+  return l;
+};
 (function(){
   'use strict';
+  /* la dernière coche de cette visite et la liste d'avant elle : décochée
+     aussitôt, une erreur de clic ne laisse pas son univers en tête */
+  var avant = null;
   document.addEventListener('click', function(ev){
     var c = ev.target.closest && ev.target.closest('[data-check]');
     var l = c && c.closest('[data-id]');
     if (!l) return;
     var d = window.CG_DATES(), id = l.getAttribute('data-id');
-    if (c.getAttribute('aria-checked') === 'true') {
-      var n = new Date();
-      d[id] = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
-    } else delete d[id];
+    var oui = c.getAttribute('aria-checked') === 'true';
+    if (oui) d[id] = window.CG_JOUR(); else delete d[id];
     try { localStorage.setItem('cg-dates', JSON.stringify(d)); } catch (_) {}
+    /* le Dossier n'est pas une ligne de l'accueil et n'écrit pas `cg_last` */
+    if (l.classList.contains('dr')) return;
+    try {
+      if (oui) {
+        var u = (JSON.parse(localStorage.getItem('cg_last') || 'null') || {}).u;
+        avant = { id: id, l: JSON.stringify(window.CG_DERNIERS()) };
+        if (u) window.CG_DERNIERS(u);
+      } else if (avant && avant.id === id) {
+        localStorage.setItem('cg-derniers', avant.l);
+        avant = null;
+      }
+    } catch (_) {}
   });
   /* L'import d'une page est à elle : on relit le même fichier à côté, en
      capture, avant que la page ne vide le champ. */
@@ -2850,7 +2882,7 @@ function cgFen(o){
 
     /* L'import, que le fichier et le lien partagent. `sansImages` dit que
        les ajouts arrivent sans leur image, et qu'il faut garder la nôtre. */
-    function applique(d, sansImages){
+    function applique(d, sansImages, drive){
       if (!d || typeof d !== 'object') return dit(T.mauvais);
 
       /* Un fichier de page — `{universe, progress, mine}` — se lit ici
@@ -2882,7 +2914,12 @@ function cgFen(o){
           try { localStorage.setItem(x.prog + '-mode', b.mode); } catch (_) {}
         }
       });
-      if (d.last && typeof d.last === 'object') pose('cg_last', d.last);
+      if (d.last && typeof d.last === 'object') {
+        pose('cg_last', d.last);
+        /* Un fichier ou un lien remplace la progression : son univers passe en
+           tête. La fusion de Drive s'en remet aux dates, qu'elle a réunies. */
+        if (!drive && typeof d.last.u === 'string') window.CG_DERNIERS(d.last.u);
+      }
       window.CG_DATES(d.dates);
       window.CG_AVIS(d.avis);
       if (d.options && window.CG_OPT && CG_OPT.ecrire) CG_OPT.ecrire(d.options);
@@ -3038,7 +3075,7 @@ function cgFen(o){
               window.CG_AVIS(m.avis);   // relus à l'ouverture de la fenêtre, sans rechargement
               // rien de neuf venu de Drive : pas de rechargement
               if (compte(m) === compte(ici)) { dit(T.driveOk(quand()), true); return; }
-              applique(m, false);
+              applique(m, false, true);
             });
           });
         }).catch(function(e){ dit(e === 'refus' ? T.driveRefus : e === 'bloque' ? T.driveBloque : e === 'ferme' ? T.driveFerme : T.driveKo); });

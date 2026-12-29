@@ -19,6 +19,7 @@ Le dessin est recouvert par « Cinéma » (`notes/22-cinema.md`). Ici, la struct
 
 - **Le train est à la dernière case cochée**, partout. « Reprendre » mène à l'arrêt du billet, le premier non coché (`notes/21-tranche.md`). La couleur de la ligne : `notes/22-cinema.md`.
 - `dessine()` pose la barre du bas après `tally()`. L'accueil lit la position dans `cg-train` (par route), sinon le décompte.
+- **« Prochain départ »** : l'univers non terminé coché le plus récemment, par le jour (`cg-dates`), puis l'ordre de `cg-derniers` (`[[univers, jour]]`, écrit par `e-app.js`), puis `cg_last`. Jamais le plus coché : DC gagnait dès que le dernier univers était fini. L'accueil se repeint sur `pageshow` et `storage`.
 - **Ligne terminée** : classe `cg-fini` sur `<html>` (`#k-on` contre `#k-tot`), tout dans `e-app.js`.
 
 ## Réseaux : DC, DC Animation, The Witcher (puis Zelda, Pokémon)

@@ -979,8 +979,9 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
   var NAMES={}; U.forEach(function(x){ NAMES[x.u]=x.name; });
 
   var PARCOURS=/^p-/;
+  function coches(u){ return JSON.parse(localStorage.getItem('cg-proto-'+(u==='startrek'?'st':u==='dcanimation'?'dcanim':u==='residentevil'?'re':u))||'{}')||{}; }
   function read(u){
-    try{ return Object.keys(JSON.parse(localStorage.getItem('cg-proto-'+(u==='startrek'?'st':u==='dcanimation'?'dcanim':u==='residentevil'?'re':u))||'{}'))
+    try{ return Object.keys(coches(u))
       .filter(function(k){ return !PARCOURS.test(k)&&(!VIS[u]||VIS[u][k]); }).length; }
     catch(e){ return 0; }
   }
@@ -1229,10 +1230,19 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
       if(p.done>0&&p.done<x.total) running.push({x:x,p:p});
     });
     var kon=document.getElementById('k-on'); if(kon) kon.textContent=doneAll;
-    var last=null;
-    try{ last=JSON.parse(localStorage.getItem('cg_last')||'null'); }catch(e){}
-    var head=(last&&running.filter(function(o){return o.x.u===last.u;})[0])||
-      running.slice().sort(function(a,b){return b.p.done-a.p.done;})[0];
+    /* l'univers coché en dernier parmi ceux qui ne sont pas finis : le jour de
+       sa dernière coche, puis l'ordre de `cg-derniers` (e-app.js) dans la même
+       journée, puis `cg_last`. Le plus coché ne sert que sans aucun repère. */
+    function lis(k,d){ try{ return JSON.parse(localStorage.getItem(k)||'null')||d; }catch(e){ return d; } }
+    var dates=lis('cg-dates',{}), ordre=lis('cg-derniers',[]), last=lis('cg_last',{});
+    running.forEach(function(o){
+      o.j=''; o.r=99;
+      try{ Object.keys(coches(o.x.u)).forEach(function(id){ if(dates[id]>o.j) o.j=dates[id]; }); }catch(e){}
+      if(Array.isArray(ordre)) ordre.forEach(function(l,i){ if(l&&l[0]===o.x.u){ o.r=i; if(l[1]>o.j) o.j=l[1]; } });
+      o.l=last.u===o.x.u?1:0;
+    });
+    var head=running.slice().sort(function(a,b){
+      return a.j<b.j?1:a.j>b.j?-1:a.r-b.r||b.l-a.l||b.p.done-a.p.done; })[0];
     /* la barre du bas : un tronçon par univers, qui y mène */
     var kb=document.getElementById('k-bar');
     if(kb) kb.innerHTML=U.map(function(x){
@@ -1271,6 +1281,16 @@ footer .f-more li.soc{flex:0 0 100%;display:flex;justify-content:center}
   var rz=null;
   window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(build,120); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(build);
+  /* Revenue par « Précédent », la page ressort de la mémoire du navigateur sans
+     se recharger ; ouverte dans un autre onglet, elle ne voit pas les coches.
+     On repeint dans les deux cas. */
+  function rejoue(){ paint(); hero(at); large=0; build(); }
+  window.addEventListener('pageshow',function(e){ if(e.persisted) rejoue(); });
+  var rs=null;
+  window.addEventListener('storage',function(e){
+    if(e.key&&!/^cg(_last$|-(proto-|dates$|derniers$|train$|arret$))/.test(e.key)) return;
+    clearTimeout(rs); rs=setTimeout(rejoue,200);
+  });
   function launch(){ setTimeout(play,2500); }
   if(document.readyState==='complete') launch(); else window.addEventListener('load',launch);
   };
