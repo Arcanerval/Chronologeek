@@ -2215,9 +2215,9 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   /* Les images d'ère, choisies par Niko le 28 septembre 2026 : une par
      station, par rang, dans chacun des trois parcours. Une ère sans image
      reprend la vignette de sa première œuvre essentielle. */
-  var ARTS={first:['/images/phase1mcu.webp','/images/phase2mcu.webp','/images/phase3mcu.webp','/images/phase4mcu.webp','/images/spiderversemcu.webp','/images/phase4mcu2.webp','/images/phase5mcu.webp','/images/foxversemcu.webp','/images/phase5mcu2.webp','/images/phase6mcu.webp'],
-    rewatch:['/images/phase1mcu.webp','/images/phase2mcu.webp','/images/phase3mcu.webp','/images/phase4mcu.webp','/images/spiderversemcu.webp','/images/phase4mcu2.webp','/images/phase5mcu.webp','/images/foxversemcu.webp','/images/phase5mcu2.webp','/images/phase6mcu.webp'],
-    release:['/images/phase1mcu.webp','/images/phase2mcu.webp','/images/phase3mcu.webp','/images/phase4mcu.webp','/images/spiderversemcu.webp','/images/phase4mcu2.webp','/images/phase5mcu.webp','/images/foxversemcu.webp','/images/phase5mcu2.webp','/images/phase6mcu.webp']};
+  var ARTS={first:['/images/phase1mcu.webp','/images/mcuphase2.webp','/images/mcuphase3.webp','/images/mcuphase4.webp','/images/spiderversemcu.webp','/images/mcuphase4continued.webp','/images/mcuphase5.webp','/images/foxversemcu.webp','/images/mcuphase5continued.webp','/images/mcuphase6.webp'],
+    rewatch:['/images/phase1mcu.webp','/images/mcuphase2.webp','/images/mcuphase3.webp','/images/mcuphase4.webp','/images/spiderversemcu.webp','/images/mcuphase4continued.webp','/images/mcuphase5.webp','/images/foxversemcu.webp','/images/mcuphase5continued.webp','/images/mcuphase6.webp'],
+    release:['/images/phase1mcu.webp','/images/mcuphase2.webp','/images/mcuphase3.webp','/images/mcuphase4.webp','/images/spiderversemcu.webp','/images/mcuphase4continued.webp','/images/mcuphase5.webp','/images/foxversemcu.webp','/images/mcuphase5continued.webp','/images/mcuphase6.webp']};
   function artEre(era,i){ return ((ARTS[MODE]||ARTS.first)[CG_OPT.rang(era,i)-1])||eraArt(era); }
 
   function plaque(era,i){

@@ -31,3 +31,4 @@ Le dessin est dans `_proto/cinema/` (`notes/22-cinema.md`). Le style plat, lui, 
 - Cadre, filigrane ou marge dans un visuel : ça se corrige dans l'image, pas en CSS.
 - Une image renommée ou oubliée ne lève rien : contrôler `naturalWidth === 0` au navigateur.
 - DC : le DCEU est `TERRE-TUD13`, l'Arrowverse `TERRE-1` puis `TERRE-PRIME` après l'événement.
+- **Marvel : une image par série, pas par saison** (Niko, 29 décembre 2026) : la saison 1 pour les séries Defenders, `agentsofshield` et `agentcarter` pour les leurs. Loki et What If…? gardent une image par saison, il ne les a pas citées.
