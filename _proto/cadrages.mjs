@@ -4,12 +4,13 @@
    d'un 16/9. Centrée d'office, elle tombait à côté de Katara, Toph et Zuko
    (Niko, 29 décembre 2026). `cadrages.json` dit donc où regarder :
 
-       "bookonewater": [21, "a1b2c3d4e5"]
-                        │    └ empreinte du fichier : image remplacée, cadrage à revoir
-                        └ `object-position` horizontal, en %
+       "bookonewater": [26, 1.545, "51d839b6a7"]
+                        │   │      └ empreinte du fichier : image remplacée, cadrage à revoir
+                        │   └ largeur / hauteur de l'image
+                        └ place du personnage dans la LARGEUR (0 à gauche, 100 à droite)
 
-   Poser ou revoir un cadrage, où 24 est la place du personnage dans la LARGEUR de
-   l'image (0 à gauche, 100 à droite) :
+   La même table sert à la bannière (`css()`) et au billet de l'accueil (`accueil()`),
+   dont le cadre est presque carré. Poser ou revoir un cadrage :
 
        node _proto/cadrages.mjs bookonewater 24
 
@@ -31,19 +32,30 @@ const image = n => new URL(`../images/${n}.webp`, import.meta.url);
 const lire = () => JSON.parse(readFileSync(TABLE, 'utf8'));
 const empreinte = n => createHash('md5').update(readFileSync(image(n))).digest('hex').slice(0, 10);
 const TEL = 390 / 844;
+/* `object-position` horizontal qui amène le point `f` au milieu d'un cadre de rapport `r` ; redit dans `avance()` d'`e-accueil.html` */
+const position = (f, a, r) => a <= r ? 50 : Math.round(100 * Math.max(0, Math.min(1, (f / 100 * a - r / 2) / (a - r))));
 const dehors = n => /^https:/.test(n);
 /* le nom d'une image dans la table, d'après son `src` ; la même règle dans `verifier.mjs` */
 const nomDe = u => dehors(u) ? u : (/([\w.-]+)\.webp/.exec(u) || [])[1];
 
 /* La variable est lue par `.stn-img img` (c.css, b.css, lignes.css) et `.f-dec` (fiche.css). */
-export const css = () => Object.entries(lire()).filter(([, [x]]) => x !== 50)
-  .map(([n, [x]]) => `:is(.stn-img img,.f-dec)${dehors(n) ? `[src="${n}"]` : `[src*="/${n}.webp"]`}{--cx:${x}%}`).join('\n') + '\n';
+export const css = () => Object.entries(lire()).map(([n, [f, a]]) => [n, position(f, a, TEL)]).filter(([, x]) => x !== 50)
+  .map(([n, x]) => `:is(.stn-img img,.f-dec)${dehors(n) ? `[src="${n}"]` : `[src*="/${n}.webp"]`}{--cx:${x}%}`).join('\n') + '\n';
 
-export const defauts = () => Object.entries(lire()).flatMap(([n, [, e]]) => dehors(n) ? [] :
+export const defauts = () => Object.entries(lire()).flatMap(([n, [, , e]]) => dehors(n) ? [] :
   !existsSync(image(n)) ? [`cadrages.json : images/${n}.webp n'existe plus, retirer sa ligne`]
     : empreinte(n) !== e ? [`images/${n}.webp a changé : revoir son cadrage (node _proto/cadrages.mjs ${n} <0-100>)`] : []);
 
 export const noms = () => Object.keys(lire());
+
+/* L'accueil : chaque image de `ERES` part avec sa place et son rapport, « chemin|26 1.545 ». */
+export function accueil(html, manque) {
+  const t = lire();
+  return html.replace(/var ERES=\{.*?\};/, m => m.replace(/"\/images\/([\w.-]+)\.webp"/g, (u, n) => {
+    if (!t[n]) { manque(`image d'ère de l'accueil sans cadrage : node _proto/cadrages.mjs ${n} <0-100>`); return u; }
+    return `"/images/${n}.webp|${t[n][0]} ${t[n][1]}"`;
+  }));
+}
 
 /* Chaque univers, chaque parcours, au téléphone : les bannières sans ligne. */
 async function parcours() {
@@ -77,9 +89,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!dehors(n) && !existsSync(image(n)) || v === undefined || !(f >= 0 && f <= 100)) { console.error('node _proto/cadrages.mjs <image sans .webp> <0-100>'); process.exit(1); }
   if (dehors(n)) { console.error('image d\'un autre site : écrire sa ligne à la main dans cadrages.json'); process.exit(1); }
   const t = spawnSync('py', ['-c', 'import sys;from PIL import Image;print(*Image.open(sys.argv[1]).size)', fileURLToPath(image(n))], { encoding: 'utf8' });
-  const [l, h] = t.stdout.trim().split(' ').map(Number), r = l / h;
-  const x = r <= TEL ? 50 : Math.round(100 * Math.max(0, Math.min(1, (f / 100 * r - TEL / 2) / (r - TEL))));
-  const table = { ...lire(), [n]: [x, empreinte(n)] };
+  const [l, h] = t.stdout.trim().split(' ').map(Number), a = +(l / h).toFixed(3);
+  const table = { ...lire(), [n]: [f, a, empreinte(n)] };
   writeFileSync(TABLE, '{\n' + Object.keys(table).sort().map(k => `${JSON.stringify(k)}: ${JSON.stringify(table[k])}`).join(',\n') + '\n}\n');
-  console.log(`${n} : ${x} %`);
+  console.log(`${n} : ${f} %`);
 }

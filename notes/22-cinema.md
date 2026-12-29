@@ -29,7 +29,7 @@ Il habille les pages existantes : données, moteur, URL et clés du navigateur n
 - **La Descente** : le haut (`.tete`), la recherche, la plaque du Nexus et son billet (`.gare`), puis les lignes. Dessin dans `descente.css` (préfixe `Z*`, le plus fort), moteur dans `CG_PLAN` d'`e-accueil.html`.
 - Les cases `.slot` de `.ici` restent **la source** (texte, mois, chiffres, bouton) : `CG_PLAN` les lit, puis les remplace par les rangées avant le premier affichage. Un script qui cherche une case après coup vise `.cel[data-u]`.
 - **Ligne du billet et plan du haut : parcouru en couleur (noir sur le billet), le reste en blanc cerné de noir** (Niko, 28 décembre 2026) : le gris se perdait sur certains univers. Pas de code d'univers sur l'image du billet, le nom et la couleur suffisent.
-- Image du billet : table `ERES`, une par station de `E`, même ordre (« chemin\|cadrage » pour une image à recadrer). `cablage.mjs` compte.
+- Image du billet : table `ERES`, une par station de `E`, même ordre (le cadrage vient de `cadrages.json`, posé à la publication ; `avance()` le calcule pour le cadre). `cablage.mjs` compte.
 - Véhicule d'une ligne : table `VEH` (fichier, largeur, hauteur) ; sans silhouette, le petit train.
 - La grosse sortie passe sous les timelines, avant les questions. Barre du bas : un tronçon par univers, de largeur égale, sans véhicule.
 - **Jamais d'`overflow:hidden` sur `<body>`** : il devient une zone de défilement et le bandeau collant part en haut de la page. Le verrou du menu ouvert est sur `<html>`.

@@ -27,7 +27,7 @@ import { readFileSync, readdirSync, writeFileSync as poser, mkdirSync, existsSyn
 import { createHash } from 'node:crypto';
 import { survol, TACTILE } from './tactile.mjs';
 import { alleger } from './images-legeres.mjs';
-import { defauts as cadragesPerimes } from './cadrages.mjs';
+import { defauts as cadragesPerimes, accueil as cadrerAccueil } from './cadrages.mjs';
 import { CONTRASTES } from './contrastes.mjs';
 // tout ce qui sort passe par là : les `:hover` y sont réservés à la souris
 function writeFileSync(f, c, ...o) {
@@ -1014,7 +1014,7 @@ function publier(route, langue) {
   }
 
   // 9. les images à la taille où elles s'affichent
-  h = alleger(h);
+  h = cadrerAccueil(alleger(h), m => problemes.push(`${c.sortie} : ${m}`));
 
   // 10. le dessin « Cinéma » : bandeau, menu, pied et haut de page (cinema.mjs)
   MENTIONS[langue] = MENTIONS[langue] || (h.match(/<div class="legal">([\s\S]*?)<br\/>/) || [])[1];

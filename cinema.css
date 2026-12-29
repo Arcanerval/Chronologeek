@@ -2099,7 +2099,7 @@ html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket:focus-visible{outline:3
 html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket::before,html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket::after{display:none!important}
 html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket :is(.t-k,.t-nm,.t-st,.t-pc){color:var(--k)!important;opacity:1!important}
 .bil-im{grid-row:1/3!important;grid-column:1!important;align-self:stretch!important;position:relative!important;border-right:3px solid #0e0e10!important;overflow:hidden!important;background:#1b1b20!important}
-.bil-im img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--cad,center 25%)!important}
+.bil-im img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--cad,center 25%)!important;transform:scale(var(--zoom,1))!important;transform-origin:var(--cad,center 25%)!important}
 html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket .t-txt{grid-column:2!important;align-self:end!important;padding:14px 0 0!important}
 html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket .t-nm{font-size:34px!important;line-height:.95!important;margin:3px 0 4px!important}
 html[lang][lang]:not(#z#y#x#w#v#u):not(#t) .gare .ticket .t-st{white-space:normal!important;text-wrap:balance!important}
@@ -2440,6 +2440,7 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/dceu.webp"]{--cx:49%}
 :is(.stn-img img,.f-dec)[src*="/dcorigins.webp"]{--cx:48%}
 :is(.stn-img img,.f-dec)[src*="/dcu.webp"]{--cx:47%}
+:is(.stn-img img,.f-dec)[src*="/elseworldsafterevent.webp"]{--cx:54%}
 :is(.stn-img img,.f-dec)[src*="/eraofdecline.webp"]{--cx:3%}
 :is(.stn-img img,.f-dec)[src*="/eraofhyrulesrebirth.webp"]{--cx:64%}
 :is(.stn-img img,.f-dec)[src*="/eraoflightanddark.webp"]{--cx:49%}
@@ -2503,6 +2504,7 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/skullislandera.webp"]{--cx:12%}
 :is(.stn-img img,.f-dec)[src*="/skyera.webp"]{--cx:51%}
 :is(.stn-img img,.f-dec)[src*="/spiderversemcu.webp"]{--cx:53%}
+:is(.stn-img img,.f-dec)[src*="/supermanorigins.webp"]{--cx:46%}
 :is(.stn-img img,.f-dec)[src*="/texas1.webp"]{--cx:36%}
 :is(.stn-img img,.f-dec)[src*="/texas2.webp"]{--cx:60%}
 :is(.stn-img img,.f-dec)[src*="/threetimelineszelda.webp"]{--cx:58%}

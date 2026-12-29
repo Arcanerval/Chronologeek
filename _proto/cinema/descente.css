@@ -59,7 +59,7 @@ Z* .gare .ticket:focus-visible{outline:3px solid var(--k);outline-offset:-7px}
 Z* .gare .ticket::before,Z* .gare .ticket::after{display:none}
 Z* .gare .ticket :is(.t-k,.t-nm,.t-st,.t-pc){color:var(--k);opacity:1}
 .bil-im{grid-row:1/3;grid-column:1;align-self:stretch;position:relative;border-right:3px solid #0e0e10;overflow:hidden;background:#1b1b20}
-.bil-im img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--cad,center 25%)}
+.bil-im img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--cad,center 25%);transform:scale(var(--zoom,1));transform-origin:var(--cad,center 25%)}
 Z* .gare .ticket .t-txt{grid-column:2;align-self:end;padding:14px 0 0}
 Z* .gare .ticket .t-nm{font-size:34px;line-height:.95;margin:3px 0 4px}
 Z* .gare .ticket .t-st{white-space:normal;text-wrap:balance}

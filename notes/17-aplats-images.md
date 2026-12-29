@@ -28,7 +28,7 @@ Le dessin est dans `_proto/cinema/` (`notes/22-cinema.md`). Le style plat, lui, 
 - `alt` = le titre quand l'image montre l'œuvre (`esc(e.title)`), `alt=""` quand elle décore ou retombe sur une bannière.
 - Pas de `width`/`height` sur les vignettes : `.bu-fig` réserve déjà la place.
 - Détourage : réduire en alpha prémultiplié, sinon halo clair. Ne pas ré-encoder un WebP déjà à la bonne taille.
-- **Au téléphone, une bannière d'ère se centre sur son personnage ou son élément principal, dans toutes les timelines** (Niko, 29 décembre 2026) : l'écran n'en montre qu'un quart en largeur. Image d'ère neuve ou remplacée : `node _proto/cadrages.mjs <image> <0-100>` (place du personnage dans la largeur), table `cadrages.json`. La publication bloque sur un oubli ou une image changée ; `--parcours` contrôle aussi « Je revois » et l'ordre de sortie.
+- **Au téléphone, une bannière d'ère se centre sur son personnage ou son élément principal, dans toutes les timelines** (Niko, 29 décembre 2026) : l'écran n'en montre qu'un quart en largeur. Image d'ère neuve ou remplacée : `node _proto/cadrages.mjs <image> <0-100>` (place du personnage dans la largeur), table `cadrages.json`. Le billet de reprise de l'accueil suit la même table, à toutes les largeurs, et grossit l'image quand le personnage est trop près du bord. La publication bloque sur un oubli ou une image changée ; `--parcours` contrôle aussi « Je revois » et l'ordre de sortie.
 - Cadre, filigrane ou marge dans un visuel : ça se corrige dans l'image, pas en CSS.
 - Une image renommée ou oubliée ne lève rien : contrôler `naturalWidth === 0` au navigateur.
 - DC : le DCEU est `TERRE-TUD13`, l'Arrowverse `TERRE-1` puis `TERRE-PRIME` après l'événement.
