@@ -11,7 +11,7 @@
 - Badges « dernière entrée d'une ère » : `idsRelease` et `descRelease` chez Star Wars, `SUITE` ailleurs.
 - Les accroches par parcours se masquent toutes, puis on rallume la bonne (chez Marvel, le bloc vient après `.itag`).
 
-**Avatar Legends** : en découverte, Yangchen, Kyoshi et Roku viennent après la série, en flashback. Encres numérotées par le rejeu (`ENCRE`, `--eraN`). L'ère « Pavi & Nisha » (nom de Niko) porte *Les Sept Refuges* ; sa saison 2 s'y ajoute avec son `{ref}`. Une ère de plus = `--eraN` et une image dans les deux listes d'`ARTS`.
+**Avatar Legends** : en découverte, Yangchen, Kyoshi et Roku viennent après la série, en flashback. Encres numérotées par le rejeu (`ENCRE`, `--eraN`). L'ère « Pavi & Nisha » (nom de Niko) porte *Les Sept Refuges* ; sa saison 2 s'y ajoute avec son `{ref}`. Une ère de plus = `--eraN` et une image dans les deux listes d'`ARTS`. **Korra** : titre « La Légende de Korra », le livre entre parenthèses après la saison (« Saison 1 (Livre 1 : L'Air) », Niko, 29 décembre 2026) ; les quatre anciennes fiches mènent à la fiche unique par `DEMENAGEES`.
 
 **Jurassic World** : le rewatch découpe *Camp Cretaceous* et *Chaos Theory* autour des films (`covers:["jw-cc"]`, chaque morceau a sa `rt`).
 

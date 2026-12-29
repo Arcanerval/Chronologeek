@@ -393,7 +393,7 @@ export async function api(chemin, cle) {
    premier épisode quand le libellé en nomme un : c'est lui qui date un
    morceau, jamais la saison. */
 // « Épisode 2 » sans saison : une série qui n'en a qu'une
-const LIT_SAISON = t => /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+)?.*)?\s*$/i.exec(t)
+const LIT_SAISON = t => /^\s*(?:Saison|Season)\s+(\d+)(?:\s+(?:Épisodes?|Episodes?)\s*(\d+)?.*)?\s*(?:\(.*\))?\s*$/i.exec(t)
   || (m => m && [t, 1, m[1]])(/^\s*(?:Épisodes?|Episodes?)\s+(\d+)(?:\s*[-–]\s*\d+)?\s*(?:\(.*\))?\s*$/i.exec(t));
 export function saisonDe(x, s) {
   for (const t of x.subitems || []) {

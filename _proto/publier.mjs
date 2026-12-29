@@ -1222,7 +1222,9 @@ const DEMENAGEES = { starwars: [
   ...[1, 2, 3, 4, 5, 6].flatMap(n => [[`tales-of-the-jedi-episode-${n}`, 'tales-of-the-jedi', `sw-toj${n}`], [`tales-of-the-empire-episode-${n}`, 'tales-of-the-empire', `sw-toe${n}`]]),
   ['tales-of-the-underworld-episode-1', 'tales-of-the-underworld', 'sw-totu1'], ['tales-of-the-underworld-episodes-2-3', 'tales-of-the-underworld', 'sw-totu23'],
   ['rebels-series-finale-epilogue', 'rebels', 'sw-rebels-ep'],
-] };
+], avatar: [
+  ['one-air', '1-l-air'], ['two-spirits', '2-les-esprits'], ['three-change', '3-le-changemen'], ['four-balance', '4-l-equilibre'],
+].map(([v, id]) => [`the-legend-of-korra-book-${v}`, 'the-legend-of-korra', `avt-la-legende-de-korra-livre-${id}`]) };
 {
   // Le menu, le pied et le CSS sont ceux de la page Star Wars tout juste écrite.
   const ch = {};

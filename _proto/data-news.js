@@ -248,7 +248,7 @@ window.CG_NEWS = {
         title:"Masters of the Elements Vol.1 : Off Duty", meta:"290 BG", vo:true,
         txt:"Ajouté à la timeline Avatar Legends, en 290 BG, juste après "+
             "The Shadow of Kyoshi.",
-        img:"/images/mastersoftheelements.webp",
+        img:"/images/mastersoftheelementsavatar.webp",
         href:"e-avatar.html#avt-masters-of-the-elements-off-duty",
         cta:"Voir dans la timeline" },
 
