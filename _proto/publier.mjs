@@ -430,10 +430,10 @@ const IMAGES = Object.fromEntries(LANGUES.map(langue => [langue,
 /* ── Le bloc PWA, identique sur toutes les pages en ligne ───────────────── */
 
 const PWA = [
-  '<link rel="icon" type="image/png" href="/images/icon-192.png"/>',
+  '<link rel="icon" type="image/png" href="/images/favicon.png"/>',
   '<link rel="manifest" href="/manifest.json"/>',
   '<meta name="theme-color" content="#131215"/>',
-  '<link rel="apple-touch-icon" href="/images/icon-192.png"/>',
+  '<link rel="apple-touch-icon" href="/images/icon-192.png?v=2"/>',
   '<meta name="apple-mobile-web-app-capable" content="yes"/>',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>',
   '<meta name="apple-mobile-web-app-title" content="Chronologeek"/>',

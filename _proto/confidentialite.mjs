@@ -217,7 +217,7 @@ ${TETE_REGLAGES}
 <meta property="og:url" content="${site}${moi}"/>
 <meta property="og:image" content="${site}/images/og-banner.webp"/>
 <meta property="og:locale" content="${{ fr: 'fr_FR', en: 'en_US', es: 'es_ES', pt: 'pt_BR' }[langue]}"/>
-<link rel="icon" type="image/png" href="/images/icon-192.png"/>
+<link rel="icon" type="image/png" href="/images/favicon.png"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#131215"/>
 <link rel="stylesheet" href="/works/fiche.css"/>

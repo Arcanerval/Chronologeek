@@ -378,7 +378,7 @@ ${['en', 'fr', 'es', 'pt'].map(l => `<link rel="alternate" hreflang="${l}" href=
 <meta property="og:image:alt" content="${esc(film)}"/>
 <meta property="og:locale" content="${LOCALES[langue]}"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" type="image/png" href="/images/icon-192.png"/>
+<link rel="icon" type="image/png" href="/images/favicon.png"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#131215"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>

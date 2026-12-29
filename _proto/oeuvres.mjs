@@ -656,7 +656,7 @@ ${TETE_REGLAGES}
 ${img ? `<meta property="og:image" content="${esc(img)}"/>\n<meta property="og:image:alt" content="${esc(titre)}"/>\n` : ''}<meta property="og:locale" content="${LOC[langue]}"/>
 ${Object.keys(LOC).filter(l => l !== langue).map(l => `<meta property="og:locale:alternate" content="${LOC[l]}"/>`).join('\n')}
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" type="image/png" href="/images/icon-192.png"/>
+<link rel="icon" type="image/png" href="/images/favicon.png"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#131215"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>

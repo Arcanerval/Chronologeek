@@ -138,7 +138,7 @@ export function erreur404({ racine, langue, urls }) {
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,follow"/>
 <title>${esc(t.titre)} | Chronologeek</title>
-<link rel="icon" type="image/png" href="/images/icon-192.png"/>
+<link rel="icon" type="image/png" href="/images/favicon.png"/>
 <meta name="theme-color" content="#131215"/>
 <style>${POLICES}${CSS}</style>
 </head>
