@@ -111,8 +111,9 @@ T* .rp-t .cut dt{text-wrap:balance;font:800 21px/1.15 var(--bs);color:#fffdf7;te
 T* .rp-t .cut dd{font-size:16px;line-height:1.55;color:rgba(255,253,247,.84);text-align:center;text-wrap:pretty;margin:0;max-width:none}
 T* .rp-t .bref-l{list-style-position:inside;text-align:center;padding:0;margin:12px 0}
 /* la FAQ : la ligne à stations des questions de l'accueil, à la couleur de l'univers */
-/* « Spoilers » : rouge partout, sur sa plaque noire quand le bouton ouvert prend la couleur de l'univers */
-T* .rpb small{margin-top:-5px;padding:3px 8px 2px;border-radius:3px;background:#0e0e10;font:900 20px/1 var(--bs);letter-spacing:.04em;text-transform:uppercase;color:#ff3b30}
+/* « Spoilers » : rouge partout ; la plaque noire seulement quand le bouton ouvert prend la couleur de l'univers */
+T* .rpb small{margin-top:-5px;padding:3px 8px 2px;border-radius:3px;font:900 20px/1 var(--bs);letter-spacing:.04em;text-transform:uppercase;color:#ff3b30}
+T* .rpb[aria-expanded=true] small{background:#0e0e10}
 T* .rp-t .faq-l{margin:14px 0 0;text-align:left;interpolate-size:allow-keywords}
 T* .faq-l details{position:relative;margin:0;padding:0 0 0 58px;border:0;background:none}
 T* .faq-l details::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:6px;background:var(--uni)}

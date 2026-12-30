@@ -603,7 +603,8 @@ html[lang][lang]:not(#z#y#x) .rp-t .cut{display:block!important;border:0!importa
 html[lang][lang]:not(#z#y#x) .rp-t .cut dt{text-wrap:balance!important;font:800 21px/1.15 var(--bs)!important;color:#fffdf7!important;text-align:center!important;margin:0 0 3px!important}
 html[lang][lang]:not(#z#y#x) .rp-t .cut dd{font-size:16px!important;line-height:1.55!important;color:rgba(255,253,247,.84)!important;text-align:center!important;text-wrap:pretty!important;margin:0!important;max-width:none!important}
 html[lang][lang]:not(#z#y#x) .rp-t .bref-l{list-style-position:inside!important;text-align:center!important;padding:0!important;margin:12px 0!important}
-html[lang][lang]:not(#z#y#x) .rpb small{margin-top:-5px!important;padding:3px 8px 2px!important;border-radius:3px!important;background:#0e0e10!important;font:900 20px/1 var(--bs)!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#ff3b30!important}
+html[lang][lang]:not(#z#y#x) .rpb small{margin-top:-5px!important;padding:3px 8px 2px!important;border-radius:3px!important;font:900 20px/1 var(--bs)!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#ff3b30!important}
+html[lang][lang]:not(#z#y#x) .rpb[aria-expanded=true] small{background:#0e0e10!important}
 html[lang][lang]:not(#z#y#x) .rp-t .faq-l{margin:14px 0 0!important;text-align:left!important;interpolate-size:allow-keywords!important}
 html[lang][lang]:not(#z#y#x) .faq-l details{position:relative!important;margin:0!important;padding:0 0 0 58px!important;border:0!important;background:none!important}
 html[lang][lang]:not(#z#y#x) .faq-l details::before{content:''!important;position:absolute!important;left:11px!important;top:0!important;bottom:0!important;width:6px!important;background:var(--uni)!important}
@@ -2411,12 +2412,12 @@ html[lang][lang]:not(#z#y#x#w#v#u)[data-cg-calme] :is(*,*::before,*::after){anim
 html[lang][lang]:not(#z#y#x#w#v#u)[data-cg-calme] *::before,html[lang][lang]:not(#z#y#x#w#v#u)[data-cg-calme] *::after{animation:none!important;transition:none!important}
 html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
  
-:is(.stn-img img,.f-dec)[src*="/21century.webp"]{--cx:55%}
-:is(.stn-img img,.f-dec)[src*="/22century.webp"]{--cx:47%}
-:is(.stn-img img,.f-dec)[src*="/23century.webp"]{--cx:64%}
-:is(.stn-img img,.f-dec)[src*="/24century.webp"]{--cx:67%}
-:is(.stn-img img,.f-dec)[src*="/31century.webp"]{--cx:58%}
-:is(.stn-img img,.f-dec)[src*="/32century.webp"]{--cx:55%}
+:is(.stn-img img,.f-dec)[src*="/21century.webp"]{--cx:45%}
+:is(.stn-img img,.f-dec)[src*="/22century.webp"]{--cx:42%}
+:is(.stn-img img,.f-dec)[src*="/23century.webp"]{--cx:59%}
+:is(.stn-img img,.f-dec)[src*="/24century.webp"]{--cx:53%}
+:is(.stn-img img,.f-dec)[src*="/25century.webp"]{--cx:74%}
+:is(.stn-img img,.f-dec)[src*="/32century.webp"]{--cx:27%}
 :is(.stn-img img,.f-dec)[src*="/43century.webp"]{--cx:51%}
 :is(.stn-img img,.f-dec)[src*="/afterumbrella.webp"]{--cx:45%}
 :is(.stn-img img,.f-dec)[src*="/aliendistantfutureera.webp"]{--cx:12%}

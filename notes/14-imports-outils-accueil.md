@@ -28,7 +28,7 @@ Quatre langues dans le fichier, écrite avant `<section class="duo">`, avec `FAQ
 
 ## FAQ d'un univers (`faq-univers.mjs`, textes dans `_proto/faq/`)
 
-- Un bouton « FAQ · Spoilers » sous le guide, **dans tous les parcours, « Spoilers » en rouge** (Niko, 28 décembre 2026). Pas de `FAQPage`. L'option qui cache les bandes spoilers la retire (`fsp`).
+- Un bouton « FAQ · Spoilers » sous le guide, **dans tous les parcours, « Spoilers » en rouge** (Niko, 28 décembre 2026). Pas de `FAQPage`. L'option qui cache les bandes spoilers la retire (`fsp`). La plaque noire derrière « Spoilers » ne vient qu'au bouton ouvert : sur grand écran l'image du haut passe derrière le bouton fermé, et la plaque s'y voyait.
 - Quatre langues dans `_proto/faq/<cle>.mjs`, hors chaînes de traduction. **Seules les FAQ de `VALIDEES` sont publiées.**
 - Propositions pas encore relues par Niko : `propositions.mjs`, français seul. `node _proto/faq-univers.mjs`, puis serveur `faq` (port 8952) : elles se lisent dans les pages, rien n'en va dans les fichiers du site.
 - **Des questions globales** (Niko) : un concept de l'univers, un trou du scénario, une chose racontée hors écran. Jamais le résumé d'un évènement ni le sort d'un personnage (« D'où vient le virus ? » oui, « Comment Maul a-t-il survécu ? » non). Ni une question dont la réponse est déjà claire dans l'œuvre : on répond à ce qu'elle laisse dehors.
