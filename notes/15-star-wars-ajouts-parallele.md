@@ -39,3 +39,4 @@
 - Repère de placement : il tombe dans l'ordre de sortie (`PLACE` et `sansPlace()` de `detailler-sortie.mjs`, qui gardent `nc`).
 - Posé sur Star Wars, Marvel, Avatar Legends, The Walking Dead, Jurassic World (rewatch seulement, dans `erasRewatch`), Resident Evil, Borderlands (`construire-borderlands.mjs`, `drop:['tags']` pour la sortie). Les notes sont de Niko.
 - **Sur une autre page** : recopier `row()`, la légende `.marks`, la règle `.ft.prl`, l'encadré et ses traductions ES/PT. TWD et Resident Evil sont génériques : `"parallel"` dans `markLabels` et `--m-parallel` suffisent.
+- **Dragon Age** (Niko, 30 décembre 2026) : posé sur neuf œuvres, DLC compris, où la note dit d'abord quand y jouer. En reprise, `tags:["parallel"]` dans le `{ref}` retire le flashback et garde le repère. L'ordre de sortie n'a ni l'un ni l'autre.

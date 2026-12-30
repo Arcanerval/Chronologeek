@@ -229,7 +229,10 @@ export const DA_TRADUCTIONS = [
   ['How to read this', 'Repères de lecture'],
   ['The Calendar', 'Le calendrier'],
   ['What&#x27;s left out and why?', 'Ce qui est écarté et pourquoi'],
-  ['Flashbacks and DLC placement', 'Les flashbacks et le placement des DLC'],
+  ['Flashbacks, parallels and DLC placement', 'Les flashbacks, les parallèles et le placement des DLC'],
+  ['Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.',
+   'D’autres se déroulent en même temps qu’un média qui les précède : comme on ne peut pas regarder les deux à la fois, ils sont marqués EN PARALLÈLE et détaillés pour mieux comprendre la timeline.'],
+  ['PARALLEL', 'EN PARALLÈLE'],
   ['Some events work better as a FLASHBACK because they spoil details from the games or gives your character an unnatural omniscience that can break immersion.',
    'Certains événements se comprennent mieux en FLASHBACK, parce qu\'ils dévoilent des détails des jeux ou donnent à votre personnage une omniscience contre nature qui peut casser l\'immersion.'],
   ['DLC placement was studied to be the best possible with the flow of the games.',
@@ -365,6 +368,10 @@ export const DA_TRADUCTIONS = [
   ['Until the end of Act 2 (quest Wicked Eyes and Wicked Hearts)',
    'Jusqu\'à la fin de l\'acte 2 (quête « Yeux Sombres et Cœur Cruel »)'],
   ['Act 3 and endgame', 'Acte 3 et fin du jeu'],
+  ['During Dragon Age II', 'Pendant Dragon Age II'],
+  ['During Dragon Age II between Act 2 and 3', 'Pendant Dragon Age II, entre les actes 2 et 3'],
+  ['During Asunder', 'Pendant Asunder'],
+  ['During and after Inquisition', 'Pendant et après Inquisition'],
 
   /* ── les vingt-huit résumés ───────────────────────────────────────
      Ceux du document de Niko et ceux récoltés au wiki, dans l'ordre de

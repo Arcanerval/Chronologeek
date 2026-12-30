@@ -20,7 +20,9 @@ export default {
     "Este guia segue a ordem em que as obras foram lançadas, de 2009 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "Three main calendars exist in this world but the most common is the Chantry calendar, which measures time in &quot;Ages&quot;. Each age lasts 100 years, the current Age is the Dragon Age (got it ?), the ninth since the founding of the Chantry and the crowning of Justinia I the first Divine giving the first Age its name.":
     "Existem três calendários principais neste mundo, mas o mais comum é o da Chantria, que mede o tempo em “Eras”. Cada era dura 100 anos; a atual é a Era do Dragão (sacou?), a nona desde a fundação da Chantria e a coroação de Justinia I, a primeira Divina, que deu nome à primeira Era.",
-  "Flashbacks and DLC placement": "Flashbacks e posição dos DLC",
+  "Flashbacks, parallels and DLC placement": "Flashbacks, paralelos e posição dos DLC",
+  "Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
+    "Outros acontecem ao mesmo tempo que uma obra anterior e, como não dá para assistir aos dois ao mesmo tempo, são marcados EM PARALELO e detalhados para você entender melhor a cronologia.",
   "Some events work better as a FLASHBACK because they spoil details from the games or gives your character an unnatural omniscience that can break immersion.":
     "Alguns acontecimentos funcionam melhor como FLASHBACK porque revelam detalhes dos jogos ou dão ao seu personagem uma onisciência pouco natural que pode quebrar a imersão.",
   "DLC placement was studied to be the best possible with the flow of the games.": "A posição dos DLC foi estudada para se encaixar o melhor possível no ritmo dos jogos.",
@@ -68,6 +70,11 @@ export default {
   "Act 3": "Ato 3",
   "Until the end of Act 2 (quest Wicked Eyes and Wicked Hearts)": "Até o fim do Ato 2 (missão Wicked Eyes and Wicked Hearts)",
   "Act 3 and endgame": "Ato 3 e fim do jogo",
+  "During Dragon Age II": "Durante Dragon Age II",
+  "During Dragon Age II between Act 2 and 3": "Durante Dragon Age II, entre os Atos 2 e 3",
+  "During Asunder": "Durante Asunder",
+  "During and after Inquisition": "Durante e depois de Inquisition",
+  "PARALLEL": "EM PARALELO",
   "Early to endgame": "Do começo ao fim do jogo",
   "Play or download here": "Jogue ou baixe aqui",
   "The Stone Prisoner is downloadable content for Dragon Age: Origins. The Stone Prisoner refers to the titular character of this downloadable content, Shale.":

@@ -3970,15 +3970,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-dark-fortress"/>
     <image:image><image:loc>https://chronologeek.app/images/darkfortress.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/works/dragonage/tevinter-nights</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/works/dragonage/dragon-age-absolution</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
@@ -3987,6 +3978,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-absolution"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
     <image:image><image:loc>https://chronologeek.app/images/absolution.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/works/dragonage/tevinter-nights</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/dragonage/dragon-age-the-missing</loc>
     <lastmod>2026-12-30</lastmod>
@@ -11554,15 +11554,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-dark-fortress"/>
     <image:image><image:loc>https://chronologeek.app/images/darkfortress.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-absolution</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
@@ -11571,6 +11562,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-absolution"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
     <image:image><image:loc>https://chronologeek.app/images/absolution.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-missing</loc>
     <lastmod>2026-12-30</lastmod>
@@ -19138,15 +19138,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-dark-fortress"/>
     <image:image><image:loc>https://chronologeek.app/images/darkfortress.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/es/obras/dragonage/tevinter-nights</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/es/obras/dragonage/dragon-age-absolution</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
@@ -19155,6 +19146,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-absolution"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
     <image:image><image:loc>https://chronologeek.app/images/absolution.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/es/obras/dragonage/tevinter-nights</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/dragonage/dragon-age-the-missing</loc>
     <lastmod>2026-12-30</lastmod>
@@ -26722,15 +26722,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-dark-fortress"/>
     <image:image><image:loc>https://chronologeek.app/images/darkfortress.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/pt/obras/dragonage/tevinter-nights</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
-    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/pt/obras/dragonage/dragon-age-absolution</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
@@ -26739,6 +26730,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-absolution"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-absolution"/>
     <image:image><image:loc>https://chronologeek.app/images/absolution.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/pt/obras/dragonage/tevinter-nights</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/tevinter-nights"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/tevinter-nights"/>
+    <image:image><image:loc>https://chronologeek.app/images/tevinternights.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/dragonage/dragon-age-the-missing</loc>
     <lastmod>2026-12-30</lastmod>

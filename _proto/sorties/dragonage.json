@@ -119,12 +119,16 @@
     "rel": "2011",
     "drop": [
      "tags",
-     "faq.watch"
+     "faq.watch",
+     "note"
     ]
    },
    {
     "ref": "da-assassin-1",
-    "rel": "2011"
+    "rel": "2011",
+    "drop": [
+     "note"
+    ]
    },
    {
     "ref": "da-asunder-1",
@@ -165,7 +169,8 @@
     "rel": "2014",
     "drop": [
      "tags",
-     "faq.read"
+     "faq.read",
+     "note"
     ]
    },
    {
@@ -223,7 +228,8 @@
     "ref": "da-tevinter-1",
     "rel": "2020",
     "drop": [
-     "tags"
+     "tags",
+     "note"
     ]
    },
    {

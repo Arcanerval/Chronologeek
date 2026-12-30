@@ -22,7 +22,9 @@ export default {
     "Esta guía sigue el orden en que salieron las obras, de 2009 a hoy, pero puedes volver a una versión cronológica más arriba.",
   "Three main calendars exist in this world but the most common is the Chantry calendar, which measures time in &quot;Ages&quot;. Each age lasts 100 years, the current Age is the Dragon Age (got it ?), the ninth since the founding of the Chantry and the crowning of Justinia I the first Divine giving the first Age its name.":
     "En este mundo hay tres calendarios principales, pero el más común es el de la Capilla, que mide el tiempo en «Eras». Cada era dura 100 años; la actual es la Era del Dragón (¿lo pillas?), la novena desde la fundación de la Capilla y la coronación de Justinia I, la primera Divina, que dio nombre a la primera Era.",
-  "Flashbacks and DLC placement": "Flashbacks y ubicación de los DLC",
+  "Flashbacks, parallels and DLC placement": "Flashbacks, paralelos y ubicación de los DLC",
+  "Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
+    "Otros ocurren al mismo tiempo que una obra anterior y, como no puedes ver las dos a la vez, están marcados EN PARALELO y se detallan para que entiendas mejor la cronología.",
   "Some events work better as a FLASHBACK because they spoil details from the games or gives your character an unnatural omniscience that can break immersion.":
     "Algunos acontecimientos funcionan mejor como FLASHBACK porque destripan detalles de los juegos o dan a tu personaje una omnisciencia poco natural que puede romper la inmersión.",
   "DLC placement was studied to be the best possible with the flow of the games.": "La ubicación de los DLC se ha estudiado para encajar lo mejor posible con el ritmo de los juegos.",
@@ -80,6 +82,11 @@ export default {
   "Act 3": "Acto 3",
   "Until the end of Act 2 (quest Wicked Eyes and Wicked Hearts)": "Hasta el final del Acto 2 (misión Wicked Eyes and Wicked Hearts)",
   "Act 3 and endgame": "Acto 3 y final del juego",
+  "During Dragon Age II": "Durante Dragon Age II",
+  "During Dragon Age II between Act 2 and 3": "Durante Dragon Age II, entre los actos 2 y 3",
+  "During Asunder": "Durante Asunder",
+  "During and after Inquisition": "Durante y después de Inquisition",
+  "PARALLEL": "EN PARALELO",
   "Early to endgame": "De principio a fin del juego",
   "Play or download here": "Juega o descárgalo aquí",
 
