@@ -61,6 +61,8 @@ P*[data-g=dc] [data-ligne=dcu] .ln-bg{background-position:97% top}
 P*[data-g=dcanimation] [data-ligne=dcau] .ln-bg{background-position:8% top}
 P*[data-g=dcanimation] [data-ligne=arkham] .ln-bg{background-position:96% top}
 }
+/* Star Trek, au téléphone : sur Kirk, le milieu coupait Pike et Burnham en deux (image `h` entière aussi) */
+@media(max-width:720px){P*[data-g=startrek] .ln-bg{background-position:10% top}}
 /* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
 P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
 /* l'arrêt et la date sont à hauteur du titre, pas au milieu de la liste d'épisodes : sur une œuvre à vingt

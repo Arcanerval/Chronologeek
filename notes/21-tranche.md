@@ -10,7 +10,6 @@
 - **Dragon Age au radar** tant qu'aucun jeu n'est daté.
 - **Avatar Legends avec un temps restant** : ses romans et comics n'ont pas de durée.
 - **`content-visibility:auto`** sur les lignes : casse tout saut vers une entrée, et la lenteur n'existe pas.
-- **Agrandir la bannière Star Trek** (576 × 324) : pas de meilleure source.
 - **Réglages** : parcours par défaut, thème clair, « À venir » allégé.
 - **Rien de flottant** (bouton Ko-fi compris), pas de Ko-fi hors du pied de page.
 - **Compte avec serveur, cookie de secours, IndexedDB** pour la progression.

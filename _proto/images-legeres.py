@@ -27,8 +27,8 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI.parent / 'images'
 REGISTRE = ICI / 'images-legeres.json'
 NOM = re.compile(r'/images/([A-Za-z0-9_.-]+)\.webp')
-# montages en trois bandes : au téléphone, chaque voie montre la sienne (`pages.css`)
-ENTIERES = {'dcmultivers', 'dcanimation'}
+# au téléphone, `pages.css` choisit l'endroit montré : une bande par voie (DC), Kirk (Star Trek)
+ENTIERES = {'dcmultivers', 'dcanimation', 'startrek'}
 FOND = re.compile(r'\.ln-bg\{[^}]*url\(/images/([A-Za-z0-9_.-]+)\.webp\)')
 
 
