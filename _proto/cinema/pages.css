@@ -50,6 +50,9 @@ P*[data-g=texte] main.cf{padding-top:92px}
 
 /* DC Animation : « DCAMU » a cinq lettres, l'étiquette des départs en attend quatre */
 @media(min-width:721px){P*[data-g=dcanimation] .dep .ln-code{font-size:18px}}
+/* idem sur la souche du billet, à toutes les largeurs */
+P*[data-g=dcanimation] [data-ligne=dcamu] .ticket .t-stub span{font-size:23px}
+@media(max-width:720px){P*[data-g=dcanimation] [data-ligne=dcamu] .ticket .t-stub span{font-size:16px}}
 /* DC et DC Animation, au téléphone : l'image du haut se décale sur la bande de la voie choisie. Le milieu
    est déjà celle du DCEU et du DCAMU. L'image `h` de ces deux pages est entière (`images-legeres.py`). */
 @media(max-width:720px){

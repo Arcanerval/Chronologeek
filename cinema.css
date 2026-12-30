@@ -1510,6 +1510,8 @@ html[lang][lang]:not(#z#y#x#w#v)[data-g=a-venir] .ln-hero>.wrap{padding-top:104p
 html[lang][lang]:not(#z#y#x#w#v)[data-g=texte] main.cf{padding-top:92px!important}
  }
  @media(min-width:721px){html[lang][lang]:not(#z#y#x#w#v)[data-g=dcanimation] .dep .ln-code{font-size:18px!important}}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=dcanimation] [data-ligne=dcamu] .ticket .t-stub span{font-size:23px!important}
+ @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=dcanimation] [data-ligne=dcamu] .ticket .t-stub span{font-size:16px!important}}
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=dc] [data-ligne=arrowverse] .ln-bg{background-position:1% top!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=dc] [data-ligne=dcu] .ln-bg{background-position:97% top!important}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=dcanimation] [data-ligne=dcau] .ln-bg{background-position:8% top!important}
