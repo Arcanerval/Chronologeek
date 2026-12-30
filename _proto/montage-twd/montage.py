@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """L'image du haut de The Walking Dead : Rick dans le troisième panneau (30 décembre 2026).
 
-    uv run --with opencv-python-headless --with pillow --with pymatting python _proto/montage-twd/montage.py <sortie.png>
+    uv run --with opencv-python-headless --with pillow --with pymatting python _proto/montage-twd/montage.py <sortie.png> '#ffffff'
+
+La couleur est celle des montants : blancs, comme les traits de DC, God of War et Jurassic World.
 
 Sources dans images/originaux/ : twd-montage-base.webp (les panneaux) et twd-montage-rick.webp.
 Le tracé suit le sabre et les cheveux de Michonne ; pymatting affine le bord.
@@ -65,4 +67,52 @@ r = r * (1 - t) + np.array([.60, .43, .26]) * t
 a = alpha[..., None]
 res = base.copy()
 res[z] = (devant * a + r * (1 - a))[z]
+
+# les montants : la part du montant dans chaque colonne, le tracé de ce qui en est visible, ses lignes
+A = {393: .6, **{x: 1 for x in range(394, 407)}, 407: .5}
+B = {792: .15, **{x: 1 for x in range(793, 806)}, 806: .95}
+C = {1195: .05, **{x: 1 for x in range(1196, 1207)}, 1207: .85, 1208: .4}
+MONTANTS = [
+    (A, [(390, -9), (411, -9), (411, 246), (390, 258)], 0, 262),
+    (B, [(790, -9), (811, -9), (811, 526), (806, 533), (805, 538), (806, 544), (811, 552), (811, 575), (802, 565),
+         (793, 551), (790, 546)], 0, 580),
+    (B, [(790, 599), (793, 601), (811, 612), (811, 668), (793, 673), (790, 675)], 596, 680),
+    (C, [(1190, -9), (1212, -9), (1212, 248), (1190, 243)], 0, 252),
+    ({**C, 1194: .4, 1195: .9}, [(1190, 612), (1195, 615), (1208, 620), (1212, 621), (1212, 708), (1195, 693),
+                                (1190, 689)], 610, 710),
+]
+OCRE = np.array([168, 120, 68]) / 255
+
+
+def repeint(img, couleur):
+    neuf = np.array([int(couleur.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)]) / 255
+    for cols, trace, y0, y1 in MONTANTS:
+        # le tracé, lissé en le dessinant huit fois plus grand
+        g = np.zeros(((y1 - y0) * 8, 40 * 8), np.uint8)
+        gx = min(cols) - 10
+        cv2.fillPoly(g, [np.array([((x - gx) * 8, (y - y0) * 8) for x, y in trace], np.int32)], 255)
+        vu = cv2.resize(g, (40, y1 - y0), interpolation=cv2.INTER_AREA) / 255
+        bord = cv2.dilate((vu < .99).astype(np.uint8), k(9)) == 1
+        plein = [x for x in cols if cols[x] == 1]
+        teinte = {}
+        for y in range(y0, y1):
+            net = [x for x in plein if vu[y - y0, x - gx] > .99]
+            if len(net) >= 3:
+                teinte[y] = np.median(img[y, net], axis=0)
+        for y in range(y0, y1):
+            vieux = teinte[min(teinte, key=lambda q: abs(q - y))]
+            ombre = min(1, vieux.mean() / OCRE.mean())
+            for x, part in cols.items():
+                w = vu[y - y0, x - gx]
+                if bord[y - y0, x - gx] and part == 1:      # une mèche claire ou sombre reste devant
+                    w *= 1 - np.clip((np.abs(img[y, x] - vieux).max() - .16) / .16, 0, 1)
+                if part == 1:
+                    img[y, x] = (1 - w) * img[y, x] + w * neuf * ombre
+                else:
+                    img[y, x] += w * part * (neuf * ombre - vieux)
+    return img
+
+
+if len(sys.argv) > 2:
+    res = repeint(res, sys.argv[2])
 Image.fromarray((np.clip(res, 0, 1) * 255 + .5).astype(np.uint8)).save(sys.argv[1])
