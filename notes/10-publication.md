@@ -56,6 +56,7 @@ Les lignes jaillissent du Nexus, deviennent des lames, découvrent l'image de ch
 - Une fois par session ; `?boot` le force, le réglage `arrivee` le coupe, un clic ou une touche le passe. Environ 3,5 s, **5,2 s au plus**.
 - Il attend 1,7 s d'images **et** le document prêt. Les lignes n'attendent aucune image.
 - Planches `images/arrivee.webp` et `arrivee-m.webp` : `py _proto/planche-arrivee.py`, cadrage dans `CADRES`.
+- **Une image d'univers remplacée** : revoir son cadre dans `CADRES`, relancer la planche. C'est une copie, elle ne suit pas ; `cablage.mjs` arrête la publication (`arrivee-sources.json`).
 - **Un univers de plus** : `BOOT_ENCRES`, le nombre en lettres des phrases, `CADRES`, relancer la planche. `cablage.mjs` contrôle.
 - Le fond est un pseudo-élément de `<html>` écrit dans le `<head>`. Pas de `<link rel="preload">`. `BOOT_CORPS` est une fonction : l'appeler avec ses parenthèses.
 - Vingt phrases par langue, trois sont de Niko mot pour mot. Tient sur une ligne par `--n`.

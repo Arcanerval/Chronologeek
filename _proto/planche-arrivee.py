@@ -5,17 +5,19 @@
 Écrit images/arrivee.webp (320 × 480 par univers) et images/arrivee-m.webp, la même
 en 224 × 336 pour le téléphone. Un univers de plus demande
 sa ligne dans CADRES : (centre x, centre y, hauteur du cadre), en parts de l'image.
+Les empreintes des images sources vont dans arrivee-sources.json : `cablage.mjs` arrête la
+publication si l'une a changé depuis. Revoir alors son cadre, puis relancer.
 """
-import re, sys
+import hashlib, json, re, sys
 from pathlib import Path
 from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
 L, H = 320, 480
 CADRES = {
-    'sw': (.64, .5, 1), 'mcu': (.5, .42, .72), 'dc': (.64, .5, 1), 'avatar': (.79, .6, .8),
-    'startrek': (.22, .5, .9), 'twd': (.51, .45, .85), 'dragonage': (.38, .45, .55),
-    'assassinscreed': (.5, .62, .7), 'dcanimation': (.34, .46, .9), 'jurassic': (.52, .5, 1),
+    'sw': (.64, .5, 1), 'mcu': (.5, .42, .72), 'dc': (.41, .45, .82), 'avatar': (.79, .6, .8),
+    'startrek': (.22, .5, .9), 'twd': (.74, .52, .92), 'dragonage': (.6, .46, .9),
+    'assassinscreed': (.5, .62, .7), 'dcanimation': (.2, .46, .72), 'jurassic': (.52, .5, 1),
     'witcher': (.57, .46, .85), 'residentevil': (.83, .5, .95), 'bladerunner': (.68, .4, .8),
     'monsterverse': (.4, .5, 1), 'borderlands': (.5, .5, 1), 'zelda': (.62, .5, .9),
     'godofwar': (.47, .47, .94), 'avp': (.81, .5, 1), 'pokemon': (.5, .5, 1),
@@ -41,3 +43,6 @@ for nom, im, q in (('arrivee', planche, 58), ('arrivee-m', petite, 56)):
     sortie = RACINE / f'images/{nom}.webp'
     im.save(sortie, quality=q, method=6)
     print(f'{sortie.name} : {len(univers)} univers, {sortie.stat().st_size // 1024} Ko')
+
+empreintes = {img: hashlib.sha1((RACINE / img.lstrip('/')).read_bytes()).hexdigest()[:8] for _, img in univers}
+(RACINE / '_proto/arrivee-sources.json').write_text(json.dumps(empreintes, indent=1) + '\n', encoding='utf8')

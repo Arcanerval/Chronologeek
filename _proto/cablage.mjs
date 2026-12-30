@@ -22,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(ICI, '..');
@@ -193,6 +194,15 @@ for (const [nom, pas] of [['arrivee', 320], ['arrivee-m', 224]]) {
   if (largeur !== univers.length * pas) {
     manques.push(`${nom}.webp : ${largeur} px de large, ${univers.length * pas} attendus (${univers.length} × ${pas}) — py _proto/planche-arrivee.py`);
   }
+}
+
+/* La planche est une copie : une image d'univers remplacée ne s'y voit pas toute seule. */
+const accueil = [...lire('fr/index.html').matchAll(/"u":"[^"]+","total":\d+,"img":"([^"]+)"/g)].map(m => m[1]);
+const posees = JSON.parse(lire('_proto/arrivee-sources.json'));
+if (!accueil.length) manques.push("écran d'arrivée : aucune image d'univers lue dans fr/index.html");
+for (const img of accueil) {
+  const sha = createHash('sha1').update(fs.readFileSync(path.join(RACINE, img))).digest('hex').slice(0, 8);
+  if (posees[img] !== sha) manques.push(`${img} a changé, pas l'écran d'arrivée — revoir CADRES, puis py _proto/planche-arrivee.py`);
 }
 
 /* ── la seconde clé de progression ────────────────────────────────
