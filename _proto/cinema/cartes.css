@@ -30,7 +30,8 @@ T*.cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Full page";width
 T*.cg-fi:lang(fr) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Fiche"}
 T*.cg-fi:lang(es) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Ficha"}
 T*.cg-fi:lang(pt) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Ficha"}
-T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* un titre coupé est fait de blocs `.tseg` (inline-block) : le trait du titre n'y descend pas, il se pose aussi sur eux */
+T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) :is(.bu-title,.bu-title .tseg){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 T* .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-end{color:#fffdf7;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 }
 T* .bu .bu-head:focus-visible .bu-end{color:#fffdf7;text-decoration:underline;text-underline-offset:4px}

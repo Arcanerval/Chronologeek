@@ -1397,7 +1397,7 @@ html[lang][lang]:not(#z#y#x).cg-fi .bu:not([data-id^="p-"]) .bu-fig:hover::after
 html[lang][lang]:not(#z#y#x).cg-fi:lang(fr) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Fiche"!important}
 html[lang][lang]:not(#z#y#x).cg-fi:lang(es) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Ficha"!important}
 html[lang][lang]:not(#z#y#x).cg-fi:lang(pt) .bu:not([data-id^="p-"]) .bu-fig:hover::after{content:"Ficha"!important}
-html[lang][lang]:not(#z#y#x) .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-title{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+html[lang][lang]:not(#z#y#x) .bu .bu-head:hover:not(:has(.bu-fig:hover)) :is(.bu-title,.bu-title .tseg){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
 html[lang][lang]:not(#z#y#x) .bu .bu-head:hover:not(:has(.bu-fig:hover)) .bu-end{color:#fffdf7!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important}
  }
 html[lang][lang]:not(#z#y#x) .bu .bu-head:focus-visible .bu-end{color:#fffdf7!important;text-decoration:underline!important;text-underline-offset:4px!important}
