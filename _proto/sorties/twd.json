@@ -120,7 +120,7 @@
     "subitems": [
      "Season 9"
     ],
-    "date": "2014-2021",
+    "date": "2013-2020",
     "rel": "2018"
    },
    {
@@ -151,7 +151,7 @@
   "title": "THE ENDINGS · 2020-2023",
   "phase": "ERA 3",
   "ink": 6,
-  "art": "/images/ontheroad.webp",
+  "art": "/images/twdroadtrip.webp",
   "entries": [
    {
     "ref": "twd-wb-1",
@@ -164,13 +164,11 @@
    {
     "id": "twd-rl-twd-s11",
     "covers": [
-     "twd-twd-13",
-     "twd-twd-14"
+     "twd-twd-13"
     ],
     "subitems": [
      "Season 11"
     ],
-    "date": "2021-2022",
     "rel": "2021"
    },
    {
@@ -214,7 +212,7 @@
   "title": "THE SPIN-OFFS · 2023-2026",
   "phase": "ERA 4",
   "ink": 8,
-  "art": "/images/othersideofocean.webp",
+  "art": "/images/twdaccrosstheocean.webp",
   "entries": [
    {
     "ref": "twd-dc-1",
@@ -247,7 +245,14 @@
     "rel": "2024"
    },
    {
-    "ref": "twd-dc-2",
+    "id": "twd-rl-dc-s2",
+    "covers": [
+     "twd-dc-2"
+    ],
+    "subitems": [
+     "Season 2"
+    ],
+    "rt": 392,
     "rel": "2025"
    },
    {
@@ -262,7 +267,14 @@
     "rel": "2025"
    },
    {
-    "ref": "twd-dc-3",
+    "id": "twd-rl-dc-s3",
+    "covers": [
+     "twd-dc-2"
+    ],
+    "subitems": [
+     "Season 3"
+    ],
+    "rt": 374,
     "rel": "2026"
    }
   ]

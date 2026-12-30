@@ -67,8 +67,10 @@ export const TWD_IDENTIQUES = [
   // et « VO » y reste « VO ».
   'VO',
   'cg-proto-twd',
+  // les identifiants regroupés, repris au chargement des coches
+  'twd-twd-13', 'twd-twd-14', 'twd-dc-2', 'twd-dc-3',
   'chronologeek-twd.json',
-  '288 h',
+  '291 h',
   'Phases',
   '#a8bf4f',
   'Chronologeek — The Walking Dead (proto E)',
@@ -95,7 +97,7 @@ export const TWD_GABARITS = [
   // ERA 2  →  ÈRE 2, les quatre ères de l'ordre de sortie
   [/^ERA (\d+)$/, m => `ÈRE ${m[1]}`],
   // « PHASE 12 » s'écrit pareil dans les deux langues, mais il faut le
-  // dire : sans ce gabarit, les quatorze phases partent au rapport des
+  // dire : sans ce gabarit, les phases partent au rapport des
   // textes manquants et le bilan n'est jamais propre.
   [/^PHASE (\d+)$/, m => `PHASE ${m[1]}`],
   // 45 / 45 shown  →  45 / 45 affichées
@@ -156,8 +158,6 @@ export const TWD_TRADUCTIONS = [
   ['During Fear the Walking Dead S2', 'Pendant Fear the Walking Dead saison 2'],
   ['During The Walking Dead S7-8', 'Pendant The Walking Dead saisons 7-8'],
   ['During World Beyond', 'Pendant World Beyond'],
-  ['During Fear the Walking Dead S8 E1-12', 'Pendant Fear the Walking Dead saison 8 épisodes 1-12'],
-  ['During The Walking Dead S11 E13-24', 'Pendant The Walking Dead saison 11 épisodes 13-24'],
   ['Consistency', 'La cohérence'],
   ['No official timeline exists for TWD universe so you\'ll maybe find some little continuity problems here and there but just don\'t overthink too much and enjoy. Actors might also be aging very fast in-universe in a span of a few months and go from child to teenager really fast, just pretend it\'s not a problem neither.',
    'Il n\'existe aucune chronologie officielle de l\'univers TWD : vous trouverez donc peut-être quelques petits problèmes de continuité ici et là, mais n\'y réfléchissez pas trop et profitez. Les acteurs peuvent aussi vieillir très vite dans l\'univers, en l\'espace de quelques mois, et passer d\'enfant à adolescent très rapidement — faites comme si ce n\'était pas un problème non plus.'],
@@ -170,7 +170,7 @@ export const TWD_TRADUCTIONS = [
   ['The 3 canonical games are either bad, not interesting or not available anymore.',
    'Les 3 jeux canoniques sont soit mauvais, soit sans intérêt, soit devenus introuvables.'],
 
-  /* ── les quatorze phases ──────────────────────────────────────────
+  /* ── les phases ──────────────────────────────────────────
      Des lieux, dans l'ordre où la saga les traverse. Sans article, comme
      les huit ères de Star Trek et les sept d'Avatar : ce sont des
      bandeaux, pas des phrases. */

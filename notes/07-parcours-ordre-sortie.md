@@ -26,6 +26,7 @@ Partout, **sauf DC et DC Animation**. Un fait, pas un choix éditorial ; seules 
 - Ce que TMDB ignore s'écrit dans `UNIVERS` d'`ordre-sortie.mjs` (`dates`, `periodes`, `plages`, `saisons`, `flux`). Comics : `sorties/numeros.mjs` ; une série en cours y reste ouverte.
 - **`doubles`** : le guide compte deux fois les épisodes doubles, TMDB une fois.
 - Un morceau est nommé d'après sa carte (`…-rl-…`, `-n5-8`), ce qui permet de reprendre les coches.
+- **Deux blocs regroupés** : garder l'identifiant du premier, et reprendre l'autre au chargement (table `F` d'`en-twd.html`) : resté au stockage, il gonfle le décompte de l'accueil. Dans `sorties/<u>.json`, garder l'`id` du morceau, sinon les coches de l'ordre de sortie se perdent.
 - `drop` : la FAQ « pourquoi ici » et le repère `flashback`, mais **pas `nc`**. Une note qui dit où s'arrêter tombe, un conseil reste.
 
 **Marvel** : les blocs d'Agents of S.H.I.E.L.D. redeviennent des saisons, les scènes post-génériques rentrent dans leur film. Spider-Verse avant No Way Home, Fox avant Deadpool & Wolverine, comme en découverte. Une phase se ferme quand le film suivant l'ouvre. **Écarté** : un segment « Autres univers » en tête.
