@@ -1677,7 +1677,8 @@ function cgFen(o){
   /* Les titres ne sont pas échappés de la même façon d'une page à
      l'autre — DC les stocke en texte brut et les rend avec `esc()`, le
      Dossier les stocke échappés. Un `<option>` veut du texte. */
-  var tampon = document.createElement('div');
+  /* hors du document : un titre importé n'y charge ni n'exécute rien */
+  var tampon = document.implementation.createHTMLDocument('').createElement('div');
   function dec(s){ tampon.innerHTML = s == null ? '' : String(s); return tampon.textContent; }
 
   var CRAYON = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -8028,6 +8029,14 @@ window.CG_N = function(s){
       if (v === 0 || v === false || v === '' || v == null) return;
       if (Array.isArray(v) && !v.length) return;
       if (v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length) return;
+      /* un réglage peut arriver par un lien : ces deux-là finissent dans la page */
+      if (k === 'pays' && !/^[A-Z]{2}$/.test(v)) return;
+      if (k === 'u') {
+        var u = {};
+        Object.keys(v).forEach(function(x){ if (v[x] === 'fav' || v[x] === 'off') u[x] = v[x]; });
+        if (!Object.keys(u).length) return;
+        v = u;
+      }
       r[k] = v;
     });
     return r;
@@ -8479,7 +8488,7 @@ window.CG_N = function(s){
     if (tab) Object.keys(tab.u).forEach(function(k){
       var u = tab.u[k];
       if (u.dossier) return;
-      var e = (o.u || {})[k], nom = esc(u.n[EN ? 1 : 2]);
+      var e = { fav: 'fav', off: 'off' }[(o.u || {})[k]], nom = esc(u.n[EN ? 1 : 2]);
       c += '<div class="rg-uc' + (e ? ' ' + e : '') + '" data-u="' + k + '" style="--k:' + u.c + '">' +
         '<b' + (NOIR[k] ? ' class="w"' : '') + '>' + esc(u.k || '') + '</b><span>' + nom + '</span>' +
         '<button type="button" data-v="fav" aria-pressed="' + (e === 'fav') + '" aria-label="' + T.fav + ' : ' + nom + '" title="' + T.fav + '">' + ETOILE + '</button>' +

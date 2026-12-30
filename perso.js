@@ -248,6 +248,18 @@ window.CG_REL = function (rel, mot) {
      le visiteur qui l'a tapé, on ne va pas le traduire. */
   var KEY = 'cg-perso-' + nom.toLowerCase();
 
+  /* Un ajout peut venir d'un lien, d'un fichier ou de Drive, donc d'un
+     inconnu, et les pages posent `id`, `type` et `img` tels quels dans leur
+     HTML : seul passe ici ce que le formulaire sait écrire. */
+  function net(a){
+    if (!a || typeof a !== 'object' || !a.title || !/^p-[\w-]{1,60}$/.test(a.id)) return null;
+    var r = { id: String(a.id), title: String(a.title), type: /^[\w-]{1,30}$/.test(a.type) ? String(a.type) : 'film' };
+    ['date', 'note', 'apres'].forEach(function(k){ if (a[k] != null) r[k] = String(a[k]); });
+    if (/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(a.img)) r.img = String(a.img);
+    if (a.rt > 0) r.rt = +a.rt;
+    return r;
+  }
+
   function lis(){
     var l = [];
     try { l = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (_) { l = []; }
@@ -255,7 +267,7 @@ window.CG_REL = function (rel, mot) {
     /* Un stockage abîmé — édité à la main, écrit par une version plus
        ancienne — ne doit pas emporter la page avec lui : ce qui n'a pas
        de titre n'est pas une entrée. */
-    return l.filter(function(a){ return a && typeof a === 'object' && a.title; });
+    return l.map(net).filter(Boolean);
   }
 
   function ecris(l){
@@ -280,7 +292,7 @@ window.CG_REL = function (rel, mot) {
   if (ajouts.length) {
     ajouts.forEach(function(a){
       var e = {
-        id: a.id, title: a.title, type: a.type || 'film',
+        id: a.id, title: a.title, type: a.type,
         date: a.date || '', perso: true
       };
       if (a.note) e.note = a.note;
@@ -339,8 +351,8 @@ window.CG_REL = function (rel, mot) {
     if (!Array.isArray(entrants) || !entrants.length) return false;
     var par = {}, ordre = [], change = false;
     lis().forEach(function(x){ par[x.id] = x; ordre.push(x.id); });
-    entrants.forEach(function(x){
-      if (!x || typeof x !== 'object' || !x.id || !x.title) return;
+    entrants.map(net).forEach(function(x){
+      if (!x) return;
       if (!par[x.id]) ordre.push(x.id);
       else if (JSON.stringify(par[x.id]) === JSON.stringify(x)) return;
       par[x.id] = x; change = true;

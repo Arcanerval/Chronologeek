@@ -9,6 +9,7 @@ Presque tout vit dans `e-app.js` (une copie pour toutes les pages, bilingue par 
 
 ## Mes ajouts (`e-perso.js`, publié `/perso.js`)
 
+- **Sécurité** : un ajout ou un réglage peut venir d'un lien piégé (`#import=`), d'un fichier ou de Drive. Les pages posent `id`, `type` et `img` bruts dans leur HTML : tout passe par `net()` à la lecture, et les réglages par `propre()` (`e-app.js`). Un champ neuf s'y ajoute, sinon il est jeté.
 - Chargé **entre** les données et le script de la page : il pose ses entrées dans `D.eras`, elles sont comme les autres. Identifiants `p-`. Le Dossier ne le charge pas.
 - Le second parcours reçoit un `{ref}` ; l'ordre de sortie non, c'est voulu.
 - Un ajout recharge la page. La suppression passe par `oublie()`, qui retire aussi la coche, après une question dans la carte (pas de `confirm()`).
