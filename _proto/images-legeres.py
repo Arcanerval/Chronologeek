@@ -11,6 +11,7 @@ Une image posée dans images/ reste l'original. Pour chacune que le site nomme :
     images/n/   360 px de large   case du menu Univers (116 à 171 px)
     images/h/  le carré central   bannière du haut sur téléphone : l'écran est
                en hauteur, il n'en montre que le milieu
+               (l'image entière pour ENTIERES : la voie choisie la décale)
 
 `publier.mjs` le lance tout seul ; `images-legeres.mjs` pose les adresses dans
 les pages. Sans version légère, une page garde l'original : rien ne casse.
@@ -26,6 +27,8 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI.parent / 'images'
 REGISTRE = ICI / 'images-legeres.json'
 NOM = re.compile(r'/images/([A-Za-z0-9_.-]+)\.webp')
+# montages en trois bandes : au téléphone, chaque voie montre la sienne (`pages.css`)
+ENTIERES = {'dcmultivers', 'dcanimation'}
 FOND = re.compile(r'\.ln-bg\{[^}]*url\(/images/([A-Za-z0-9_.-]+)\.webp\)')
 
 
@@ -82,18 +85,19 @@ def traite(nom, fond, menu, avant, verifie):
         gardees = []
         for k, large in voulu.items():
             if k == 'h':
-                x = (w - large) // 2
-                v = im.crop((x, 0, x + large, h))
+                entiere = nom in ENTIERES
+                x = 0 if entiere else (w - large) // 2
+                v = im if entiere else im.crop((x, 0, x + large, h))
                 if h > 960:
-                    v = v.resize((960, 960), Image.LANCZOS)
+                    v = v.resize((round(v.width * 960 / h), 960), Image.LANCZOS)
             else:
                 v = im.resize((large, round(h * large / w)), Image.LANCZOS)
             dest = IMAGES / k / f'{nom}.webp'
             dest.parent.mkdir(exist_ok=True)
             q = 72 if k in 'hn' else 78
             v.save(dest, 'WEBP', quality=q, method=6)
-            # la bannière est ce qu'un téléphone attend : 130 Ko au plus
-            while k == 'h' and dest.stat().st_size > 130_000 and q > 50:
+            # la bannière est ce qu'un téléphone attend : 130 Ko au plus, 200 entière
+            while k == 'h' and dest.stat().st_size > (200_000 if nom in ENTIERES else 130_000) and q > 50:
                 q -= 6
                 v.save(dest, 'WEBP', quality=q, method=6)
             gardees.append(k)

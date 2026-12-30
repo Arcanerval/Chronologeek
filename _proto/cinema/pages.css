@@ -50,6 +50,14 @@ P*[data-g=texte] main.cf{padding-top:92px}
 
 /* DC Animation : « DCAMU » a cinq lettres, l'étiquette des départs en attend quatre */
 @media(min-width:721px){P*[data-g=dcanimation] .dep .ln-code{font-size:18px}}
+/* DC et DC Animation, au téléphone : l'image du haut se décale sur la bande de la voie choisie. Le milieu
+   est déjà celle du DCEU et du DCAMU. L'image `h` de ces deux pages est entière (`images-legeres.py`). */
+@media(max-width:720px){
+P*[data-g=dc] [data-ligne=arrowverse] .ln-bg{background-position:1% top}
+P*[data-g=dc] [data-ligne=dcu] .ln-bg{background-position:97% top}
+P*[data-g=dcanimation] [data-ligne=dcau] .ln-bg{background-position:8% top}
+P*[data-g=dcanimation] [data-ligne=arkham] .ln-bg{background-position:96% top}
+}
 /* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
 P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
 /* l'arrêt et la date sont à hauteur du titre, pas au milieu de la liste d'épisodes : sur une œuvre à vingt
