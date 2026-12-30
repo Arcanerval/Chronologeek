@@ -3871,15 +3871,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-last-flight"/>
     <image:image><image:loc>https://chronologeek.app/images/lastflight.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/works/dragonage/dragon-age-the-last-court</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/works/dragonage/dragon-age-inquisition</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-inquisition"/>
@@ -3915,6 +3906,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-masked-empire"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-masked-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/maskedempire.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/works/dragonage/dragon-age-the-last-court</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/works/dragonage/trespasser</loc>
     <lastmod>2026-12-30</lastmod>
@@ -11455,15 +11455,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-last-flight"/>
     <image:image><image:loc>https://chronologeek.app/images/lastflight.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-inquisition</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-inquisition"/>
@@ -11499,6 +11490,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-masked-empire"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-masked-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/maskedempire.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/fr/oeuvres/dragonage/trespasser</loc>
     <lastmod>2026-12-30</lastmod>
@@ -19039,15 +19039,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-last-flight"/>
     <image:image><image:loc>https://chronologeek.app/images/lastflight.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/es/obras/dragonage/dragon-age-inquisition</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-inquisition"/>
@@ -19083,6 +19074,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-masked-empire"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-masked-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/maskedempire.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/es/obras/dragonage/trespasser</loc>
     <lastmod>2026-12-30</lastmod>
@@ -26623,15 +26623,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-last-flight"/>
     <image:image><image:loc>https://chronologeek.app/images/lastflight.webp</image:loc></image:image>
   </url>
-  <url><loc>https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
-    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
-  </url>
   <url><loc>https://chronologeek.app/pt/obras/dragonage/dragon-age-inquisition</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-inquisition"/>
@@ -26667,6 +26658,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-masked-empire"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-masked-empire"/>
     <image:image><image:loc>https://chronologeek.app/images/maskedempire.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chronologeek.app/fr/oeuvres/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://chronologeek.app/es/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://chronologeek.app/pt/obras/dragonage/dragon-age-the-last-court"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chronologeek.app/works/dragonage/dragon-age-the-last-court"/>
+    <image:image><image:loc>https://chronologeek.app/images/thelastcourt.webp</image:loc></image:image>
   </url>
   <url><loc>https://chronologeek.app/pt/obras/dragonage/trespasser</loc>
     <lastmod>2026-12-30</lastmod>

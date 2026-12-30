@@ -20,12 +20,9 @@ export default {
     "Este guia segue a ordem em que as obras foram lançadas, de 2009 até hoje, mas você pode voltar a uma versão cronológica mais acima.",
   "Three main calendars exist in this world but the most common is the Chantry calendar, which measures time in &quot;Ages&quot;. Each age lasts 100 years, the current Age is the Dragon Age (got it ?), the ninth since the founding of the Chantry and the crowning of Justinia I the first Divine giving the first Age its name.":
     "Existem três calendários principais neste mundo, mas o mais comum é o da Chantria, que mede o tempo em “Eras”. Cada era dura 100 anos; a atual é a Era do Dragão (sacou?), a nona desde a fundação da Chantria e a coroação de Justinia I, a primeira Divina, que deu nome à primeira Era.",
-  "Flashbacks, parallels and DLC placement": "Flashbacks, paralelos e posição dos DLC",
-  "Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
-    "Outros acontecem ao mesmo tempo que uma obra anterior e, como não dá para assistir aos dois ao mesmo tempo, são marcados EM PARALELO e detalhados para você entender melhor a cronologia.",
-  "Some events work better as a FLASHBACK because they spoil details from the games or gives your character an unnatural omniscience that can break immersion.":
-    "Alguns acontecimentos funcionam melhor como FLASHBACK porque revelam detalhes dos jogos ou dão ao seu personagem uma onisciência pouco natural que pode quebrar a imersão.",
-  "DLC placement was studied to be the best possible with the flow of the games.": "A posição dos DLC foi estudada para se encaixar o melhor possível no ritmo dos jogos.",
+  "Flashbacks &amp; Parallels": "Flashbacks e paralelos",
+  "Some events work better as a FLASHBACK for understanding, and are marked as such. Others happen at the same time as a media before them and since you can’t read/play both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
+    "Alguns acontecimentos se entendem melhor como FLASHBACK, e são marcados como tal. Outros acontecem ao mesmo tempo que uma obra anterior e, como não dá para ler ou jogar os dois ao mesmo tempo, são marcados EM PARALELO e detalhados para você entender melhor a cronologia.",
   "The games offer different choices and endings that other medias can't follow. So there is a &quot;Bioware Canon&quot; and your own canon. For exemple if you do Dragon Age 2 without doing Origins they will explain events with the &quot;Bioware Canon&quot; but you can also import your save if you did it. The other medias follow this canon so you can find things weird depending on your choices in the games.":
     "Os jogos oferecem escolhas e finais diferentes que as outras obras não conseguem acompanhar. Então existe um “cânone da BioWare” e o seu próprio cânone. Por exemplo, se você jogar Dragon Age 2 sem ter jogado Origins, os acontecimentos serão explicados segundo o “cânone da BioWare”, mas, se tiver jogado, também pode importar seu save. As outras obras seguem esse cânone, então algumas coisas podem parecer estranhas dependendo das suas escolhas nos jogos.",
   "Dragon Age Keep is an official companion-app made by Bioware to keep track of all decisions made and import your state of the world in Inquisition. For the first 2 games it uses your saves and for Veilguard the game will ask you questions.":
@@ -74,6 +71,7 @@ export default {
   "During Dragon Age II between Act 2 and 3": "Durante Dragon Age II, entre os Atos 2 e 3",
   "During Asunder": "Durante Asunder",
   "During and after Inquisition": "Durante e depois de Inquisition",
+  "Before and during Inquisition": "Antes e durante Inquisition",
   "PARALLEL": "EM PARALELO",
   "Early to endgame": "Do começo ao fim do jogo",
   "Play or download here": "Jogue ou baixe aqui",
