@@ -14,8 +14,7 @@ const AVATAR={
   notes:"<p class=\"intro-lead\">If you're here, it's because you want to read and watch the Avatar Legends universe in its most optimized order, a mix of chronological order and release order. You'll find extra details by clicking on each media.</p><div class=\"intro-tags\"><span class=\"itag pc-first\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>This guide works best for first-time watches but you can switch to the rewatch version higher up.</span><span class=\"itag pc-rewatch\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>This guide works best for rewatches but you can switch to the first-watch version higher up.</span><span class=\"itag pc-release\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>This guide follows the order the works came out, from 2005 to today, but you can switch back to a chronological version higher up.</span></div><div class=\"keys-title\">How to read this</div><div class=\"keys\"><div class=\"key\"><div class=\"key-h\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M8 2v4M16 2v4M3 10h18\"/></svg>The calendar</div><p>Year 0 of the calendar is the year of the Air Nomad Genocide, so BG = Before Genocide / AG = After Genocide.</p></div><div class=\"key\"><div class=\"key-h\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 19 2 12l9-7v14zM22 19l-9-7 9-7v14z\"/></svg>Flashbacks &amp; Parallels</div><p>Some events work better as a FLASHBACK for understanding, and are marked as such.</p><p>Others happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.</p></div><div class=\"key\"><div class=\"key-h\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z\"/><path d=\"M8 7h6M8 11h6\"/></svg>The novels and comics</div><p>Most of the novels belong to the \"Chronicles of the Avatar\" collection and tell the stories of the Avatars of the past. They are far from required, but they add context — read summaries instead if you prefer.</p><p>The comics are an integral part of the work and continue some of the storylines from the shows. Some are very important and others are minor, and it is all marked.</p></div></div><details class=\"cuts\"><summary>What's left out, and why<span class=\"n\">6 entries</span><svg class=\"chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><div class=\"cuts-body\"><dl class=\"cuts-list\"><div class=\"cut\"><dt>The Lost Adventures</dt><dd>Most of the stories are just sketches with no character development and no plot progress; the few exceptions are in the timeline.</dd></div><div class=\"cut\"><dt>Team Avatar Tales</dt><dd>Most of the stories are just sketches with no character development and no plot progress; the few exceptions are in the timeline.</dd></div><div class=\"cut\"><dt>Masters of the Elements Vol.1</dt><dd>The 4 first little stories already existed and some are in the timeline, the last two are about Yangchen but not important at all.</dd></div><div class=\"cut\"><dt>Kids' novels</dt><dd>Only if you are a child.</dd></div><div class=\"cut\"><dt>The tabletop RPG stories</dt><dd>The tabletop role-playing books are a goldmine of lore, but impossible to fit into a chronological timeline.</dd></div><div class=\"cut\"><dt>The mobile game Avatar Generations and the Korra games</dt><dd>The servers are offline and/or the games are no longer on sale.</dd></div></dl></div></details>",
   eras:[
     {title:"BOOK ONE: WATER",group:"HUNDRED YEAR WAR",entries:[
-      {"id":"avt-s1e01-10","type":"anime","level":"must","tmdb":"246","media":"tv","img":"/images/thelastairbender.webp","title":"Avatar: The Last Airbender","date":"99 AG","subitems":["Season 1 Episodes 1-10"]},
-      {"id":"avt-s1e11-16","type":"anime","level":"must","tmdb":"246","media":"tv","img":"/images/thelastairbender.webp","title":"Avatar: The Last Airbender","date":"100 AG","subitems":["Season 1 Episodes 11-16"]},
+      {"id":"avt-s1e01-10","type":"anime","level":"must","tmdb":"246","media":"tv","img":"/images/thelastairbender.webp","title":"Avatar: The Last Airbender","date":"99-100 AG","subitems":["Season 1 Episodes 1-16"]},
       {"id":"avt-relics","type":"comic","level":"bonus","tmdb":"0","media":"tv","img":"/images/lostadventures.webp","title":"The Lost Adventures: Relics","date":"100 AG","lang":"vf","isbn":"9781595827487","desc":"Short story from The Lost Adventures collection."},
       {"id":"avt-s1e17-20","type":"anime","level":"must","tmdb":"246","media":"tv","img":"/images/thelastairbender.webp","title":"Avatar: The Last Airbender","date":"100 AG","subitems":["Season 1 Episodes 17-20"]}
     ]},
@@ -87,8 +86,7 @@ const AVATAR={
       {"id":"avt-amies-pour-la-vie-free-comic-book-day-2016","type":"comic","level":"important","tmdb":"0","media":"tv","img":"/images/friendsforlife.webp","title":"Friends for Life (Free Comic Book Day 2016)","date":"~158 AG","lang":"vf","desc":"Also available in the Patterns in Time collection","tags":["flashback"]},
       {"id":"avt-patterns-in-time-skyscrapers","type":"comic","level":"bonus","tmdb":"0","media":"tv","img":"/images/patternsintime.webp","title":"Patterns in Time: Skyscrapers","date":"~158 AG","lang":"vo","tags":["flashback"]},
       {"id":"avt-patterns-in-time-weavers-ball","type":"comic","level":"bonus","tmdb":"0","media":"tv","img":"/images/patternsintime.webp","title":"Patterns in Time: Weaver's Ball","date":"~167 AG","lang":"vo","tags":["flashback"]},
-      {"id":"avt-la-legende-de-korra-livre-2-les-esprits","type":"anime","level":"must","tmdb":"33880","media":"tv","img":"/images/thelegendofkorra.webp","title":"The Legend of Korra","date":"171 AG","subitems":["Season 2"]},
-      {"id":"avt-la-legende-de-korra-livre-3-le-changemen","type":"anime","level":"must","tmdb":"33880","media":"tv","img":"/images/thelegendofkorra.webp","title":"The Legend of Korra","date":"171 AG","subitems":["Season 3"]},
+      {"id":"avt-la-legende-de-korra-livre-2-les-esprits","type":"anime","level":"must","tmdb":"33880","media":"tv","img":"/images/thelegendofkorra.webp","title":"The Legend of Korra","date":"171 AG","subitems":["Season 2","Season 3"]},
       {"id":"avt-kya-and-the-secret-of-the-sand","type":"comic","level":"bonus","tmdb":"0","media":"tv","img":"/images/kyaandthesecretofthesand.webp","title":"Kya and the Secret of the Sand","date":"~172 AG","lang":"vo"},
       {"id":"avt-patterns-in-time-cat-owls-cradle","type":"comic","level":"bonus","tmdb":"0","media":"tv","img":"/images/patternsintime.webp","title":"Patterns in Time: Cat-Owl's Cradle","date":"~173 AG","lang":"vo"},
       {"id":"avt-la-legende-de-korra-livre-4-l-equilibre","type":"anime","level":"must","tmdb":"33880","media":"tv","img":"/images/thelegendofkorra.webp","title":"The Legend of Korra","date":"174 AG","subitems":["Season 4"]},
@@ -123,7 +121,6 @@ const AVATAR={
     {title:"BOOK ONE: WATER",group:"HUNDRED YEAR WAR",entries:[
       {"ref":"avt-jet-rebels-and-rhinos","drop":["tags"]},
       {"ref":"avt-s1e01-10"},
-      {"ref":"avt-s1e11-16"},
       {"ref":"avt-relics"},
       {"ref":"avt-s1e17-20"}
     ]},
@@ -180,7 +177,6 @@ const AVATAR={
       {"ref":"avt-patterns-in-time-weavers-ball","drop":["tags"]},
       {"ref":"avt-la-legende-de-korra-livre-1-l-air"},
       {"ref":"avt-la-legende-de-korra-livre-2-les-esprits"},
-      {"ref":"avt-la-legende-de-korra-livre-3-le-changemen"},
       {"ref":"avt-kya-and-the-secret-of-the-sand"},
       {"ref":"avt-patterns-in-time-cat-owls-cradle"},
       {"ref":"avt-la-legende-de-korra-livre-4-l-equilibre"},
@@ -199,7 +195,7 @@ const AVATAR={
   ],
   erasRelease:[
     {title:"THE ORIGINAL SERIES · 2005-2011",ink:4,entries:[
-      {"id":"avt-rl-s1","covers":["avt-s1e01-10","avt-s1e11-16","avt-s1e17-20"],"date":"99-100 AG","subitems":["Season 1"],"rel":"2005-02-21/2005-12-02"},
+      {"id":"avt-rl-s1","covers":["avt-s1e01-10","avt-s1e17-20"],"date":"99-100 AG","subitems":["Season 1"],"rel":"2005-02-21/2005-12-02"},
       {"id":"avt-rl-s2-e1-11","covers":["avt-s2e01-09","avt-s2e10-17"],"subitems":["Season 2 Episodes 1-11"],"rel":"2006-03-17/2006-07-14"},
       {"ref":"avt-sokka-the-avatar","rel":"2006-09-12"},
       {"id":"avt-rl-s2-e12-20","covers":["avt-s2e10-17","avt-s2e18-20"],"subitems":["Season 2 Episodes 12-20"],"rel":"2006-09-15/2006-12-01"},
@@ -222,14 +218,14 @@ const AVATAR={
       {"id":"avt-la-recherche-the-search-rl-n1","covers":["avt-la-recherche-the-search"],"subitems":["#1"],"rel":"2013-03-20"},
       {"ref":"avt-rebound","rel":"2013-05-04"},
       {"id":"avt-la-recherche-the-search-rl-n2","covers":["avt-la-recherche-the-search"],"subitems":["#2"],"rel":"2013-07-10"},
-      {"id":"avt-la-legende-de-korra-livre-2-les-esprits-rl-e1-8","covers":["avt-la-legende-de-korra-livre-2-les-esprits"],"subitems":["Season 2 Episodes 1-8"],"rel":"2013-09-13/2013-10-18"},
+      {"id":"avt-la-legende-de-korra-livre-2-les-esprits-rl-e1-8","covers":["avt-la-legende-de-korra-livre-2-les-esprits"],"subitems":["Season 2 Episodes 1-8"],"date":"171 AG","rel":"2013-09-13/2013-10-18"},
       {"id":"avt-la-recherche-the-search-rl-n3","covers":["avt-la-recherche-the-search"],"subitems":["#3"],"rel":"2013-10-30"},
-      {"id":"avt-la-legende-de-korra-livre-2-les-esprits-rl-e9-14","covers":["avt-la-legende-de-korra-livre-2-les-esprits"],"subitems":["Season 2 Episodes 9-14"],"rel":"2013-11-01/2013-11-22"},
+      {"id":"avt-la-legende-de-korra-livre-2-les-esprits-rl-e9-14","covers":["avt-la-legende-de-korra-livre-2-les-esprits"],"subitems":["Season 2 Episodes 9-14"],"date":"171 AG","rel":"2013-11-01/2013-11-22"},
       {"id":"avt-the-rift-rl-n1","covers":["avt-the-rift"],"subitems":["#1"],"rel":"2014-03-05"},
       {"ref":"avt-shells","rel":"2014-05-03","drop":["tags"]},
-      {"id":"avt-la-legende-de-korra-livre-3-le-changemen-rl-e1-3","covers":["avt-la-legende-de-korra-livre-3-le-changemen"],"subitems":["Season 3 Episodes 1-3"],"rel":"2014-06-27"},
+      {"id":"avt-la-legende-de-korra-livre-3-le-changemen-rl-e1-3","covers":["avt-la-legende-de-korra-livre-2-les-esprits"],"subitems":["Season 3 Episodes 1-3"],"date":"171 AG","rel":"2014-06-27"},
       {"id":"avt-the-rift-rl-n2","covers":["avt-the-rift"],"subitems":["#2"],"rel":"2014-07-02"},
-      {"id":"avt-la-legende-de-korra-livre-3-le-changemen-rl-e4-13","covers":["avt-la-legende-de-korra-livre-3-le-changemen"],"subitems":["Season 3 Episodes 4-13"],"rel":"2014-07-11/2014-08-22"},
+      {"id":"avt-la-legende-de-korra-livre-3-le-changemen-rl-e4-13","covers":["avt-la-legende-de-korra-livre-2-les-esprits"],"subitems":["Season 3 Episodes 4-13"],"date":"171 AG","rel":"2014-07-11/2014-08-22"},
       {"id":"avt-la-legende-de-korra-livre-4-l-equilibre-rl-e1-5","covers":["avt-la-legende-de-korra-livre-4-l-equilibre"],"subitems":["Season 4 Episodes 1-5"],"rel":"2014-10-03/2014-10-31"},
       {"id":"avt-the-rift-rl-n3","covers":["avt-the-rift"],"subitems":["#3"],"rel":"2014-11-05"},
       {"id":"avt-la-legende-de-korra-livre-4-l-equilibre-rl-e6-13","covers":["avt-la-legende-de-korra-livre-4-l-equilibre"],"subitems":["Season 4 Episodes 6-13"],"rel":"2014-11-07/2014-12-18"},

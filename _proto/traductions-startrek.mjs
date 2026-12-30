@@ -185,7 +185,7 @@ export const ST_TRADUCTIONS = [
   ['Movies', 'Films'],
   ['TV shows', 'Séries'],
   ['Animated shows', 'Séries animées'],
-  ['248 / 248 shown', '248 / 248 affichées'],
+  ['224 / 224 shown', '224 / 224 affichées'],
   ['SHORT', 'COURT'],
   ['Why now?', 'Pourquoi maintenant ?'],
 

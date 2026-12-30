@@ -58,7 +58,14 @@
     "rel": "2023"
    },
    {
-    "ref": "mv-monarch-s1",
+    "id": "mv-monarch-s1-rl",
+    "covers": [
+     "mv-monarch-s1"
+    ],
+    "subitems": [
+     "Season 1"
+    ],
+    "date": "2015",
     "rel": "2023"
    },
    {
@@ -90,7 +97,14 @@
     "rel": "2026"
    },
    {
-    "ref": "mv-monarch-s2",
+    "id": "mv-monarch-s2-rl",
+    "covers": [
+     "mv-monarch-s1"
+    ],
+    "subitems": [
+     "Season 2"
+    ],
+    "date": "2017",
     "rel": "2026"
    }
   ]

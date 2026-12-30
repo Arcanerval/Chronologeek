@@ -7,7 +7,6 @@
     "id": "avt-rl-s1",
     "covers": [
      "avt-s1e01-10",
-     "avt-s1e11-16",
      "avt-s1e17-20"
     ],
     "date": "99-100 AG",
@@ -121,7 +120,14 @@
     "rel": "2013"
    },
    {
-    "ref": "avt-la-legende-de-korra-livre-2-les-esprits",
+    "id": "avt-la-legende-de-korra-livre-2-les-esprits-rl",
+    "covers": [
+     "avt-la-legende-de-korra-livre-2-les-esprits"
+    ],
+    "subitems": [
+     "Saison 2"
+    ],
+    "date": "171 AG",
     "rel": "2013"
    },
    {
@@ -136,7 +142,14 @@
     ]
    },
    {
-    "ref": "avt-la-legende-de-korra-livre-3-le-changemen",
+    "id": "avt-la-legende-de-korra-livre-3-le-changemen-rl",
+    "covers": [
+     "avt-la-legende-de-korra-livre-2-les-esprits"
+    ],
+    "subitems": [
+     "Saison 3"
+    ],
+    "date": "171 AG",
     "rel": "2014"
    },
    {

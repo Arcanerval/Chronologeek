@@ -112,6 +112,7 @@ export const DA_IDENTIQUES = [
    « Épisode » prend sa majuscule : c'est ainsi que l'écrivent les
    sous-items des six autres univers, sans une seule exception. */
 export const DA_GABARITS = [
+  [/^Season (\d+)$/, m => `Saison ${m[1]}`],
   // Episode 2 → Épisode 2 : une série à une seule saison ne la nomme pas
   [/^Episode(s?) (\d+(?:-\d+)?)$/, m => `Épisode${m[1]} ${m[2]}`],
   // Season 1 Episodes 1-6  →  Saison 1 Épisodes 1-6

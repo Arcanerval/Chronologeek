@@ -6,7 +6,15 @@
   "art": "/images/atlanta.webp",
   "entries": [
    {
-    "ref": "twd-twd-1",
+    "id": "twd-twd-1-rl",
+    "covers": [
+     "twd-twd-1"
+    ],
+    "subitems": [
+     "Season 1"
+    ],
+    "date": "2010",
+    "rt": 292,
     "rel": "2010"
    },
    {
@@ -17,7 +25,15 @@
     ]
    },
    {
-    "ref": "twd-twd-2",
+    "id": "twd-twd-2-rl",
+    "covers": [
+     "twd-twd-1"
+    ],
+    "subitems": [
+     "Season 2"
+    ],
+    "date": "2010",
+    "rt": 582,
     "rel": "2011"
    },
    {
@@ -39,11 +55,27 @@
     ]
    },
    {
-    "ref": "twd-twd-4",
+    "id": "twd-twd-4-rl",
+    "covers": [
+     "twd-twd-4"
+    ],
+    "subitems": [
+     "Season 4"
+    ],
+    "date": "2011",
+    "rt": 701,
     "rel": "2013"
    },
    {
-    "ref": "twd-twd-5",
+    "id": "twd-twd-5-rl",
+    "covers": [
+     "twd-twd-4"
+    ],
+    "subitems": [
+     "Season 5"
+    ],
+    "date": "2011-2012",
+    "rt": 712,
     "rel": "2014"
    }
   ]
@@ -63,7 +95,8 @@
     "subitems": [
      "Season 1"
     ],
-    "rel": "2015"
+    "rel": "2015",
+    "date": "2010"
    },
    {
     "ref": "twd-flight-1",
@@ -73,11 +106,27 @@
     ]
    },
    {
-    "ref": "twd-twd-6",
+    "id": "twd-twd-6-rl",
+    "covers": [
+     "twd-twd-6"
+    ],
+    "subitems": [
+     "Season 6"
+    ],
+    "date": "2012",
+    "rt": 756,
     "rel": "2015"
    },
    {
-    "ref": "twd-ftwd-3",
+    "id": "twd-ftwd-3-rl",
+    "covers": [
+     "twd-ftwd-2"
+    ],
+    "subitems": [
+     "Season 2"
+    ],
+    "date": "2010",
+    "rt": 653,
     "rel": "2016"
    },
    {
@@ -88,7 +137,15 @@
     ]
    },
    {
-    "ref": "twd-twd-7",
+    "id": "twd-twd-7-rl",
+    "covers": [
+     "twd-twd-6"
+    ],
+    "subitems": [
+     "Season 7"
+    ],
+    "date": "2012",
+    "rt": 805,
     "rel": "2016"
    },
    {
@@ -96,7 +153,15 @@
     "rel": "2017"
    },
    {
-    "ref": "twd-twd-8",
+    "id": "twd-twd-8-rl",
+    "covers": [
+     "twd-twd-6"
+    ],
+    "subitems": [
+     "Season 8"
+    ],
+    "date": "2012",
+    "rt": 783,
     "rel": "2017"
    },
    {
@@ -114,8 +179,7 @@
     "id": "twd-rl-twd-s9",
     "covers": [
      "twd-twd-9",
-     "twd-twd-10",
-     "twd-twd-11"
+     "twd-twd-10"
     ],
     "subitems": [
      "Season 9"
@@ -142,7 +206,15 @@
     ]
    },
    {
-    "ref": "twd-twd-12",
+    "id": "twd-twd-12-rl",
+    "covers": [
+     "twd-twd-12"
+    ],
+    "subitems": [
+     "Season 10"
+    ],
+    "date": "2020",
+    "rt": 1008,
     "rel": "2019"
    }
   ]
@@ -154,29 +226,63 @@
   "art": "/images/twdroadtrip.webp",
   "entries": [
    {
-    "ref": "twd-wb-1",
+    "id": "twd-wb-1-rl",
+    "covers": [
+     "twd-wb-1"
+    ],
+    "subitems": [
+     "Season 1"
+    ],
+    "date": "2020",
+    "rt": 476,
     "rel": "2020"
    },
    {
-    "ref": "twd-ftwd-8",
+    "id": "twd-ftwd-8-rl",
+    "covers": [
+     "twd-ftwd-8"
+    ],
+    "subitems": [
+     "Season 6"
+    ],
+    "date": "2013",
+    "rt": 813,
     "rel": "2020"
    },
    {
     "id": "twd-rl-twd-s11",
     "covers": [
-     "twd-twd-13"
+     "twd-twd-12"
     ],
     "subitems": [
      "Season 11"
     ],
+    "rel": "2021",
+    "date": "2021",
+    "rt": 1105
+   },
+   {
+    "id": "twd-wb-2-rl",
+    "covers": [
+     "twd-wb-1"
+    ],
+    "subitems": [
+     "Season 2"
+    ],
+    "date": "2020",
+    "rt": 468,
     "rel": "2021"
    },
    {
-    "ref": "twd-wb-2",
-    "rel": "2021"
-   },
-   {
-    "ref": "twd-ftwd-9",
+    "id": "twd-ftwd-9-rl",
+    "covers": [
+     "twd-ftwd-8"
+    ],
+    "subitems": [
+     "Season 7"
+    ],
+    "date": "2014",
+    "rt": 861,
     "rel": "2021"
    },
    {

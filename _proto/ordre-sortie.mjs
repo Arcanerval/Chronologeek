@@ -123,13 +123,6 @@ export const UNIVERS = {
       'avt-divided-we-fall': ['2007-01-23', '2007-08-14'],
       'avt-private-fire': ['2007-10-30', '2008-07-29'],
     },
-    /* Les quatre livres de Korra ne nomment aucune saison. */
-    plages: {
-      'avt-la-legende-de-korra-livre-1-l-air': [{ s: 1, a: null, b: null }],
-      'avt-la-legende-de-korra-livre-2-les-esprits': [{ s: 2, a: null, b: null }],
-      'avt-la-legende-de-korra-livre-3-le-changemen': [{ s: 3, a: null, b: null }],
-      'avt-la-legende-de-korra-livre-4-l-equilibre': [{ s: 4, a: null, b: null }],
-    },
     /* L'écrit, relevé sur le wiki Avatar (API MediaWiki, champ
        `publishdate`) : un comic à sa première parution — numéro de
        Nickelodeon Magazine, Free Comic Book Day ou premier tome chez Dark

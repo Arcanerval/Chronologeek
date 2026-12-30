@@ -23,12 +23,11 @@ export default {
   "During Fear the Walking Dead S1 Episodes 1-3": "Durante Fear the Walking Dead T1 episódios 1-3",
   "During Fear the Walking Dead S2": "Durante Fear the Walking Dead T2",
   "During The Walking Dead S7-8": "Durante The Walking Dead T7-8",
-  "During World Beyond": "Durante World Beyond",
   "No official timeline exists for TWD universe so you'll maybe find some little continuity problems here and there but just don't overthink too much and enjoy. Actors might also be aging very fast in-universe in a span of a few months and go from child to teenager really fast, just pretend it's not a problem neither.":
     "Não existe uma cronologia oficial do universo TWD, então talvez você encontre um ou outro pequeno erro de continuidade aqui e ali; não pense demais e aproveite. Os atores também podem envelhecer muito rápido dentro do universo, em questão de meses, e passar de criança a adolescente num piscar de olhos: finja que isso também não é problema.",
   "Video games": "Videogames",
   "The 3 canonical games are either bad, not interesting or not available anymore.": "Os 3 jogos canônicos são ruins, pouco interessantes ou não estão mais disponíveis.",
-  "Los Angeles & Mexico Outbreak": "Surto em Los Angeles e no México",
+  "California Outbreak": "Surto na Califórnia",
   "Atlanta Outbreak": "Surto em Atlanta",
   "Back to Virginia": "De volta à Virgínia",
   "Back to Texas": "De volta ao Texas",

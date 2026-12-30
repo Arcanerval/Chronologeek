@@ -1615,7 +1615,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <div class="s"><b>7</b><span>Séries</span></div>
       <div class="s"><b>8</b><span>Webséries</span></div>
       <div class="s"><b>14</b><span>Fases</span></div>
-      <div class="s"><b id="s-tot">43</b><span>Paradas</span></div>
+      <div class="s"><b id="s-tot">34</b><span>Paradas</span></div>
       <div class="s"><b id="s-h">291 h</b><span>Trajeto restante</span></div>
     </div>
 
@@ -1662,7 +1662,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
   <div class="sieve"><div class="wrap" id="sieve">
     <details class="filt">
-      <summary>Filtros, busca, legenda e fontes<span class="fcount" id="fcount">43 / 43 exibidas</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary>Filtros, busca, legenda e fontes<span class="fcount" id="fcount">34 / 34 exibidas</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="filt-body">
     <div class="search" id="searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1719,7 +1719,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
 
 <div class="hud" id="hud">
   <button class="hud-bar" type="button" id="hud-btn" aria-expanded="false" aria-controls="hud-panel">
-    <b><em id="k-on">0</em> / <span id="k-tot">43</span></b>
+    <b><em id="k-on">0</em> / <span id="k-tot">34</span></b>
     <span class="lbl">concluídas</span>
     <span class="bar"><i id="k-fill"></i></span>
     <span class="lbl">Restante <b style="font-size:14px" id="k-time">746 h</b></span>
@@ -1868,14 +1868,6 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   try{ prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){ prog={}; }
   try{ var _alt=JSON.parse(localStorage.getItem(AKEY)||'{}')||{};
        for(var _k in _alt) prog[_k]=_alt[_k]; }catch(_){}
-  /* Regroupés le 30 décembre 2026 : la fin de la saison 11 et la saison 3 de
-     Dead City vivent dans le bloc d'avant. Restés au stockage, leurs
-     identifiants gonfleraient le décompte de l'accueil. */
-  (function(){
-    var F={'twd-twd-14':'twd-twd-13','twd-dc-3':'twd-dc-2'}, n=0;
-    for(var k in F) if(prog[k]){ prog[F[k]]=1; delete prog[k]; n=1; }
-    if(n) setTimeout(save,0);
-  })();
   function parts(){
     var oeuvres={}, autres={};
     for(var k in prog){ (COVERS[k]?autres:oeuvres)[k]=prog[k]; }

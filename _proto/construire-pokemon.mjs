@@ -119,7 +119,7 @@ sworddlc|dlc|~2015|Pokémon: Sword - Expansion Pass|must|||Wave 1 – The Isle o
 za|jeu|~2017|Pokémon Legends: Z-A|must|Play Paxton or Harmony
 zadlc|dlc|~2017|Pokémon Legends: Z-A - Mega Dimension|must|||Wave 2 – Additional story content
 scarlet|jeu|~2018|Pokémon: Scarlet|must|Play Florian or Juliana
-paldean|web|~2018|Pokémon: Paldean Winds|important||Pokémon: Scarlet|Episodes 1-4
+paldean|web|~2018|Pokémon: Paldean Winds|important||Pokémon: Scarlet|Season 1
 scarletdlc|dlc|~2018|Pokémon: Scarlet - The Hidden Treasure of Area Zero|must|||Wave 2 – Part 1: The Teal Mask · Wave 3 – Part 2: The Indigo Disk
 `.trim().split('\n');
 

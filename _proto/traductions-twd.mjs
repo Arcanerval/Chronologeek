@@ -67,8 +67,6 @@ export const TWD_IDENTIQUES = [
   // et « VO » y reste « VO ».
   'VO',
   'cg-proto-twd',
-  // les identifiants regroupés, repris au chargement des coches
-  'twd-twd-13', 'twd-twd-14', 'twd-dc-2', 'twd-dc-3',
   'chronologeek-twd.json',
   '291 h',
   'Phases',
@@ -157,7 +155,6 @@ export const TWD_TRADUCTIONS = [
   ['During Fear the Walking Dead S1 Episodes 1-3', 'Pendant Fear the Walking Dead saison 1 épisodes 1-3'],
   ['During Fear the Walking Dead S2', 'Pendant Fear the Walking Dead saison 2'],
   ['During The Walking Dead S7-8', 'Pendant The Walking Dead saisons 7-8'],
-  ['During World Beyond', 'Pendant World Beyond'],
   ['Consistency', 'La cohérence'],
   ['No official timeline exists for TWD universe so you\'ll maybe find some little continuity problems here and there but just don\'t overthink too much and enjoy. Actors might also be aging very fast in-universe in a span of a few months and go from child to teenager really fast, just pretend it\'s not a problem neither.',
    'Il n\'existe aucune chronologie officielle de l\'univers TWD : vous trouverez donc peut-être quelques petits problèmes de continuité ici et là, mais n\'y réfléchissez pas trop et profitez. Les acteurs peuvent aussi vieillir très vite dans l\'univers, en l\'espace de quelques mois, et passer d\'enfant à adolescent très rapidement — faites comme si ce n\'était pas un problème non plus.'],
@@ -174,7 +171,7 @@ export const TWD_TRADUCTIONS = [
      Des lieux, dans l'ordre où la saga les traverse. Sans article, comme
      les huit ères de Star Trek et les sept d'Avatar : ce sont des
      bandeaux, pas des phrases. */
-  ['Los Angeles & Mexico Outbreak', 'Épidémie à Los Angeles et au Mexique'],
+  ['California Outbreak', 'Épidémie en Californie'],
   ['Atlanta Outbreak', 'Épidémie à Atlanta'],
   ['Georgia', 'Géorgie'],
   ['Virginia', 'Virginie'],

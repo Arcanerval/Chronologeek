@@ -61,6 +61,7 @@ import { embed, lignesEmbed } from './embed.mjs';
 import { recap } from './recap.mjs';
 import { badges } from './badges.mjs';
 import { reglages, TETE_REGLAGES, boutonReglages, tiroirReglages } from './reglages.mjs';
+import { teteFusions } from './fusions.mjs';
 import { flux } from './flux.mjs';
 import { oeuvres, habillage } from './oeuvres.mjs';
 import { confidentialite } from './confidentialite.mjs';
@@ -645,7 +646,7 @@ function reservations(cle, langue) {
 // Les réglages du visiteur passent en premier : leur CSS doit être là avant
 // le premier rendu (voir reglages.mjs).
 const PRERENDU_CSS =
-  TETE_REGLAGES + '\n' +
+  TETE_REGLAGES + '\n' + teteFusions() +
   '<script>document.documentElement.className+=" js"</script>\n' +
   '<style>.js .pr{visibility:hidden}</style>\n' + FONTES_REPLI;
 
@@ -1225,7 +1226,7 @@ const DEMENAGEES = { starwars: [
   ['tales-of-the-underworld-episode-1', 'tales-of-the-underworld', 'sw-totu1'], ['tales-of-the-underworld-episodes-2-3', 'tales-of-the-underworld', 'sw-totu23'],
   ['rebels-series-finale-epilogue', 'rebels', 'sw-rebels-ep'],
 ], avatar: [
-  ['one-air', '1-l-air'], ['two-spirits', '2-les-esprits'], ['three-change', '3-le-changemen'], ['four-balance', '4-l-equilibre'],
+  ['one-air', '1-l-air'], ['two-spirits', '2-les-esprits'], ['three-change', '2-les-esprits'], ['four-balance', '4-l-equilibre'],
 ].map(([v, id]) => [`the-legend-of-korra-book-${v}`, 'the-legend-of-korra', `avt-la-legende-de-korra-livre-${id}`]) };
 {
   // Le menu, le pied et le CSS sont ceux de la page Star Wars tout juste écrite.

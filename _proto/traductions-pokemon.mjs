@@ -82,6 +82,7 @@ export const PK_GABARITS = [
   [/^(\d+) entries$/, m => `${m[1]} entrées`],
   /* les episodes, ecrits comme les series du site : titre de la serie,
      episodes en sous-lignes */
+  [/^Season (\d+)$/, m => `Saison ${m[1]}`],
   [/^Season (\d+) Episode (\d+)$/, m => `Saison ${m[1]} Épisode ${m[2]}`],
   [/^Season (\d+) Episodes (\d+-\d+)$/, m => `Saison ${m[1]} Épisodes ${m[2]}`],
 ];

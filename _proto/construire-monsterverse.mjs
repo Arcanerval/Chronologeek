@@ -137,10 +137,7 @@ const E = [
     desc: 'After San Francisco, a new Titan rises from deep underground and sets off earthquakes around the globe, while Monarch’s Dr. Emma Russell tries to understand what is coming. The bridge between Godzilla and King of the Monsters.',
     title: 'Godzilla: Aftershock', date: '2014', img: vignette('godzillaaftershock.webp') },
   { ere: 1, id: 'mv-monarch-s1', type: 'serie', level: 'important', tmdb: '202411', media: 'tv',
-    title: 'Monarch: Legacy of Monsters', subitems: ['Season 1'], date: '2015',
-    img: vignette('monarchlegacyofmonsters.webp') },
-  { ere: 1, id: 'mv-monarch-s2', type: 'serie', level: 'important', tmdb: '202411', media: 'tv',
-    title: 'Monarch: Legacy of Monsters', subitems: ['Season 2'], date: '2017',
+    title: 'Monarch: Legacy of Monsters', subitems: ['Season 1', 'Season 2'], date: '2015-2017',
     img: vignette('monarchlegacyofmonsters.webp') },
 
   { ere: 2, id: 'mv-kotm', type: 'film', level: 'must', tmdb: '373571', media: 'movie',
@@ -200,10 +197,10 @@ const SORTIE = [
     ['mv-aftershock', '2019'], ['mv-kotm', '2019'], ['mv-gvk', '2021'],
     ['mv-dominion', '2021'], ['mv-kingdomkong', '2021']] },
   { title: 'The Expanded Universe · 2023-2026', phase: 'ERA 3', ink: 4, art: ERES[3].art, ids: [
-    ['mv-skullisland', '2023'], ['mv-monarch-s1', '2023'], ['mv-fightorflight', '2024'],
+    ['mv-skullisland', '2023'], [{ id: 'mv-monarch-s1-rl', covers: ['mv-monarch-s1'], subitems: ['Season 1'], date: '2015' }, '2023'], ['mv-fightorflight', '2024'],
     ['mv-hunted', '2024'], ['mv-newempire', '2024'], ['mv-survivorinstinct', '2024'],
     ['mv-declassified', '2025'], ['mv-returntoskullisland', '2025'],
-    ['mv-escapefromskullisland', '2026'], ['mv-monarch-s2', '2026']] }
+    ['mv-escapefromskullisland', '2026'], [{ id: 'mv-monarch-s2-rl', covers: ['mv-monarch-s1'], subitems: ['Season 2'], date: '2017' }, '2026']] }
 ];
 
 const ECRAN = E.filter(e => e.type !== 'comic' && e.type !== 'jeu').map(e => e.id);
@@ -277,7 +274,8 @@ const DATA = {
   const places = DATA.erasRelease.flatMap(er => er.entries.flatMap(e => e.ref ? [e.ref] : e.covers));
   const oubli = E.filter(e => !places.includes(e.id)).map(e => e.id);
   if (oubli.length) throw new Error('Absentes de l\'ordre de sortie : ' + oubli.join(', '));
-  if (new Set(places).size !== places.length) throw new Error('Ordre de sortie : entree en double');
+  const refs = DATA.erasRelease.flatMap(er => er.entries.map(e => e.ref || e.id));
+  if (new Set(refs).size !== refs.length) throw new Error('Ordre de sortie : entree en double');
 }
 
 for (const er of DATA.eras) {

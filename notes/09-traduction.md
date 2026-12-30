@@ -93,4 +93,5 @@ Le badge des cartes fait foi, le reste du site suit (bande, accroche, accueil, r
 
 ## Séries à une seule saison
 
-- **Une série qui n'a qu'une saison ne la nomme pas** (Niko) : « Épisodes 1-6 », jamais « Saison 1 Épisodes 1-6 », dans tous les univers. « Saison 1 » reste quand la carte tient la saison entière sans nommer d'épisodes. Les lecteurs (`series.mjs`, `ordre-sortie.mjs`, `detailler-sortie.mjs`, `runtime.py`) y lisent la saison 1. **Une saison 2 qui sort : remettre « Saison 1 »** (Starfleet Academy).
+- **Une saison entière dans un bloc s'écrit « Saison 2 », sans numéros d'épisodes** (Niko, 30 décembre 2026), dans tous les univers : ils n'apprennent rien. Les noms d'épisodes entre parenthèses restent. Une série à une seule saison s'écrit donc « Saison 1 ».
+- Les numéros ne servent qu'à une saison coupée : « Saison 1 Épisodes 1-10 », ou « Épisodes 1-6 » pour une série à une saison. Les lecteurs (`series.mjs`, `ordre-sortie.mjs`, `detailler-sortie.mjs`, `runtime.py`) y lisent la saison 1. **Une saison 2 qui sort : remettre « Saison 1 »**.
