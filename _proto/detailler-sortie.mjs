@@ -154,6 +154,9 @@ async function atomesDe(x, carte, BYID, U, cle) {
   return [{ carte, d, seul: true }];
 }
 
+/* `dates` sert au calcul, il n'a rien à faire dans les données de la page. */
+const sansDates = ({ dates, ...x }) => x;
+
 const relDe = (a, z) => a === z ? a : a + '/' + z;
 
 /* La date du monde d'un morceau qui tient plusieurs blocs : du premier au
@@ -195,7 +198,10 @@ function morceauEpisodes(x, m, tous, BYID, M, U, RT) {
   const libelle = seule ? eps : M.saison + ' ' + s + (entiere ? '' : ' ' + eps);
   const out = { id, covers, subitems: [libelle] };
   const blocs = covers.map(i => BYID[i]);
-  const d = dateMonde(blocs);
+  /* `dates` : ce que la carte tient d'un bloc regroupé (TNG saisons 1 à 6, 2364-2369)
+     n'a pas toute sa plage. La saison 6 dit 2369, pas 2364-2369. */
+  const propre = x.dates || {};
+  const d = dateMonde(blocs.map(b => ({ date: propre[b.id] ?? b.date }))) || propre[covers[0]];
   if (d) out.date = d;
   else if (x.date && !x.ref && covers.length === (x.covers || []).length) out.date = x.date;
   /* La durée : TMDB, épisode par épisode. Sans lui, la part du bloc. */
@@ -375,7 +381,7 @@ async function detaille(nom, U) {
       const debut = m[0].d, fin = m[m.length - 1].fin || m[m.length - 1].d;
       /* Une carte qui ne se coupe pas reste ce qu'elle était. */
       if (nbParCarte.get(m[0].carte) === 1 && m.length === c.atomes.length) {
-        sortie[eraCourante].entries.push(sansPlace({ ...c.x, rel: relDe(debut, fin) }, BYID));
+        sortie[eraCourante].entries.push(sansPlace({ ...sansDates(c.x), rel: relDe(debut, fin) }, BYID));
       } else {
         sortie[eraCourante].entries.push(m[0].num ? morceauNumeros(c.x, m, BYID, M)
           : morceauEpisodes(c.x, m, c.atomes, BYID, M, U, RT));

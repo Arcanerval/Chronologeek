@@ -2765,12 +2765,15 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
     if(!P.length) return;
     P.sort(function(x,y){ return x.a-y.a; });
     var G=12, pas=lh+6, cote={0:[],1:[]}, max={0:0,1:0};
+    /* « Terminus » garde sa place, juste au-dessus de son carré : les autres s'écartent */
+    var T=P.filter(function(p){ return p.st.classList.contains('tm'); })[0];
     P.forEach(function(p){
-      var ordre=p.lo?[1,0]:[0,1];
+      var ordre=p.lo&&p!==T?[1,0]:[0,1];
       for(var n=0;n<12;n++){
         for(var j=0;j<2;j++){
           var c=ordre[j], rang=cote[c];
           if(rang[n]!=null && rang[n]>p.a-G) continue;
+          if(T && p!==T && !n && !c && p.b>T.a-G) continue;
           rang[n]=p.b; p.st.classList.toggle('lo',c===1);
           if(n) p.lb.style.setProperty('--lv',(n*pas)+'px');
           max[c]=Math.max(max[c],n); return;

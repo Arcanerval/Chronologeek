@@ -27,7 +27,7 @@ Partout, **sauf DC et DC Animation**. Un fait, pas un choix éditorial ; seules 
 - **`doubles`** : le guide compte deux fois les épisodes doubles, TMDB une fois.
 - Un morceau est nommé d'après sa carte (`…-rl-…`, `-n5-8`), ce qui permet de reprendre les coches.
 - **Des saisons qui se suivent sans rien entre elles font un seul bloc**, avec une date à tiret (Niko, 30 décembre 2026). Restent coupées celles dont le bloc porte sa FAQ, sa note ou son repère : ils ne valent que pour lui.
-- **Regrouper** : garder l'identifiant du premier bloc, ajouter la ligne dans `_proto/fusions.mjs` (coches des visiteurs, décompte de l'accueil), et dans `sorties/<u>.json` `{id:"<ancien>-rl", covers:[gardé]}`, sinon les coches de l'ordre de sortie se perdent.
+- **Regrouper** : garder l'identifiant du premier bloc, ajouter la ligne dans `_proto/fusions.mjs` (coches des visiteurs, décompte de l'accueil), et dans `sorties/<u>.json` `{id:"<ancien>-rl", covers:[gardé]}`, sinon les coches de l'ordre de sortie se perdent. Toute carte qui couvre un bloc regroupé dit son `rt` et ses `dates` (`{bloc: "2369"}`) : sans eux elle prend la durée et la plage du bloc entier.
 - `drop` : la FAQ « pourquoi ici » et le repère `flashback`, mais **pas `nc`**. Une note qui dit où s'arrêter tombe, un conseil reste.
 
 **Marvel** : les blocs d'Agents of S.H.I.E.L.D. redeviennent des saisons, les scènes post-génériques rentrent dans leur film. Spider-Verse avant No Way Home, Fox avant Deadpool & Wolverine, comme en découverte. Une phase se ferme quand le film suivant l'ouvre. **Écarté** : un segment « Autres univers » en tête.

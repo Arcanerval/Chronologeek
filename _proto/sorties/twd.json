@@ -96,7 +96,8 @@
      "Season 1"
     ],
     "rel": "2015",
-    "date": "2010"
+    "date": "2010",
+    "rt": 297
    },
    {
     "ref": "twd-flight-1",
@@ -172,7 +173,15 @@
     ]
    },
    {
-    "ref": "twd-ftwd-5",
+    "id": "twd-ftwd-5-rl",
+    "covers": [
+     "twd-ftwd-5"
+    ],
+    "subitems": [
+     "Season 4"
+    ],
+    "date": "2012",
+    "rt": 730,
     "rel": "2018"
    },
    {
@@ -190,13 +199,17 @@
    {
     "id": "twd-rl-ftwd-s5",
     "covers": [
-     "twd-ftwd-6",
+     "twd-ftwd-5",
      "twd-ftwd-7"
     ],
     "subitems": [
      "Season 5"
     ],
-    "rel": "2019"
+    "rel": "2019",
+    "dates": {
+     "twd-ftwd-5": "2013"
+    },
+    "rt": 814
    },
    {
     "ref": "twd-althea-1",

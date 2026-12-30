@@ -743,6 +743,12 @@ html[lang][lang]:not(#z#y#x) .m-dek{font-size:16.5px!important}
 html[lang][lang]:not(#z#y#x#w) .plan .wrap{padding-top:min(13vh,110px)!important}
 html[lang][lang]:not(#z#y#x#w) .plan::before{background:linear-gradient(rgba(14,14,16,.36),rgba(14,14,16,.46) 14%,rgba(14,14,16,.76) 34%,rgba(14,14,16,.86) 70%,#0e0e10)!important}
 html[lang][lang]:not(#z#y#x#w) .plan{border-bottom:0!important}
+ @media(min-width:721px){html[lang][lang]:not(#z#y#x) .ln-map:has(>.lm-dep){display:grid!important;grid-template:auto/minmax(0,1fr)!important}
+html[lang][lang]:not(#z#y#x) .ln-map>:is(.lm-track,.net){grid-area:1/1!important}
+html[lang][lang]:not(#z#y#x) .ln-map>:is(.lm-dep,.lm-cnt){grid-row:1/2!important}
+html[lang][lang]:not(#z#y#x) .ln-map>.lm-dep{right:calc(100% - 90px)!important}
+html[lang][lang]:not(#z#y#x) .net .lm-st.tm:not(.lo) .lm-lb{bottom:calc(100% + 11px + var(--lv,0px))!important}
+html[lang][lang]:not(#z#y#x) .net .lm-st.tm.lo .lm-lb{top:calc(100% + 11px + var(--lv,0px))!important}}
  @media(min-width:721px){html[lang][lang]:not(#z#y#x) .lm-dep{display:block!important}
 html[lang][lang]:not(#z#y#x#w) .ln-hero .ln-map{padding-top:84px;padding-bottom:80px}}
  @media(min-width:721px) and (max-width:1200px){html[lang][lang]:not(#z#y#x) .lm-lb{font-size:15px!important}}

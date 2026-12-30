@@ -17,6 +17,7 @@ export const FUSIONS = {
     'twd-twd-1': ['twd-twd-2'],
     'twd-twd-4': ['twd-twd-5'],
     'twd-twd-6': ['twd-twd-7', 'twd-twd-8'],
+    'twd-ftwd-5': ['twd-ftwd-6'],
     'twd-ftwd-8': ['twd-ftwd-9'],
     'twd-wb-1': ['twd-wb-2'],
     'twd-twd-10': ['twd-twd-11'],

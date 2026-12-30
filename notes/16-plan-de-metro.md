@@ -28,6 +28,7 @@ Le dessin est recouvert par « Cinéma » (`notes/22-cinema.md`). Ici, la struct
 - **Écartés** : les onglets seuls, les colonnes côte à côte avec un train par voie.
 - **DC, changements d'univers** (Niko, 29 décembre 2026) : comme chez Marvel. La Terre d'une ligne est celle de sa première œuvre (`terreDe`), le reste prend la voie déviée (`.bu.dev`). Les Elseworlds n'ont pas de Terre à eux : `data-libre`, ligne droite, un panneau à chaque changement.
 - **DC, affiches des départs** : `AFFICHES` d'`e-dc.html`, au rang de `CODES` ; les stations dans `ARTS`, le plan de l'accueil dans `ERES`.
+- **« Départ », le compteur et « Terminus »** se calent sur la voie, jamais sur le milieu du plan (`tops.css`) : une étiquette à l'étage n'agrandit le plan que d'un côté. Avec plusieurs voies, « Terminus » s'écrit une fois, sur la plus haute.
 - **DC Animation** (DCAU / DCAMU / ARK) et **The Witcher** (SAP / CDPR) : univers **indépendants**, un terminus par voie, pas de parallélisme (Niko). New 52 et Tomorrowverse sont des sous-stations (`.sep-row.sub`).
 - Marvel : une œuvre `dim` roule sur une voie déviée à 45° (`dev-a` / `dev-z`) ; la ligne principale n'existe pas le long de la déviation.
 - Marvel, **revisionnage seulement** : la scène post-crédits de The Marvels porte `dim:"TERRE-10005"` sur son `{ref}` et roule encore sur la voie déviée ; le retour à la Terre-616 vient après (Niko). En découverte, elle reste sans badge.

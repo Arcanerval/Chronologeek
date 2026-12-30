@@ -154,7 +154,6 @@ export const TWD_TRADUCTIONS = [
   ['PARALLEL', 'EN PARALLÈLE'],
   ['During Fear the Walking Dead S1 Episodes 1-3', 'Pendant Fear the Walking Dead saison 1 épisodes 1-3'],
   ['During Fear the Walking Dead S2', 'Pendant Fear the Walking Dead saison 2'],
-  ['During The Walking Dead S7-8', 'Pendant The Walking Dead saisons 7-8'],
   ['Consistency', 'La cohérence'],
   ['No official timeline exists for TWD universe so you\'ll maybe find some little continuity problems here and there but just don\'t overthink too much and enjoy. Actors might also be aging very fast in-universe in a span of a few months and go from child to teenager really fast, just pretend it\'s not a problem neither.',
    'Il n\'existe aucune chronologie officielle de l\'univers TWD : vous trouverez donc peut-être quelques petits problèmes de continuité ici et là, mais n\'y réfléchissez pas trop et profitez. Les acteurs peuvent aussi vieillir très vite dans l\'univers, en l\'espace de quelques mois, et passer d\'enfant à adolescent très rapidement — faites comme si ce n\'était pas un problème non plus.'],

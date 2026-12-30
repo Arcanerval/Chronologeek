@@ -115,7 +115,10 @@
     "rel": "1987",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-tng-1": "2364"
+    }
    },
    {
     "id": "st-rl-tng-s2",
@@ -127,7 +130,10 @@
     "subitems": [
      "Season 2"
     ],
-    "rel": "1988"
+    "rel": "1988",
+    "dates": {
+     "st-tng-1": "2365"
+    }
    },
    {
     "ref": "st-tff-1",
@@ -143,7 +149,10 @@
     "subitems": [
      "Season 3"
     ],
-    "rel": "1989"
+    "rel": "1989",
+    "dates": {
+     "st-tng-1": "2366"
+    }
    },
    {
     "id": "st-rl-tng-s4",
@@ -155,7 +164,10 @@
     "subitems": [
      "Season 4"
     ],
-    "rel": "1990"
+    "rel": "1990",
+    "dates": {
+     "st-tng-1": "2367"
+    }
    },
    {
     "id": "st-rl-tng-s5",
@@ -167,7 +179,10 @@
     "subitems": [
      "Season 5"
     ],
-    "rel": "1991"
+    "rel": "1991",
+    "dates": {
+     "st-tng-1": "2368"
+    }
    },
    {
     "ref": "st-tuc-1",
@@ -196,7 +211,11 @@
     "subitems": [
      "Season 6"
     ],
-    "rel": "1992"
+    "rel": "1992",
+    "dates": {
+     "st-tng-1": "2369",
+     "st-tng-16": "2369"
+    }
    },
    {
     "id": "st-rl-ds9-s1",
@@ -249,7 +268,10 @@
     "subitems": [
      "Season 7"
     ],
-    "rel": "1993"
+    "rel": "1993",
+    "dates": {
+     "st-tng-16": "2370"
+    }
    },
    {
     "id": "st-rl-ds9-s2",
@@ -357,7 +379,11 @@
     "subitems": [
      "Season 2"
     ],
-    "rel": "1995"
+    "rel": "1995",
+    "dates": {
+     "st-voy-14": "2371-2372",
+     "st-voy-27": "2372"
+    }
    },
    {
     "id": "st-rl-ds9-s4",
@@ -404,7 +430,11 @@
     "subitems": [
      "Season 3"
     ],
-    "rel": "1996"
+    "rel": "1996",
+    "dates": {
+     "st-voy-27": "2373",
+     "st-voy-40": "2373"
+    }
    },
    {
     "id": "st-rl-ds9-s5",
@@ -459,7 +489,10 @@
     "rel": "1997",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-voy-40": "2374"
+    }
    },
    {
     "id": "st-rl-ds9-s6",
@@ -523,7 +556,10 @@
     "subitems": [
      "Season 5"
     ],
-    "rel": "1998"
+    "rel": "1998",
+    "dates": {
+     "st-voy-62": "2375"
+    }
    },
    {
     "ref": "st-ins-1",
@@ -542,7 +578,10 @@
     "subitems": [
      "Season 6"
     ],
-    "rel": "1999"
+    "rel": "1999",
+    "dates": {
+     "st-voy-62": "2376"
+    }
    },
    {
     "id": "st-rl-voy-s7",
@@ -554,7 +593,10 @@
     "subitems": [
      "Season 7"
     ],
-    "rel": "2000"
+    "rel": "2000",
+    "dates": {
+     "st-voy-62": "2377-2378"
+    }
    },
    {
     "id": "st-rl-ent-s1",
@@ -570,7 +612,10 @@
     "rel": "2001",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-ent-2": "2151-2152"
+    }
    },
    {
     "id": "st-rl-ent-s2",
@@ -587,7 +632,10 @@
     "rel": "2002",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-ent-2": "2152-2153"
+    }
    },
    {
     "ref": "st-nem-1",
@@ -754,7 +802,10 @@
     "rel": "2020",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-ld-1": "2380"
+    }
    },
    {
     "id": "st-rl-disco-s3",
@@ -769,7 +820,10 @@
     "rel": "2020",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-disco-4": "3188-3189"
+    }
    },
    {
     "id": "st-rl-ld-s2",
@@ -781,7 +835,10 @@
     "subitems": [
      "Season 2"
     ],
-    "rel": "2021"
+    "rel": "2021",
+    "dates": {
+     "st-ld-1": "2381"
+    }
    },
    {
     "id": "st-rl-pro-s1",
@@ -796,7 +853,10 @@
     "rel": "2021",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-pro-1": "2383"
+    }
    },
    {
     "id": "st-rl-disco-s4",
@@ -808,7 +868,10 @@
     "subitems": [
      "Season 4"
     ],
-    "rel": "2021"
+    "rel": "2021",
+    "dates": {
+     "st-disco-6": "3190"
+    }
    },
    {
     "id": "st-rl-pic-s2",
@@ -835,7 +898,10 @@
     "rel": "2022",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-snw-1": "2259"
+    }
    },
    {
     "id": "st-rl-ld-s3",
@@ -848,7 +914,11 @@
     "subitems": [
      "Season 3"
     ],
-    "rel": "2022"
+    "rel": "2022",
+    "dates": {
+     "st-ld-1": "2381",
+     "st-ld-3": "2381"
+    }
    },
    {
     "id": "st-rl-pic-s3",
@@ -876,7 +946,10 @@
     "rel": "2023",
     "drop": [
      "faq.pourquoi"
-    ]
+    ],
+    "dates": {
+     "st-snw-1": "2259-2260"
+    }
    },
    {
     "id": "st-rl-ld-s4",
@@ -888,7 +961,10 @@
     "subitems": [
      "Season 4"
     ],
-    "rel": "2023"
+    "rel": "2023",
+    "dates": {
+     "st-ld-3": "2381"
+    }
    },
    {
     "id": "st-rl-disco-s5",
@@ -900,7 +976,10 @@
     "subitems": [
      "Season 5"
     ],
-    "rel": "2024"
+    "rel": "2024",
+    "dates": {
+     "st-disco-6": "3191"
+    }
    },
    {
     "id": "st-rl-pro-s2",
@@ -912,7 +991,10 @@
     "subitems": [
      "Season 2"
     ],
-    "rel": "2024"
+    "rel": "2024",
+    "dates": {
+     "st-pro-1": "2384-2385"
+    }
    },
    {
     "id": "st-rl-ld-s5",
@@ -924,7 +1006,10 @@
     "subitems": [
      "Season 5"
     ],
-    "rel": "2024"
+    "rel": "2024",
+    "dates": {
+     "st-ld-3": "2382"
+    }
    },
    {
     "ref": "st-s31-1",
@@ -944,7 +1029,10 @@
     "subitems": [
      "Season 3"
     ],
-    "rel": "2025"
+    "rel": "2025",
+    "dates": {
+     "st-snw-1": "2260-2261"
+    }
    },
    {
     "id": "st-rl-sfa-s1",
@@ -968,7 +1056,10 @@
     "subitems": [
      "Season 4"
     ],
-    "rel": "2026"
+    "rel": "2026",
+    "dates": {
+     "st-snw-1": "2262"
+    }
    }
   ]
  }

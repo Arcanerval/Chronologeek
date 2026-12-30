@@ -263,6 +263,10 @@ T1 .plan::before{background:linear-gradient(rgba(14,14,16,.36),rgba(14,14,16,.46
 T1 .plan{border-bottom:0}
 
 /* ═══ PLUS LARGE QUE LE TÉLÉPHONE ═══ */
+/* « Départ » et le compteur se calent sur la rangée de la voie, pas au milieu du plan : une étiquette à
+   l'étage n'agrandit le plan que d'un côté, et les faisait glisser sous la ligne (Marvel, The Walking Dead).
+   « Terminus » se pose juste au-dessus de son carré, pas à la hauteur des voies parallèles. */
+@media(min-width:721px){T* .ln-map:has(>.lm-dep){display:grid;grid-template:auto/minmax(0,1fr)}T* .ln-map>:is(.lm-track,.net){grid-area:1/1}T* .ln-map>:is(.lm-dep,.lm-cnt){grid-row:1/2}T* .ln-map>.lm-dep{right:calc(100% - 90px)}T* .net .lm-st.tm:not(.lo) .lm-lb{bottom:calc(100% + 11px + var(--lv,0px))}T* .net .lm-st.tm.lo .lm-lb{top:calc(100% + 11px + var(--lv,0px))}}
 @media(min-width:721px){T* .lm-dep{display:block}T1 .ln-hero .ln-map{padding-top:84px!simple;padding-bottom:80px!simple}}
 @media(min-width:721px) and (max-width:1200px){T* .lm-lb{font-size:15px}}
 @media(min-width:721px) and (max-height:820px){T1 .ln-hero>.wrap{padding-top:4vh}T1 .ln-board b{font-size:36px}T1 .ln-board{margin-top:16px}T* .ln-hero .dek{margin-top:12px}T1 .ln-hero .ln-map{padding-top:80px!simple;padding-bottom:76px!simple}}
