@@ -2870,7 +2870,12 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   function code(i){ var e=ERAS[i]; return CODES[e&&e.rg!=null?e.rg:i]||'TW'; }
   /* une image par station, choisie par Niko ; à défaut, la vignette de la
      première œuvre la plus haute de la zone */
-  var ARTS=['/images/witcher.webp'];
+  /* une ligne seule a la sienne */
+  var ARTS={all:['/images/witcher2univers.webp'],sapkowski:['/images/sapkowskitimeline.webp'],
+    cdpr:['/images/witcher.webp']}[LIGNE];
+  /* l'affiche de chaque ligne au tableau des départs, au même rang que `CODES` */
+  var AFFICHES=['/images/sapkowskitimeline.webp','/images/witcher.webp'];
+  function affiche(i){ var e=ERAS[i]; return AFFICHES[e&&e.rg!=null?e.rg:i]||''; }
   function artZone(z,zi){
     if(ARTS[zi]) return ARTS[zi];
     var a=''; z.cols.some(function(c){ a=eraArt(c.era); return !!a; });
@@ -2893,7 +2898,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<p class="zdep-k"><span>Departures</span>Choose your line</p>'+
       '<div class="zdep-g">'+z.cols.map(function(c,ci){
         var list=real(c.era);
-        return '<button type="button" class="dep" data-dep="'+ci+'" style="--k:'+brC(c.era)+'">'+
+        return '<button type="button" class="dep" data-dep="'+ci+'" data-im="'+affiche(c.i)+'" style="--k:'+brC(c.era)+'">'+
           '<span class="dep-top"><span class="ln-code">'+code(c.i)+'</span>'+
             '<span class="dep-n"><b data-done="'+c.i+'">0</b> / '+list.length+'</span></span>'+
           '<span class="dep-nm">'+esc(c.era.title)+'</span>'+
