@@ -43,6 +43,14 @@ export default {
   /* ── notes et sous-items ───────────────────────────────────────────── */
   "NOT THE EPISODE 13 (EPILOGUE)!!!": "¡¡¡NO EL EPISODIO 13 (EPÍLOGO)!!!",
   "During and after Batman Beyond": "Durante y después de Batman Beyond",
+  "PARALLELS": "PARALELOS",
+  "PARALLEL": "EN PARALELO",
+  "Some events happen at the same time as a media before them and since you can’t watch both of them at the same time they are marked PARALLEL and are detailed further so you understand better the timeline.":
+    "Algunos sucesos ocurren al mismo tiempo que una obra anterior y, como no puedes ver las dos a la vez, están marcados EN PARALELO y se detallan para que entiendas mejor la cronología.",
+  "During Static Shock S1": "Durante Static Shock T1",
+  "During Static Shock S2": "Durante Static Shock T2",
+  "During Static Shock S3-4": "Durante Static Shock T3-4",
+  "During Justice League: Throne of Atlantis": "Durante Justice League: Throne of Atlantis",
   "Episode 1: Fear": "Episodio 1: Fear", "Episode 2: Duality": "Episodio 2: Duality",
   "Episode 1: Frozen Hearts": "Episodio 1: Frozen Hearts", "Episode 2: Winter": "Episodio 2: Winter",
   "Episode 1: Thieves": "Episodio 1: Thieves", "Episode 2: Scoundrels": "Episodio 2: Scoundrels",

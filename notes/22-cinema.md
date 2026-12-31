@@ -22,6 +22,8 @@ Il habille les pages existantes : données, moteur, URL et clés du navigateur n
 - **Seules les coches colorent la ligne** : `colorer()` peint entre deux œuvres cochées **qui se suivent**, ères voisines comprises ; une coche isolée ne colore que son arrêt. Découpe `clip-path` sur `.fil`, `.v-on` hors Terre-616.
 - Barre du bas et plan du haut : une case par œuvre (`jauges()`), le véhicule à la dernière coche. Les plans en réseau gardent une jauge par tronçon.
 
+- Une continuité sans texte (New 52, Tomorrowverse) est un panneau fixe (`.lo-s`) : pas de « Sans spoil », il n'y a rien à déplier (Niko, 31 décembre 2026).
+
 ## Accueil et menu
 
 - Le menu se cache selon le sens du défilement, et rien d'autre. Il revient au clavier (`focusin`) ou en remontant de 24 px.

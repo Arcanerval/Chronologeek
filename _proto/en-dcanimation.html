@@ -577,6 +577,7 @@ header .wrap{display:flex;align-items:center;gap:14px;padding-top:9px;padding-bo
   clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .ft{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
   padding:2px 8px;color:var(--hot);border:1px solid var(--hot)}
+.ft.prl{color:#67e8f9;border-color:#67e8f9}
 /* le soft-canon se signale comme le flashback, en rouge pâle : DC n'a pas
    de canonicité non confirmée, il a des films que le DCU reprend à moitié */
 .sc{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
@@ -2184,7 +2185,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       <div class="onc" id="f-nc"></div>
     </div>
     <div class="srow">
-      <div class="marks"><span>Markers</span><span class="ft">FLASHBACK</span></div>
+      <div class="marks"><span>Markers</span><span class="ft prl">PARALLEL</span></div>
       <button class="last" type="button" id="hide-done" aria-pressed="false">Hide completed</button>
     </div>
       </div>
@@ -2536,7 +2537,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      majeur est le nœud où toutes se rejoignent. */
   function row(e){
     var bd=CFG.badgeLabels[e.type]||['b',e.type];
-    var fb=(e.tags||[]).indexOf('flashback')>-1 ? '<span class="ft">FLASHBACK</span>' : '';
+    var fb=(e.tags||[]).indexOf('parallel')>-1 ? '<span class="ft prl">PARALLEL</span>' : '';
     var sc=e.softcanon ? '<span class="sc">SOFT-CANON</span>' : '';
     var dim=e.dim ? '<span class="dim">'+esc(e.dim)+'</span>' : '';
     var d=rt(e);
@@ -2603,8 +2604,12 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   function code(i){ var e=D.eras[i]; return CODES[e&&e.rang!=null?e.rang:i]||'DCA'; }
   /* une image par station, choisie par Niko ; à défaut, la vignette de la
      première œuvre la plus haute de la zone */
-  /* une ligne seule prend la vignette de sa première œuvre essentielle */
-  var ARTS=MODE==='all'?['/images/dcanimation.webp']:[];
+  /* une ligne seule a la sienne */
+  var ARTS={all:['/images/dcanimation3universes.webp'],dcau:['/images/dcau.webp'],
+    dcamu:['/images/dcamu.webp'],arkham:['/images/arkhamverse.webp']}[MODE];
+  /* l'affiche de chaque ligne au tableau des départs, au même rang que `CODES` */
+  var AFFICHES=['/images/dcau.webp','/images/dcamu.webp','/images/arkhamverse.webp'];
+  function affiche(i){ var e=D.eras[i]; return AFFICHES[e&&e.rang!=null?e.rang:i]||''; }
   function artZone(z,zi){
     if(ARTS[zi]) return ARTS[zi];
     var a=''; z.cols.some(function(c){ a=eraArt(c.era); return !!a; });
@@ -2627,7 +2632,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<p class="zdep-k"><span>Departures</span>Choose your line</p>'+
       '<div class="zdep-g">'+z.cols.map(function(c,ci){
         var list=real(c.era);
-        return '<button type="button" class="dep" data-dep="'+ci+'" style="--k:'+brC(c.era)+'">'+
+        return '<button type="button" class="dep" data-dep="'+ci+'" data-im="'+affiche(c.i)+'" style="--k:'+brC(c.era)+'">'+
           '<span class="dep-top"><span class="ln-code">'+code(c.i)+'</span>'+
             '<span class="dep-n"><b data-done="'+c.i+'">0</b> / '+list.length+'</span></span>'+
           '<span class="dep-nm">'+esc(c.era.title)+'</span>'+

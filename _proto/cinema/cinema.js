@@ -410,7 +410,10 @@
         $$('.crisis-spoil-content',o).forEach(function(c){while(c.firstChild)p.appendChild(c.firstChild)});d.classList.add('seul');o.replaceWith(d)});
       // « Plus de retour en arrière » : un conseil, pas une histoire ; ouvert d'office, sinon on le rate
       $$('.sep-row>.sep',TL).forEach(function(o){
-        var d=batir('sans',$('.d',o).textContent,$('.t',o).textContent),p=$('p',o);if(p)$('.lo-b',d).appendChild(p);d.open=true;o.replaceWith(d)});
+        var d=batir('sans',$('.d',o).textContent,$('.t',o).textContent),p=$('p',o);
+        // New 52, Tomorrowverse (DC Animation) : rien à déplier, le nom et les années suffisent
+        if(!p){var n=fait('div','lore free'),s=n.appendChild(fait('div','lo-s'));$('.lo-k',d).remove();[].slice.call($('summary',d).childNodes).forEach(function(x){s.appendChild(x)});o.replaceWith(n);return}
+        $('.lo-b',d).appendChild(p);d.open=true;o.replaceWith(d)});
       trier()}
     // une recherche ne garde que les œuvres trouvées ; une ère vidée emporte ses bandeaux avec elle
     function trier(){var q=id('q'),c=!!(q&&q.value.trim());P.forEach(function(d){if(!d)return;

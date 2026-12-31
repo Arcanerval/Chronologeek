@@ -1331,7 +1331,8 @@ html[lang][lang]:not(#z#y#x) .lore{--nv:#fffdf7!important;position:relative!impo
 html[lang][lang]:not(#z#y#x) .lore[hidden]{display:none!important}
 html[lang][lang]:not(#z#y#x) .lore.minor{--nv:#f0c97c!important}
 html[lang][lang]:not(#z#y#x) .lore.major{--nv:#f87171!important}
-html[lang][lang]:not(#z#y#x) .lore>summary{display:grid!important;grid-template-columns:58px auto!important;align-items:stretch!important;width:max-content!important;max-width:100%!important;box-sizing:border-box!important;min-height:66px!important;background:#0e0e10!important;border:2px solid var(--uni)!important;border-radius:3px!important;list-style:none!important;cursor:pointer!important}
+html[lang][lang]:not(#z#y#x) .lore>:is(summary,.lo-s){display:grid!important;grid-template-columns:58px auto!important;align-items:stretch!important;width:max-content!important;max-width:100%!important;box-sizing:border-box!important;min-height:66px!important;background:#0e0e10!important;border:2px solid var(--uni)!important;border-radius:3px!important;list-style:none!important;cursor:pointer!important}
+html[lang][lang]:not(#z#y#x) .lore>.lo-s{cursor:default!important}
 html[lang][lang]:not(#z#y#x) .lore>summary::-webkit-details-marker{display:none!important}
 html[lang][lang]:not(#z#y#x) .lore .lo-i{display:grid!important;place-items:center!important;background:var(--uni)!important;color:#0e0e10!important}
 html[lang][lang]:not(#z#y#x) .lore .lo-i svg{width:34px!important;height:34px!important;fill:none!important;stroke:currentColor!important;stroke-width:3!important;stroke-linejoin:miter!important}
@@ -1365,7 +1366,7 @@ html[lang][lang]:not(#z#y#x) .lore .lo-b li a:hover{color:#0e0e10!important}}
  @media(max-width:720px){html[lang][lang]:not(#z#y#x) .lore:not(.seul){margin:0 14px 0 calc(var(--rail) + 8px)!important}
 html[lang][lang]:not(#z#y#x) .lore.voie:not(.seul){margin:4px 14px 4px calc(var(--rail) + var(--off) + 10px)!important}
 html[lang][lang]:not(#z#y#x) .sep-row>.lore:not(.seul){margin:0 14px 0 0!important}
-html[lang][lang]:not(#z#y#x) .lore>summary{grid-template-columns:46px auto!important;min-height:58px!important}
+html[lang][lang]:not(#z#y#x) .lore>:is(summary,.lo-s){grid-template-columns:46px auto!important;min-height:58px!important}
 html[lang][lang]:not(#z#y#x) .lore .lo-i svg{width:28px!important;height:28px!important}
 html[lang][lang]:not(#z#y#x) .lore .lo-t{padding:8px 14px 9px 12px!important}
 html[lang][lang]:not(#z#y#x) .lore .lo-t small{font-size:13.5px!important}
@@ -2438,6 +2439,7 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/afterumbrella.webp"]{--cx:45%}
 :is(.stn-img img,.f-dec)[src*="/aliendistantfutureera.webp"]{--cx:12%}
 :is(.stn-img img,.f-dec)[src*="/altair.webp"]{--cx:24%}
+:is(.stn-img img,.f-dec)[src*="/arkhamverse.webp"]{--cx:54%}
 :is(.stn-img img,.f-dec)[src*="/arrowverse.webp"]{--cx:25%}
 :is(.stn-img img,.f-dec)[src*="/arrowverseafterevent.webp"]{--cx:49%}
 :is(.stn-img img,.f-dec)[src*="/assassinstroughhistory.webp"]{--cx:23%}
@@ -2450,6 +2452,9 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/booktwoearth.webp"]{--cx:12%}
 :is(.stn-img img,.f-dec)[src*="/childrenofthevaultera.webp"]{--cx:59%}
 :is(.stn-img img,.f-dec)[src*="/colonialmarinesera.webp"]{--cx:40%}
+:is(.stn-img img,.f-dec)[src*="/dcamu.webp"]{--cx:88%}
+:is(.stn-img img,.f-dec)[src*="/dcanimation3universes.webp"]{--cx:29%}
+:is(.stn-img img,.f-dec)[src*="/dcau.webp"]{--cx:45%}
 :is(.stn-img img,.f-dec)[src*="/dceu.webp"]{--cx:49%}
 :is(.stn-img img,.f-dec)[src*="/dcorigins.webp"]{--cx:48%}
 :is(.stn-img img,.f-dec)[src*="/dcu.webp"]{--cx:47%}

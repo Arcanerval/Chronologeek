@@ -21,10 +21,12 @@ await Promise.all(ROUTES_UNIVERS.map(async r => {
   await p.goto(`http://localhost:8951/${r}`);
   await p.waitForSelector('.era-sec .bu', { state: 'attached' });
   await p.waitForTimeout(1200);
-  const l = await p.evaluate(() => [...document.querySelectorAll('.era-sec')].flatMap(s => {
+  const l = await p.evaluate(r => [...document.querySelectorAll('.era-sec')].flatMap(s => {
     const im = [...s.querySelectorAll('.stn-img')].map(i => (i.querySelector('img') || { getAttribute() {} }).getAttribute('src') || (i.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1]).filter(Boolean)[0];
-    return im ? [...s.querySelectorAll('.bu[id]')].map(c => [c.id, im.replace(location.origin, '')]) : [];
-  }));
+    // DC Animation : trois univers sous une seule station, chacun a son image au tableau des départs
+    const lignes = r === 'dcanimation' ? [...s.querySelectorAll('.cols>.col')].map((c, i) => [c, s.querySelector(`.dep[data-dep="${i}"]`)?.dataset.im]) : [];
+    return im ? [...s.querySelectorAll('.bu[id]')].map(c => [c.id, (lignes.find(([l, u]) => u && l.contains(c)) || [, im])[1].replace(location.origin, '')]) : [];
+  }), r);
   const d = [], e = {};
   for (const [id, im] of l) {
     if (!id || e[id] !== undefined || !existsSync(join(RACINE, im))) continue;

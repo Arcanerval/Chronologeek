@@ -3,7 +3,8 @@ T* .lore{--nv:#fffdf7;position:relative;z-index:1;margin:0 0 0 calc(var(--rail) 
 T* .lore[hidden]{display:none}
 T* .lore.minor{--nv:#f0c97c}
 T* .lore.major{--nv:#f87171}
-T* .lore>summary{display:grid;grid-template-columns:58px auto;align-items:stretch;width:max-content;max-width:100%;box-sizing:border-box;min-height:66px;background:#0e0e10;border:2px solid var(--uni);border-radius:3px;list-style:none;cursor:pointer}
+T* .lore>:is(summary,.lo-s){display:grid;grid-template-columns:58px auto;align-items:stretch;width:max-content;max-width:100%;box-sizing:border-box;min-height:66px;background:#0e0e10;border:2px solid var(--uni);border-radius:3px;list-style:none;cursor:pointer}
+T* .lore>.lo-s{cursor:default}
 T* .lore>summary::-webkit-details-marker{display:none}
 T* .lore .lo-i{display:grid;place-items:center;background:var(--uni);color:#0e0e10}
 T* .lore .lo-i svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:miter}
@@ -40,7 +41,7 @@ T* .lore :is(summary,.lo-b li a):focus-visible{outline:3px solid var(--hot);outl
 T* .lore:not(.seul){margin:0 14px 0 calc(var(--rail) + 8px)}
 T* .lore.voie:not(.seul){margin:4px 14px 4px calc(var(--rail) + var(--off) + 10px)}
 T* .sep-row>.lore:not(.seul){margin:0 14px 0 0}
-T* .lore>summary{grid-template-columns:46px auto;min-height:58px}
+T* .lore>:is(summary,.lo-s){grid-template-columns:46px auto;min-height:58px}
 T* .lore .lo-i svg{width:28px;height:28px}
 T* .lore .lo-t{padding:8px 14px 9px 12px}
 T* .lore .lo-t small{font-size:13.5px}
