@@ -2889,9 +2889,9 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
      première œuvre la plus haute de la zone */
   /* une ligne seule a la sienne */
   var ARTS={all:['/images/witcher2univers.webp'],sapkowski:['/images/sapkowskitimeline.webp'],
-    cdpr:['/images/witcher.webp']}[LIGNE];
+    cdpr:['/images/cdprojecttimeline.webp']}[LIGNE];
   /* l'affiche de chaque ligne au tableau des départs, au même rang que `CODES` */
-  var AFFICHES=['/images/sapkowskitimeline.webp','/images/witcher.webp'];
+  var AFFICHES=['/images/sapkowskitimeline.webp','/images/cdprojecttimeline.webp'];
   function affiche(i){ var e=ERAS[i]; return AFFICHES[e&&e.rg!=null?e.rg:i]||''; }
   function artZone(z,zi){
     if(ARTS[zi]) return ARTS[zi];

@@ -24,7 +24,7 @@
 
 export const W_IDENTIQUES = [
   // l'image de chaque ligne
-  "/images/witcher2univers.webp", "/images/sapkowskitimeline.webp",
+  "/images/witcher2univers.webp", "/images/sapkowskitimeline.webp", "/images/cdprojecttimeline.webp",
   /* la clé de stockage de la ligne choisie (17 décembre 2026) */
   '-ligne',
   /* le réseau de métro : codes de ligne et fragment de gabarit */
