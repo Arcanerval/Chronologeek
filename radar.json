@@ -607,6 +607,26 @@
   "media": "movie"
  },
  {
+  "universe": "marvel",
+  "title": "Avengers:dark tomorrow(roblox)",
+  "date_sort": "2027-12-24",
+  "date_txt": "24/12/2027",
+  "kind": "Film",
+  "source": "TMDB",
+  "precision": "day",
+  "era": "",
+  "syn": "No sinopsis information",
+  "wiki": "",
+  "syn_fr": "",
+  "kindKey": "film",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": "",
+  "poster": "/ee4wst4jkOVUeunH9Gm6yHD2jIU.jpg",
+  "tmdb": 1893967,
+  "media": "movie"
+ },
+ {
   "universe": "starwars",
   "title": "Reign of the Empire: From the Ashes",
   "date_sort": "2028-02-22",
