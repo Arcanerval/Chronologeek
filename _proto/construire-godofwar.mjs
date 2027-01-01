@@ -166,7 +166,7 @@ const E = {
   gow: { id: 'gow-gow', type: 'jeu', level: 'must', media: 'game', rawg: 29179,
     title: 'God of War', date: 'Year 0', img: 'gow2005' },
   dc: { id: 'gow-dc', type: 'comic', level: 'bonus', lang: 'vo',
-    title: 'God of War (DC/Wildstorm comic series)', date: 'Year 0-1', img: 'gowdccomics',
+    title: 'God of War (DC/Wildstorm comic series)', date: 'Year 0-1', img: 'godofwardccomics',
     desc: 'A six-issue series by Marv Wolfman and Andrea Sorrentino, published by Wildstorm, in which Kratos sets out on a new quest across Greece.' },
   ghost: { id: 'gow-ghost', type: 'jeu', level: 'important', media: 'game', rawg: 4853,
     title: 'God of War: Ghost of Sparta', date: 'Year 12', img: 'gowghostofsparta' },
@@ -182,7 +182,7 @@ const E = {
     title: 'God of War: Fallen God', date: 'Year 13+', img: 'gowfallengod',
     desc: 'A four-issue series by Chris Roberson and Tony Parker, published by Dark Horse, in which Kratos tries to leave the Greek world behind him.' },
   dh: { id: 'gow-darkhorse', type: 'comic', level: 'bonus',
-    title: 'God of War (Dark Horse Comics)', date: 'Year 150+', img: 'gowdarkhorse',
+    title: 'God of War (Dark Horse Comics)', date: 'Year 150+', img: 'godofwardarkhorse',
     desc: 'A four-issue series by Chris Roberson and Tony Parker, published by Dark Horse, set in the Norse wilds where Kratos now lives.' },
   call: { id: 'gow-call', type: 'video', level: 'bonus', lang: 'vo', link: YT('b1RcIL_Sh2U'),
     title: 'God of War: A Call From the Wilds', date: 'Year 150+', img: 'gowcallfromthewilds',
@@ -210,8 +210,8 @@ for (const k of FB) E[k].tags = ['flashback'];
 
 /* Les images de station : noms a caler sur ceux de Niko. */
 const ERES = [
-  { title: 'Greek Era', phase: 'ERA 1', ink: 1, art: vignette('gowgreekera', 'ere 1') },
-  { title: 'North Era', phase: 'ERA 2', ink: 2, art: vignette('gownorthera', 'ere 2') }
+  { title: 'Greek Era', phase: 'ERA 1', ink: 1, art: vignette('greeceeragow', 'ere 1') },
+  { title: 'North Era', phase: 'ERA 2', ink: 2, art: vignette('godofwarnorth', 'ere 2') }
 ];
 
 /* ── First Play : l'ordre du document, Betrayal ajoute apres Ghost of Sparta */
