@@ -36,7 +36,7 @@ const UNIVERS = {
   startrek:       { code: 'ST',  page: 'en-startrek',       data: 'data-startrek',       encre: '#b48cf2', cover: 'startrek' },
   twd:            { code: 'TWD', page: 'en-twd',            data: 'data-twd',            encre: '#a8bf4f', cover: 'twd' },
   dragonage:      { code: 'DA',  page: 'en-dragonage',      data: 'data-dragonage',      encre: '#e07b39', cover: 'dragonage' },
-  assassinscreed: { code: 'AC',  page: 'en-assassinscreed', data: 'data-assassinscreed', encre: '#d4a02c', cover: 'acuniverse' },
+  assassinscreed: { code: 'AC',  page: 'en-assassinscreed', data: 'data-assassinscreed', encre: '#d4a02c', cover: 'assassinscreed' },
   dcanimation:    { code: 'DCA', page: 'en-dcanimation',    data: 'data-dcanimation',    encre: '#2dd4bf', cover: 'dcanimation' },
   jurassic:       { code: 'JW',  page: 'en-jurassic',       data: 'data-jurassic',       encre: '#45c46b', cover: 'jurassicworld' },
   witcher:        { code: 'TW',  page: 'en-witcher',        data: 'data-witcher',        encre: '#b0bec5', cover: 'witcher' },

@@ -33,7 +33,7 @@ const FILET = 'linear-gradient(90deg,' + DOUZE.map((c, i) =>
   `${c} ${(i * 100 / 12).toFixed(2)}% ${((i + 1) * 100 / 12).toFixed(2)}%`).join(',') + ')';
 /* les couvertures des douze univers, dans l'ordre de l'accueil */
 const COUV = ['starwars-banner','mcu','dcmultivers','avatar','startrek','twd',
-              'dragonage','acuniverse','dcanimation','jurassicworld','witcher','residentevil'];
+              'dragonage','assassinscreed','dcanimation','jurassicworld','witcher','residentevil'];
 
 /* Les plans. `cap` est la capture (voir CAPTURES), `dit` la voix, `lit` le
    titre a l'ecran — plus court que la voix : on regarde ces videos sans le son,

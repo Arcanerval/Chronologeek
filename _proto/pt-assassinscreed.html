@@ -7,7 +7,7 @@
 <title>Chronologeek — Assassin’s Creed (proto E)</title>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bigshoulders-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/chivo-latin.woff2" crossorigin/>
-<link rel="preload" as="image" href="/images/acuniverse.webp"/>
+<link rel="preload" as="image" href="/images/assassinscreed.webp"/>
 <!--
   ═══ CONTRAT DE DIRECTION — E · PAGE D'UNIVERS ═══════════════════════
   THÈSE : cette page ne liste pas, elle donne à choisir sa prochaine étape.
@@ -204,7 +204,7 @@ header .wrap{display:flex;align-items:center;gap:14px;padding-top:9px;padding-bo
    octet de plus. Les débords restent courts — au-delà, `cover` sur-zoome
    la bannière et le visuel part en bouillie. */
 .plane{position:absolute;inset:0 -2%;background-size:cover;background-position:center;
-  background-image:url(/images/acuniverse.webp)}
+  background-image:url(/images/assassinscreed.webp)}
 .plane.p1{filter:saturate(.42) brightness(.5)}
 .plane.p2{inset:0 -4%;filter:saturate(1.05) contrast(1.12);opacity:.72;
   clip-path:polygon(0 34%,100% 6%,100% 100%,0 100%)}
@@ -904,7 +904,7 @@ footer{border-top:2px solid var(--paper);background:var(--ink);padding:30px 0 34
 
 /* ── le premier écran : le titre, puis le plan de la ligne ── */
 .ln-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:2px solid var(--paper)}
-.ln-bg{position:absolute;inset:-24px;z-index:-2;background:url(/images/acuniverse.webp) center 30%/cover;
+.ln-bg{position:absolute;inset:-24px;z-index:-2;background:url(/images/assassinscreed.webp) center 30%/cover;
   filter:saturate(.85);opacity:.34;transform:scale(1.05)}
 .ln-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(130% 100% at 50% 30%,rgba(13,11,18,.25) 0%,rgba(13,11,18,.75) 60%,var(--ink) 100%)}
@@ -1823,7 +1823,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
        404 — la bande s'affichait quand même, en aplat, et rien ne le disait. */
     return era.art
       || (must||era.entries.filter(function(e){ return e.img; })[0]||{}).img
-      || '/images/acuniverse.webp';
+      || '/images/assassinscreed.webp';
   }
   /* Les niveaux passent au trait, comme les icônes des repères de lecture :
      l'étoile et le gyrophare en emoji juraient avec le reste de la page.

@@ -40,7 +40,7 @@ export const AC_IDENTIQUES = [
      `jeu`, `dlc`, `roman` et `comic` sont des valeurs de données, pas
      des libellés — la page les rend par `CG.t`, qui est traduit. */
   'assassinscreed', 'cg-proto-assassinscreed', 'chronologeek-assassinscreed.json',
-  '/images/acuniverse.webp', '#6fd0e8', '#s-',
+  '/images/assassinscreed.webp', '#6fd0e8', '#s-',
   'jeu', 'dlc', 'roman', 'manga', 'comic', 'bau', 'AUDIO', 'bm',
 
   /* Le nom de la franchise, tel qu'il s'écrit partout. */
