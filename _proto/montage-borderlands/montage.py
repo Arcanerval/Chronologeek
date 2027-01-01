@@ -2,41 +2,38 @@
 
     py _proto/montage-borderlands/montage.py <sortie.png>
 
-Sources dans images/originaux/ : montage-borderlands-base.webp (trois panneaux, gros montants
-jaunes, Zane à droite) et montage-borderlands-moxxi.webp, qui remplace Zane. Jack et Lilith
-sont agrandis de 3,5 % : ils couvrent les montants jaunes, refaits en filets blancs de la
-même épaisseur que DC et Jurassic World.
+Sources dans images/originaux/ : montage-borderlands-jack, -lilith et -moxxi (.webp).
+Moxxi, trop nette à côté des deux autres, est adoucie (Niko). Filets blancs de la même
+épaisseur que DC et Jurassic World.
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 O = Path(__file__).resolve().parents[2] / 'images' / 'originaux'
-base = Image.open(O / 'montage-borderlands-base.webp').convert('RGB')
-moxxi = Image.open(O / 'montage-borderlands-moxxi.webp').convert('RGB')
+ouvre = lambda n: Image.open(O / f'montage-borderlands-{n}.webp').convert('RGB')
 W, H, SS = 1920, 1080, 4
-E = W / base.width
-# l'axe des deux montants, en haut et en bas
-G, D = (561 * E, 841 * E), (1437 * E, 1181 * E)
+G, D = (538, 807), (1380, 1134)     # l'axe des deux filets, en haut et en bas
+res = Image.new('RGB', (W, H))
 
 
-def pose(im, e, ax, x, y=0):
-    """`im` à l'échelle `e`, son abscisse `ax` posée en `x`, son haut en `y`"""
-    return im.transform((W, H), Image.AFFINE, (1 / e, 0, ax - x / e, 0, 1 / e, -y / e), Image.BICUBIC)
-
-
-def panneau(im, poly):
+def panneau(n, e, sx, sy, x, y, poly, flou=0):
+    """`n` à l'échelle `e`, son point (sx, sy) posé en (x, y), découpé par `poly`"""
+    im = ouvre(n)
+    g, h = sx - x / e, sy - y / e
+    print(n, im.size, 'source montrée', [round(v) for v in (g, h, g + W / e, h + H / e)])
+    im = im.transform((W, H), Image.AFFINE, (1 / e, 0, g, 0, 1 / e, h), Image.BICUBIC)
+    if flou:
+        im = im.filter(ImageFilter.GaussianBlur(flou))
     m = Image.new('L', (W * SS, H * SS))
-    ImageDraw.Draw(m).polygon([(x * SS, y * SS) for x, y in poly], fill=255)
+    ImageDraw.Draw(m).polygon([(a * SS, b * SS) for a, b in poly], fill=255)
     res.paste(im, (0, 0), m.resize((W, H), Image.LANCZOS))
 
 
-K = E * 1.035
-res = Image.new('RGB', (W, H))
-panneau(pose(base, K, 0, 0), [(0, 0), (G[0], 0), (G[1], H), (0, H)])
-panneau(pose(base, K, 1010, 1010 * E), [(G[0], 0), (D[0], 0), (D[1], H), (G[1], H)])
-k = H / moxxi.height
-panneau(pose(moxxi, k, 0, D[1] - 1), [(D[0], 0), (W, 0), (W, H), (D[1], H)])
+panneau('jack', 1.6, 475, 340, 345, 420, [(0, 0), (G[0], 0), (G[1], H), (0, H)])
+panneau('lilith', 1.36, 430, 260, 968, 345, [(G[0], 0), (D[0], 0), (D[1], H), (G[1], H)])
+k = H / ouvre('moxxi').height
+panneau('moxxi', k, 0, 0, D[1] - 1, 0, [(D[0], 0), (W, 0), (W, H), (D[1], H)], flou=1.3)
 
 filets = Image.new('L', (W * SS, H * SS))
 d = ImageDraw.Draw(filets)
