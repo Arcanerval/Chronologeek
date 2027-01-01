@@ -65,6 +65,8 @@ P*[data-g=dcanimation] [data-ligne=arkham] .ln-bg{background-position:96% top}
 @media(max-width:720px){P*[data-g=startrek] .ln-bg{background-position:10% top}}
 /* The Walking Dead, au téléphone : sur Rick et Michonne (image `h` entière aussi) */
 @media(max-width:720px){P*[data-g=twd] .ln-bg{background-position:74% top}}
+/* Blade Runner, au téléphone : sur Deckard, Pris et Rachael (image `h` entière aussi) */
+@media(max-width:720px){P*[data-g=bladerunner] .ln-bg{background-position:79% top}}
 /* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
 P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
 /* l'arrêt et la date sont à hauteur du titre, pas au milieu de la liste d'épisodes : sur une œuvre à vingt

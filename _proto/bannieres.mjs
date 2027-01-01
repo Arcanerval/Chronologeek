@@ -16,7 +16,7 @@ const T = [
   ['#d4a02c', 'altair', .405, .40, .8], ['#d946ef', 'monsterverse', .385, .55, .84],
   ['#a8f20c', 'alienpredatortimeline', .83, .35, .7], ['#45c46b', 'jurassicworld', .50, .28, .56],
   ['#b0bec5', 'witcher', .585, .42, .6], ['#dc0000', 'residentevil', .445, .35, .7],
-  ['#ff5f1f', 'bladerunnertimeline', .33, .38, .76], ['#ffe600', 'handsomejackera', .56, .4, .8],
+  ['#ff5f1f', 'bladerunnertimeline', .69, .37, .74], ['#ffe600', 'handsomejackera', .56, .4, .8],
 ];
 const LIGNES = ['#4d9fff', '#f5c842', '#b48cf2', '#e07b39', '#2dd4bf', '#b0bec5', '#ff5f1f', '#ffe600', '#ff9a1f', '#ffcb05', '#a8f20c', '#43b02a', '#d946ef', '#dc0000', '#45c46b', '#d4a02c', '#a8bf4f', '#7dd3fc', '#e23636'];
 function bande({ W, H, centre, pas, biais, rail, k, logo, dx = 0 }) {

@@ -18,7 +18,7 @@ CADRES = {
     'sw': (.64, .5, 1), 'mcu': (.5, .42, .72), 'dc': (.41, .45, .82), 'avatar': (.79, .6, .8),
     'startrek': (.22, .5, .9), 'twd': (.74, .52, .92), 'dragonage': (.6, .46, .9),
     'assassinscreed': (.5, .5, 1), 'dcanimation': (.2, .46, .72), 'jurassic': (.52, .5, 1),
-    'witcher': (.52, .42, .72), 'residentevil': (.83, .5, .95), 'bladerunner': (.68, .4, .8),
+    'witcher': (.52, .42, .72), 'residentevil': (.83, .5, .95), 'bladerunner': (.72, .5, 1),
     'monsterverse': (.4, .5, 1), 'borderlands': (.5, .5, 1), 'zelda': (.62, .5, .9),
     'godofwar': (.47, .47, .94), 'avp': (.81, .5, 1), 'pokemon': (.5, .5, 1),
 }

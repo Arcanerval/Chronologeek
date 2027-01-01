@@ -1526,6 +1526,7 @@ html[lang][lang]:not(#z#y#x#w#v)[data-g=dcanimation] [data-ligne=arkham] .ln-bg{
  }
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=startrek] .ln-bg{background-position:10% top!important}}
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=twd] .ln-bg{background-position:74% top!important}}
+ @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=bladerunner] .ln-bg{background-position:79% top!important}}
 html[lang][lang]:not(#z#y#x#w#v) .pacts:has(>.btn:only-child){display:flex!important;justify-content:center!important}
  @media(min-width:721px){html[lang][lang]:not(#z#y#x#w#v) .bu{--cy:var(--tete,var(--mid,50%))!important}
 html[lang][lang]:not(#z#y#x#w#v) .bu .bu-card>.bu-time{grid-row:1!important}}
@@ -2447,7 +2448,7 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/backtohorror.webp"]{--cx:58%}
 :is(.stn-img img,.f-dec)[src*="/batmantas.webp"]{--cx:12%}
 :is(.stn-img img,.f-dec)[src*="/bioterrorism.webp"]{--cx:68%}
-:is(.stn-img img,.f-dec)[src*="/blackoutera.webp"]{--cx:30%}
+:is(.stn-img img,.f-dec)[src*="/blackoutera.webp"]{--cx:31%}
 :is(.stn-img img,.f-dec)[src*="/bookonewater.webp"]{--cx:16%}
 :is(.stn-img img,.f-dec)[src*="/bookthreefire.webp"]{--cx:16%}
 :is(.stn-img img,.f-dec)[src*="/booktwoearth.webp"]{--cx:12%}
@@ -2515,6 +2516,7 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/predatorhuntingera.webp"]{--cx:71%}
 :is(.stn-img img,.f-dec)[src*="/raccooncity.webp"]{--cx:93%}
 :is(.stn-img img,.f-dec)[src*="/rebellionera.webp"]{--cx:82%}
+:is(.stn-img img,.f-dec)[src*="/replicantsera.webp"]{--cx:47%}
 :is(.stn-img img,.f-dec)[src*="/republicera.webp"]{--cx:53%}
 :is(.stn-img img,.f-dec)[src*="/rokuera.webp"]{--cx:47%}
 :is(.stn-img img,.f-dec)[src*="/sapkowskitimeline.webp"]{--cx:37%}
@@ -2535,7 +2537,8 @@ html[lang][lang]:not(#z#y#x#w#v#u) [hidden]{display:none!important}
 :is(.stn-img img,.f-dec)[src*="/twdroadtrip.webp"]{--cx:53%}
 :is(.stn-img img,.f-dec)[src*="/twdtexas.webp"]{--cx:77%}
 :is(.stn-img img,.f-dec)[src*="/twdvirginia.webp"]{--cx:72%}
-:is(.stn-img img,.f-dec)[src*="/tyrellera.webp"]{--cx:30%}
+:is(.stn-img img,.f-dec)[src*="/tyrellera.webp"]{--cx:39%}
+:is(.stn-img img,.f-dec)[src*="/wallaceera.webp"]{--cx:28%}
 :is(.stn-img img,.f-dec)[src*="/welcometopandoraera.webp"]{--cx:38%}
 :is(.stn-img img,.f-dec)[src*="/witcher.webp"]{--cx:55%}
 :is(.stn-img img,.f-dec)[src*="/witcher2univers.webp"]{--cx:56%}
