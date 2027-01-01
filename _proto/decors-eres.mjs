@@ -23,8 +23,8 @@ await Promise.all(ROUTES_UNIVERS.map(async r => {
   await p.waitForTimeout(1200);
   const l = await p.evaluate(r => [...document.querySelectorAll('.era-sec')].flatMap(s => {
     const im = [...s.querySelectorAll('.stn-img')].map(i => (i.querySelector('img') || { getAttribute() {} }).getAttribute('src') || (i.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1]).filter(Boolean)[0];
-    // DC Animation, The Witcher : plusieurs univers sous une seule station, chacun a son image au tableau des départs
-    const lignes = ['dcanimation', 'witcher'].includes(r) ? [...s.querySelectorAll('.cols>.col')].map((c, i) => [c, s.querySelector(`.dep[data-dep="${i}"]`)?.dataset.im]) : [];
+    // DC Animation, The Witcher, Zelda : plusieurs univers sous une seule station, chacun a son image au tableau des départs
+    const lignes = ['dcanimation', 'witcher', 'zelda'].includes(r) ? [...s.querySelectorAll('.cols>.col')].map((c, i) => [c, s.querySelector(`.dep[data-dep="${i}"]`)?.dataset.im]) : [];
     return im ? [...s.querySelectorAll('.bu[id]')].map(c => [c.id, (lignes.find(([l, u]) => u && l.contains(c)) || [, im])[1].replace(location.origin, '')]) : [];
   }), r);
   const d = [], e = {};

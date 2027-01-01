@@ -400,7 +400,7 @@
         b.parentNode.insertBefore(d,b)});
       $$('details.bn',TL).forEach(function(o){
         var c=o.classList,sans=c.contains('plain'),j=$(sans?'.bn-k':'.bn-d',o).textContent,l=(window.CG_LORE_Q||{})[j]||{},d=batir(sans?'sans':c.contains('major')?'majeur':'mineur',l.q,j,l.d),z=$('.lo-b',d);
-        $$('.bn-body>p',o).forEach(function(p){if(FR)p.textContent=p.textContent.replace(/« /g,'«\u00a0').replace(/ (?=[»:;?!])/g,'\u00a0');z.appendChild(p)});if(o.id)d.id=o.id;P.push(d);o.replaceWith(d);
+        $$('.bn-body>p',o).forEach(function(p){if(FR)p.textContent=p.textContent.replace(/« /g,'«\u00a0').replace(/ (?=[»:;?!])/g,'\u00a0');z.appendChild(p)});if(o.id)d.id=o.id;if(c.contains('col-bn'))d.classList.add('seul');P.push(d);o.replaceWith(d);
         // le bandeau qui ouvre une autre chronologie en est aussi l'aiguillage
         var dm=l.v&&$('.bu.dev .dim',TL);
         if(dm){d.classList.add('voie');$('.lo-i svg',d).innerHTML='<path d="M5 2v5l13 13M18 10v10H8"/>';$('.lo-t b',d).textContent=dm.textContent;

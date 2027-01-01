@@ -27,7 +27,7 @@ Commun à tous : données écrites par `construire-<u>.mjs` depuis le document d
 
 ## Zelda (ZL)
 
-- Tronc commun → trois branches (FH / CT / AT) → réunion. Codes par branche (`CODES` objet), pas par rang. On arrive sur Child (`first:true`), conseil de Niko. L'intitulé des branches divulgue Ocarina of Time : bandeau de spoil replié.
+- Tronc commun → trois branches (FH / CT / AT) → réunion. Codes par branche (`CODES` objet), pas par rang. On arrive sur Child (`first:true`), conseil de Niko. L'intitulé des branches divulgue Ocarina of Time : bandeau de spoil replié. Il est centré comme celui de DC (`col-bn` → `seul` dans `cinema.js`), et chaque branche a son image au tableau des départs (`AFFICHES` d'`en-zelda.html`), reprise en haut des fiches (Niko, 1er janvier 2027).
 - Temps « Main Story » de HowLongToBeat relevés par Niko (`HEURES`). DLC de BotW dans l'ordre de Niko (*The Champions' Ballad*, puis *The Master Trials*), datés « During BotW ».
 - Dates = durées, l'unité se traduit (clés `date:`, lues si elles commencent par « + » ou « - »).
 - Noms d'ères des wikis Zelda FR / ES / PT-BR. Synopsis RAWG, sinon `DESC`. Switch 2 : `CONSOLES_FIXES`.

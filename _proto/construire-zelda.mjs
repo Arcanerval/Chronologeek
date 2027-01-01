@@ -248,7 +248,7 @@ const ERES = [
     spoil: 'Link disappears from the future after returning in the past, Hyrule is submerged beneath the waters.' },
   { title: 'Era of the Wilds', branch: 'main', art: local('eraofthewilds.webp', 'zl-botw') }
 ];
-const ART_SPLIT = local('threetimelineszelda.webp', 'zl-tp');
+const ART_SPLIT = local('the3timelineszelda.webp', 'zl-tp');
 
 const BRANCHES = {
   fallen: { label: 'Fallen Hero Timeline', c: '#e5484d', cols: ['fallen'] },
@@ -311,8 +311,8 @@ const CG = {
 /* les images des eres des trois branches, au nom que Niko leur donne */
 const SOUS_ART = {
   'Era of Light and Dark': 'eraoflightanddark.webp', 'Era of Decline': 'eraofdecline.webp',
-  'Twilight & Shadow Era': 'shadowtwilightera.webp', 'Era of the Great Sea': 'eraofthegreatsea.webp',
-  'Era of the Great Voyage': 'eraofthegreatvoyage.webp', 'Era of Hyrule’s Rebirth': 'eraofhyrulesrebirth.webp'
+  'Twilight & Shadow Era': 'twilighshadowera.webp', 'Era of the Great Sea': 'greatseazelda.webp',
+  'Era of the Great Voyage': 'greatvoyagezelda.webp', 'Era of Hyrule’s Rebirth': 'hyrulesrebirthzelda.webp'
 };
 const nettoie = ({ ere, sous, ...reste }) => reste;
 const DATA = {

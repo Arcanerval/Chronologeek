@@ -20,7 +20,7 @@ export default {
   "Cadence of Hyrule": "Cadence of Hyrule",
   "Link&#x27;s Crossbow Training": "Link&#x27;s Crossbow Training",
   "Hyrule Warriors 1 &amp; 2": "Hyrule Warriors 1 &amp; 2",
-  "/images/threetimelineszelda.webp": "/images/threetimelineszelda.webp",
+  "/images/the3timelineszelda.webp": "/images/the3timelineszelda.webp",
   "Spoilers": "Spoilers",
 
   "Every story game, one timeline that splits in three": "Todos los juegos con historia, una cronología que se divide en tres",
