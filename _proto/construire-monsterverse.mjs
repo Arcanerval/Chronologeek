@@ -129,7 +129,7 @@ const E = [
     title: 'Escape from Skull Island', date: '1993', img: vignette('escapefromskullisland.webp') },
   { ere: 0, id: 'mv-birthofkong', type: 'comic', level: 'bonus', lang: 'vo',
     desc: 'A secret Monarch team returns to Skull Island to learn the truth about Kong, and about the ancient war between Titans that left him the last of his kind. Both a sequel and a prequel to Kong: Skull Island.',
-    title: 'Skull Island: The Birth of Kong', date: '2012', img: vignette('thebirthofkong.webp') },
+    title: 'Skull Island: The Birth of Kong', date: '2012', img: vignette('skullislandbirthofkong.webp') },
 
   { ere: 1, id: 'mv-godzilla', type: 'film', level: 'must', tmdb: '124905', media: 'movie',
     title: 'Godzilla', date: '2014', img: vignette('godzilla2014.webp') },
@@ -150,7 +150,7 @@ const E = [
     title: 'Godzilla Dominion', date: '2021', img: vignette('godzilladominion.webp') },
   { ere: 2, id: 'mv-fightorflight', type: 'comic', level: 'bonus', lang: 'vo',
     desc: 'A short story leading straight into Godzilla vs. Kong, first published in the Legends of the Monsterverse omnibus.',
-    title: 'Godzilla: Fight or Flight', date: '2024', img: vignette('godzillafightofflight.webp') },
+    title: 'Godzilla: Fight or Flight', date: '2024', img: vignette('godzillafightorflight.webp') },
 
   { ere: 3, id: 'mv-gvk', type: 'film', level: 'must', tmdb: '399566', media: 'movie',
     title: 'Godzilla vs. Kong', date: '2024', img: vignette('godzillavskong.webp') },
@@ -159,7 +159,7 @@ const E = [
     title: 'Kong: Survivor Instinct', date: '2024', img: vignette('kongsurvivalinstinct.webp') },
   { ere: 3, id: 'mv-hunted', type: 'comic', level: 'bonus', lang: 'vo',
     desc: 'A Skull Island trophy hunter sets a trap for Kong deep in the Hollow Earth, and pits Godzilla against another Titan to keep him busy on the surface. Leads directly into The New Empire.',
-    title: 'Godzilla x Kong: The Hunted', date: '2027', img: vignette('godzillathehunted.webp') },
+    title: 'Godzilla x Kong: The Hunted', date: '2027', img: vignette('godzillaxkonghunted.webp') },
   { ere: 3, id: 'mv-declassified', type: 'comic', level: 'bonus', lang: 'vo',
     desc: 'An anthology that opens Monarch’s classified files on four Titans, Behemoth and Tiamat among them: their legends, their origins, and where they were before The New Empire.',
     title: 'MonsterVerse Declassified', date: '2019-2027', img: vignette('monsterversedeclassified.webp') },
