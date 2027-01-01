@@ -144,6 +144,26 @@
   "media": "tv"
  },
  {
+  "universe": "marvel",
+  "title": "The vigilante",
+  "date_sort": "2027-02-15",
+  "date_txt": "15/02/2027",
+  "kind": "Film",
+  "source": "TMDB",
+  "precision": "day",
+  "era": "",
+  "syn": "Nemm, a former gang member, loses his family following a betrayal by his former best friend, Carlos; now, Nemm will seek revenge at any cost.",
+  "wiki": "",
+  "syn_fr": "",
+  "kindKey": "film",
+  "title_fr": "",
+  "date_sort_fr": "",
+  "date_txt_fr": "",
+  "poster": "/sIN83LNvRYSV1TCO7RqhryNxbtk.jpg",
+  "tmdb": 1893495,
+  "media": "movie"
+ },
+ {
   "universe": "bladerunner",
   "title": "Blade Runner: Tokyo Nexus: Die With Honor #2",
   "date_sort": "2027-02-17",

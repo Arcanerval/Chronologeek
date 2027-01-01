@@ -37,6 +37,18 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:596515cb8f8e2bef78c2-en@chronologeek.app
+DTSTAMP:20260927T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:The vigilante
+DESCRIPTION:Nemm\, a former gang member\, loses his family following a betr
+ ayal by his former best friend\, Carlos\; now\, Nemm will seek revenge at 
+ any cost.\n\nhttps://chronologeek.app/upcoming
+URL:https://chronologeek.app/upcoming
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:0be967bd293514953a4e-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270618
