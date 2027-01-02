@@ -27,8 +27,8 @@ ICI = Path(__file__).resolve().parent
 IMAGES = ICI.parent / 'images'
 REGISTRE = ICI / 'images-legeres.json'
 NOM = re.compile(r'/images/([A-Za-z0-9_.-]+)\.webp')
-# au téléphone, `pages.css` choisit l'endroit montré : une bande par voie (DC), Kirk (Star Trek), Rick et Michonne (TWD), Deckard (Blade Runner)
-ENTIERES = {'dcmultivers', 'dcanimation', 'startrek', 'twd', 'bladerunnertimeline'}
+# au téléphone, `pages.css` choisit l'endroit montré : une bande par voie (DC), Kirk (Star Trek), Rick et Michonne (TWD), Deckard (Blade Runner), l'Alien ou le Predator selon la voie
+ENTIERES = {'dcmultivers', 'dcanimation', 'startrek', 'twd', 'bladerunnertimeline', 'alienpredatortimeline'}
 FOND = re.compile(r'\.ln-bg\{[^}]*url\(/images/([A-Za-z0-9_.-]+)\.webp\)')
 
 

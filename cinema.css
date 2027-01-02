@@ -1527,6 +1527,9 @@ html[lang][lang]:not(#z#y#x#w#v)[data-g=dcanimation] [data-ligne=arkham] .ln-bg{
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=startrek] .ln-bg{background-position:10% top!important}}
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=twd] .ln-bg{background-position:74% top!important}}
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=bladerunner] .ln-bg{background-position:79% top!important}}
+ @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=avp] [data-ligne=alien] .ln-bg{background-position:13% top!important}
+html[lang][lang]:not(#z#y#x#w#v)[data-g=avp] [data-ligne=predator] .ln-bg{background-position:92% top!important}
+ }
 html[lang][lang]:not(#z#y#x#w#v) .pacts:has(>.btn:only-child){display:flex!important;justify-content:center!important}
  @media(min-width:721px){html[lang][lang]:not(#z#y#x#w#v) .bu{--cy:var(--tete,var(--mid,50%))!important}
 html[lang][lang]:not(#z#y#x#w#v) .bu .bu-card>.bu-time{grid-row:1!important}}

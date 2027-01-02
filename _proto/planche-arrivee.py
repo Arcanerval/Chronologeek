@@ -20,7 +20,7 @@ CADRES = {
     'assassinscreed': (.497, .38, .76), 'dcanimation': (.2, .46, .72), 'jurassic': (.52, .5, 1),
     'witcher': (.52, .42, .72), 'residentevil': (.83, .5, .95), 'bladerunner': (.72, .5, 1),
     'monsterverse': (.4, .5, 1), 'borderlands': (.5, .5, 1), 'zelda': (.5, .42, .84),
-    'godofwar': (.47, .47, .94), 'avp': (.62, .5, 1), 'pokemon': (.5, .5, 1),
+    'godofwar': (.47, .47, .94), 'avp': (.81, .5, 1), 'pokemon': (.5, .5, 1),
 }
 
 univers = re.findall(r'"u":"([^"]+)","total":\d+,"img":"([^"]+)"',

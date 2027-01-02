@@ -67,6 +67,11 @@ P*[data-g=dcanimation] [data-ligne=arkham] .ln-bg{background-position:96% top}
 @media(max-width:720px){P*[data-g=twd] .ln-bg{background-position:74% top}}
 /* Blade Runner, au téléphone : sur Deckard, Pris et Rachael (image `h` entière aussi) */
 @media(max-width:720px){P*[data-g=bladerunner] .ln-bg{background-position:79% top}}
+/* Alien / Predator, au téléphone : l'Alien sur /alien, le Predator sur /predator, leur combat ailleurs (image `h` entière aussi) */
+@media(max-width:720px){
+P*[data-g=avp] [data-ligne=alien] .ln-bg{background-position:13% top}
+P*[data-g=avp] [data-ligne=predator] .ln-bg{background-position:92% top}
+}
 /* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
 P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
 /* l'arrêt et la date sont à hauteur du titre, pas au milieu de la liste d'épisodes : sur une œuvre à vingt
