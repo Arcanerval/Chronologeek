@@ -46,7 +46,7 @@ P* .duo{padding:20px 0 60px}
 P* .duo:has(+.rc){padding-bottom:16px}
 P* .duo-in{display:grid;grid-template-columns:5fr 7fr;gap:16px;align-items:stretch}
 P* .duo :is(.deep,.sy){box-sizing:border-box;margin:0;padding:0;border:2px solid #fffdf7;border-radius:3px;background:#0e0e10;box-shadow:none;overflow:hidden;text-align:center}
-P* .duo .deep{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:430px;padding:0 24px 26px;background:linear-gradient(transparent 20%,rgba(14,14,16,.8) 52%,#0e0e10 76%),url(/images/starwarscomics.webp) center top/auto 78% no-repeat #0e0e10}
+P* .duo .deep{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:430px;padding:0 24px 26px;background:linear-gradient(transparent 20%,rgba(14,14,16,.8) 52%,#0e0e10 76%),url(/images/starwarsdeepdive.webp) center top/auto 78% no-repeat #0e0e10}
 P* .duo .k-lab{display:none}
 P* .duo .sy .sy-txt::before{display:none}
 P* .duo .deep h2{margin:0;font:900 clamp(46px,5.2vw,70px)/.9 var(--bs);letter-spacing:.012em;color:#fffdf7}
@@ -114,7 +114,7 @@ P*[data-g=accueil] .hud .bar a:focus-visible{outline:3px solid var(--hot);outlin
 @media(max-width:1000px){
 P* .av-ban-v{grid-template-columns:1fr 1fr;max-width:760px}
 P* .duo-in{grid-template-columns:minmax(0,1fr)}
-P* .duo .deep{min-height:580px;background-size:auto,100% auto;background-image:linear-gradient(transparent 34%,rgba(14,14,16,.8) 62%,#0e0e10 80%),url(/images/starwarscomics.webp)}
+P* .duo .deep{min-height:580px;background-size:auto,max(100%,928px) auto;background-image:linear-gradient(transparent 34%,rgba(14,14,16,.8) 62%,#0e0e10 80%),url(/images/starwarsdeepdive.webp)}
 P* .rc>.wrap{grid-template-columns:minmax(0,1fr);justify-items:center}
 P* .rc h2{text-align:center}
 P* .rc-b{justify-self:center}
@@ -143,8 +143,8 @@ P* .cg-faq summary::after{width:10px;height:10px}
 P* .cg-faq details:last-child::before{height:32px}
 P* .cg-faq details p{padding:0 4px 22px 0;font-size:16px}
 P* .duo{padding:10px 0 40px}
-P* .duo .deep{min-height:0;padding:58vw 16px 22px;background-size:auto,100% auto}
-P* .duo .deep{background-image:linear-gradient(transparent 26vw,#0e0e10 58vw),url(/images/starwarscomics.webp)}
+P* .duo .deep{min-height:0;padding:58vw 16px 22px;background-size:auto,auto 58vw}
+P* .duo .deep{background-image:linear-gradient(transparent 26vw,#0e0e10 58vw),url(/images/starwarsdeepdive.webp)}
 P* .duo .sy-txt{padding:24px 16px 22px}
 P* .duo .sy-act{grid-template-columns:1fr 1fr}
 P* .duo .sy-act>.sy-b{min-height:84px;font-size:17px}
