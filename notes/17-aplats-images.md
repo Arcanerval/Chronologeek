@@ -19,7 +19,7 @@ Le dessin est dans `_proto/cinema/` (`notes/22-cinema.md`). Le style plat, lui, 
 
 ## Images
 
-- **Une image neuve se pose en WebP à sa taille d'affichage ×4**, jamais agrandie : vignette d'entrée 760 px, bannière et décor 1 920 px. `icon-192`, `icon-512` et `icon-maskable-512` restent en PNG. Originaux dans `images/originaux/`, non versionné.
+- **Une image neuve se pose en WebP à sa taille d'affichage ×4**, jamais agrandie : vignette d'entrée 760 px, bannière et décor 1 920 px. `icon-192`, `icon-512` et `icon-maskable-512` restent en PNG. Originaux dans `images/originaux/<univers>/`, non versionné ; `montages/` pour les sources des `montage.py`, `_retirees-du-site/` pour une image que plus aucune page n'affiche.
 - **Icône** (Niko, 29 décembre 2026) : le sigle CG du logo, retracé net et agrandi. Train, horloge et monogramme essayés, refusés : ne pas reproposer. `node _proto/icone.mjs` écrit l'appli, le favicon et la photo de profil des réseaux ; une icône changée fait monter `?v=` dans `manifest.json` et `publier.mjs`, sinon l'appli installée garde l'ancienne.
 - Les versions légères se fabriquent seules à la publication (`images-legeres.py` et `.mjs`) : `images/p` (400 px), `images/m` (1 000 px), `images/h` (carré du haut au téléphone), `images/n` (360 px, menu Univers). **Les commiter avec l'original**, et `images-legeres.json`.
 - **Images d'avance** (`cinema.js`) : la page chargée, celles du menu puis six écrans de timeline, trois à la fois ; rien en économie de données. `sw.js` sert la copie si son empreinte est celle d'`images-versions.json` (écrit par `publier.mjs`, à commiter) : **une image remplacée sous le même nom se voit tout de suite**, à condition de publier.

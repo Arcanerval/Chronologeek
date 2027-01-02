@@ -2,7 +2,7 @@
 
     py _proto/montage-borderlands/montage.py <sortie.png>
 
-Sources dans images/originaux/ : montage-borderlands-lilith-bl3, -jack-bl2 et -moxxi-hd (.webp).
+Sources dans images/originaux/montages/ : montage-borderlands-lilith-bl3, -jack-bl2 et -moxxi-hd (.webp).
 Jack au centre (Niko). Lilith est agrandie juste assez pour sortir du cadre le logo Borderlands 3
 de sa source. Filets blancs de la même épaisseur que DC et Jurassic World.
 """
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-O = Path(__file__).resolve().parents[2] / 'images' / 'originaux'
+O = Path(__file__).resolve().parents[2] / 'images' / 'originaux' / 'montages'
 ouvre = lambda n: Image.open(O / f'montage-borderlands-{n}.webp').convert('RGB')
 W, H, SS = 1920, 1080, 4
 G, D = (538, 807), (1380, 1134)     # l'axe des deux filets, en haut et en bas

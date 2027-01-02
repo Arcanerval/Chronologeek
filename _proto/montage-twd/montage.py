@@ -5,7 +5,7 @@
 
 La couleur est celle des montants : blancs, comme les traits de DC, God of War et Jurassic World.
 
-Sources dans images/originaux/ : twd-montage-base.webp (les panneaux) et twd-montage-rick.webp.
+Sources dans images/originaux/montages/ : twd-montage-base.webp (les panneaux) et twd-montage-rick.webp.
 Le tracé suit le sabre et les cheveux de Michonne ; pymatting affine le bord.
 """
 import sys
@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 from pymatting import estimate_alpha_cf, estimate_foreground_ml
 
-O = Path(__file__).resolve().parents[2] / 'images' / 'originaux'
+O = Path(__file__).resolve().parents[2] / 'images' / 'originaux' / 'montages'
 ouvre = lambda n: np.asarray(Image.open(O / n).convert('RGB')).astype(np.float64) / 255
 base, rick = ouvre('twd-montage-base.webp'), ouvre('twd-montage-rick.webp')
 H, W = base.shape[:2]

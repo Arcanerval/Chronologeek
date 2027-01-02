@@ -19,7 +19,7 @@ def montage(out,a,b,c,L=((.395,.197),(.604,.801))):
     l=Image.new('L',(W*SS,H*SS));d=ImageDraw.Draw(l)
     for u,v in L:d.line([(u*W*SS,-9),(v*W*SS,H*SS+9)],fill=255,width=round(5*Z*SS))
     B.paste('white',(0,0),l.resize((W,H),Image.LANCZOS));B.save(out)
-O='images/originaux/'
+O='images/originaux/montages/'
 S=sys.argv[1]+'/'
 N=O+'montage-'
 # DC : Batman et Superman (BvS) détourés, ils débordent de leur bande par-dessus les filets.
