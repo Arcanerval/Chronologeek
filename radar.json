@@ -144,26 +144,6 @@
   "media": "tv"
  },
  {
-  "universe": "marvel",
-  "title": "The vigilante",
-  "date_sort": "2027-02-15",
-  "date_txt": "15/02/2027",
-  "kind": "Film",
-  "source": "TMDB",
-  "precision": "day",
-  "era": "",
-  "syn": "Nemm, a former gang member, loses his family following a betrayal by his former best friend, Carlos; now, Nemm will seek revenge at any cost.",
-  "wiki": "",
-  "syn_fr": "",
-  "kindKey": "film",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": "",
-  "poster": "/sIN83LNvRYSV1TCO7RqhryNxbtk.jpg",
-  "tmdb": 1893495,
-  "media": "movie"
- },
- {
   "universe": "bladerunner",
   "title": "Blade Runner: Tokyo Nexus: Die With Honor #2",
   "date_sort": "2027-02-17",
@@ -624,26 +604,6 @@
   "date_txt_fr": "15/12/2027",
   "poster": "/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg",
   "tmdb": 1003598,
-  "media": "movie"
- },
- {
-  "universe": "marvel",
-  "title": "Avengers:dark tomorrow(roblox)",
-  "date_sort": "2027-12-24",
-  "date_txt": "24/12/2027",
-  "kind": "Film",
-  "source": "TMDB",
-  "precision": "day",
-  "era": "",
-  "syn": "No sinopsis information",
-  "wiki": "",
-  "syn_fr": "",
-  "kindKey": "film",
-  "title_fr": "",
-  "date_sort_fr": "",
-  "date_txt_fr": "",
-  "poster": "/ee4wst4jkOVUeunH9Gm6yHD2jIU.jpg",
-  "tmdb": 1893967,
   "media": "movie"
  },
  {

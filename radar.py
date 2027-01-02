@@ -171,7 +171,11 @@ EXCLUDE = {
     # « Spider-Man » partout ailleurs.
     # « Iron Man and His Awesome Friends » est la serie suivante de Disney
     # Junior, meme regle (30 octobre 2026).
-    "marvel":   [r"\blego\b", r"\bspidey\b", r"\bawesome friends\b"],
+    # « The vigilante » et « Avengers:dark tomorrow(roblox) » sont des films de
+    # fans rattaches a Marvel Studios sur TMDB (2 janvier 2027, demande par
+    # Niko). « roblox » arretera les suivants du meme genre.
+    "marvel":   [r"\blego\b", r"\bspidey\b", r"\bawesome friends\b",
+                 r"^the vigilante\b", r"\bdark tomorrow\b", r"\broblox\b"],
     # Batman: Knightfall est un film d'animation du Tomorrowverse, hors du
     # périmètre du guide : la timeline DC suit les Elseworlds, l'Arrowverse,
     # le DCEU et le DCU, pas les longs métrages animés. Le motif attrape les

@@ -74,18 +74,6 @@ URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:596515cb8f8e2bef78c2-en@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:Marvel · The vigilante
-DESCRIPTION:Nemm\, a former gang member\, loses his family following a betr
- ayal by his former best friend\, Carlos\; now\, Nemm will seek revenge at 
- any cost.\n\nhttps://chronologeek.app/upcoming
-URL:https://chronologeek.app/upcoming
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ab5c2e2503c92ec5205c-en@chronologeek.app
 DTSTAMP:20260927T000000Z
 DTSTART;VALUE=DATE:20270217
@@ -376,16 +364,6 @@ SUMMARY:Marvel · Avengers: Secret Wars
 DESCRIPTION:An upcoming film in Phase Six of the Marvel Cinematic Universe 
  (MCU) and the finale of The Multiverse Saga. Plot TBA.\n\nhttps://chronolo
  geek.app/upcoming
-URL:https://chronologeek.app/upcoming
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:98ea50a227d891aebe1b-en@chronologeek.app
-DTSTAMP:20260927T000000Z
-DTSTART;VALUE=DATE:20271224
-DTEND;VALUE=DATE:20271225
-SUMMARY:Marvel · Avengers:dark tomorrow(roblox)
-DESCRIPTION:No sinopsis information\n\nhttps://chronologeek.app/upcoming
 URL:https://chronologeek.app/upcoming
 TRANSP:TRANSPARENT
 END:VEVENT
