@@ -2834,6 +2834,8 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
   /* une image par station, choisie par Niko ; à défaut, la vignette de la
      première œuvre la plus haute de la zone */
   var ARTS=[];
+  /* l'image de chaque timeline au tableau des départs, choisie par Niko */
+  var AFFICHES={classic:'/images/pokemonclassictimeline.webp',modern:'/images/pokemonmoderntimeline.webp',remake:'/images/pokemonremaketimeline.webp'};
   function artZone(z,zi){
     if(ARTS[zi]) return ARTS[zi];
     if(z.cols.length===1&&z.cols[0].era.art) return z.cols[0].era.art;
@@ -2858,7 +2860,7 @@ footer .f-uni a[aria-current]{border-color:var(--k);background:color-mix(in srgb
       '<p class="zdep-k"><span>Salidas</span>Elige tu línea</p>'+
       '<div class="zdep-g">'+z.cols.map(function(c,ci){
         var list=real(c.era);
-        return '<button type="button" class="dep" data-dep="'+ci+'" style="--k:'+brC(c.era)+'">'+
+        return '<button type="button" class="dep" data-dep="'+ci+'" data-im="'+(AFFICHES[c.era.branch]||'')+'" style="--k:'+brC(c.era)+'">'+
           '<span class="dep-top"><span class="ln-code">'+code(c.i)+'</span>'+
             '<span class="dep-n"><b data-done="'+c.i+'">0</b> / '+list.length+'</span></span>'+
           '<span class="dep-nm">'+esc(c.era.title)+'</span>'+

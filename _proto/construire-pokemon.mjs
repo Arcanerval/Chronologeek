@@ -522,8 +522,8 @@ const DATA = {
   glow: 'rgba(61,125,202,.35)',
   banner: '/images/pokemontimeline.webp',
   notes: NOTES,
-  /* l'image des trois timelines : celle du haut de la page (Niko) */
-  artSplit: ART('pokemontimeline'),
+  /* l'image des trois timelines : Arceus (Niko, 2 janvier 2027) */
+  artSplit: ART('pokemon3timelines'),
   eras: [colonne(CLASSIC, 'classic', 'Classic Timeline'), colonne(MODERN, 'modern', 'Modern Timeline'),
     colonne(REMAKE, 'remake', 'Remake Timeline')],
   erasClassic: parcours(CLASSIC, 'classic'),

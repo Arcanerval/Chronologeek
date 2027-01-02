@@ -90,7 +90,7 @@ export const PK_GABARITS = [
 /* Ce qui s'écrit pareil des deux côtés : noms, codes, identifiants. */
 export const PK_IDENTIQUES = [
   'Pokémon', 'PKM', 'pokemon', 'classic', 'modern', 'remake', 'cg-proto-pokemon', 'chronologeek-pokemon.json',
-  '/images/pokemontimeline.webp', 'Masters EX', 'Pokémon Stadium, Battle Revolution, Ranch, Champions',
+  '/images/pokemontimeline.webp', '/images/pokemon3timelines.webp', '/images/pokemonclassictimeline.webp', '/images/pokemonmoderntimeline.webp', '/images/pokemonremaketimeline.webp', 'Masters EX', 'Pokémon Stadium, Battle Revolution, Ranch, Champions',
   'Pokémon Snap &amp; New Pokémon Snap', 'Pokémon Colosseum', 'Pokémon Ranger', 'Pokémon Y', 'REMAKE', 'release', 'all', 'short', 'web', '"] [id="', '"] [data-id="', 'CLS', 'MOD', 'RMK', '<span class="stn-k"><span class="code">PKM</span>Station',
 ];
 

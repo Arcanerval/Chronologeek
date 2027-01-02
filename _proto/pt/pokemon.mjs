@@ -8,6 +8,7 @@ export default {
   ...Object.fromEntries(Object.values(EPISODES).map(e => [e.en, e.pt])),
   "Pokémon": "Pokémon",
   "/images/pokemontimeline.webp": "/images/pokemontimeline.webp",
+  "/images/pokemon3timelines.webp": "/images/pokemon3timelines.webp",
   "Chronologeek — Pokémon (proto E)": "Chronologeek — Pokémon (proto E)",
   "PKM": "PKM",
   "RMK": "RMK",
