@@ -1532,6 +1532,8 @@ html[lang][lang]:not(#z#y#x#w#v)[data-g=avp] [data-ligne=predator] .ln-bg{backgr
  }
  @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v)[data-g=zelda] .ln-bg{background-position:59% top!important}}
 html[lang][lang]:not(#z#y#x#w#v)[data-g=a-venir] .ln-bg{height:100%!important}
+html[lang][lang]:not(#z#y#x#w#v):is([data-g=a-venir],[data-g=nouveautes]) .sieve{margin-top:36px!important;border-top:2px solid #fffdf7!important}
+ @media(max-width:720px){html[lang][lang]:not(#z#y#x#w#v):is([data-g=a-venir],[data-g=nouveautes]) .sieve{margin-top:28px!important}}
 html[lang][lang]:not(#z#y#x#w#v) .pacts:has(>.btn:only-child){display:flex!important;justify-content:center!important}
  @media(min-width:721px){html[lang][lang]:not(#z#y#x#w#v) .bu{--cy:var(--tete,var(--mid,50%))!important}
 html[lang][lang]:not(#z#y#x#w#v) .bu .bu-card>.bu-time{grid-row:1!important}}
