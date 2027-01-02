@@ -232,7 +232,7 @@ const ERES = [
   { title: 'The Perfect Organism', phase: 'ERA 3', fin: 'rogueinc', art: ART('perfectorganismera') },
   { title: 'Colonial Marines', phase: 'ERA 4', fin: 'ld-final', art: ART('colonialmarines') },
   { title: 'The Distant Future', phase: 'ERA 5', fin: 'ultimateprey', art: ART('aliendistantfutureera') },
-  { title: 'The Far Reaches', phase: 'ERA 6', fin: null, art: ART('predatorfarreachesera') }
+  { title: 'The Far Reaches', phase: 'ERA 6', fin: null, art: ART('predatorfarreaches') }
 ];
 const ERE_DE = {};
 {
