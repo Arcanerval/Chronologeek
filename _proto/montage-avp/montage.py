@@ -1,30 +1,58 @@
-"""La banniere Alien / Predator, sans titre ni fumee (Niko, 2 janvier 2027) : les deux tetes
-agrandies derriere les deux profils, le bas fondu au noir. Ecrit en 2000 px, a reduire a 1 920.
+"""La bannière Alien / Predator, sans titre (Niko, 2 janvier 2027).
 
-    py _proto/montage-avp/montage.py images/originaux/alienpredatortimeline-2027-01-02.webp 1.62 <sortie.png>
+    py _proto/montage-avp/montage.py <jeu.png> <collection.webp> <sortie.png>
+
+La même paire de têtes existe en deux visuels : en grand, le titre sur les mentons (le jeu) ;
+en petit, mentons dégagés (« Collection »). La zone du titre du premier vient du second, mis à
+l'échelle et aux couleurs. Rien d'inventé : ni fumée, ni trou noir. Sources dans images/originaux/.
 """
-import sys,numpy as np
-from PIL import Image,ImageDraw,ImageFilter
-src=Image.open(sys.argv[1]).convert('RGB');W,H=src.size
-k=float(sys.argv[2]);out=sys.argv[3];dy=int(sys.argv[4]) if len(sys.argv)>4 else 0
-def poly(pts,r=1.6):
-    m=Image.new('L',(W*2,H*2),0);ImageDraw.Draw(m).polygon([(x*2,y*2) for x,y in pts],fill=255)
-    return np.asarray(m.resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(r)),float)/255
-g=[(0,0),(418,0),(440,40),(468,82),(494,122),(520,152),(552,182),(585,216),(612,250),(634,288),(648,326),(658,366),(663,410),(661,460),(655,505),(645,560),(632,610),(618,662),(626,688),(612,706),(612,745),(596,756),(580,790),(566,850),(548,868),(560,1125),(0,1125)]
-d=[(2000,0),(1480,0),(1462,45),(1440,100),(1420,150),(1400,195),(1384,245),(1374,300),(1366,360),(1368,425),(1372,460),(1372,505),(1380,540),(1408,572),(1440,560),(1478,600),(1484,650),(1500,694),(1476,740),(1444,790),(1452,830),(1500,900),(1560,985),(1640,1125),(2000,1125)]
-fg=np.maximum(poly(g),poly(d))[...,None]
-a=np.asarray(src,float)
-# les deux tetes, agrandies, derriere les deux profils
-cx,cy=1000,0
-b=src.crop((600,0,1440,486));bw,bh=round(b.width*k),round(b.height*k)
-b=b.resize((bw,bh),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,60,2))
-c=Image.new('RGB',(W,H));c.paste(b,(round(cx+(600-cx)*k),dy));c=np.asarray(c,float)
-y=np.arange(H)[:,None,None]
-s=lambda v,p,q:np.clip((v-p)/(q-p),0,1)**2*(3-2*np.clip((v-p)/(q-p),0,1))
-fond=c*(1-s(y,(dy+bh)*.66,(dy+bh)*.985))
-# les flammes du bas a gauche restent, et s'eteignent vers le milieu
-x=np.arange(W)[None,:,None]
-fl=s(y,770,900)*(1-s(x,545,662))
-fond=fond*(1-fl)+a*fl
-r=a*fg+fond*(1-fg)
-Image.fromarray(r.clip(0,255).astype('uint8')).save(out)
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+jeu = Image.open(sys.argv[1]).convert('RGB')
+col = Image.open(sys.argv[2]).convert('RGB')
+W, BAS = 1920, 984                      # sous 984, le titre de « Collection » commence
+H = jeu.height
+# x_jeu = sx * x_col + tx : chaque tête a été posée à part
+POSES = {'alien': (2.370, 2.106, -1366.2, -11.7), 'predator': (2.379, 2.112, -1469.5, 5.9)}
+G = np.asarray(jeu, float) / 255
+yy, xx = np.mgrid[0:H, 0:W].astype(float)
+
+
+def pose(p):
+    sx, sy, tx, ty = p
+    return np.asarray(col.transform((W, H), Image.AFFINE, (1 / sx, 0, -tx / sx, 0, 1 / sy, -ty / sy), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.1)), float) / 255
+
+
+def flou(m, r):
+    return np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r)), float) / 255
+
+
+def traits(c):
+    """linéaire et sans constante : le noir reste noir, et les blocs de compression ne ressortent pas"""
+    l = c.mean(-1, keepdims=True)
+    return np.concatenate([c, c * l], -1)
+
+
+def couleurs(c, zone):
+    """les teintes de « Collection » ramenées à celles du jeu, apprises là où les deux sont nets"""
+    f = np.stack([flou(c[..., k], 3) for k in range(3)], -1)
+    g = np.stack([flou(G[..., k], 3) for k in range(3)], -1)
+    m, *_ = np.linalg.lstsq(traits(f[zone]), g[zone], rcond=None)
+    return np.clip(traits(c) @ m, 0, 1)
+
+
+a = couleurs(pose(POSES['alien']), (xx > 420) & (xx < 860) & (yy > 250) & (yy < 600))
+p = couleurs(pose(POSES['predator']), (xx > 880) & (xx < 1480) & (yy > 250) & (yy < 600))
+cote = np.clip((xx - 862) / 12, 0, 1)[..., None]
+fond = a * (1 - cote) + p * cote
+
+# la zone du titre et son halo, bords fondus
+boite = lambda x0, y0, x1, y1: ((xx > x0) & (xx < x1) & (yy > y0) & (yy < y1)).astype(float)
+m = np.maximum.reduce([boite(572, 596, 1352, 826), boite(890, 790, 1018, 880), boite(556, 826, 1374, H)])
+m = flou(m, 9)[..., None]
+r = G * (1 - m) + fond * m
+# un reste de halo vert du titre, en bas de l'épaule
+r *= 1 - .8 * np.exp(-((xx - 612) / 42) ** 2 - ((yy - 972) / 30) ** 2)[..., None]
+Image.fromarray((r[:BAS].clip(0, 1) * 255).round().astype('uint8')).save(sys.argv[3])

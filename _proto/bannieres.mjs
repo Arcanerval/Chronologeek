@@ -14,7 +14,7 @@ const T = [
   ['#7dd3fc', 'korraera', .70, .45, .9], ['#ffcb05', 'pokemontimeline', .50, .50, 1],
   ['#ff9a1f', 'gowtimeline', .475, .36, .72], ['#a8bf4f', 'twd', .505, .44, .52],
   ['#d4a02c', 'altair', .405, .40, .8], ['#d946ef', 'monsterverse', .385, .55, .84],
-  ['#a8f20c', 'alienpredatortimeline', .6, .36, .72], ['#45c46b', 'jurassicworld', .50, .28, .56],
+  ['#a8f20c', 'alienpredatortimeline', .62, .5, 1], ['#45c46b', 'jurassicworld', .50, .28, .56],
   ['#b0bec5', 'witcher', .585, .42, .6], ['#dc0000', 'residentevil', .445, .35, .7],
   ['#ff5f1f', 'bladerunnertimeline', .69, .37, .74], ['#ffe600', 'handsomejackera', .71, .36, .72],
 ];
