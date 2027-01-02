@@ -1274,12 +1274,16 @@ details[open] .chevd{transform:rotate(180deg)}
     cible.classList.toggle('mot',n0d<=1);
     cible.innerHTML=cd(n0d)+(n0d<=1?'':'<small>avant la sortie</small>');
     tk.href='#r-0';
-    /* le premier écran prend l'affiche du prochain départ, floutée derrière
-       le plan : la page n'a pas de bannière à elle, et c'est ce qu'on vient
-       y chercher */
-    var af=jour.filter(function(e){ return e.poster||e.cover; })[0];
-    if(af) document.querySelector('.ln-bg').style.backgroundImage=
-      af.poster?'url(https://image.tmdb.org/t/p/w780'+af.poster+')':'url('+af.cover+')';
+    /* le premier écran prend l'image LARGE du prochain départ (TMDB), sinon la
+       bannière de son univers. Jamais son affiche : en hauteur, étirée sur tout
+       l'écran, elle débordait et son titre passait sous celui de la page */
+    var bg=document.querySelector('.ln-bg'), af=jour.filter(function(e){ return e.tmdb&&e.media; })[0];
+    var fond=function(u){ if(u) bg.style.backgroundImage='url('+u+')'; }, repli=function(){ fond(FOND[n0.universe]); };
+    if(!af) repli();
+    else fetch(TMDB.base+'/'+af.media+'/'+af.tmdb+'?api_key='+TMDB.key)
+      .then(function(r){ return r.json(); })
+      .then(function(o){ if(o.backdrop_path) fond('https://image.tmdb.org/t/p/w1280'+o.backdrop_path); else repli(); })
+      .catch(repli);
     tk.removeAttribute('aria-hidden'); tk.removeAttribute('tabindex');
     /* la page s’ouvre dans l’encre du monde qui sort en premier */
     document.body.style.setProperty('--uc',u0[1]);

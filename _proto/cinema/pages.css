@@ -72,6 +72,10 @@ P*[data-g=dcanimation] [data-ligne=arkham] .ln-bg{background-position:96% top}
 P*[data-g=avp] [data-ligne=alien] .ln-bg{background-position:13% top}
 P*[data-g=avp] [data-ligne=predator] .ln-bg{background-position:92% top}
 }
+/* Zelda, au téléphone : Link, au milieu des trois bandes (image `h` entière aussi) */
+@media(max-width:720px){P*[data-g=zelda] .ln-bg{background-position:59% top}}
+/* À venir : l'image du prochain départ s'arrête avec le premier écran */
+P*[data-g=a-venir] .ln-bg{height:100%}
 /* un seul bouton sous « Mon trajet » (le Dossier n'a ni badges ni statistiques) : au milieu */
 P* .pacts:has(>.btn:only-child){display:flex;justify-content:center}
 /* l'arrêt et la date sont à hauteur du titre, pas au milieu de la liste d'épisodes : sur une œuvre à vingt

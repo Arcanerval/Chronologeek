@@ -10,7 +10,7 @@ const data = f => `data:${MIME[f.split('.').pop()]};base64,${fs.readFileSync(pat
 /* encre, image, place du personnage (x, y) et hauteur montrée, en fractions de l'image. Du centre vers les bords, un à gauche, un à droite */
 const T = [
   ['#4d9fff', 'starwars-banner', .615, .42, .84], ['#e23636', 'mcu', .50, .42, .55],
-  ['#f5c842', 'batmanorigins', .50, .42, .84], ['#43b02a', 'zelda', .49, .33, .66],
+  ['#f5c842', 'batmanorigins', .50, .42, .84], ['#43b02a', 'zelda', .565, .55, .84],
   ['#7dd3fc', 'korraera', .70, .45, .9], ['#ffcb05', 'pokemontimeline', .50, .50, 1],
   ['#ff9a1f', 'gowtimeline', .475, .36, .72], ['#a8bf4f', 'twd', .505, .44, .52],
   ['#d4a02c', 'altair', .405, .40, .8], ['#d946ef', 'monsterverse', .385, .55, .84],
